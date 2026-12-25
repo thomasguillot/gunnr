@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Poster",
+	"slug": "poster",
+	"blockTypes": [
+		"core/heading",
+		"core/post-title",
+		"core/query-title"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--custom--typography--display)",
+			"fontWeight": "var(--wp--custom--typography--display-weight)",
+			"textTransform": "var(--wp--custom--typography--display-case)",
+			"letterSpacing": "var(--wp--custom--typography--display-tracking)",
+			"lineHeight": "var(--wp--custom--typography--display-leading)",
+			"fontSize": "var(--wp--preset--font-size--poster)"
+		}
+	}
+}

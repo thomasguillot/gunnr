@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>back-of-the-net</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => ( x * 0.5 + y ) / 900 - 0.12, 12 ) );
+const [ bx, by, br ] = [ 560, 225, 122 ];
+const push = ( x, y ) => {
+	const [ dx, dy ] = [ x - bx, y - by ];
+	const l = Math.hypot( dx, dy );
+	const k = 1 + 1.15 * Math.exp( -( ( l / 92 ) ** 2 ) ) - 0.22 * Math.exp( -( ( ( l - 260 ) / 120 ) ** 2 ) );
+	return [ bx + dx * k, by + dy * k + 22 * Math.exp( -( ( l / 340 ) ** 2 ) ) ];
+};
+const strand = ( from, to ) => {
+	let data = '';
+	for ( let t = 0; t <= 1.0001; t += 0.005 ) {
+		const p = push( from[ 0 ] + ( to[ 0 ] - from[ 0 ] ) * t, from[ 1 ] + ( to[ 1 ] - from[ 1 ] ) * t );
+		data += ( t ? 'L' : 'M' ) + p[ 0 ].toFixed( 1 ) + ' ' + p[ 1 ].toFixed( 1 );
+	}
+	return data;
+};
+let net = '';
+for ( let i = -14; i < 30; i++ ) {
+	net += strand( [ i * 62, -80 ], [ i * 62 + 620, 720 ] ) + strand( [ i * 62, -80 ], [ i * 62 - 620, 720 ] );
+}
+add( circle( bx + 26, by + 34, br, 'ink', 'opacity=".5"' ) );
+add( ball( bx, by, br, [ 0.62, 0.35, 0.3 ] ) );
+add( path( net, 'line', 'transform="translate(7 9)" style="stroke:var(--ink);stroke-width:4;opacity:.5"' ) );
+add( path( net, 'line', 'style="stroke-width:5"' ) );
+</script>
+</body>
+</html>

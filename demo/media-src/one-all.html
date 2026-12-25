@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>one-all</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+add( rect( 0, 0, 450, H, 'red' ) + rect( 450, 0, 450, H, 'chalk' ) );
+add( dots( 'deep', ( x, y ) => x > 440 ? 0 : y / 640 - 0.1, 13 ) + dots( 'sky', ( x, y ) => x < 460 ? 0 : 1 - y / 620, 13 ) );
+add( words( '1', 225, 500, 600, 'chalk numbers', 'text-anchor="middle"' ) + words( '1', 675, 500, 600, 'red numbers', 'text-anchor="middle"' ) + circle( 450, 300, 84, '', 'fill="none" stroke="var(--ink)" stroke-width="10"' ) + path( 'M450 0V600', 'line dark bold' ) + circle( 450, 300, 14, 'ink' ) );
+</script>
+</body>
+</html>

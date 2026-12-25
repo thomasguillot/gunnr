@@ -1,0 +1,55 @@
+Accessibility in Gunnr 1.0.0
+
+What was tested, how, and what was not. The target is WCAG 2.2, level AA.
+
+== Tested ==
+
+With axe-core 4.11.3 (WCAG 2.0, 2.1 and 2.2 A and AA rules, and best practices), in Chrome, on the front page, an article, a long read, a section front, the blog home, an author, search results, the not-found page and five pages of the demo site: Home at 1280 and 390 pixels wide, Away at 1280 and Banana at 390. No violations. The patterns were tested together on one page; the only finding was that the page had no level 1 heading, because it had no title.
+
+Contrast was measured from the rendered colors of all text on five pages (front page, article, section front, not found, league table), in all twelve kits, with the kit's texture counted as if it covered the whole surface. The lowest values:
+
+* Text on the page and on sections: 4.76:1 (Home, Night, on the kit color).
+* Secondary text, such as dates and captions: 4.76:1 (Home, Night, on the kit color).
+* Links: 5.52:1 (Terrace).
+* Headlines in hoops, labels and buttons: 5.18:1 (Home, Night).
+* Tables, the highlighted row included: 5.18:1 (Home, Night).
+* Result chips: 9.84:1 (Grass).
+* Edges of text fields: 4.1:1 (Home; Away, Day).
+* The accent against the page: 3.58:1 (Home, Night). It fills shapes there and is not used for text on the page; links have a color of their own.
+
+By keyboard, in Chrome, at 1280 pixels: the first 60 stops on an article, down to the last menu in the footer, and the first 18 on the front page. Every stop was visible and had an outline of at least 2 pixels. At 390 pixels: the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button. The search button opens its field and moves the focus there, and Enter searches.
+
+Reflow: 14 pages at 14 widths from 320 to 1440 pixels, in Home, Away, Third and Banana, and in Home from right to left. Nothing scrolled sideways except wide tables, inside their own box.
+
+Right to left was looked at on the front page and an article at 1280 and 390 pixels, with the direction switched in the browser and the text in English.
+
+== Not tested ==
+
+* Screen readers.
+* Browsers other than Chrome, and touch devices.
+* Windows High Contrast and other forced-colors modes. There are styles for them, but they were not looked at.
+* Text spacing and zoom beyond what the narrow widths cover.
+* Palettes and type options mixed across kits. A palette was measured in its own kit only.
+
+== Known limits ==
+
+* A story's picture and its headline are two links to the same place. The picture's link is named by its alternative text.
+* The first letter of a story with a drop cap is a visual effect only. The text is whole for screen readers.
+* The comment form's "Leave a Reply" heading is a level 3 heading printed by WordPress.
+* Tables from the Table block mark their column headers only when the header row is on.
+* Content written in the editor can break any of this: heading levels, link text, alternative text and colors chosen per block are the author's.
+
+== Features ==
+
+* A skip link to the main content.
+* A visible outline on every focused element.
+* Links in text are underlined.
+* Results are told apart by letter and shape, and carry a word for screen readers.
+* Shirt numbers in ranked lists are decoration and are hidden from screen readers.
+* A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
+* Transitions only run when the visitor has not asked for reduced motion.
+* Search forms are named, so two on a page can be told apart.
+
+== Reporting ==
+
+Please report accessibility issues in the theme's support forum on WordPress.org, or in the theme's repository.

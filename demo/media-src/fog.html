@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>fog</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.85 - Math.abs( y - 300 ) / 520, 13 ) );
+add( path( 'M0 430H900V600H0Z', 'chalk', 'opacity=".75"' ) );
+let net = '';
+for ( let i = 0; i < 24; i++ ) {
+	net += 'M' + ( 250 + i * 20 ) + ' 170V430';
+}
+for ( let i = 0; i < 13; i++ ) {
+	net += 'M250 ' + ( 170 + i * 21 ) + 'H710';
+}
+add( path( net, 'line', 'style="stroke-width:2;opacity:.9"' ) );
+add( path( 'M240 440V160H720V440', 'line', 'style="stroke-width:18"' ) );
+add( dots( 'sky', ( x, y ) => ( y - 230 ) / 400, 13 ) );
+add( circle( 470, 505, 30, 'red' ) + path( 'M470 495C470 380 520 330 470 240S560 90 600 60', 'line hot', 'style="stroke-width:34;opacity:.85"' ) + dots( 'red', ( x, y ) => 0.95 - Math.hypot( x - 590, ( y - 70 ) * 1.4 ) / 260, 13 ) );
+</script>
+</body>
+</html>

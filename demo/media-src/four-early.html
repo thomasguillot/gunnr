@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>four-early</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'red', ( x, y ) => ( x + y ) / 1500 - 0.35, 13 ) );
+add( rect( 418, 6, 64, 70, 'ink' ) + rect( 392, 0, 116, 30, 'ink' ) );
+add( circle( 450, 330, 262, 'ink' ) + circle( 450, 330, 226, 'chalk' ) );
+add( path( 'M450 330V104A226 226 0 0 1 661 249Z', 'red' ) );
+for ( let i = 0; i < 60; i++ ) {
+	add( '<rect x="' + ( i % 5 ? 448 : 443 ) + '" y="112" width="' + ( i % 5 ? 4 : 14 ) + '" height="' + ( i % 5 ? 14 : 34 ) + '" class="ink" transform="rotate(' + i * 6 + ' 450 330)"/>' );
+}
+add( words( '4', 372, 480, 270, 'ink', 'text-anchor="middle"' ) );
+add( path( 'M450 330L628 262', 'line dark', 'style="stroke-width:14"' ) + circle( 450, 330, 20, 'ink' ) );
+</script>
+</body>
+</html>

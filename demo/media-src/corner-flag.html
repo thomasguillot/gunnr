@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>corner-flag</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.9 - y / 460, 13 ) );
+add( path( 'M0 420L900 330V600H0Z', 'pitch' ) + path( 'M-20 560L430 440L920 520M270 484Q420 560 620 473', 'line bold' ) );
+add( rect( 421, 90, 18, 356, 'chalk' ) + path( 'M439 100C540 60 600 150 720 104V262C600 300 540 214 439 254Z', 'red' ) );
+add( at( 700, 410, 1, 10, rect( -92, -170, 184, 330, 'ink', 'rx="22"' ) + rect( -78, -150, 156, 290, 'chalk', 'rx="8"' ) + rect( -10, -90, 9, 180, 'ink' ) + path( 'M-1 -86C30 -104 44 -70 66 -82V-24C44 -10 30 -44 -1 -28Z', 'red' ) + circle( 52, -122, 11, 'red' ) ) );
+</script>
+</body>
+</html>

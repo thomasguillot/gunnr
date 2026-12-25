@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Terrace",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "light-dark(#a83408, #ff8f45)",
+					"name": "Accent",
+					"slug": "accent"
+				},
+				{
+					"color": "light-dark(#e5e5e2, #222426)",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "light-dark(#1a1b1c, #f0f0ed)",
+					"name": "Ink",
+					"slug": "ink"
+				},
+				{
+					"color": "light-dark(#1a1b1c, #f0f0ed)",
+					"name": "Trim",
+					"slug": "trim"
+				},
+				{
+					"color": "light-dark(#d7d7d3, #2d3033)",
+					"name": "Surface",
+					"slug": "surface"
+				},
+				{
+					"color": "light-dark(#4a4c4d, #b8bbba)",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "light-dark(#b5b6b2, #4c5053)",
+					"name": "Line",
+					"slug": "line"
+				},
+				{
+					"color": "light-dark(#ffffff, #1a1b1c)",
+					"name": "Accent Ink",
+					"slug": "accent-ink"
+				},
+				{
+					"color": "light-dark(#942d06, #ffab74)",
+					"name": "Link",
+					"slug": "link"
+				},
+				{
+					"color": "light-dark(#e5e5e2, #222426)",
+					"name": "Trim Ink",
+					"slug": "trim-ink"
+				},
+				{
+					"color": "light-dark(#4a4c4d, #2d3033)",
+					"name": "Pitch",
+					"slug": "pitch"
+				},
+				{
+					"color": "light-dark(#ffffff, #f0f0ed)",
+					"name": "Pitch Ink",
+					"slug": "pitch-ink"
+				}
+			]
+		},
+		"custom": {
+			"color": {
+				"kit": "light-dark(#a83408, #ff8f45)",
+				"kitInk": "light-dark(#ffffff, #1a1b1c)",
+				"pitch": "light-dark(#4a4c4d, #2d3033)",
+				"pitchInk": "light-dark(#ffffff, #f0f0ed)",
+				"band": "light-dark(#4a4c4d, #34383b)",
+				"field": "light-dark(color-mix(in oklab, #1a1b1c 62%, #e5e5e2), color-mix(in oklab, #f0f0ed 62%, #222426))"
+			}
+		}
+	}
+}

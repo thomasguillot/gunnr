@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>passing-lanes</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'ink' );
+add( at( 55, 40, 1, 0, markings( 7.5, 'line' ) ).replace( 'class="line"', 'class="line" style="opacity:.4"' ) );
+const origin = [ 330, 330 ];
+[ [ 600, 130 ], [ 650, 240 ], [ 210, 170 ], [ 250, 470 ], [ 500, 480 ], [ 420, 180 ], [ 700, 420 ] ].forEach( ( p, i ) => add( path( 'M' + origin + 'L' + p, 'line', 'style="stroke-width:' + ( 5 + ( i * 7 ) % 22 ) + '"' ) + circle( ...p, 20, 'chalk' ) ) );
+add( path( 'M330 330Q560 330 790 190', 'line hot dash', 'style="stroke-width:13"' ) + circle( 800, 186, 34, '', 'fill="none" stroke="var(--red)" stroke-width="10"' ) );
+add( circle( ...origin, 46, 'red' ) + words( '10', 330, 350, 58, 'chalk', 'text-anchor="middle"' ) );
+</script>
+</body>
+</html>

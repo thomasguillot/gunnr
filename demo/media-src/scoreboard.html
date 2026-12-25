@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>scoreboard</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.9 - y / 700, 13 ) );
+add( rect( 150, 420, 34, 200, 'ink' ) + rect( 716, 420, 34, 200, 'ink' ) + rect( 70, 80, 760, 360, 'ink' ) + poly( [ [ 50, 84 ], [ 450, 14 ], [ 850, 84 ] ], 'red' ) );
+const plate = ( x, y, t, c = 'chalk' ) => rect( x, y, 118, 134, c ) + words( t, x + 59, y + 112, 136, c === 'red' ? 'chalk' : 'ink', 'text-anchor="middle"' );
+add( words( 'HOME', 110, 196, 104, 'chalk' ) + words( 'AWAY', 110, 366, 104, 'chalk' ) + plate( 440, 110, 2 ) + plate( 440, 278, 1 ) + at( 742, 196, 1, 9, plate( -59, -72, 3, 'red' ) ) + rect( 610, 278, 180, 134, 'deep' ) );
+add( path( 'M560 610L610 270M640 610L690 270' + [ 0, 1, 2, 3, 4, 5, 6 ].map( ( i ) => 'M' + ( 567 + i * 7 ) + ' ' + ( 560 - i * 46 ) + 'h80' ).join( '' ), 'line', 'style="stroke:var(--gold);stroke-width:12"' ) );
+</script>
+</body>
+</html>

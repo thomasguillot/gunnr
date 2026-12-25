@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>empty-post</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'pitch' );
+add( mown( 9 ) );
+add( at( 90, 70, 1, 0, path( 'M-120 0H840M130 0V230H590V0M250 0V90H470V0', 'line bold' ) ) );
+const who = ( x, y, c, t = '' ) => circle( x, y, 25, c ) + words( t, x, y + 11, 32, c === 'red' ? 'chalk' : 'ink', 'text-anchor="middle"' );
+add( [ [ 300, 190 ], [ 390, 200 ], [ 480, 205 ], [ 570, 195 ], [ 350, 285 ], [ 520, 290 ] ].map( ( p, i ) => who( ...p, 'red', i + 2 ) ).join( '' ) + who( 430, 105, 'gold', 1 ) );
+add( [ [ 345, 230 ], [ 440, 262 ], [ 540, 245 ], [ 610, 262 ] ].map( ( p ) => who( ...p, 'chalk' ) ).join( '' ) );
+add( circle( 336, 70, 44, '', 'fill="none" stroke="var(--gold)" stroke-width="9" stroke-dasharray="16 13"' ) );
+add( path( 'M-40 70A70 70 0 0 0 30 70', 'line bold' ) + arrow( 'M18 86C120 380 420 420 505 330', [ 512, 320 ], -48, 'chalk', 'dash' ) );
+add( dots( 'ink', ( x, y ) => ( y - 380 ) / 330, 12 ) );
+</script>
+</body>
+</html>

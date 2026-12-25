@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Plain Speaking",
+	"settings": {
+		"custom": {
+			"typography": {
+				"display": "var(--wp--preset--font-family--display)",
+				"displayWeight": "900",
+				"displayCase": "none",
+				"displayTracking": "-0.01em",
+				"displayLeading": "0.92",
+				"hoop": "90%",
+				"hoopLeading": "1.12",
+				"head": "var(--wp--preset--font-family--display)",
+				"headWeight": "850",
+				"headCase": "none",
+				"headTracking": "0",
+				"headLeading": "1",
+				"headScale": "1",
+				"text": "var(--wp--preset--font-family--sans)",
+				"textSize": "1.1875rem",
+				"textLeading": "1.55"
+			}
+		}
+	}
+}

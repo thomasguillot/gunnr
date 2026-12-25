@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>ten-shirts</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'paper' );
+add( dots( 'sky', ( x, y ) => 1 - y / 420, 12 ) );
+add( rect( 0, 72, W, 14, 'ink' ) );
+[ [ 5, 60 ], [ 6, 250 ], [ 0, 450 ], [ 8, 650 ], [ 4, 840 ] ].forEach( ( [ n, x ] ) => {
+	if ( n ) {
+		add( path( 'M' + x + ' 80v60', 'line dark', 'style="stroke-width:7"' ) + at( x, 318, 1.6 * 0.95, 0, shirt( n, 'red', 'deep', 'chalk' ) ) );
+	}
+} );
+add( path( 'M450 80v70M386 214l64-66 64 66z', 'line dark', 'style="stroke-width:10"' ) );
+add( rect( 0, 520, W, 80, 'ink' ) );
+</script>
+</body>
+</html>

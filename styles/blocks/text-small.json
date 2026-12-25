@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Small Print",
+	"slug": "small",
+	"blockTypes": [
+		"core/paragraph",
+		"core/list"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--wp--preset--color--muted)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"fontSize": "var(--wp--preset--font-size--sm)",
+			"fontWeight": "500",
+			"lineHeight": "1.35"
+		}
+	}
+}

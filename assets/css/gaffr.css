@@ -1,0 +1,62 @@
+:where([class*="wp-block-gaffr-"]) {
+	--gaffr-accent: var(--wp--preset--color--accent);
+	--gaffr-ink: var(--wp--preset--color--ink);
+	--gaffr-muted: var(--wp--preset--color--muted);
+	--gaffr-line: var(--wp--preset--color--line);
+	--gaffr-surface: var(--wp--preset--color--surface);
+	--gaffr-live: var(--wp--preset--color--link);
+	--gaffr-home: var(--wp--preset--color--accent);
+	--gaffr-away: color-mix(in oklab, var(--wp--preset--color--ink) 45%, var(--wp--preset--color--base));
+	--gaffr-positive: var(--wp--preset--color--ink);
+	--gaffr-on-positive: var(--wp--preset--color--base);
+	--gaffr-negative: color-mix(in oklab, var(--wp--preset--color--ink) 18%, var(--wp--preset--color--base));
+	--gaffr-on-negative: var(--wp--preset--color--ink);
+	--gaffr-pitch: var(--wp--custom--color--pitch);
+	--gaffr-pitch-line: color-mix(in oklab, var(--wp--custom--color--pitch-ink) 45%, transparent);
+	--gaffr-player-background: var(--wp--preset--color--base);
+	--gaffr-player-color: var(--wp--preset--color--ink);
+	--gaffr-button-background: var(--wp--preset--color--accent);
+	--gaffr-button-color: var(--wp--preset--color--accent-ink);
+	--gaffr-button-radius: var(--wp--custom--cut--control);
+	--gaffr-chip-background: var(--wp--preset--color--accent);
+	--gaffr-chip-border: var(--wp--preset--color--accent);
+	--gaffr-chip-color: var(--wp--preset--color--accent-ink);
+	--gaffr-chip-radius: var(--wp--custom--cut--label-radius);
+	--gaffr-bar-radius: var(--wp--custom--cut--label-radius);
+	--gaffr-radius: var(--wp--custom--cut--radius);
+	--gaffr-font-display: var(--wp--custom--typography--head);
+	--gaffr-font-numeric: var(--wp--preset--font-family--numbers);
+	--gaffr-font-size-small: var(--wp--preset--font-size--sm);
+	--gaffr-zone-1: var(--wp--preset--color--ink);
+	--gaffr-zone-2: var(--wp--preset--color--accent);
+	--gaffr-zone-3: var(--wp--preset--color--muted);
+}
+
+.wp-block-gaffr-liveblog .gaffr-liveblog__minute,
+.wp-block-gaffr-timeline .gaffr-timeline__minute {
+	color: var(--wp--preset--color--link);
+	font-size: 1.375em;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.wp-block-gaffr-scoreboard .gaffr-scoreboard__name {
+	font-size: clamp(1.25rem, 5cqi, 2.25rem);
+	line-height: 1;
+}
+
+.wp-block-gaffr-scoreboard .gaffr-scoreboard__score {
+	font-size: clamp(3.5rem, 18cqi, 8rem);
+	font-weight: 900;
+	line-height: 0.85;
+}
+
+.wp-block-gaffr-player-card .gaffr-player-card__number {
+	color: var(--wp--preset--color--link);
+}
+
+@container (width >= 420px) {
+	.wp-block-gaffr-lineup:not(.has-pitch-none) .gaffr-lineup__pitch {
+		color: var(--wp--custom--color--pitch-ink);
+	}
+}

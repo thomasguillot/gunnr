@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Broadsheet",
+	"settings": {
+		"custom": {
+			"typography": {
+				"display": "var(--wp--preset--font-family--text)",
+				"displayWeight": "700",
+				"displayCase": "none",
+				"displayTracking": "-0.03em",
+				"displayLeading": "1",
+				"hoop": "98%",
+				"hoopLeading": "1.36",
+				"head": "var(--wp--preset--font-family--text)",
+				"headWeight": "650",
+				"headCase": "none",
+				"headTracking": "-0.015em",
+				"headLeading": "1.12",
+				"headScale": "0.84",
+				"text": "var(--wp--preset--font-family--text)",
+				"textSize": "1.25rem",
+				"textLeading": "1.58"
+			}
+		}
+	}
+}

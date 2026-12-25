@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>corner</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'pitch' );
+add( mown( 9, 20 ) );
+add( path( 'M190 -20V430H920M190 250A180 180 0 0 1 370 430', 'line', 'style="stroke-width:18"' ) );
+add( dots( 'ink', ( x, y ) => 0.9 - Math.hypot( x - 300, ( y - 500 ) * 1.6 ) / 150, 10 ) );
+add( circle( 190, 430, 17, 'gold' ) + path( 'M190 430L120 250L330 196L250 300Z', 'red' ) + path( 'M190 430L120 250', 'line', 'style="stroke-width:10"' ) );
+add( ball( 420, 300, 70, [ 0.6, 0.1, 0.5 ] ) );
+</script>
+</body>
+</html>

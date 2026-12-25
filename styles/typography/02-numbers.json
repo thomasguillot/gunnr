@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Shirt Numbers",
+	"settings": {
+		"custom": {
+			"typography": {
+				"display": "var(--wp--preset--font-family--numbers)",
+				"displayWeight": "900",
+				"displayCase": "uppercase",
+				"displayTracking": "0",
+				"displayLeading": "0.92",
+				"hoop": "84%",
+				"hoopLeading": "1.14",
+				"head": "var(--wp--preset--font-family--numbers)",
+				"headWeight": "800",
+				"headCase": "uppercase",
+				"headTracking": "0",
+				"headLeading": "1",
+				"headScale": "0.92",
+				"text": "var(--wp--preset--font-family--text)",
+				"textSize": "1.25rem",
+				"textLeading": "1.58"
+			}
+		}
+	}
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>first-start</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => ( x + y ) / 1700, 13 ) );
+add( rect( 0, 480, W, 120, 'ink' ) + rect( 60, 60, 220, 420, 'paper' ) + rect( 620, 60, 220, 420, 'paper' ) + rect( 340, 60, 220, 420, 'ink' ) );
+add( at( 170, 240, 0.95, 0, shirt( 6, 'red', 'deep', 'chalk' ) ) + at( 730, 240, 0.95, 0, shirt( 9, 'red', 'deep', 'chalk' ) ) + at( 450, 240, 1.35, 0, shirt( 17, 'chalk', 'paper', 'red' ) ) );
+const boot = path( 'M-90 -60H-20Q0 -20 50 -14T110 30V50H-90Z', 'gold' ) + rect( -92, 50, 204, 14, 'chalk' ) + [ -76, -34, 40, 82 ].map( ( x ) => rect( x, 64, 18, 18, 'chalk' ) ).join( '' ) + path( 'M-22 -50L10 -30M-4 -34L28 -16', 'line dark', 'style="stroke-width:7"' );
+add( at( 400, 430, 0.8, 0, boot ) + at( 520, 452, 0.8, 0, boot ) );
+</script>
+</body>
+</html>

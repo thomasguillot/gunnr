@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+.distignore
+bin
+README.md
+demo
+blueprint.json

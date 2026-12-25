@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Big Number",
+	"slug": "number",
+	"blockTypes": [
+		"core/paragraph",
+		"core/heading"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--display)",
+			"fontSize": "var(--wp--preset--font-size--number)",
+			"fontWeight": "900",
+			"lineHeight": "0.78",
+			"letterSpacing": "-0.02em"
+		}
+	}
+}

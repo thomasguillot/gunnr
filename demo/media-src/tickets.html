@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>tickets</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => y / 700, 13 ) );
+const ticket = ( c, t, price ) => rect( -270, -110, 540, 220, c ) + [ -90, -54, -18, 18, 54, 90 ].map( ( y ) => circle( -270, y, 11, 'sky' ) + circle( 270, y, 11, 'sky' ) ).join( '' ) +
+	path( 'M130 -100V100', 'line thin', 'style="stroke:var(--' + t + ');stroke-dasharray:9 11"' ) + words( 'ADMIT ONE', -230, -36, 64, t ) + words( 'LANTERN YARD', -230, 28, 64, t ) + rect( -230, 56, 220, 10, t ) + words( price, 200, 34, 118, t, 'text-anchor="middle"' );
+add( at( 470, 150, 1.05, 9, ticket( 'ink', 'chalk', '18' ) ) + at( 420, 300, 1.1, -5, ticket( 'gold', 'ink', '18' ) ) + at( 480, 465, 1.15, 4, ticket( 'red', 'chalk', '18' ) ) );
+</script>
+</body>
+</html>

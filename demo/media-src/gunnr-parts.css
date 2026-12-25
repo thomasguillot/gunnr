@@ -1,0 +1,70 @@
+:root {
+	--red: #cf0a1d;
+	--deep: #8f0614;
+	--ink: #17110f;
+	--paper: #f6f1ea;
+	--chalk: #ffffff;
+	--pitch: #1d6a3b;
+	--turf: #17582f;
+	--sky: #bcd6e6;
+	--gold: #f2b632;
+}
+
+@font-face {
+	font-family: Display;
+	src: url("../../assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-wght-normal.woff2");
+	font-weight: 1 1000;
+}
+
+@font-face {
+	font-family: Numbers;
+	src: url("../../assets/fonts/big-shoulders/big-shoulders-latin-wght-normal.woff2");
+	font-weight: 100 900;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+svg {
+	display: block;
+	width: 100vw;
+	height: 100vh;
+}
+
+text {
+	font-family: Display, sans-serif;
+	font-weight: 900;
+}
+
+.numbers {
+	font-family: Numbers, sans-serif;
+	font-weight: 900;
+}
+
+.red { fill: var(--red); }
+.deep { fill: var(--deep); }
+.ink { fill: var(--ink); }
+.paper { fill: var(--paper); }
+.chalk { fill: var(--chalk); }
+.pitch { fill: var(--pitch); }
+.turf { fill: var(--turf); }
+.sky { fill: var(--sky); }
+.gold { fill: var(--gold); }
+
+.line {
+	fill: none;
+	stroke: var(--chalk);
+	stroke-width: 6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.line.dark { stroke: var(--ink); }
+.line.hot { stroke: var(--red); }
+.line.thin { stroke-width: 3; }
+.line.bold { stroke-width: 11; }
+.line.dash { stroke-dasharray: 20 18; }
