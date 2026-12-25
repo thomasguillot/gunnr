@@ -14,8 +14,10 @@ Usage:
     --search    Query for the one sample search results page, posts only.
                 Defaults to "goal". Only the first page of results is kept.
 
-Needs Python 3 only. Nothing is published. Choosing a kit needs
-static-export-switch.php in the site's mu-plugins folder; seed.php puts it there.
+Needs Python 3 only. Nothing is published. The live match that seed-gaffr.php adds
+is left out: it asks the server for news, and a static copy has none. That, and
+choosing a kit, need static-export-switch.php in the site's mu-plugins folder;
+seed.php puts it there.
 """
 
 import argparse
@@ -54,7 +56,7 @@ class Export:
         self.host = urlsplit(self.source).netloc
         self.out = out
         self.search = search
-        self.switch = style or ''
+        self.switch = '.'.join(([style] if style else []) + ['nolive'])
         self.context = ssl.create_default_context()
         hostname = urlsplit(self.source).hostname
         if hostname in ('localhost', '127.0.0.1') or hostname.endswith(('.test', '.localhost')):
@@ -320,6 +322,7 @@ class Export:
         files = [file for file in self.out.rglob('*') if file.is_file() and file.relative_to(self.out).parts[0] != KEEP]
         size = sum(file.stat().st_size for file in files)
         checks = {
+            'Live blog left in the copy': r'class=["\'][^"\']*\bwp-block-gaffr-liveblog\b|gaffr/(?:build/)?liveblog/view|gaffr/v1',
             'Source host': re.escape(self.host),
             'REST, XML-RPC, login or admin': r'wp-json|xmlrpc\.php|wp-login\.php|wp-admin/',
             'Local paths': r'/Users/|/home/\w+/|/var/www',
@@ -354,7 +357,7 @@ class Export:
                 print(f'  and {len(matches) - 10} more files')
         for note in self.notes:
             print(f'Note: {note}')
-        return 1 if self.errors or 'Source host' in found else 0
+        return 1 if self.errors or 'Source host' in found or 'Live blog left in the copy' in found else 0
 
 
 def main():

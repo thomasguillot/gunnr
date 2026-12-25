@@ -4,6 +4,16 @@
 	"title": "Terrace",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#1a1b1c",
+						"#ecece9"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#a83408, #ff8f45)",

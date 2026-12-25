@@ -4,6 +4,17 @@
 	"title": "Third",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#0d0b0c",
+						"#8a2f57",
+						"#ffc4d8"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#160d11, #ff5c9a)",
@@ -112,6 +123,13 @@
 		"color": {
 			"background": "light-dark(#0d0b0c, var(--wp--preset--color--base, transparent))",
 			"text": "light-dark(#f8f5f6, var(--wp--preset--color--ink, currentColor))"
+		},
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--kit)"
+				}
+			}
 		}
 	}
 }

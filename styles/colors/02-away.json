@@ -4,6 +4,17 @@
 	"title": "Away",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#0b1533",
+						"#3a5396",
+						"#dfe7fb"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#14296b, #e6c67d)",

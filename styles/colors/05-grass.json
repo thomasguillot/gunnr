@@ -4,6 +4,17 @@
 	"title": "Grass",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#062414",
+						"#2f7d46",
+						"#dcefc4"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#12683a, #f6fbf3)",

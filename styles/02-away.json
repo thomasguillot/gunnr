@@ -4,6 +4,17 @@
 	"title": "Away",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#0b1533",
+						"#3a5396",
+						"#dfe7fb"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#14296b, #e6c67d)",
@@ -112,6 +123,13 @@
 		"color": {
 			"background": "light-dark(#0b1533, var(--wp--preset--color--base, transparent))",
 			"text": "light-dark(#eff3fc, var(--wp--preset--color--ink, currentColor))"
+		},
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--kit)"
+				}
+			}
 		}
 	}
 }

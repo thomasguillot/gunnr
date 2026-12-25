@@ -22,7 +22,7 @@
 <!-- wp:pattern {"slug":"gunnr/section-row"} /-->
 
 <?php if ( 'page' === get_option( 'show_on_front' ) ) : ?>
-<!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
+<!-- wp:post-content {"align":"full","layout":{"type":"constrained"},"className":"gunnr-front-content"} /-->
 <?php endif; ?>
 
 <!-- wp:pattern {"slug":"gunnr/long-read"} /-->

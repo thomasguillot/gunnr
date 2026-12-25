@@ -4,6 +4,17 @@
 	"title": "Banana",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#0c1c4a",
+						"#2747a3",
+						"#ffe978"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#0c1c4a, #ffdd33)",

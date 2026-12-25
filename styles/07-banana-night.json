@@ -4,6 +4,17 @@
 	"title": "Banana, Night",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#0c1c4a",
+						"#2f52b8",
+						"#fff3b0"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#0c1c4a, #ffdd33)",
@@ -112,6 +123,13 @@
 		"color": {
 			"background": "light-dark(#0c1c4a, var(--wp--preset--color--base, transparent))",
 			"text": "light-dark(#fff8d6, var(--wp--preset--color--ink, currentColor))"
+		},
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--kit)"
+				}
+			}
 		}
 	}
 }

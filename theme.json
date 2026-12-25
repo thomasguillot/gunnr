@@ -31,6 +31,17 @@
 			"defaultDuotone": false,
 			"defaultGradients": false,
 			"defaultPalette": false,
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#17110f",
+						"#cf0a1d",
+						"#ffffff"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#cf0a1d, #d8142a)",

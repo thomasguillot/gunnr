@@ -12,7 +12,9 @@ The front page fills itself:
 - **Editor's picks** are the other sticky stories, topped up with the newest.
 - Section rows take your most used categories in turn. The default category is left out.
 - The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`.
-- A story shown with its picture is not shown with a picture again further down. The editor's preview does not do this, so it can show a story twice.
+- A story shown with its picture is not shown with a picture again further down.
+- Rows without stories are left out, and with fewer than seven stories so is the latest list, which would only repeat them. One story takes the whole width; two or three more sit beside it with their pictures.
+- The editor's preview shows the same lead, top five and first editor's pick. The rest of the rules run on the site only, so a row in the editor can repeat a story, and editor's picks can come up short. A front page template saved in the Site Editor keeps the lead it was saved with in the preview; the site still follows your sticky stories.
 - When a static page is set as the front page, that page's content appears after the first section row.
 
 Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading.
@@ -32,6 +34,18 @@ Everything is under Appearance, Editor, Styles.
 
 Each kit also comes in its other side: Home, Night; Away, Day; Third, Day; Banana, Night; Grass, Day; Terrace, Night.
 
+Every kit but Home prints story pictures in its own tones, so any photo sits well on a loud page:
+
+| Kit | Shadows to highlights by day | By night |
+| --- | --- | --- |
+| Away | Royal blue to pale gold | Navy to ice blue |
+| Third | Black and plum to pink | Black and plum to pale pink |
+| Banana | Navy and blue to yellow | Navy and blue to cream |
+| Grass | Dark green to chalk | Darker green to pale lime |
+| Terrace | Gray scale | Gray scale, a little darker |
+
+This is WordPress's own duotone, set on the Featured Image block by the kit. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Kit**, and it follows the kit you wear. Clear it to get the picture's own colors back. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
+
 A kit sets everything. To mix, pick the kit first, then a palette (a kit's colors alone) or a type option (Program, Shirt Numbers, Broadsheet, Plain Speaking). A palette and a type option leave the rest of the kit alone.
 
 Section styles for the Group block: **Kit Color**, **Pitch**, **Ink** (the kit's other side) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the kit's texture to a section, and `gunnr-marked` draws pitch markings behind it.
@@ -42,9 +56,10 @@ In `bin/build-theme-json.py`:
 
 1. Add the colors to `KITS`, a light side and a dark side, in the order of `NAMES`, and say which side is natural.
 2. Add the strip behind the lead story to `BANDS`. It must differ from `accent`, or the pennant in the header gets lost.
-3. Add its texture, type, corners and label shape to `CUT`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
-4. Run the script, then check contrast: 4.5:1 for `ink`, `muted` and `link` on `base` and `surface`, and for `accent-ink` on `accent` with the texture on top.
-5. To use it with `demo/export-static.py --style`, add its name to `KITS` there.
+3. Add the tones of its pictures to `TONES`, by day and by night. Two are enough when they blend cleanly; add a middle one when they meet in gray.
+4. Add its texture, type, corners and label shape to `CUT`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
+5. Run the script, then check contrast: 4.5:1 for `ink`, `muted` and `link` on `base` and `surface`, and for `accent-ink` on `accent` with the texture on top.
+6. To use it with `demo/export-static.py --style`, add its name to `KITS` there.
 
 ## Structure
 
@@ -78,7 +93,7 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 **Gunnr Match Day**: scoreline, league table, fixtures and results, line-up, timeline, stats comparison, form guide, people with numbers.
 
-Two headers and two footers are under Replace in their template parts. The masthead header sets the site title across the page, so it suits a short name. The newsletter patterns hold buttons, not a form: put the block of your newsletter plugin in their place.
+Two headers and two footers are under Replace in their template parts. The site title is sized by its length in the headers and the footer: up to twelve letters stay on one line, a longer name takes two. The newsletter patterns hold buttons, not a form: put the block of your newsletter plugin in their place.
 
 All of them are core blocks.
 
@@ -86,7 +101,7 @@ All of them are core blocks.
 
 [Gaffr](https://github.com/thomasguillot/gaffr) is a companion plugin with live blog and match blocks. Gunnr does not need it. With it active:
 
-- `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the kit, so its blocks follow every kit and section style.
+- `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the kit, so its blocks follow every kit and section style. Yellow and red cards keep their own colors, on a white chip.
 - `theme.json` sets the type and text color of `gaffr/liveblog`, `gaffr/scoreboard`, `gaffr/timeline`, `gaffr/match-stats`, `gaffr/lineup`, `gaffr/form-guide`, `gaffr/player-card` and `gaffr/standings`. WordPress skips these while the plugin is not active.
 
 ## Try it in Playground
@@ -97,7 +112,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Demo site
 
-`demo/` seeds a fictional soccer magazine. See [demo/README.md](demo/README.md).
+`demo/` seeds a fictional soccer magazine, with a live match when Gaffr is active. See [demo/README.md](demo/README.md).
 
 ## Credits
 

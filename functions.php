@@ -20,6 +20,75 @@ if ( ! function_exists( 'gunnr_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'gunnr_setup' );
 
+if ( ! function_exists( 'gunnr_asset_version' ) ) :
+	/**
+	 * Returns a version for a stylesheet that changes when the file does.
+	 *
+	 * With the theme version alone, browsers keep an edited file from their
+	 * cache until the next release.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $file Path of the file, from the theme folder.
+	 * @return string The theme version, followed by when the file last changed.
+	 */
+	function gunnr_asset_version( $file ) {
+		$version = wp_get_theme( get_template() )->get( 'Version' );
+		$path    = get_parent_theme_file_path( $file );
+
+		return is_readable( $path ) ? $version . '-' . filemtime( $path ) : $version;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_name_styles' ) ) :
+	/**
+	 * Tells the stylesheet how long the site title is.
+	 *
+	 * Where the title is set large, its size follows from the number of letters
+	 * in a line. Up to twelve stay on one line; a longer title takes two.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return string A CSS rule.
+	 */
+	function gunnr_name_styles() {
+		$name  = trim( wp_strip_all_tags( html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) ) );
+		$count = max( 1, mb_strwidth( $name ) );
+		$words = preg_split( '/\s+/u', $name );
+
+		if ( $count > 12 && count( $words ) > 1 ) {
+			for ( $i = 1, $total = count( $words ); $i < $total; $i++ ) {
+				$count = min(
+					$count,
+					max(
+						mb_strwidth( implode( ' ', array_slice( $words, 0, $i ) ) ),
+						mb_strwidth( implode( ' ', array_slice( $words, $i ) ) )
+					)
+				);
+			}
+		}
+
+		return ':root{--gunnr-letters:' . $count . '}';
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_add_name_styles_to_editor' ) ) :
+	/**
+	 * Gives the editors the length of the site title too.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $settings Editor settings.
+	 * @return array Editor settings.
+	 */
+	function gunnr_add_name_styles_to_editor( $settings ) {
+		$settings['styles'][] = array( 'css' => gunnr_name_styles() );
+
+		return $settings;
+	}
+endif;
+add_filter( 'block_editor_settings_all', 'gunnr_add_name_styles_to_editor' );
+
 if ( ! function_exists( 'gunnr_enqueue_styles' ) ) :
 	/**
 	 * Enqueues the theme stylesheet.
@@ -33,12 +102,13 @@ if ( ! function_exists( 'gunnr_enqueue_styles' ) ) :
 			'gunnr-style',
 			get_parent_theme_file_uri( 'style.css' ),
 			array(),
-			wp_get_theme( get_template() )->get( 'Version' )
+			gunnr_asset_version( 'style.css' )
 		);
 
 		// Let WordPress inline the stylesheet, so it is not a render-blocking request.
 		wp_style_add_data( 'gunnr-style', 'path', get_parent_theme_file_path( 'style.css' ) );
 
+		wp_add_inline_style( 'gunnr-style', gunnr_name_styles() );
 		wp_enqueue_style( 'gunnr-style' );
 	}
 endif;
@@ -61,7 +131,7 @@ if ( ! function_exists( 'gunnr_enqueue_gaffr_styles' ) ) :
 			'gunnr-gaffr',
 			get_parent_theme_file_uri( 'assets/css/gaffr.css' ),
 			array(),
-			wp_get_theme( get_template() )->get( 'Version' )
+			gunnr_asset_version( 'assets/css/gaffr.css' )
 		);
 	}
 endif;
@@ -108,10 +178,11 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	 * @return array {
 	 *     What the row needs.
 	 *
-	 *     @type string $name Heading.
-	 *     @type string $url  Address of all the section's stories.
-	 *     @type string $more Text of the link to them.
-	 *     @type string $tax  Query block taxonomy query, as JSON.
+	 *     @type string $name  Heading.
+	 *     @type string $url   Address of all the section's stories.
+	 *     @type string $more  Text of the link to them.
+	 *     @type string $tax   Query block taxonomy query, as JSON.
+	 *     @type string $place Place on the page for gunnr_query_vars(), as JSON.
 	 * }
 	 */
 	function gunnr_front_section( $slugs, $position ) {
@@ -152,19 +223,53 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 		if ( ! $found ) {
 			$archive = get_post_type_archive_link( 'post' );
 			return array(
-				'name' => __( 'More stories', 'gunnr' ),
-				'url'  => $archive ? $archive : home_url( '/' ),
-				'more' => __( 'All stories', 'gunnr' ),
-				'tax'  => 'null',
+				'name'  => __( 'More stories', 'gunnr' ),
+				'url'   => $archive ? $archive : home_url( '/' ),
+				'more'  => __( 'All stories', 'gunnr' ),
+				'tax'   => 'null',
+				'place' => ! $slugs && 0 === $position ? '"fresh"' : '"spare"',
 			);
 		}
 
 		return array(
-			'name' => $found->name,
-			'url'  => get_term_link( $found ),
+			'name'  => $found->name,
+			'url'   => get_term_link( $found ),
 			/* translators: %s: Name of a category. */
-			'more' => sprintf( __( 'All in %s', 'gunnr' ), $found->name ),
-			'tax'  => wp_json_encode( array( 'include' => array( 'category' => array( $found->term_id ) ) ) ),
+			'more'  => sprintf( __( 'All in %s', 'gunnr' ), $found->name ),
+			'tax'   => wp_json_encode( array( 'include' => array( 'category' => array( $found->term_id ) ) ) ),
+			'place' => '"fresh"',
+		);
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_front_lead' ) ) :
+	/**
+	 * Finds the lead story, the newest sticky story or else the newest.
+	 *
+	 * The patterns write it into their Query blocks, so that the editor, which
+	 * does not run gunnr_query_vars(), opens on the same stories.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return array {
+	 *     Query block attributes, as JSON.
+	 *
+	 *     @type string $sticky  Whether the lead query asks for sticky stories.
+	 *     @type string $exclude The lead story, for the lists beside it.
+	 * }
+	 */
+	function gunnr_front_lead() {
+		$args   = array(
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		);
+		$sticky = get_option( 'sticky_posts' );
+		$lead   = $sticky ? get_posts( $args + array( 'post__in' => $sticky ) ) : array();
+		$found  = (bool) $lead;
+
+		return array(
+			'sticky'  => $found ? '"only"' : '"ignore"',
+			'exclude' => wp_json_encode( $found ? $lead : get_posts( $args ) ),
 		);
 	}
 endif;
@@ -203,7 +308,8 @@ if ( ! function_exists( 'gunnr_watch_pictures' ) ) :
 	 * @return string The markup, unchanged.
 	 */
 	function gunnr_watch_pictures( $block_content, $block, $instance ) {
-		if ( ! empty( $instance->context['postId'] ) && is_front_page() ) {
+		$in_list = isset( $block['attrs']['className'] ) && 'gunnr-ranked-picture' === $block['attrs']['className'];
+		if ( ! $in_list && ! empty( $instance->context['postId'] ) && is_front_page() ) {
 			gunnr_note_shown_story( (int) $instance->context['postId'] );
 		}
 
@@ -245,9 +351,16 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	 * Gives the theme's Query blocks the stories their place on the page asks for.
 	 *
 	 * - lead: the newest sticky story, or the newest story.
-	 * - picks: the other sticky stories, then the newest.
+	 * - top: the newest, without the lead.
 	 * - fresh: nothing the front page has shown with a picture above.
+	 * - spare: a row without a category of its own. Empty on the front page.
+	 * - picks: the other sticky stories, then the newest.
+	 * - latest: the newest.
 	 * - related: stories from the same category.
+	 *
+	 * On a front page with few stories, rows that would only repeat them stay
+	 * empty: up to four stories fit the lead and the list beside it, and up to
+	 * six are all on the page before the latest ones.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -269,11 +382,31 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 			return $query;
 		}
 
+		if ( is_front_page() ) {
+			$least = array(
+				'fresh'  => 5,
+				'picks'  => 7,
+				'latest' => 7,
+			);
+			$total = (int) wp_count_posts()->publish;
+			if ( 'spare' === $place || ( isset( $least[ $place ] ) && $total < $least[ $place ] ) ) {
+				$query['post__in'] = array( 0 );
+				return $query;
+			}
+		}
+		if ( 'latest' === $place || 'spare' === $place ) {
+			return $query;
+		}
+
+		// What the patterns wrote for the editor may have gone out of date since.
+		unset( $query['post__in'] );
+		$query['offset']              = 0;
+		$query['ignore_sticky_posts'] = 1;
 		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- At most the stories of one page.
-		$query['post__not_in'] = array_merge( $query['post__not_in'], gunnr_note_shown_story() );
+		$query['post__not_in'] = gunnr_note_shown_story();
 
 		$sticky = array_diff( array_map( 'intval', get_option( 'sticky_posts', array() ) ), $query['post__not_in'] );
-		if ( 'fresh' === $place || ! $sticky ) {
+		if ( ! $sticky || ! in_array( $place, array( 'lead', 'picks' ), true ) ) {
 			return $query;
 		}
 
@@ -308,6 +441,29 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	}
 endif;
 add_filter( 'query_loop_block_query_vars', 'gunnr_query_vars', 10, 2 );
+
+if ( ! function_exists( 'gunnr_drop_empty_rows' ) ) :
+	/**
+	 * Leaves out a row of stories that found none, its heading included.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Group block.
+	 * @param array  $block         The parsed block.
+	 * @return string The markup, or nothing.
+	 */
+	function gunnr_drop_empty_rows( $block_content, $block ) {
+		$classes = isset( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		if ( ! in_array( 'gunnr-filled', $classes, true ) ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+
+		return $tags->next_tag( array( 'class_name' => 'wp-block-post' ) ) ? $block_content : '';
+	}
+endif;
+add_filter( 'render_block_core/group', 'gunnr_drop_empty_rows', 10, 2 );
 
 if ( ! function_exists( 'gunnr_name_search_landmark' ) ) :
 	/**

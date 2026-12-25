@@ -67,6 +67,19 @@ BANDS = {
 }
 
 
+# The tones of story pictures, shadows first, by day and by night. The middle one is
+# a step of the first color: without it, navy and yellow meet in a muddy gray. Home
+# keeps its pictures in full color; its tones are for pictures an editor opts in.
+TONES = {
+    "home": (("#17110f", "#cf0a1d", "#ffffff"), ("#17110f", "#cf0a1d", "#ffffff")),
+    "away": (("#14296b", "#3b55ad", "#f6e7c2"), ("#0b1533", "#3a5396", "#dfe7fb")),
+    "third": (("#160d11", "#8f2454", "#ff9cc0"), ("#0d0b0c", "#8a2f57", "#ffc4d8")),
+    "banana": (("#0c1c4a", "#2747a3", "#ffe978"), ("#0c1c4a", "#2f52b8", "#fff3b0")),
+    "grass": (("#0c3a20", "#2f8a52", "#f2f8ee"), ("#062414", "#2f7d46", "#dcefc4")),
+    "terrace": (("#1a1b1c", "#ecece9"), ("#141516", "#dededa")),
+}
+
+
 def ld(light, dark):
     return light if light == dark else f"light-dark({light}, {dark})"
 
@@ -80,6 +93,10 @@ def palette(kit):
     light, dark = sides(kit)
     order = ("accent", "base", "ink", "trim", "surface", "muted", "line", "accent-ink", "link", "trim-ink", "pitch", "pitch-ink")
     return [{"color": ld(light[k], dark[k]), "name": NAMES[k], "slug": k} for k in order]
+
+
+def duotone(kit, scheme):
+    return [{"name": "Kit", "slug": "kit", "colors": list(TONES[kit][scheme == "dark"])}]
 
 
 def c(slug):
@@ -235,7 +252,7 @@ theme = {
             {"name": "Control", "slug": "control", "size": custom("cut", "control")},
             {"name": "Round", "slug": "round", "size": "9999px"},
         ]},
-        "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "palette": palette("home")},
+        "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "duotone": duotone("home", "light"), "palette": palette("home")},
         "custom": {
             "colorScheme": "light", "colorSchemeInverse": "dark",
             "color": custom_color("home"),
@@ -412,18 +429,20 @@ for kit, k in KITS.items():
         data = {
             "$schema": SCHEMA, "version": 3, "title": k["title"] + suffix,
             "settings": {
-                "color": {"palette": palette(kit)},
+                "color": {"duotone": duotone(kit, scheme), "palette": palette(kit)},
                 "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(kit), "cut": cut(kit), "typography": type_settings(CUT[kit]["type"])},
             },
         }
         if scheme == "dark":
             dark = sides(kit)[1]
             data["styles"] = {"color": {"background": ld(dark["base"], "var(--wp--preset--color--base, transparent)"), "text": ld(dark["ink"], "var(--wp--preset--color--ink, currentColor)")}}
+        if kit != "home":
+            data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--kit)"}}}
         write(f"styles/{order:02d}-{kit}{'' if natural else '-' + ('night' if scheme == 'dark' else 'day')}.json", data)
 
 for i, (kit, k) in enumerate(KITS.items(), 1):
     write(f"styles/colors/{i:02d}-{kit}.json", {"$schema": SCHEMA, "version": 3, "title": k["title"],
-          "settings": {"color": {"palette": palette(kit)}, "custom": {"color": custom_color(kit)}}})
+          "settings": {"color": {"duotone": duotone(kit, k["scheme"]), "palette": palette(kit)}, "custom": {"color": custom_color(kit)}}})
 
 for i, (name, t) in enumerate(TYPE.items(), 1):
     write(f"styles/typography/{i:02d}-{name}.json", {"$schema": SCHEMA, "version": 3, "title": t["title"],

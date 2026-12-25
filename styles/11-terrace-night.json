@@ -4,6 +4,16 @@
 	"title": "Terrace, Night",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#141516",
+						"#dededa"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#a83408, #ff8f45)",
@@ -112,6 +122,13 @@
 		"color": {
 			"background": "light-dark(#222426, var(--wp--preset--color--base, transparent))",
 			"text": "light-dark(#f0f0ed, var(--wp--preset--color--ink, currentColor))"
+		},
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--kit)"
+				}
+			}
 		}
 	}
 }

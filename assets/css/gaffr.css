@@ -11,6 +11,9 @@
 	--gaffr-on-positive: var(--wp--preset--color--base);
 	--gaffr-negative: color-mix(in oklab, var(--wp--preset--color--ink) 18%, var(--wp--preset--color--base));
 	--gaffr-on-negative: var(--wp--preset--color--ink);
+	--gaffr-base: var(--wp--preset--color--base);
+	--gaffr-yellow-card: #f5c400;
+	--gaffr-red-card: #c8102e;
 	--gaffr-pitch: var(--wp--custom--color--pitch);
 	--gaffr-pitch-line: color-mix(in oklab, var(--wp--custom--color--pitch-ink) 45%, transparent);
 	--gaffr-player-background: var(--wp--preset--color--base);
@@ -32,12 +35,37 @@
 	--gaffr-zone-3: var(--wp--preset--color--muted);
 }
 
+.gunnr-story > [class*="wp-block-gaffr-"] {
+	margin-block: 2.75rem;
+}
+
+.gunnr-story > .wp-block-gaffr-form-guide + .wp-block-gaffr-form-guide {
+	margin-block-start: -1.5rem;
+}
+
 .wp-block-gaffr-liveblog .gaffr-liveblog__minute,
 .wp-block-gaffr-timeline .gaffr-timeline__minute {
 	color: var(--wp--preset--color--link);
 	font-size: 1.375em;
 	font-weight: 900;
 	line-height: 1;
+	white-space: nowrap;
+}
+
+.wp-block-gaffr-timeline .gaffr-timeline__minute {
+	font-size: 1.1875em;
+	padding-block-start: 0.125em;
+}
+
+.wp-block-gaffr-standings tbody td {
+	font-size: 1.125em;
+	font-weight: 700;
+}
+
+:is(.wp-block-gaffr-liveblog, .wp-block-gaffr-timeline) :is(.gaffr-chip--yellow-card, .gaffr-chip--red-card) {
+	background: #fff;
+	border-color: #17110f;
+	color: #17110f;
 }
 
 .wp-block-gaffr-scoreboard .gaffr-scoreboard__name {
@@ -58,5 +86,9 @@
 @container (width >= 420px) {
 	.wp-block-gaffr-lineup:not(.has-pitch-none) .gaffr-lineup__pitch {
 		color: var(--wp--custom--color--pitch-ink);
+	}
+
+	.wp-block-gaffr-lineup:not(.has-pitch-none) .gaffr-lineup__pitch .gaffr-lineup__note {
+		color: inherit;
 	}
 }

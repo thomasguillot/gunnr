@@ -15,6 +15,19 @@ To seed again, run only the second line. It restores the demo content and create
 
 The authors' photos need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). The seed activates it. Without it, the seed warns and carries on without photos.
 
+## Add the live match
+
+This needs the [Gaffr](https://github.com/thomasguillot/gaffr) plugin, active, and goes on top of the site: run `seed.php` first.
+
+```sh
+docker exec <container> sh -c "cd /var/www/html && wp plugin activate gaffr --allow-root"
+docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-gaffr.php --allow-root"
+```
+
+It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 20 entries, a scoreboard that follows it, a timeline, stats and line-ups. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
+
+Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. To go back to the site without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
+
 ## What the site contains
 
 - 25 stories in seven sections, dated November 8 to December 22, 2026, three of them sticky and three with the Long Read template.
@@ -30,8 +43,11 @@ The voice is US English: soccer and field, with match, club, league and kit wher
 | Path | What it holds |
 | --- | --- |
 | `seed.php` | Creates and updates the site |
+| `seed-gaffr.php` | Adds the live match and Gaffr's blocks. Runs after `seed.php` |
+| `helpers.php` | What the two seeds share |
 | `content/data.php` | Titles, authors, dates, sections, tags, excerpts, comments and menu |
 | `content/pages/`, `content/posts/` | Block markup, one file per page or story, named by slug |
+| `content/gaffr/` | The live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
 | `media/` | The pictures |
 | `media/avatars/` | Author photos. These are photographs, not rendered from `media-src/` |
 | `media-src/` | One HTML source per picture, and the stylesheet and the drawing helpers they share |
@@ -56,7 +72,7 @@ Three pictures are also in the theme, smaller, as `assets/images/floodlights.jpg
 
 ## Look at a kit without saving it
 
-The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=banana` gets the site in that kit; `home`, `home-night`, `away`, `away-day` and so on work the same. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
+The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=banana` gets the site in that kit; `home`, `home-night`, `away`, `away-day` and so on work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
 
 ## Static copy
 
@@ -66,7 +82,7 @@ The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request 
 demo/export-static.py https://gunnr.test https://gunnr.example.com --style away --search goal
 ```
 
-The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a kit; without it the copy shows the one the site has saved. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
+The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a kit; without it the copy shows the one the site has saved. The live match is left out, because its page asks the server for news; the report and the league table keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
 
 ## Try it locally in Playground
 

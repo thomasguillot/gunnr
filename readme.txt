@@ -23,6 +23,8 @@ Under Appearance, Editor, Styles:
 
 Pick the kit first, then a palette or a type option.
 
+Every kit but Home prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
+
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
 Patterns: two lead stories, three section rows, a long read band, opinion columns, the latest stories with editor's picks, a top five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. For match day, or any contest: a scoreline, a league table, fixtures and results, a line-up, a timeline, a stats comparison, a form guide and people with numbers. There are two headers and two footers.
@@ -40,6 +42,10 @@ Make it sticky. The newest sticky story leads the front page, and the other stic
 = Which sections show on the front page? =
 
 Your most used categories, in turn. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. To choose for yourself, edit the front page template and set the category of each Query Loop block.
+
+= My pictures are not in full color. Why? =
+
+The kit prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block and clear Filters, Duotone. The Home kit does not do this.
 
 = I set a static front page. Where does its content go? =
 

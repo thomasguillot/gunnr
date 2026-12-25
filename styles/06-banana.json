@@ -4,6 +4,17 @@
 	"title": "Banana",
 	"settings": {
 		"color": {
+			"duotone": [
+				{
+					"name": "Kit",
+					"slug": "kit",
+					"colors": [
+						"#0c1c4a",
+						"#2747a3",
+						"#ffe978"
+					]
+				}
+			],
 			"palette": [
 				{
 					"color": "light-dark(#0c1c4a, #ffdd33)",
@@ -105,6 +116,15 @@
 				"text": "var(--wp--preset--font-family--text)",
 				"textSize": "1.25rem",
 				"textLeading": "1.58"
+			}
+		}
+	},
+	"styles": {
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--kit)"
+				}
 			}
 		}
 	}
