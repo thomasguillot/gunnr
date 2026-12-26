@@ -7,29 +7,29 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A magazine and blog theme with a soccer soul: headlines in hoops, shirt numbers, and six kits to play in.
+A magazine and blog theme with strong headlines, confident color and six styles, each by day and by night.
 
 == Description ==
 
-Gunnr is a block theme for magazines and blogs. The lead headline runs across its picture in hoops, the top five stories wear shirt numbers, and every section heading hangs from a line with a corner arc. The metaphor is soccer; the layouts suit any subject.
+Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the top five stories carry large numerals, and every section opens under a rule. It suits any subject, from city news to food, travel, music or sport.
 
 The front page fills itself from your stories and categories. Make a story sticky to lead with it.
 
 Under Appearance, Editor, Styles:
 
-* Six kits, each by day and by night: Home, Away, Third, Banana, Grass and Terrace. A kit sets colors, texture, type, corners and the shape of labels.
-* Palettes: the colors of each kit on their own, to mix with another kit.
-* Type: Program, Shirt Numbers, Broadsheet and Plain Speaking.
+* Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete. A style sets colors, texture, type, corners and rules.
+* Palettes: the colors of each style on their own, to mix with another style.
+* Type: Poster, Marquee, Broadsheet and Plain.
 
-Pick the kit first, then a palette or a type option.
+Pick the style first, then a palette or a type option.
 
-Every kit but Home prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
+Every style but Signal prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
 
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
-Patterns: two lead stories, three section rows, a long read band, opinion columns, the latest stories with editor's picks, a top five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. For match day, or any contest: a scoreline, a league table, fixtures and results, a line-up, a timeline, a stats comparison, a form guide and people with numbers. There are two headers and two footers.
+Patterns: two lead stories, three section rows, a long read band, opinion columns, the latest stories with editor's picks, a top five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. There are two headers and two footers.
 
-Section styles for the Group block: Kit Color, Pitch, Ink and Paper.
+Section styles for the Group block: Color, Deep, Ink and Paper.
 
 The newsletter patterns hold buttons, not a form. Put the block of your newsletter plugin in their place.
 
@@ -41,23 +41,23 @@ Make it sticky. The newest sticky story leads the front page, and the other stic
 
 = Which sections show on the front page? =
 
-Your most used categories, in turn. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. To choose for yourself, edit the front page template and set the category of each Query Loop block.
+Your most used categories, in turn, and in alphabetical order when two are used as often. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. To choose for yourself, edit the front page template and set the category of each Query Loop block.
 
 = My pictures are not in full color. Why? =
 
-The kit prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block and clear Filters, Duotone. The Home kit does not do this.
+The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block and clear Filters, Duotone. The Signal style does not do this.
 
 = I set a static front page. Where does its content go? =
 
 After the first section row.
 
-= I picked a kit and nothing changed. Why? =
+= I picked a style and nothing changed. Why? =
 
-The kits use modern CSS color functions. WordPress removes those when the person saving is not allowed to post unfiltered HTML, which is the case for site administrators on a multisite network. A network administrator can apply the kit.
+The styles use modern CSS color functions. WordPress removes those when the person saving is not allowed to post unfiltered HTML, which is the case for site administrators on a multisite network. A network administrator can apply the style.
 
 = Does it have a live blog? =
 
-The theme does not. It dresses the blocks of the Gaffr plugin in your kit when that plugin is active.
+The theme does not. It dresses the blocks of the Gaffr plugin, for live and match coverage, in your style when that plugin is active.
 
 = Which browsers does it need? =
 
@@ -105,5 +105,5 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The clubs, players and writers named in the patterns and in the screenshot are made up. The writer's photo in screenshot.png is from Pexels, by Daniel & Hannah Snipes, used under the Pexels License:
+The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The people and places named in the patterns and in the screenshot are made up. The writer's photo in screenshot.png is from Pexels, by Daniel & Hannah Snipes, used under the Pexels License:
 https://www.pexels.com/photo/professional-headshot-of-smiling-woman-in-black-top-30004320/

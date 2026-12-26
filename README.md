@@ -1,6 +1,6 @@
 # Gunnr
 
-A WordPress block theme for magazines and blogs, with a soccer soul. Headlines run across the lead picture in hoops, ranked lists carry shirt numbers, section headings hang from a line with a corner arc, and labels are scarves with a fringe. Under the metaphor it is a general magazine theme: no layout needs a match to make sense. No build step: the folder is the theme.
+A WordPress block theme for magazines and blogs, with strong headlines and confident color. The lead headline sits on a block of color across its picture, ranked lists carry large numerals, and each section opens under a rule. It suits any subject: city news, culture, food, travel, music, sport. No build step: the folder is the theme.
 
 ## Install
 
@@ -10,7 +10,7 @@ The front page fills itself:
 
 - The lead is the newest sticky story, or the newest story when none is sticky.
 - **Editor's picks** are the other sticky stories, topped up with the newest.
-- Section rows take your most used categories in turn. The default category is left out.
+- Section rows take your most used categories in turn, in alphabetical order when two are used as often. The default category is left out.
 - The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`.
 - A story shown with its picture is not shown with a picture again further down.
 - Rows without stories are left out, and with fewer than seven stories so is the latest list, which would only repeat them. One story takes the whole width; two or three more sit beside it with their pictures.
@@ -19,47 +19,56 @@ The front page fills itself:
 
 Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading.
 
-## Kits
+## Styles
 
 Everything is under Appearance, Editor, Styles.
 
-| Kit | Natural side | Colors | Type | Texture | Corners and labels |
+| Style | Natural side | Colors | Type | Texture | Corners and rules |
 | --- | --- | --- | --- | --- | --- |
-| Home (the default) | Day | White, red, near-black | Program | Hoops | Square, labels with a fringe |
-| Away | Night | Navy and pale gold | Broadsheet | Sash | Square, thin rules |
-| Third | Night | Black and pink | Shirt Numbers | Dots | Round, pill labels |
-| Banana | Day | Yellow and navy | Shirt Numbers | Chevrons | Square, pointed labels, thick rules |
-| Grass | Night | Pitch green and chalk | Program | Mown stripes | Slightly round |
-| Terrace | Day | Concrete gray and orange | Plain Speaking | Steps | Nearly square, thin rules |
+| Signal (the default) | Day | White, red, near-black | Poster | None | Square |
+| Gazette | Night | Navy and pale gold | Broadsheet | Column lines | Square, thin rules |
+| Velvet | Night | Black and pink | Marquee | Halftone dots | Round, pill labels |
+| Citrus | Day | Yellow and navy | Marquee | One block of tone | Square, thick rules |
+| Fern | Night | Green and off-white | Poster | Ruled paper | Slightly round |
+| Concrete | Day | Gray and orange | Plain | Grid paper | Nearly square, thin rules |
 
-Each kit also comes in its other side: Home, Night; Away, Day; Third, Day; Banana, Night; Grass, Day; Terrace, Night.
+Each style also comes in its other side: Signal, Night; Gazette, Day; Velvet, Day; Citrus, Night; Fern, Day; Concrete, Night.
 
-Every kit but Home prints story pictures in its own tones, so any photo sits well on a loud page:
+Every style but Signal prints story pictures in its own tones, so any photo sits well on a colored page:
 
-| Kit | Shadows to highlights by day | By night |
+| Style | Shadows to highlights by day | By night |
 | --- | --- | --- |
-| Away | Royal blue to pale gold | Navy to ice blue |
-| Third | Black and plum to pink | Black and plum to pale pink |
-| Banana | Navy and blue to yellow | Navy and blue to cream |
-| Grass | Dark green to chalk | Darker green to pale lime |
-| Terrace | Gray scale | Gray scale, a little darker |
+| Gazette | Royal blue to pale gold | Navy to ice blue |
+| Velvet | Black and plum to pink | Black and plum to pale pink |
+| Citrus | Navy and blue to yellow | Navy and blue to cream |
+| Fern | Dark green to off-white | Darker green to pale lime |
+| Concrete | Gray scale | Gray scale, a little darker |
 
-This is WordPress's own duotone, set on the Featured Image block by the kit. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Kit**, and it follows the kit you wear. Clear it to get the picture's own colors back. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
+This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Clear it to get the picture's own colors back. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
 
-A kit sets everything. To mix, pick the kit first, then a palette (a kit's colors alone) or a type option (Program, Shirt Numbers, Broadsheet, Plain Speaking). A palette and a type option leave the rest of the kit alone.
+A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a type option (Poster, Marquee, Broadsheet, Plain). A palette and a type option leave the rest of the style alone.
 
-Section styles for the Group block: **Kit Color**, **Pitch**, **Ink** (the kit's other side) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the kit's texture to a section, and `gunnr-marked` draws pitch markings behind it.
+Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the other side of the style) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the style's texture to a section.
 
-### Add a kit
+### Add a style
 
 In `bin/build-theme-json.py`:
 
-1. Add the colors to `KITS`, a light side and a dark side, in the order of `NAMES`, and say which side is natural.
-2. Add the strip behind the lead story to `BANDS`. It must differ from `accent`, or the pennant in the header gets lost.
+1. Add the colors to `STYLES`, a light side and a dark side, in the order of `NAMES`, and say which side is natural.
+2. Add the strip behind the lead story to `BANDS`. It must differ from `accent`, or the site title's block in the header gets lost.
 3. Add the tones of its pictures to `TONES`, by day and by night. Two are enough when they blend cleanly; add a middle one when they meet in gray.
-4. Add its texture, type, corners and label shape to `CUT`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
+4. Add its texture, type, corners and rules to `SHAPE`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
 5. Run the script, then check contrast: 4.5:1 for `ink`, `muted` and `link` on `base` and `surface`, and for `accent-ink` on `accent` with the texture on top.
-6. To use it with `demo/export-static.py --style`, add its name to `KITS` there.
+6. To use it with `demo/export-static.py --style`, add its name to `STYLES` there.
+
+### Change a typeface
+
+Everything that depends on a typeface is in `bin/build-theme-json.py`. No other file of the theme names a font.
+
+1. Put the files in `assets/fonts/` and change the entry in `FACES`. Keep its slug: `display`, `sans`, `text` or `numbers`.
+2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline.
+3. Set labels, numerals, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size.
+4. Run the script, and update the credits here and in `readme.txt`.
 
 ## Structure
 
@@ -85,13 +94,13 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 `bin/`, `demo/`, `blueprint.json` and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is a capture of the demo's front page in the Home kit, signed out. Retake it when the design changes.
+`screenshot.png` (1200×900) is a capture of the demo's front page in the default style, signed out. Retake it when the design changes.
 
 ## Patterns
 
-**Gunnr**: lead story with top five, lead story in kit color, section row, section cards, section columns, long read band, opinion row, latest and editor's picks, top five, story grid, story list, related stories, section heading, newsletter band, pull quote, photo essay, author card.
+**Gunnr**: lead story with top five, lead story in color, section row, section cards, section columns, long read band, opinion row, latest and editor's picks, top five, story grid, story list, related stories, section heading, newsletter band, pull quote, photo essay, author card.
 
-**Gunnr Match Day**: scoreline, league table, fixtures and results, line-up, timeline, stats comparison, form guide, people with numbers.
+**Gunnr Story Parts**, for use inside a story: fact box, review, key figures, questions and answers, timeline, listings.
 
 Two headers and two footers are under Replace in their template parts. The site title is sized by its length in the headers and the footer: up to twelve letters stay on one line, a longer name takes two. The newsletter patterns hold buttons, not a form: put the block of your newsletter plugin in their place.
 
@@ -99,9 +108,9 @@ All of them are core blocks.
 
 ## Gaffr
 
-[Gaffr](https://github.com/thomasguillot/gaffr) is a companion plugin with live blog and match blocks. Gunnr does not need it. With it active:
+[Gaffr](https://github.com/thomasguillot/gaffr) is a separate plugin with live blog and match blocks: scores, line-ups, standings and more. Gunnr does not need it; a sports title may want it. With it active:
 
-- `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the kit, so its blocks follow every kit and section style. Yellow and red cards keep their own colors, on a white chip.
+- `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the style, so its blocks follow every style and section style. Yellow and red cards keep their own colors, on a white chip, and the field in a line-up stays green.
 - `theme.json` sets the type and text color of `gaffr/liveblog`, `gaffr/scoreboard`, `gaffr/timeline`, `gaffr/match-stats`, `gaffr/lineup`, `gaffr/form-guide`, `gaffr/player-card` and `gaffr/standings`. WordPress skips these while the plugin is not active.
 
 ## Try it in Playground
@@ -112,7 +121,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Demo site
 
-`demo/` seeds a fictional soccer magazine, with a live match when Gaffr is active. See [demo/README.md](demo/README.md).
+`demo/` seeds a fictional city magazine. A second seed adds a live match for sites with Gaffr. See [demo/README.md](demo/README.md).
 
 ## Credits
 

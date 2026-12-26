@@ -4,25 +4,22 @@ What was tested, how, and what was not. The target is WCAG 2.2, level AA.
 
 == Tested ==
 
-With axe-core 4.11.3 (WCAG 2.0, 2.1 and 2.2 A and AA rules, and best practices), in Chrome, on the front page, an article, a long read, a section front, the blog home, an author, search results, the not-found page a live match with the blocks of the Gaffr plugin and five pages of the demo site: Home at 1280 and 390 pixels wide, Away at 1280 and Banana at 390. No violations. The patterns were tested together on one page before the last changes to the front page; the only finding was that the page had no level 1 heading, because it had no title.
+With axe-core (all its rules, best practices included), in Chrome: the front page, four articles, a long read among them, two section fronts, the blog home, an author, search with and without results, the not-found page, three pages and a page with every pattern. Signal at 1280 pixels, Signal, Night at 1280 and 390, Gazette, Velvet, Fern and Concrete at 1280, and Citrus at 390. No violations on the pages. The page of patterns has no title and no level 1 heading of its own, and holds both headers, so two search forms there share a name.
 
-Contrast was measured from the rendered colors of all text on six pages (front page, article, section front, not found, league table and a live match), in all twelve kits, with the kit's texture counted as if it covered the whole surface. Text on pictures was not counted, and there is none but the lead headline, which brings its own background. The lowest values:
+Contrast was measured from the rendered colors of all text on the same pages and patterns, in all twelve styles at 1280 and 390 pixels, with the style's texture counted as if it covered the whole surface. Text on pictures was not counted, and there is none but the lead headline, which brings its own background. The lowest value in each style:
 
-* Text on the page and on sections: 4.6:1 (Terrace, in the Gaffr plugin's blocks), and 4.76:1 in the theme's own (Home, Night, on the kit color).
-* Secondary text, such as dates and captions: 4.76:1 (Home, Night, on the kit color).
-* Links: 5.52:1 (Terrace).
-* Headlines in hoops, labels and buttons: 5.18:1 (Home, Night).
-* Tables, the highlighted row included: 5.18:1 (Home, Night).
-* Result chips: 9.84:1 (Grass).
-* The star on a pinned entry of a live blog: 3.19:1 (Home, Night). It is an icon.
-* Edges of text fields: 4.1:1 (Home; Away, Day).
-* The accent against the page: 3.58:1 (Home, Night). It fills shapes there and is not used for text on the page; links have a color of their own.
+* Signal: 5.18:1. Signal, Night: 5.18:1.
+* Gazette: 7.02:1. Gazette, Day: 6.21:1.
+* Velvet: 5.22:1. Velvet, Day: 5.92:1.
+* Citrus: 7.35:1. Citrus, Night: 7.35:1.
+* Fern: 6.36:1. Fern, Day: 5.21:1.
+* Concrete: 5.5:1. Concrete, Night: 6.31:1.
 
-By keyboard, in Chrome, at 1280 pixels: the first 60 stops on an article, down to the last menu in the footer, and the first 18 on the front page. Every stop was visible and had an outline of at least 2 pixels. At 390 pixels: the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button. The search button opens its field and moves the focus there, and Enter searches.
+In the Gaffr plugin's blocks, on a live match, a report and a league table, the lowest value for text is 5.18:1 (Signal, Night). The star on a pinned entry of a live blog is an icon and has 3.19:1 (Signal, Night).
 
-Reflow: 14 pages at 14 widths from 320 to 1440 pixels, in Home, Away, Third and Banana, and in Home from right to left. Nothing scrolled sideways except wide tables, inside their own box.
+By keyboard, in Chrome, in Signal, Night at 1280 pixels: the first 70 stops on the front page and every stop on an article. Each was visible and had an outline of at least 2 pixels. At 390 pixels, the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button.
 
-Right to left was looked at on the front page and an article at 1280 and 390 pixels, with the direction switched in the browser and the text in English.
+Reflow: 15 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in the natural side of all six styles, and in Signal from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box.
 
 == Not tested ==
 
@@ -30,11 +27,11 @@ Right to left was looked at on the front page and an article at 1280 and 390 pix
 * Browsers other than Chrome, and touch devices.
 * Windows High Contrast and other forced-colors modes. There are styles for them, but they were not looked at.
 * Text spacing and zoom beyond what the narrow widths cover.
-* Palettes and type options mixed across kits. A palette was measured in its own kit only.
+* Palettes and type options mixed across styles. A palette was measured in its own style only.
 
 == Known limits ==
 
-* Every kit but Home prints story pictures in its own tones. A picture that relies on color to make its point should make it in its alternative text or caption too; the article shows it in full color.
+* Every style but Signal prints story pictures in its own tones. A picture that relies on color to make its point should make it in its alternative text or caption too; the article shows it in full color.
 * A story's picture and its headline are two links to the same place. The picture's link is named by its alternative text.
 * The first letter of a story with a drop cap is a visual effect only. The text is whole for screen readers.
 * The comment form's "Leave a Reply" heading is a level 3 heading printed by WordPress.
@@ -46,8 +43,7 @@ Right to left was looked at on the front page and an article at 1280 and 390 pix
 * A skip link to the main content.
 * A visible outline on every focused element.
 * Links in text are underlined.
-* Results are told apart by letter and shape, and carry a word for screen readers.
-* Shirt numbers in ranked lists are decoration and are hidden from screen readers.
+* Numerals in lists of ranked stories are decoration and are hidden from screen readers.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 * Transitions only run when the visitor has not asked for reduced motion.
 * Search forms are named, so two on a page can be told apart.
