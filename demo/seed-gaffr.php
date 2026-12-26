@@ -97,7 +97,9 @@ $old = get_posts(
 foreach ( $old as $entry_id ) {
 	wp_delete_post( $entry_id, true );
 }
-foreach ( $gaffr['entries'] as list( $minute, $kind, $text, $pinned, $ago ) ) {
+foreach ( $gaffr['entries'] as $row ) {
+	list( $minute, $kind, $text, $pinned, $ago, $team, $player ) = array_pad( $row, 7, '' );
+
 	$entry = gaffr_save_entry(
 		$post_id,
 		$gaffr['liveblog'],
@@ -106,6 +108,8 @@ foreach ( $gaffr['entries'] as list( $minute, $kind, $text, $pinned, $ago ) ) {
 			'kind'    => $kind,
 			'content' => $text,
 			'pinned'  => $pinned,
+			'team'    => $team,
+			'player'  => $player,
 			'date'    => $now - $ago * MINUTE_IN_SECONDS,
 		)
 	);
@@ -114,9 +118,7 @@ foreach ( $gaffr['entries'] as list( $minute, $kind, $text, $pinned, $ago ) ) {
 	}
 }
 gaffr_update_state( $post_id, $gaffr['liveblog'], array( 'status' => 'live' ) );
-if ( function_exists( 'gaffr_update_score' ) ) {
-	gaffr_update_score( $post_id, $gaffr['liveblog'], $gaffr['score'] );
-}
+delete_post_meta( $post_id, '_gaffr_liveblog_score_' . $gaffr['liveblog'] );
 
 wp_cache_flush();
 
