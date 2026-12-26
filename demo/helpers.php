@@ -5,7 +5,7 @@
  * @package Gunnr
  */
 
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -250,7 +250,41 @@ function gunnr_demo_find( $key, $type ) {
 }
 
 /**
+ * Finds a slug for a page or story that nothing else on the site has.
+ *
+ * Pages, stories and files share the addresses at the top of the site, and WordPress
+ * lets a page and a story have the same one. The page then hides the story.
+ *
+ * @param string $slug Slug.
+ * @param int    $id   The page or story, or 0 for a new one.
+ * @return string The slug, with a number when it is taken.
+ */
+function gunnr_demo_free_slug( $slug, $id ) {
+	$free   = $slug;
+	$number = 1;
+	while ( get_posts(
+		array(
+			'name'        => $free,
+			'post_type'   => array( 'page', 'post', 'attachment' ),
+			'post_status' => 'any',
+			'post_parent' => 0,
+			'exclude'     => array( $id ),
+			'fields'      => 'ids',
+			'numberposts' => 1,
+		)
+	) ) {
+		++$number;
+		$free = $slug . '-' . $number;
+	}
+	return $free;
+}
+
+/**
  * Creates or updates a post identified by a demo key.
+ *
+ * It gets the mark while it is created, so a run that stops halfway leaves
+ * nothing behind that the next one does not know. The same goes for everything
+ * else that the seed creates.
  *
  * @param string $key  Demo key.
  * @param array  $args Arguments for wp_insert_post().
@@ -262,6 +296,10 @@ function gunnr_demo_post( $key, $args ) {
 		wp_untrash_post( $found );
 	}
 	$args['post_status'] = 'publish';
+	$args['meta_input']  = array( GUNNR_DEMO_META => $key );
+	if ( in_array( $args['post_type'], array( 'page', 'post' ), true ) ) {
+		$args['post_name'] = gunnr_demo_free_slug( $args['post_name'], $found );
+	}
 
 	if ( isset( $args['post_date'] ) ) {
 		$args['post_date_gmt'] = get_gmt_from_date( $args['post_date'] );
@@ -273,7 +311,6 @@ function gunnr_demo_post( $key, $args ) {
 	if ( is_wp_error( $id ) ) {
 		WP_CLI::error( $key . ': ' . $id->get_error_message() );
 	}
-	update_post_meta( $id, GUNNR_DEMO_META, $key );
 
 	return $id;
 }
@@ -330,15 +367,37 @@ function gunnr_demo_author( $name, $details ) {
 				'user_email' => $login . '@yourgroovydomain.com',
 				'user_pass'  => wp_generate_password( 32 ),
 				'role'       => 'author',
+				'meta_input' => array( GUNNR_DEMO_META => 'author-' . $name ),
 			)
 		);
 	}
 	if ( is_wp_error( $id ) ) {
 		WP_CLI::error( $name . ': ' . $id->get_error_message() );
 	}
-	update_user_meta( $id, GUNNR_DEMO_META, 'author-' . $name );
 
 	return $id;
+}
+
+/**
+ * Creates a section or tag with the mark of the demo.
+ *
+ * @param string $name     Name.
+ * @param string $taxonomy Taxonomy.
+ * @param string $key      Demo key.
+ * @param array  $args     Arguments for wp_insert_term().
+ * @return array|WP_Error What wp_insert_term() returns.
+ */
+function gunnr_demo_term( $name, $taxonomy, $key, $args = array() ) {
+	// wp_insert_term() takes no meta, and this is the first thing that it runs once the term exists.
+	$mark = static function ( $id ) use ( $key, &$mark ) {
+		remove_action( 'create_term', $mark, 0 );
+		add_term_meta( $id, GUNNR_DEMO_META, $key, true );
+	};
+	add_action( 'create_term', $mark, 0 );
+	$result = wp_insert_term( $name, $taxonomy, $args );
+	remove_action( 'create_term', $mark, 0 );
+
+	return $result;
 }
 
 /**
@@ -360,11 +419,10 @@ function gunnr_demo_section( $name, $slug, $description ) {
 		'slug'        => $slug,
 		'description' => $description,
 	);
-	$result = $term ? wp_update_term( $term->term_id, 'category', $args ) : wp_insert_term( $name, 'category', $args );
+	$result = $term ? wp_update_term( $term->term_id, 'category', $args ) : gunnr_demo_term( $name, 'category', 'section-' . $slug, $args );
 	if ( is_wp_error( $result ) ) {
 		WP_CLI::error( $name . ': ' . $result->get_error_message() );
 	}
-	update_term_meta( $result['term_id'], GUNNR_DEMO_META, 'section-' . $slug );
 
 	return (int) $result['term_id'];
 }
@@ -383,14 +441,37 @@ function gunnr_demo_tags( $post_id, $names ) {
 			$ids[] = $term->term_id;
 			continue;
 		}
-		$result = wp_insert_term( $name, 'post_tag' );
+		$result = gunnr_demo_term( $name, 'post_tag', 'tag' );
 		if ( is_wp_error( $result ) ) {
 			WP_CLI::error( $name . ': ' . $result->get_error_message() );
 		}
-		add_term_meta( $result['term_id'], GUNNR_DEMO_META, 'tag', true );
 		$ids[] = (int) $result['term_id'];
 	}
 	wp_set_post_terms( $post_id, $ids, 'post_tag' );
+}
+
+/**
+ * Creates or updates a comment identified by a demo key.
+ *
+ * @param string $key  Demo key.
+ * @param array  $args Arguments for wp_insert_comment().
+ * @return int Comment ID.
+ */
+function gunnr_demo_comment( $key, $args ) {
+	$args['comment_meta'] = array( GUNNR_DEMO_META => $key );
+
+	$found = get_comments(
+		array(
+			'meta_key'   => GUNNR_DEMO_META,
+			'meta_value' => $key,
+			'status'     => array( 'all', 'trash', 'post-trashed' ),
+		)
+	);
+	if ( $found ) {
+		wp_update_comment( wp_slash( array( 'comment_ID' => $found[0]->comment_ID ) + $args ) );
+		return (int) $found[0]->comment_ID;
+	}
+	return (int) wp_insert_comment( wp_slash( $args ) );
 }
 
 /**
@@ -443,6 +524,10 @@ function gunnr_demo_image( $name, $title ) {
 				'post_title'     => $title,
 				'post_mime_type' => 'image/webp',
 				'post_status'    => 'inherit',
+				'meta_input'     => array(
+					GUNNR_DEMO_META            => 'image-' . $name,
+					'_wp_attachment_image_alt' => $title,
+				),
 			),
 			$file,
 			0,
@@ -451,8 +536,6 @@ function gunnr_demo_image( $name, $title ) {
 		if ( is_wp_error( $id ) ) {
 			WP_CLI::error( $id->get_error_message() );
 		}
-		update_post_meta( $id, GUNNR_DEMO_META, 'image-' . $name );
-		update_post_meta( $id, '_wp_attachment_image_alt', $title );
 	}
 
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );

@@ -156,33 +156,21 @@ foreach ( array(
 
 $comments = array();
 foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text ) ) {
-	$found  = get_comments(
+	$author           = isset( $authors[ $name ] ) ? get_userdata( $authors[ $name ] ) : null;
+	$comments[ $key ] = gunnr_demo_comment(
+		$key,
 		array(
-			'meta_key'   => GUNNR_DEMO_META,
-			'meta_value' => $key,
-			'status'     => array( 'all', 'trash', 'post-trashed' ),
+			'comment_post_ID'      => $posts[ $slug ],
+			'comment_parent'       => $parent ? $comments[ $parent ] : 0,
+			'comment_author'       => $author ? $author->display_name : $name,
+			'comment_author_email' => $author ? $author->user_email : sanitize_title( $name ) . '@yourgroovydomain.com',
+			'user_id'              => $author ? $author->ID : 0,
+			'comment_content'      => $text,
+			'comment_date'         => $date,
+			'comment_date_gmt'     => get_gmt_from_date( $date ),
+			'comment_approved'     => 1,
 		)
 	);
-	$author = isset( $authors[ $name ] ) ? get_userdata( $authors[ $name ] ) : null;
-	$args   = array(
-		'comment_post_ID'      => $posts[ $slug ],
-		'comment_parent'       => $parent ? $comments[ $parent ] : 0,
-		'comment_author'       => $author ? $author->display_name : $name,
-		'comment_author_email' => $author ? $author->user_email : sanitize_title( $name ) . '@yourgroovydomain.com',
-		'user_id'              => $author ? $author->ID : 0,
-		'comment_content'      => $text,
-		'comment_date'         => $date,
-		'comment_date_gmt'     => get_gmt_from_date( $date ),
-		'comment_approved'     => 1,
-	);
-	if ( $found ) {
-		$args['comment_ID'] = $found[0]->comment_ID;
-		wp_update_comment( wp_slash( $args ) );
-		$comments[ $key ] = (int) $found[0]->comment_ID;
-	} else {
-		$comments[ $key ] = wp_insert_comment( wp_slash( $args ) );
-		add_comment_meta( $comments[ $key ], GUNNR_DEMO_META, $key );
-	}
 }
 
 $links = array();
