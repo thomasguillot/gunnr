@@ -285,6 +285,11 @@ FIELD = {
     "typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.35"},
 }
 BUTTON_PAD = {"top": "0.625rem", "bottom": "0.625rem", "left": "1.125rem", "right": "1.125rem"}
+LOUD = {
+    "border": {**{s: {"color": c("ink"), "style": "solid", "width": custom("shape", "rule")} for s in ("top", "bottom")},
+               **{s: {"width": "0"} for s in ("left", "right")}},
+    "spacing": {"padding": {"top": "1.5rem", "bottom": "1.25rem", "left": "0", "right": "0"}},
+}
 
 
 def gaffr():
@@ -417,7 +422,7 @@ theme = {
             "core/post-time-to-read": {"color": {"text": c("muted")}, "typography": SMALL},
             "core/post-title": {"elements": QUIET_LINK},
             "core/image": {"border": {"radius": custom("shape", "radius")}},
-            "core/pullquote": {"border": {"width": "0"}, "spacing": {"padding": {"top": "0", "bottom": "0", "left": "0", "right": "0"}}, "typography": {**HEAD, "fontSize": fs("xxl")}},
+            "core/pullquote": {**LOUD, "typography": {**HEAD, "fontSize": fs("xxl")}},
             "core/query-pagination": {"typography": {**LABEL, "fontSize": fs("md"), "textTransform": "none"}, "elements": QUIET_LINK},
             "core/query-title": {"typography": display("poster")},
             "core/quote": {"typography": {"fontSize": fs("lg"), "fontStyle": "italic", "lineHeight": "1.35"}},
@@ -533,7 +538,7 @@ variation("list-numerals", "Numerals", "numerals", ["core/list"], {"typography":
 variation("table-facts", "Facts", "facts", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
 variation("table-listings", "Listings", "listings", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
 variation("table-timeline", "Timeline", "timeline", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.4"}})
-variation("quote-loud", "Loud", "loud", ["core/quote", "core/pullquote"], {"typography": display("xxxl", fontStyle="normal")})
+variation("quote-loud", "Loud", "loud", ["core/quote", "core/pullquote"], {**LOUD, "typography": display("xxxl", fontStyle="normal")})
 variation("separator-short", "Short Bar", "short", ["core/separator"], {"color": {"text": c("accent")}})
 variation("image-offset", "Offset Color", "offset", ["core/image", "core/post-featured-image"], {"border": {"radius": "0"}})
 

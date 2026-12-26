@@ -1126,9 +1126,6 @@ textarea {
 
 .is-style-loud,
 .wp-block-pullquote {
-	border: 0;
-	border-block: var(--gunnr-rule) solid var(--wp--preset--color--ink) !important;
-	padding: 1.5rem 0 1.25rem !important;
 	position: relative;
 	text-align: start;
 }
