@@ -31,7 +31,7 @@ $gunnr_exclude = $gunnr_lead['exclude'];
 <div class="wp-block-group gunnr-byline"><!-- wp:group {"className":"gunnr-meta","style":{"spacing":{"blockGap":"0 0.75rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group gunnr-meta"><!-- wp:group {"style":{"spacing":{"blockGap":"0 0.3rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-by"} -->
-<p class="gunnr-by"><?php esc_html_e( 'By', 'gunnr' ); ?></p>
+<p class="gunnr-by"><?php echo esc_html_x( 'By', 'before the name of an author', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-author-name {"isLink":true} /--></div>
@@ -39,13 +39,7 @@ $gunnr_exclude = $gunnr_lead['exclude'];
 
 <!-- wp:post-date /-->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"0 0.3rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group"><!-- wp:post-time-to-read {"displayAsRange":false} /-->
-
-<!-- wp:paragraph {"className":"gunnr-by"} -->
-<p class="gunnr-by"><?php esc_html_e( 'to read', 'gunnr' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
+<!-- wp:post-time-to-read {"displayAsRange":false} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->

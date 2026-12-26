@@ -211,12 +211,13 @@ def excerpt(words=24, **o):
     return d("post-excerpt", excerptLength=words, showMoreOnNewLine=False, **o)
 
 
-READ = group([d("post-time-to-read", displayAsRange=False), p("to read", "gunnr-by")], layout=WRAP, gap="0 0.3rem")
+READ = d("post-time-to-read", displayAsRange=False)
+BY = p("<?php echo esc_html_x( 'By', 'before the name of an author', 'gunnr' ); ?>", "gunnr-by", raw=True)
 
 
 def byline(avatar=False, read=False):
     parts = [d("avatar", size=40)] if avatar else []
-    text = [group([p("By", "gunnr-by"), d("post-author-name", isLink=True)], layout=WRAP, gap="0 0.3rem"), d("post-date")] + ([READ] if read else [])
+    text = [group([BY, d("post-author-name", isLink=True)], layout=WRAP, gap="0 0.3rem"), d("post-date")] + ([READ] if read else [])
     return group(parts + [group(text, "gunnr-meta", layout=WRAP, gap="0 0.75rem")], "gunnr-byline", layout=ROW, gap="0.75rem")
 
 
@@ -581,7 +582,7 @@ template("single", "Article", "single", "A news article: section, headline, stan
     group([
         d("post-terms", term="category", c="is-style-label"),
         d("post-title", level=1),
-        group([d("post-excerpt", excerptLength=100, c="is-style-lead"), group([d("avatar", size=56), group([group([p("By", "gunnr-by"), d("post-author-name", isLink=True)], layout=WRAP, gap="0 0.3rem"), d("post-date"), READ], gap="0")], "gunnr-credits", layout=ROW, gap="0.875rem")], "gunnr-standfirst"),
+        group([d("post-excerpt", excerptLength=100, c="is-style-lead"), group([d("avatar", size=56), group([group([BY, d("post-author-name", isLink=True)], layout=WRAP, gap="0 0.3rem"), d("post-date"), READ], gap="0")], "gunnr-credits", layout=ROW, gap="0.875rem")], "gunnr-standfirst"),
     ], "gunnr-article-head", align="wide", pad={"top": sp("50"), "bottom": sp("40")}, gap=sp("40")),
     d("post-featured-image", align="wide", c="gunnr-article-picture", **FULL_COLOR),
     d("post-content", align="full", layout=PAGE, c="gunnr-story"),
