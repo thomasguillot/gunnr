@@ -42,6 +42,8 @@ Opinion and long reads look at the category’s slug, which is the short name in
 
 Each row takes the first one it finds. Without one, the row is left out.
 
+The rows count every story you ever published. A new section shows once it is among your three most used, and one story can change which sections show. To fix the rows, pick the categories yourself.
+
 ### Pick a category yourself
 
 1. Go to **Appearance**, **Editor**, **Templates** and open **Front Page**. Click the page to edit it.
