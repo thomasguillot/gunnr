@@ -248,7 +248,7 @@ textarea {
 	margin: 0;
 }
 
-:is(.gunnr-card, .gunnr-strip, .gunnr-line) .wp-block-post-featured-image a {
+:is(.gunnr-card, .gunnr-strip, .gunnr-line) .wp-block-post-featured-image:not(.is-style-offset) a {
 	overflow: hidden;
 }
 
