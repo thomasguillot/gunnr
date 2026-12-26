@@ -132,6 +132,11 @@ textarea {
 	width: fit-content;
 }
 
+.is-style-label a:focus-visible {
+	box-shadow: 0 0 0 6px var(--wp--preset--color--ink);
+	outline-offset: 0;
+}
+
 .is-layout-constrained > .is-style-label {
 	margin-inline-start: max(0px, (100% - var(--wp--style--global--content-size)) / 2) !important;
 }
