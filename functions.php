@@ -379,6 +379,92 @@ add_filter( 'render_block_core/post-featured-image', 'gunnr_watch_stories', 10, 
 add_filter( 'render_block_core/avatar', 'gunnr_watch_stories', 10, 3 );
 add_filter( 'render_block_core/post-title', 'gunnr_watch_stories', 10, 3 );
 
+if ( ! function_exists( 'gunnr_hide_default_category' ) ) :
+	/**
+	 * Takes the default category off the stories in a list.
+	 *
+	 * It is where WordPress puts a story without one, so it says nothing about
+	 * the story. The page of the story itself keeps it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string   $block_content Markup of the Post Terms block.
+	 * @param array    $block         The parsed block.
+	 * @param WP_Block $instance      The block instance.
+	 * @return string The markup without that category, or nothing when it was the only one.
+	 */
+	function gunnr_hide_default_category( $block_content, $block, $instance ) {
+		$term    = isset( $block['attrs']['term'] ) ? $block['attrs']['term'] : '';
+		$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : 0;
+		$url     = get_term_link( (int) get_option( 'default_category' ), 'category' );
+		if ( 'category' !== $term || is_wp_error( $url ) || ( is_singular() && get_queried_object_id() === $post_id ) ) {
+			return $block_content;
+		}
+
+		$link      = '<a href="' . preg_quote( esc_url( $url ), '#' ) . '"[^>]*>[^<]*</a>';
+		$separator = '<span class="wp-block-post-terms__separator">[^<]*</span>';
+		$left      = preg_replace( "#$link$separator|(?:$separator)?$link#", '', $block_content );
+
+		return str_contains( $left, '<a ' ) ? $left : '';
+	}
+endif;
+add_filter( 'render_block_core/post-terms', 'gunnr_hide_default_category', 10, 3 );
+
+if ( ! function_exists( 'gunnr_leave_out_default_category' ) ) :
+	/**
+	 * Leaves the default category out of a list of terms.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $args Arguments of get_terms().
+	 * @return array Arguments of get_terms().
+	 */
+	function gunnr_leave_out_default_category( $args ) {
+		$args['exclude'] = array( (int) get_option( 'default_category' ) );
+
+		return $args;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_open_section_list' ) ) :
+	/**
+	 * Leaves the default category out of the sections in the footer.
+	 *
+	 * The Terms Query block has no setting for it, so the query is changed while
+	 * the block runs it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return array The block, unchanged.
+	 */
+	function gunnr_open_section_list( $block ) {
+		if ( 'core/term-template' === $block['blockName'] && in_array( 'gunnr-sections', gunnr_block_classes( $block ), true ) ) {
+			add_filter( 'get_terms_args', 'gunnr_leave_out_default_category' );
+		}
+
+		return $block;
+	}
+endif;
+add_filter( 'render_block_data', 'gunnr_open_section_list' );
+
+if ( ! function_exists( 'gunnr_close_section_list' ) ) :
+	/**
+	 * Stops leaving out the default category once a list of terms is printed.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Term Template block.
+	 * @return string The markup, unchanged.
+	 */
+	function gunnr_close_section_list( $block_content ) {
+		remove_filter( 'get_terms_args', 'gunnr_leave_out_default_category' );
+
+		return $block_content;
+	}
+endif;
+add_filter( 'render_block_core/term-template', 'gunnr_close_section_list' );
+
 if ( ! function_exists( 'gunnr_size_tall_pictures' ) ) :
 	/**
 	 * Asks for a larger file when a picture is cropped taller than wide.

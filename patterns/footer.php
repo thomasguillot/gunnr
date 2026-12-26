@@ -27,7 +27,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:terms-query {"termQuery":{"perPage":8,"taxonomy":"category","order":"desc","orderBy":"count","include":[],"hideEmpty":true,"showNested":false,"inherit":false}} -->
-<div class="wp-block-terms-query"><!-- wp:term-template -->
+<div class="wp-block-terms-query"><!-- wp:term-template {"className":"gunnr-sections"} -->
 <!-- wp:term-name {"isLink":true} /-->
 <!-- /wp:term-template --></div>
 <!-- /wp:terms-query --></div>

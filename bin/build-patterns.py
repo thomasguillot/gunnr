@@ -479,7 +479,7 @@ printf(
 
 SECTIONS = '%s\n<div class="wp-block-terms-query">%s</div>\n<!-- /wp:terms-query -->' % (
     comment("terms-query", {"termQuery": {"perPage": 8, "taxonomy": "category", "order": "desc", "orderBy": "count", "include": [], "hideEmpty": True, "showNested": False, "inherit": False}}),
-    wrap("term-template", [d("term-name", isLink=True)]))
+    wrap("term-template", [d("term-name", isLink=True)]).replace("term-template -->", 'term-template {"className":"gunnr-sections"} -->', 1))
 
 pattern("footer", "Footer", "The site title at poster size over three columns: about, the most used sections and the latest stories. Small print below.",
         ["footer"], "footer, sections, about, small print", section([

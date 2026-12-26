@@ -126,6 +126,38 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * WordPress puts a story without a category in the default one, which says
+	 * nothing in a list. The other categories of a story keep their separator.
+	 */
+	public function test_lists_leave_out_the_default_category() {
+		$city    = self::factory()->category->create( array( 'name' => 'City' ) );
+		$food    = self::factory()->category->create( array( 'name' => 'Food' ) );
+		$default = (int) get_option( 'default_category' );
+		$plain   = self::factory()->post->create();
+		$mixed   = self::factory()->post->create( array( 'post_category' => array( $city, $default, $food ) ) );
+		$print   = static function ( $post_id ) {
+			return ( new WP_Block( parse_blocks( '<!-- wp:post-terms {"term":"category"} /-->' )[0], array( 'postId' => $post_id ) ) )->render();
+		};
+
+		$this->go_to( home_url( '/' ) );
+		$this->assertSame( '', $print( $plain ) );
+		$this->assertSame( 'City, Food', wp_strip_all_tags( $print( $mixed ) ) );
+		$this->assertStringNotContainsString( 'Uncategorized', do_blocks( '<!-- wp:pattern {"slug":"gunnr/footer"} /-->' ) );
+		$this->assertContains(
+			$default,
+			get_terms(
+				array(
+					'taxonomy' => 'category',
+					'fields'   => 'ids',
+				)
+			)
+		);
+
+		$this->go_to( get_permalink( $plain ) );
+		$this->assertSame( 'Uncategorized', wp_strip_all_tags( $print( $plain ) ) );
+	}
+
+	/**
 	 * A site can have a hundred categories, and the footer is on every page.
 	 */
 	public function test_footer_lists_the_eight_most_used_categories() {
