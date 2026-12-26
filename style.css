@@ -135,6 +135,11 @@ textarea {
 	padding-inline: 0.16em;
 }
 
+.is-style-highlight.has-background {
+	background-image: none;
+	padding: 0 0.16em;
+}
+
 .is-style-highlight a:focus-visible {
 	outline-offset: 0;
 }
