@@ -338,7 +338,8 @@ if ( ! function_exists( 'gunnr_size_tall_pictures' ) ) :
 	 * @return string Markup with a larger size hint for tall frames.
 	 */
 	function gunnr_size_tall_pictures( $block_content, $block ) {
-		if ( ! isset( $block['attrs']['aspectRatio'] ) || '4/5' !== $block['attrs']['aspectRatio'] ) {
+		$ratio = isset( $block['attrs']['aspectRatio'] ) && is_string( $block['attrs']['aspectRatio'] ) ? explode( '/', $block['attrs']['aspectRatio'] ) : array();
+		if ( 2 !== count( $ratio ) || (float) $ratio[0] >= (float) $ratio[1] ) {
 			return $block_content;
 		}
 

@@ -72,6 +72,39 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Data for test_pictures_taller_than_wide_ask_for_a_larger_file().
+	 *
+	 * @return array[]
+	 */
+	public function data_picture_shapes() {
+		return array(
+			'the shape in the patterns' => array( '4/5', true ),
+			'another tall one'          => array( '9/16', true ),
+			'square'                    => array( '1', false ),
+			'wide'                      => array( '16/9', false ),
+		);
+	}
+
+	/**
+	 * The browser looks at the width of a picture alone, and a wide photo in a tall
+	 * frame is scaled by its height.
+	 *
+	 * @dataProvider data_picture_shapes
+	 *
+	 * @param string $ratio  Width and height.
+	 * @param bool   $larger Whether the size in the markup is larger than the picture itself.
+	 */
+	public function test_pictures_taller_than_wide_ask_for_a_larger_file( $ratio, $larger ) {
+		$story = self::factory()->post->create();
+		set_post_thumbnail( $story, self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/2004-07-22-DSC_0008.jpg' ) );
+		$this->go_to( get_permalink( $story ) );
+		the_post();
+
+		$sizes = $this->attribute( do_blocks( '<!-- wp:post-featured-image {"aspectRatio":"' . $ratio . '"} /-->' ), 'img', 'sizes' );
+		$this->assertSame( $larger, str_contains( $sizes, '45rem' ) );
+	}
+
+	/**
 	 * The Page List block compares IDs alone, and a category can have the ID of a page.
 	 */
 	public function test_no_page_is_current_in_the_archive_of_a_category_with_the_same_id() {
