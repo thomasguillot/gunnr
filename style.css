@@ -898,7 +898,7 @@ textarea {
 }
 
 .gunnr-story > :is(.wp-block-group, .wp-block-columns, .wp-block-image, .wp-block-table, .wp-block-pullquote, .wp-block-quote) {
-	margin-block: 2.75rem !important;
+	margin-block: 2.75rem;
 }
 
 .gunnr-story > .alignfull:last-child {
