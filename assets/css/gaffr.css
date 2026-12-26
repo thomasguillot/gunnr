@@ -57,6 +57,10 @@
 	padding-block-start: 0.125em;
 }
 
+.wp-block-gaffr-liveblog :is(.gaffr-liveblog__header, .gaffr-chip, .gaffr-liveblog__new, .gaffr-liveblog__more) {
+	font-family: var(--wp--preset--font-family--sans);
+}
+
 .wp-block-gaffr-standings tbody td {
 	font-size: 1.125em;
 	font-weight: 700;
