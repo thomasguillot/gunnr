@@ -256,20 +256,16 @@ def section(inner, c="", pad="70", gap="50"):
     return group(inner, c, align="full", layout=PAGE, margin=ZERO, pad={"top": sp(pad), "bottom": sp(pad)}, gap=sp(gap))
 
 
-def pick(var, slugs, position):
-    """PHP that finds a category for a row: its name, its address and its query."""
-    wanted = "array( %s )" % ", ".join("'%s'" % s for s in slugs) if slugs else "array()"
+def pick(var, row):
+    """PHP that finds a category for a row: its name, its address and its query. The rows are in gunnr_front_section()."""
     pad = " " * len("_place")
-    return "$gunnr_%s%s = gunnr_front_section( %s, %d );\n$gunnr_%s_place = $gunnr_%s['place'];\n$gunnr_%s_tax   = $gunnr_%s['tax'];" % (var, pad, wanted, position, var, var, var, var)
+    return "$gunnr_%s%s = gunnr_front_section( %s );\n$gunnr_%s_place = $gunnr_%s['place'];\n$gunnr_%s_tax   = $gunnr_%s['tax'];" % (var, pad, row, var, var, var, var)
 
 
 def section_head(var):
     return head("<?php echo esc_html( $gunnr_%s['name'] ); ?>" % var,
                 '<a href="<?php echo esc_url( $gunnr_%s[\'url\'] ); ?>"><?php echo esc_html( $gunnr_%s[\'more\'] ); ?></a>' % (var, var), "$gunnr_%s['url']" % var)
 
-
-OPINION = ("opinion", "columns", "comment", "op-ed", "editorials")
-FEATURES = ("long-reads", "features", "essays", "stories", "interviews")
 
 out = []
 
@@ -316,15 +312,15 @@ pattern("section-row", "Section Row", "A section of the magazine, chosen from it
         section([section_head("row"), columns([
             column([query([card("xxl", "3/2", 28, section=False)], 1, place="gunnr_row_place", tax="gunnr_row_tax")], width="58%"),
             column([query([strip_story()], 4, place="gunnr_row_place", tax="gunnr_row_tax", gap="0", order_c="gunnr-ruled")], width="42%"),
-        ], "gunnr-row-columns", align="wide", gap=sp("50"))], "gunnr-filled"), setup=pick("row", (), 0))
+        ], "gunnr-row-columns", align="wide", gap=sp("50"))], "gunnr-filled"), setup=pick("row", 0))
 
 pattern("section-cards", "Section Cards", "A section of the magazine as four cards in a row, on the paper color.",
         MAG + ["query", "posts"], "section, category, stories, grid, cards",
-        section([section_head("cards"), query([card("lg", "4/5", 0, section=False)], 4, layout=grid(4, "8rem"), place="gunnr_cards_place", tax="gunnr_cards_tax", gap="1.25rem", align="wide", order_c="gunnr-fit")], "is-style-section-paper gunnr-filled"), setup=pick("cards", (), 1))
+        section([section_head("cards"), query([card("lg", "4/5", 0, section=False)], 4, layout=grid(4, "8rem"), place="gunnr_cards_place", tax="gunnr_cards_tax", gap="1.25rem", align="wide", order_c="gunnr-fit")], "is-style-section-paper gunnr-filled"), setup=pick("cards", 1))
 
 pattern("section-columns", "Section Columns", "A section of the magazine as three columns of text and pictures, divided by hairlines.",
         MAG + ["query", "posts"], "section, category, stories, columns, dense",
-        section([section_head("columns"), query([card("xl", "3/2", 22, section=False)], 3, layout=grid(3, "17rem"), place="gunnr_columns_place", tax="gunnr_columns_tax", gap=sp("50"), align="wide", order_c="gunnr-divided gunnr-fit")], "gunnr-filled"), setup=pick("columns", (), 2))
+        section([section_head("columns"), query([card("xl", "3/2", 22, section=False)], 3, layout=grid(3, "17rem"), place="gunnr_columns_place", tax="gunnr_columns_tax", gap=sp("50"), align="wide", order_c="gunnr-divided gunnr-fit")], "gunnr-filled"), setup=pick("columns", 2))
 
 pattern("long-read", "Long Read Band", "A long read across the whole page in the main color of the style, with a poster headline under a wide picture.",
         MAG + ["query", "posts", "banner"], "feature, long read, essay, band, full width",
@@ -334,13 +330,13 @@ pattern("long-read", "Long Read Band", "A long read across the whole page in the
                 column([d("post-terms", term="category", c="is-style-label"), title(2, None, c="is-style-poster")], width="62%", gap=sp("30")),
                 column([excerpt(40, c="is-style-lead"), byline(avatar=True, read=True)], width="38%", gap=sp("30"), c="gunnr-end"),
             ], gap=sp("60")),
-        ], "gunnr-band", gap=sp("40"))], 1, place="gunnr_feature_place", tax="gunnr_feature_tax", align="wide")], "is-style-section-color gunnr-textured gunnr-filled"), setup=pick("feature", FEATURES, 0))
+        ], "gunnr-band", gap=sp("40"))], 1, place="gunnr_feature_place", tax="gunnr_feature_tax", align="wide")], "is-style-section-color gunnr-textured gunnr-filled"), setup=pick("feature", "'feature'"))
 
 pattern("opinion", "Opinion Row", "Four columns with the portraits of their writers.",
         MAG + ["query", "posts"], "opinion, columns, columnists, authors, portraits",
         section([section_head("opinion"), query([group([
             d("avatar", size=96), group([d("post-author-name", isLink=True), title(3, "xl")], gap="0.25rem"), excerpt(40),
-        ], "gunnr-opinion", gap=sp("30"))], 4, layout=grid(4, "15rem"), place="gunnr_opinion_place", tax="gunnr_opinion_tax", gap=sp("50"), align="wide", order_c="gunnr-divided")], "is-style-section-paper gunnr-filled"), setup=pick("opinion", OPINION, 0))
+        ], "gunnr-opinion", gap=sp("30"))], 4, layout=grid(4, "15rem"), place="gunnr_opinion_place", tax="gunnr_opinion_tax", gap=sp("50"), align="wide", order_c="gunnr-divided")], "is-style-section-paper gunnr-filled"), setup=pick("opinion", "'opinion'"))
 
 latest = query([group([d("post-date"), group([kicker(), title(3, "lg")], gap="0.25rem"), d("post-author-name", isLink=True)], "gunnr-latest")], 8, key="latest", gap="0", order_c="gunnr-ruled")
 picks = query([group([title(3, "lg"), byline()], "gunnr-ranked", gap="0.25rem")], 4, key="picks", sticky="gunnr_sticky", offset=1, gap="0", order_c="gunnr-ruled")

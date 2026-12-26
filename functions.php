@@ -191,14 +191,13 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	/**
 	 * Finds the category that a row of the front page shows.
 	 *
-	 * Rows for opinion and long reads look for a category with a usual name.
-	 * The other rows take what is left, the most used category first, and in
-	 * alphabetical order when two are used as often.
+	 * The opinion and long read rows each take the first category with one of
+	 * their usual names. The other rows take what those two leave, the most used
+	 * category first, and in alphabetical order when two are used as often.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @param string[] $slugs    Category slugs to look for, the best first. Empty for a row that takes what is left.
-	 * @param int      $position Which of the remaining categories to take, from 0.
+	 * @param string|int $row Either 'opinion', 'feature', or which of the remaining categories to take, from 0.
 	 * @return array {
 	 *     What the row needs.
 	 *
@@ -209,16 +208,20 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	 *     @type string $place Place on the page for gunnr_query_vars(), as JSON.
 	 * }
 	 */
-	function gunnr_front_section( $slugs, $position ) {
-		$named = array( 'opinion', 'columns', 'comment', 'op-ed', 'editorials', 'long-reads', 'features', 'essays', 'stories', 'interviews' );
-		$args  = array(
-			'taxonomy'   => 'category',
-			'hide_empty' => true,
-			'exclude'    => array( (int) get_option( 'default_category' ) ),
+	function gunnr_front_section( $row ) {
+		$usual = array(
+			'opinion' => array( 'opinion', 'columns', 'comment', 'op-ed', 'editorials' ),
+			'feature' => array( 'long-reads', 'features', 'essays', 'stories', 'interviews' ),
 		);
-		$terms = get_terms( $args );
+		$terms = get_terms(
+			array(
+				'taxonomy'     => 'category',
+				'hide_empty'   => true,
+				'hierarchical' => false,
+				'exclude'      => array( (int) get_option( 'default_category' ) ),
+			)
+		);
 		$terms = is_wp_error( $terms ) ? array() : $terms;
-		$found = null;
 
 		usort(
 			$terms,
@@ -227,27 +230,19 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 			}
 		);
 
-		if ( $slugs ) {
-			$by_slug = array_column( $terms, null, 'slug' );
+		$left     = array_column( $terms, null, 'slug' );
+		$sections = array();
+		foreach ( $usual as $name => $slugs ) {
 			foreach ( $slugs as $slug ) {
-				if ( isset( $by_slug[ $slug ] ) ) {
-					$found = $by_slug[ $slug ];
+				if ( isset( $left[ $slug ] ) ) {
+					$sections[ $name ] = $left[ $slug ];
+					unset( $left[ $slug ] );
 					break;
 				}
 			}
-		} else {
-			$rest = array_values(
-				array_filter(
-					$terms,
-					static function ( $term ) use ( $named ) {
-						return ! in_array( $term->slug, $named, true );
-					}
-				)
-			);
-			if ( isset( $rest[ $position ] ) ) {
-				$found = $rest[ $position ];
-			}
 		}
+		$sections += array_values( $left );
+		$found     = isset( $sections[ $row ] ) ? $sections[ $row ] : null;
 
 		if ( ! $found ) {
 			$archive = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_for_posts' ) : 0;
@@ -256,7 +251,7 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 				'url'   => $archive ? (string) get_permalink( $archive ) : '',
 				'more'  => __( 'All stories', 'gunnr' ),
 				'tax'   => 'null',
-				'place' => ! $slugs && 0 === $position ? '"fresh"' : '"spare"',
+				'place' => 0 === $row ? '"fresh"' : '"spare"',
 			);
 		}
 

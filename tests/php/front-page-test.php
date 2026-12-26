@@ -100,26 +100,54 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 
 	/**
 	 * Rows follow how often a category is used. The default one is not a section,
-	 * and the ones for opinion and long reads have rows of their own.
+	 * and neither is one that only has stories in the categories below it.
 	 */
 	public function test_section_rows_take_the_most_used_categories_in_turn() {
 		$sections = array(
 			'Food'    => 2,
 			'City'    => 3,
 			'Culture' => 2,
-			'Opinion' => 4,
 		);
+		$parent   = self::factory()->category->create( array( 'name' => 'Empty' ) );
 		foreach ( $sections as $name => $count ) {
-			$this->create_stories( array_fill( 0, $count, $name ), self::factory()->category->create( array( 'name' => $name ) ) );
+			$category = self::factory()->category->create(
+				array(
+					'name'   => $name,
+					'parent' => $parent,
+				)
+			);
+			$this->create_stories( array_fill( 0, $count, $name ), $category );
 		}
 		$this->create_stories( array_fill( 0, 5, 'Loose' ) );
 
 		$rows = array();
-		for ( $position = 0; $position < 3; $position++ ) {
-			$rows[] = gunnr_front_section( array(), $position )['name'];
+		for ( $position = 0; $position < 4; $position++ ) {
+			$rows[] = gunnr_front_section( $position )['name'];
 		}
-		$this->assertSame( array( 'City', 'Culture', 'Food' ), $rows );
-		$this->assertSame( 'Opinion', gunnr_front_section( array( 'columns', 'opinion' ), 0 )['name'] );
+		$this->assertSame( array( 'City', 'Culture', 'Food', 'More stories' ), $rows );
+	}
+
+	/**
+	 * The opinion and long read rows show one category each. A second one with a
+	 * usual name has no other place on the page than a section row.
+	 */
+	public function test_every_category_is_in_a_row_of_its_own() {
+		$sections = array(
+			'City'       => 6,
+			'Interviews' => 5,
+			'Opinion'    => 4,
+			'Columns'    => 3,
+			'Features'   => 2,
+		);
+		foreach ( $sections as $name => $count ) {
+			$this->create_stories( array_fill( 0, $count, $name ), self::factory()->category->create( array( 'name' => $name ) ) );
+		}
+
+		$rows = array();
+		foreach ( array( 'opinion', 'feature', 0, 1, 2 ) as $row ) {
+			$rows[] = gunnr_front_section( $row )['name'];
+		}
+		$this->assertSame( array( 'Opinion', 'Features', 'City', 'Interviews', 'Columns' ), $rows );
 	}
 
 	/**

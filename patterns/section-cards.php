@@ -11,7 +11,7 @@
  * @since Gunnr 1.0.0
  */
 
-$gunnr_cards       = gunnr_front_section( array(), 1 );
+$gunnr_cards       = gunnr_front_section( 1 );
 $gunnr_cards_place = $gunnr_cards['place'];
 $gunnr_cards_tax   = $gunnr_cards['tax'];
 

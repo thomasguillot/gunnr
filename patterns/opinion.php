@@ -11,7 +11,7 @@
  * @since Gunnr 1.0.0
  */
 
-$gunnr_opinion       = gunnr_front_section( array( 'opinion', 'columns', 'comment', 'op-ed', 'editorials' ), 0 );
+$gunnr_opinion       = gunnr_front_section( 'opinion' );
 $gunnr_opinion_place = $gunnr_opinion['place'];
 $gunnr_opinion_tax   = $gunnr_opinion['tax'];
 

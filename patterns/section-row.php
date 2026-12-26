@@ -11,7 +11,7 @@
  * @since Gunnr 1.0.0
  */
 
-$gunnr_row       = gunnr_front_section( array(), 0 );
+$gunnr_row       = gunnr_front_section( 0 );
 $gunnr_row_place = $gunnr_row['place'];
 $gunnr_row_tax   = $gunnr_row['tax'];
 

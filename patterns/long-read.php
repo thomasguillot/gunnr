@@ -11,7 +11,7 @@
  * @since Gunnr 1.0.0
  */
 
-$gunnr_feature       = gunnr_front_section( array( 'long-reads', 'features', 'essays', 'stories', 'interviews' ), 0 );
+$gunnr_feature       = gunnr_front_section( 'feature' );
 $gunnr_feature_place = $gunnr_feature['place'];
 $gunnr_feature_tax   = $gunnr_feature['tax'];
 
