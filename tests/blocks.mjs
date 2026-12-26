@@ -13,8 +13,7 @@ import { chromium } from 'playwright';
 import { SITE, SLUG, serve, signIn, wp } from './site.mjs';
 
 // Runs in the editor. Returns how many items were checked and what is wrong.
-// Without a store, the hidden patterns of the shop templates are not in use.
-async function check( { slug, store } ) {
+async function check( slug ) {
 	const { apiFetch, blocks } = window.wp;
 	const [ patterns, templates, parts ] = await Promise.all( [
 		apiFetch( { path: '/wp/v2/block-patterns/patterns' } ),
@@ -23,11 +22,7 @@ async function check( { slug, store } ) {
 	] );
 	const items = [
 		...patterns
-			.filter(
-				( { name, inserter } ) =>
-					name.startsWith( `${ slug }/` ) &&
-					( store || inserter !== false )
-			)
+			.filter( ( { name } ) => name.startsWith( `${ slug }/` ) )
 			.map( ( { name, content } ) => [ `Pattern ${ name }`, content ] ),
 		...[ ...templates, ...parts ]
 			.filter(
@@ -90,10 +85,7 @@ try {
 		await page.waitForFunction(
 			() => window.wp?.blocks?.getBlockTypes().length > 50
 		);
-		const { count, report } = await page.evaluate( check, {
-			slug: SLUG,
-			store,
-		} );
+		const { count, report } = await page.evaluate( check, SLUG );
 		console.log( `${ count } patterns, templates and parts checked` );
 		if ( ! count || report.length ) {
 			console.error( report.join( '\n' ) );
