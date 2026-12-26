@@ -266,6 +266,20 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'gunnr_block_classes' ) ) :
+	/**
+	 * Lists the classes that a block was given in the editor.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return string[] Class names.
+	 */
+	function gunnr_block_classes( $block ) {
+		return isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_note_shown_story' ) ) :
 	/**
 	 * Keeps the IDs of the stories a page has shown so far.
@@ -300,7 +314,7 @@ if ( ! function_exists( 'gunnr_watch_pictures' ) ) :
 	 * @return string The markup, unchanged.
 	 */
 	function gunnr_watch_pictures( $block_content, $block, $instance ) {
-		$in_list = isset( $block['attrs']['className'] ) && 'gunnr-ranked-picture' === $block['attrs']['className'];
+		$in_list = in_array( 'gunnr-ranked-picture', gunnr_block_classes( $block ), true );
 		if ( ! $in_list && ! empty( $instance->context['postId'] ) ) {
 			gunnr_note_shown_story( (int) $instance->context['postId'] );
 		}
@@ -513,7 +527,7 @@ if ( ! function_exists( 'gunnr_drop_empty_rows' ) ) :
 	 * @return string The markup, or nothing.
 	 */
 	function gunnr_drop_empty_rows( $block_content, $block ) {
-		$classes = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		$classes = gunnr_block_classes( $block );
 		if ( in_array( 'gunnr-no-stories', $classes, true ) ) {
 			return str_contains( $block_content, 'wp-block-query-no-results' ) ? $block_content : '';
 		}

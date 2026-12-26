@@ -99,6 +99,19 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A picture in a list of headlines does not count as shown, whatever style it has.
+	 */
+	public function test_a_styled_picture_in_the_top_five_leaves_the_rows_below_alone() {
+		$this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six' ) );
+		$top_five = str_replace( '"className":"gunnr-ranked-picture"', '"className":"gunnr-ranked-picture is-style-offset"', $this->pattern( 'top-five' ), $styled );
+		$this->assertSame( 1, $styled );
+
+		$this->go_to( home_url( '/' ) );
+		do_blocks( $top_five );
+		$this->assertSame( array( 'Six', 'Five' ), $this->headlines( $this->render_query( array( 'gunnr' => 'fresh' ) ) ) );
+	}
+
+	/**
 	 * Rows follow how often a category is used. The default one is not a section,
 	 * and neither is one that only has stories in the categories below it.
 	 */
