@@ -221,7 +221,7 @@ All of them are core blocks.
 [Gaffr](https://github.com/thomasguillot/gaffr) is a separate plugin with live blog and match blocks: scores, line-ups, standings and more. Gunnr does not need it; a sports title may want it. With it active:
 
 - `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the style, so its blocks follow every style and section style. Yellow and red cards keep their own colors, on a white chip, and the field in a line-up stays green.
-- `theme.json` sets the type and text color of `gaffr/liveblog`, `gaffr/scoreboard`, `gaffr/timeline`, `gaffr/match-stats`, `gaffr/lineup`, `gaffr/form-guide`, `gaffr/player-card` and `gaffr/standings`. WordPress skips these while the plugin is not active.
+- `theme.json` sets the type of `gaffr/liveblog`, `gaffr/scoreboard`, `gaffr/timeline`, `gaffr/match-stats`, `gaffr/lineup`, `gaffr/form-guide`, `gaffr/player-card` and `gaffr/standings`. WordPress skips these while the plugin is not active.
 
 ## Try it in Playground
 

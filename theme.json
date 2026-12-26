@@ -1175,9 +1175,6 @@
 				}
 			},
 			"gaffr/liveblog": {
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
-				},
 				"typography": {
 					"fontFamily": "var(--wp--custom--typography--text)",
 					"fontSize": "1.125rem",
@@ -1189,9 +1186,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			},
 			"gaffr/timeline": {
@@ -1199,9 +1193,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			},
 			"gaffr/match-stats": {
@@ -1209,9 +1200,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			},
 			"gaffr/lineup": {
@@ -1219,9 +1207,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			},
 			"gaffr/form-guide": {
@@ -1229,9 +1214,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			},
 			"gaffr/player-card": {
@@ -1239,9 +1221,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			},
 			"gaffr/standings": {
@@ -1249,9 +1228,6 @@
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
-				},
-				"color": {
-					"text": "var(--wp--preset--color--ink)"
 				}
 			}
 		}
