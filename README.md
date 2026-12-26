@@ -127,7 +127,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Credits
 
-Mona Sans and Faustina are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme. The demo's author photos are from Pexels; see [demo/README.md](demo/README.md#credits).
+Mona Sans and Faustina are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme.
 
 ## License
 
