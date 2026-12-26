@@ -73,14 +73,15 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Two lists hold the newest stories, and a site without categories gets a row
-	 * that belongs to no section. A reader has to be able to tell them apart.
+	 * A site without categories has no rows for them, and no list repeats another.
 	 */
-	public function test_every_heading_on_the_front_page_is_different() {
+	public function test_a_site_without_categories_shows_each_story_once() {
 		$this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight' ) );
 
-		preg_match_all( '#<h2[^>]*>([^<]+)</h2>#', $this->homepage(), $headings );
-		$this->assertSame( array( 'Latest stories', 'Keep reading', 'More stories', 'Editor’s picks', 'Sections', 'Latest' ), $headings[1] );
+		$html = $this->homepage();
+		$this->assertSame( array( 'Eight', 'Seven', 'Six', 'Five', 'Four', 'Three', 'Two', 'One' ), $this->headlines( $html ) );
+		preg_match_all( '#<h2[^>]*>([^<]+)</h2>#', $html, $headings );
+		$this->assertSame( array( 'Latest stories', 'More stories', 'Sections', 'Latest' ), $headings[1] );
 	}
 
 	/**
@@ -304,9 +305,9 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The rail holds the sticky stories but the lead, topped up with the newest.
+	 * Nobody picked the newest stories, so they do not fill the places that are left.
 	 */
-	public function test_editors_picks_are_the_other_sticky_stories_then_the_newest() {
+	public function test_editors_picks_are_the_other_sticky_stories_alone() {
 		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight' ) );
 		stick_post( $stories['Two'] );
 		stick_post( $stories['Four'] );
@@ -315,15 +316,14 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 		$html = $this->homepage( 'lead-story' ) . do_blocks( $this->pattern( 'more-and-picks' ) );
 		$this->assertSame( 'Six', $this->headlines( $html )[0] );
 		$rail = substr( $html, strpos( $html, 'Editor’s picks' ) );
-		$this->assertSame( array( 'Four', 'Two', 'Eight', 'Seven' ), $this->headlines( $rail ) );
+		$this->assertSame( array( 'Four', 'Two' ), $this->headlines( $rail ) );
 	}
 
 	/**
-	 * The rows above can use up every story, which leaves a heading with nothing under it.
+	 * The lead is a sticky story too, and it is not a pick.
 	 */
 	public function test_editors_picks_without_stories_leave_no_heading() {
-		$this->create_stories( array_fill( 0, 2, 'Analysis' ), self::factory()->category->create( array( 'name' => 'Analysis' ) ) );
-		$this->create_stories( array_fill( 0, 6, 'News' ), self::factory()->category->create( array( 'name' => 'News' ) ) );
+		stick_post( $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight' ) )['Two'] );
 		self::factory()->post->create(
 			array(
 				'post_type' => 'page',
@@ -335,6 +335,49 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Editor’s picks', $html );
 		$this->assertStringContainsString( '>More stories</h2>', $html );
 		$this->assertStringContainsString( 'Get the newsletter', $html );
+	}
+
+	/**
+	 * The opinion row shows portraits, not the pictures of its stories.
+	 */
+	public function test_a_story_in_the_opinion_row_is_not_a_pick_as_well() {
+		$opinion = self::factory()->category->create( array( 'name' => 'Opinion' ) );
+		$stories = $this->create_stories( array( 'Zero', 'One' ) ) + $this->create_stories( array( 'Column' ), $opinion ) + $this->create_stories( array( 'Two', 'Three', 'Four', 'Five', 'Six' ) );
+		stick_post( $stories['Zero'] );
+		stick_post( $stories['Column'] );
+		stick_post( $stories['Six'] );
+
+		$html = $this->homepage();
+		$this->assertStringContainsString( '>Opinion</h2>', $html );
+		$rail = substr( $html, strpos( $html, 'Editor’s picks' ) );
+		$this->assertSame( array( 'Zero' ), $this->headlines( $rail ) );
+	}
+
+	/**
+	 * A reader at the bottom of the page is promised more, not the top again.
+	 */
+	public function test_more_stories_go_on_after_the_lead_and_the_latest_five() {
+		$city    = self::factory()->category->create( array( 'name' => 'City' ) );
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine' ), $city );
+		stick_post( $stories['Two'] );
+
+		$html = $this->homepage();
+		$this->assertStringContainsString( '>City</h2>', $html );
+		$more = substr( $html, strpos( $html, '>More stories</h2>' ) );
+		$this->assertSame( array( 'Four', 'Three', 'One' ), $this->headlines( $more ) );
+	}
+
+	/**
+	 * The picture in the numbered list is hidden as a rule, so an editor may take it out.
+	 */
+	public function test_more_stories_know_the_latest_ones_by_their_headlines() {
+		$this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven' ) );
+		$latest_five = preg_replace( '#<!-- wp:post-featured-image .*?/-->#', '', $this->pattern( 'latest-five' ), -1, $removed );
+		$this->assertSame( 1, $removed );
+
+		$this->go_to( home_url( '/' ) );
+		do_blocks( $latest_five );
+		$this->assertSame( array( 'Two', 'One' ), $this->headlines( $this->render_query( array( 'gunnr' => 'more' ) ) ) );
 	}
 
 	/**
@@ -438,8 +481,8 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	 */
 	public function data_lists_with_pages() {
 		return array(
-			'a section row'  => array( 'fresh', 'ignore', array( 'Three', 'Two', 'One' ) ),
-			'editor’s picks' => array( 'picks', '', array( 'Four', 'Three', 'One' ) ),
+			'a section row' => array( 'fresh', 'ignore', array( 'Three', 'Two', 'One' ) ),
+			'a second lead' => array( 'lead', '', array( 'Four', 'Three', 'One' ) ),
 		);
 	}
 
@@ -482,9 +525,10 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	 */
 	public function data_previews() {
 		return array(
-			'lead'   => array( 'lead', false, array( 'Three', 'Two' ) ),
-			'latest' => array( 'latest', true, array( 'Four', 'Two' ) ),
-			'picks'  => array( 'picks', false, array( 'Two', 'Four' ) ),
+			'lead'   => array( 'lead', array( 'ignore_sticky' => false ), array( 'Three', 'Two' ) ),
+			'latest' => array( 'latest', array(), array( 'Nine', 'Eight' ) ),
+			'picks'  => array( 'picks', array( 'sticky' => true ), array( 'Two' ) ),
+			'more'   => array( 'more', array(), array( 'Four', 'Two' ) ),
 		);
 	}
 
@@ -494,22 +538,21 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	 *
 	 * @dataProvider data_previews
 	 *
-	 * @param string   $place         Place on the page.
-	 * @param bool     $ignore_sticky What the editor sends for the sticky setting of the block.
-	 * @param string[] $expected      Headlines.
+	 * @param string   $place    Place on the page.
+	 * @param array    $sticky   What the editor sends for the sticky setting of the block.
+	 * @param string[] $expected Headlines.
 	 */
-	public function test_the_editor_previews_the_stories_of_the_site( $place, $ignore_sticky, $expected ) {
-		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four' ) );
+	public function test_the_editor_previews_the_stories_of_the_site( $place, $sticky, $expected ) {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine' ) );
 		stick_post( $stories['Two'] );
 		stick_post( $stories['Three'] );
 
 		$request = new WP_REST_Request( 'GET', '/wp/v2/posts' );
 		$request->set_query_params(
-			array(
-				'offset'        => 0,
-				'per_page'      => 2,
-				'ignore_sticky' => $ignore_sticky,
-				'gunnr'         => $place,
+			$sticky + array(
+				'offset'   => 0,
+				'per_page' => 2,
+				'gunnr'    => $place,
 			)
 		);
 		$titles = array_column( rest_do_request( $request )->get_data(), 'title' );

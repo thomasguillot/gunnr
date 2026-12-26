@@ -337,6 +337,24 @@ textarea {
 	display: none;
 }
 
+.gunnr-filled > .wp-block-columns > .wp-block-column.wp-block-column:first-child:not(:has(+ .wp-block-column *)) {
+	flex-basis: 100% !important;
+}
+
+@media (min-width: 961px) {
+
+	.wp-block-column:first-child:not(:has(+ .wp-block-column *)) > .wp-block-query > .gunnr-ruled:has(> .wp-block-post > .gunnr-dated):has(> :nth-child(2)) {
+		column-gap: var(--wp--preset--spacing--60);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-column:first-child:not(:has(+ .wp-block-column *)) > .wp-block-query > .gunnr-ruled:has(> .wp-block-post > .gunnr-dated) > .wp-block-post:nth-child(2) {
+		border-block-start: 0;
+		padding-block-start: 0;
+	}
+}
+
 .gunnr-lead-row .gunnr-numbered:not(:has(> :nth-child(4))) .gunnr-numbered-picture {
 	display: block;
 	margin-block-end: 0.75rem;

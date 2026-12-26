@@ -336,8 +336,8 @@ pattern("opinion", "Opinion Row", "Four columns with the portraits of their writ
         ], "gunnr-opinion", gap=sp("30"))], 4, layout=grid(4, "15rem"), place="gunnr_opinion_place", tax="gunnr_opinion_tax", gap=sp("50"), align="wide", order_c="gunnr-divided")], "is-style-section-paper gunnr-filled"), setup=pick("opinion", "'opinion'"))
 
 more = query([group([d("post-date"), group([kicker(), title(3, "lg")], gap="0.25rem"), d("post-author-name", isLink=True)], "gunnr-dated")], 8, key="more", gap="0", order_c="gunnr-ruled")
-picks = query([group([title(3, "lg"), byline()], "gunnr-headline", gap="0.25rem")], 4, key="picks", sticky="", gap="0", order_c="gunnr-ruled")
-pattern("more-and-picks", "More Stories and Editor’s Picks", "The newest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.",
+picks = query([group([title(3, "lg"), byline()], "gunnr-headline", gap="0.25rem")], 4, key="picks", sticky="only", gap="0", order_c="gunnr-ruled")
+pattern("more-and-picks", "More Stories and Editor’s Picks", "More of your stories as a dated list. It goes on after the lead and the latest five, beside a rail with the other stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.",
         MAG + ["query", "posts"], "latest, newest, list, sidebar, rail, picks, newsletter",
         section([columns([
             column([head("More stories"), more], width="64%", gap=sp("30")),

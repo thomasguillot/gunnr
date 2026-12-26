@@ -37,7 +37,7 @@ The newsletter patterns hold buttons, not a form. Put the block of your newslett
 
 = How do I choose the lead story? =
 
-Make it sticky. The newest sticky story leads the front page, and the other sticky stories become the editor's picks.
+Make it sticky. The sticky story with the newest date leads the front page, and the other sticky stories become the editor's picks. Without other sticky stories, there are no picks.
 
 = Which sections show on the front page? =
 

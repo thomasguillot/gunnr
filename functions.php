@@ -280,7 +280,7 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 				'url'   => $archive ? (string) get_permalink( $archive ) : '',
 				'more'  => __( 'All stories', 'gunnr' ),
 				'tax'   => 'null',
-				'place' => 0 === $row ? '"fresh"' : '"spare"',
+				'place' => '"spare"',
 			);
 		}
 
@@ -309,49 +309,75 @@ if ( ! function_exists( 'gunnr_block_classes' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'gunnr_note_shown_story' ) ) :
+if ( ! function_exists( 'gunnr_current_place' ) ) :
 	/**
-	 * Keeps the IDs of the stories a page has shown so far.
+	 * Remembers which place on the page the list being printed has.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @param int $post_id Story to add. Omit to read the list.
-	 * @return int[] Stories shown so far.
+	 * @param string|null $place Place from the block's query, or nothing for a list without one. Omit to read it.
+	 * @return string The place.
 	 */
-	function gunnr_note_shown_story( $post_id = 0 ) {
-		static $shown = array();
+	function gunnr_current_place( $place = null ) {
+		static $current = '';
 
-		if ( $post_id ) {
-			$shown[ $post_id ] = $post_id;
+		if ( null !== $place ) {
+			$current = $place;
 		}
 
-		return array_values( $shown );
+		return $current;
 	}
 endif;
 
-if ( ! function_exists( 'gunnr_watch_pictures' ) ) :
+if ( ! function_exists( 'gunnr_shown_stories' ) ) :
 	/**
-	 * Notes each story shown with its picture, so later rows can leave it out.
-	 *
-	 * Lists of headlines do not count: a story may be in one and in its section.
+	 * Keeps the IDs of the stories a page has shown so far, by their place on it.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @param string   $block_content Markup of the Featured Image block.
+	 * @param int $post_id Story to add to the current place. Omit to read the lists.
+	 * @return array[] Post IDs by place.
+	 */
+	function gunnr_shown_stories( $post_id = 0 ) {
+		static $shown = array(
+			'lead'   => array(),
+			'latest' => array(),
+		);
+
+		if ( $post_id ) {
+			$shown[ gunnr_current_place() ][ $post_id ] = $post_id;
+		}
+
+		return $shown;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_watch_stories' ) ) :
+	/**
+	 * Notes each story shown with its picture or its writer's portrait, so later rows can leave it out.
+	 *
+	 * A headline alone counts in the lead and the list beside it, for the list
+	 * that goes on after them.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string   $block_content Markup of the block.
 	 * @param array    $block         The parsed block.
 	 * @param WP_Block $instance      The block instance.
 	 * @return string The markup, unchanged.
 	 */
-	function gunnr_watch_pictures( $block_content, $block, $instance ) {
-		$in_list = in_array( 'gunnr-numbered-picture', gunnr_block_classes( $block ), true );
-		if ( ! $in_list && ! empty( $instance->context['postId'] ) ) {
-			gunnr_note_shown_story( (int) $instance->context['postId'] );
+	function gunnr_watch_stories( $block_content, $block, $instance ) {
+		$counts = 'core/post-title' !== $block['blockName'] || in_array( gunnr_current_place(), array( 'lead', 'latest' ), true );
+		if ( $counts && ! empty( $instance->context['postId'] ) ) {
+			gunnr_shown_stories( (int) $instance->context['postId'] );
 		}
 
 		return $block_content;
 	}
 endif;
-add_filter( 'render_block_core/post-featured-image', 'gunnr_watch_pictures', 10, 3 );
+add_filter( 'render_block_core/post-featured-image', 'gunnr_watch_stories', 10, 3 );
+add_filter( 'render_block_core/avatar', 'gunnr_watch_stories', 10, 3 );
+add_filter( 'render_block_core/post-title', 'gunnr_watch_stories', 10, 3 );
 
 if ( ! function_exists( 'gunnr_size_tall_pictures' ) ) :
 	/**
@@ -456,18 +482,19 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	/**
 	 * Gives the theme's Query blocks the stories their place on the page asks for.
 	 *
-	 * - lead, picks: sticky stories first, then the newest.
+	 * - lead: sticky stories first, then the newest.
 	 * - latest, fresh: the newest.
+	 * - picks: the sticky stories.
 	 * - spare: a row that found no category. Empty on the front page, until it is given one.
-	 * - more: the newest, shown above or not.
+	 * - more: the newest that are in neither the lead nor the latest stories.
 	 * - related: stories from the same category.
 	 *
-	 * All but the last two leave out what the page has shown with a picture above.
-	 * What an editor sets in the block, such as an offset or an order, still counts.
+	 * All but the last two leave out what a row above has shown. What an editor
+	 * sets in the block, such as an offset or an order, still counts.
 	 *
 	 * On a front page with few stories, rows that would only repeat them stay
 	 * empty: up to four stories fit the lead and the list beside it, and up to
-	 * six are all on the page before the second list of new ones.
+	 * six are all in sight of a pick.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -478,8 +505,12 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	function gunnr_query_vars( $query, $block ) {
 		static $hidden = array();
 
-		$place = isset( $block->context['query']['gunnr'] ) ? $block->context['query']['gunnr'] : '';
-		if ( ! is_string( $place ) || '' === $place ) {
+		$is_list = 'core/post-template' === $block->name;
+		$place   = isset( $block->context['query']['gunnr'] ) && is_string( $block->context['query']['gunnr'] ) ? $block->context['query']['gunnr'] : '';
+		if ( $is_list ) {
+			gunnr_current_place( $place );
+		}
+		if ( '' === $place ) {
 			return $query;
 		}
 
@@ -498,7 +529,6 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 			$least = array(
 				'fresh' => 5,
 				'picks' => 7,
-				'more'  => 7,
 			);
 			$total = (int) wp_count_posts()->publish;
 			if ( 'spare' === $place || ( isset( $least[ $place ] ) && $total < $least[ $place ] ) ) {
@@ -507,29 +537,31 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 				return $query;
 			}
 		}
-		if ( 'more' === $place || 'spare' === $place ) {
+		if ( 'spare' === $place ) {
 			return $query;
 		}
 
 		// The blocks that count the pages of a list run its query again, after its stories were shown.
-		$is_list = 'core/post-template' === $block->name;
-		$id      = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : '';
+		$id = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : '';
 		if ( $is_list || ! isset( $hidden[ $id ] ) ) {
-			$hidden[ $id ] = gunnr_note_shown_story();
+			$shown         = gunnr_shown_stories();
+			$above         = 'more' === $place ? array( $shown['lead'], $shown['latest'] ) : array_diff_key( $shown, array( 'latest' => true ) );
+			$hidden[ $id ] = array_merge( ...array_values( $above ) );
 		}
 
-		return gunnr_arrange_stories( $query, $hidden[ $id ], $is_list && in_array( $place, array( 'lead', 'picks' ), true ) );
+		return gunnr_arrange_stories( $query, $hidden[ $id ], $is_list && 'lead' === $place );
 	}
 endif;
 add_filter( 'query_loop_block_query_vars', 'gunnr_query_vars', 10, 2 );
 
 if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 	/**
-	 * Shows the same lead, latest five and editor's picks in the editor as on the site.
+	 * Shows the same stories in the editor as on the site, in the lists that are not a category's.
 	 *
 	 * The editor asks the REST API for the stories of a Query block, and sends the
 	 * settings it does not know along. It asks for one block at a time, so the
-	 * lists cannot tell what is above them, and leave out the lead alone.
+	 * lists cannot tell what is above them. They leave out the lead, and the list
+	 * that goes on after the five latest leaves those out too.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -539,7 +571,7 @@ if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 	 */
 	function gunnr_preview_stories( $query, $request ) {
 		$place = $request['gunnr'];
-		if ( ! in_array( $place, array( 'lead', 'latest', 'picks' ), true ) ) {
+		if ( ! in_array( $place, array( 'lead', 'latest', 'picks', 'more' ), true ) ) {
 			return $query;
 		}
 
@@ -547,9 +579,12 @@ if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 			'fields'         => 'ids',
 			'posts_per_page' => 1,
 		);
-		$lead   = 'lead' === $place ? array() : get_posts( gunnr_arrange_stories( $newest, array(), true ) );
+		$above  = 'lead' === $place ? array() : get_posts( gunnr_arrange_stories( $newest, array(), true ) );
+		if ( 'more' === $place ) {
+			$above = array_merge( $above, get_posts( gunnr_arrange_stories( array( 'posts_per_page' => 5 ) + $newest, $above, false ) ) );
+		}
 
-		return gunnr_arrange_stories( $query, $lead, 'latest' !== $place );
+		return gunnr_arrange_stories( $query, $above, 'lead' === $place );
 	}
 endif;
 add_filter( 'rest_post_query', 'gunnr_preview_stories', 10, 2 );

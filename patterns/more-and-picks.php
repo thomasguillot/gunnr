@@ -5,7 +5,7 @@
  * Categories: gunnr, query, posts
  * Keywords: latest, newest, list, sidebar, rail, picks, newsletter
  * Viewport width: 1280
- * Description: The newest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.
+ * Description: More of your stories as a dated list. It goes on after the lead and the latest five, beside a rail with the other stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -47,7 +47,7 @@ $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_s
 <h2 class="wp-block-heading is-style-label"><?php esc_html_e( 'Editor’s picks', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"gunnr":"picks"},"layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"only","inherit":false,"gunnr":"picks"},"layout":{"type":"default"}} -->
 <div class="wp-block-query"><!-- wp:post-template {"className":"gunnr-ruled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <!-- wp:group {"className":"gunnr-headline","style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-headline"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->

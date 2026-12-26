@@ -14,22 +14,24 @@ This page is for editors. After it, you can lead with the story you want and cho
 4. **A long read** across the whole page.
 5. **Your next two categories**, one as cards and one as columns.
 6. **Opinion**, with the portraits of the writers.
-7. **More stories**, the eight newest with their dates, beside the **Editor’s picks**.
+7. **More stories**, the next eight after the lead and the latest five, beside the **Editor’s picks**. Without picks, the list takes the whole width.
 
 ## Choose the lead and the picks
 
-Make a story sticky. The newest sticky story leads the page. The others become the editor’s picks, and the newest stories fill the free places there.
+Make a story sticky. The newest sticky story leads the page, and the others become the editor’s picks. Nothing else gets in there: with one sticky story or none, there are no picks.
 
 1. Open the story and choose **Status** in the sidebar.
 2. Check **Sticky**, then save.
 
 <!-- site: Picture name="sticky" -->
 
+The lead is the sticky story with the newest date, not the one you made sticky last. To lead with an older story, it has to be the only sticky one, or the newest of them.
+
 To take a story off the front page again, clear the box. Sticky stories also come first on the page that lists all your stories.
 
 ## Choose the sections
 
-The category rows take your most used categories in turn. When two are used as often, the alphabet decides. The default category, usually Uncategorized, is left out.
+The category rows take your most used categories in turn. When two are used as often, the alphabet decides. The default category, usually Uncategorized, is left out. A site without other categories has no rows, and goes from the latest stories to More stories.
 
 Opinion and long reads look at the category’s slug, which is the short name in its address. You can see it under **Posts**, **Categories**.
 
@@ -57,7 +59,7 @@ Once you save the template, the page keeps the categories it had at that moment.
 
 ## When a story does not show twice
 
-A story shown with its picture is not shown with a picture again further down. The numbered list and **More stories** are different: they are for headlines, so a story can be there and in its section.
+A story shown with its picture, or in the opinion row, does not come again in a row further down, nor as a pick. The numbered list and **More stories** are different: they are for headlines, so a story can be there and in its section. No story is in both of them.
 
 ## With only a few stories
 
@@ -69,9 +71,7 @@ Gunnr leaves out rows that would only repeat what is above.
 | 1 | The lead, across the whole page |
 | 2 to 4 | The lead, and the others beside it |
 | 5 or 6 | The section rows as well |
-| 7 or more | Everything, with More stories, and the picks when there are stories left for them |
-
-The picks leave out every story that the page has shown with a picture. On a small site that can be all of them, and then their heading is left out too.
+| 7 or more | Everything, with More stories, and the picks if you made some |
 
 ## Add your own content
 
@@ -79,10 +79,10 @@ Set a static page as your home page under **Settings**, **Reading**. The magazin
 
 ## Offer a newsletter
 
-Publish a page with the slug `newsletter`. A box that links to it appears under the editor’s picks.
+Publish a page with the slug `newsletter`. A box that links to it appears beside More stories, under the editor’s picks.
 
 ## What you see in the editor
 
-The editor shows the same lead, latest stories and picks as the site. It loads each list on its own, so a category row can repeat a story there that the site leaves out.
+The editor shows the same lead, latest stories and More stories as the site. It loads each list on its own, so a category row or a pick can repeat a story there that the site leaves out.
 
 If the home page is the shop page of WooCommerce, your products show instead of the magazine front page.

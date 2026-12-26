@@ -9,13 +9,14 @@ Copy or symlink this folder into `wp-content/themes/gunnr` and activate **Gunnr*
 The front page fills itself:
 
 - The lead is the newest sticky story, or the newest story when none is sticky.
-- **Editor's picks** are the other sticky stories, topped up with the newest.
-- Section rows take your most used categories in turn, in alphabetical order when two are used as often. The default category is left out.
+- **Editor's picks** are the other sticky stories. Without any, the list is left out.
+- **More stories** goes on after the lead and the latest five. Without picks and newsletter box, it takes the whole width.
+- Section rows take your most used categories in turn, in alphabetical order when two are used as often. The default category is left out, and a site without others has no section rows.
 - The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`. Each takes the first it finds, and any other joins the section rows.
-- A story shown with its picture is not shown with a picture again further down.
-- Rows without stories are left out, and with fewer than seven stories so is the second list of new stories, **More stories**, which would only repeat them. One story takes the whole width; two or three more sit beside it with their pictures. Without any stories, the page says so.
-- The settings of each Query Loop block still count: an offset, an order, stories to leave out, or a choice for sticky posts. In the lead and the picks, **Include** puts sticky stories first.
-- The editor's preview shows the same lead, latest five and editor's picks. It loads each list on its own, so a section row there can repeat a story, and a pick can too.
+- A story shown with its picture, or in the opinion row, does not come again in a row further down, nor as a pick.
+- Rows without stories are left out. One story takes the whole width; two or three more sit beside it with their pictures. Without any stories, the page says so.
+- The settings of each Query Loop block still count: an offset, an order, stories to leave out, or a choice for sticky posts. In the lead, **Include** puts sticky stories first.
+- The editor's preview shows the same lead, latest five and More stories. It loads each list on its own, so a section row there can repeat a story, and a pick can too.
 - When a static page is set as the front page, that page's content appears after the first section row.
 - The sign-up box shows when the site has a published page with the slug `newsletter`.
 - With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
@@ -97,7 +98,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 - Loads the stylesheets and the font, and tells the stylesheet how long the site title is.
 - Registers the pattern categories.
 - Picks the category of each front page row, and the stories in each list. The slugs that make a category an opinion or a long read section are in `gunnr_front_section()` and nowhere else.
-- Notes the stories shown with a picture, and drops rows without stories.
+- Notes the stories that a list has shown, and drops rows without stories.
 - Asks for a larger file when a picture is cropped taller than wide, the opening of a long read on a phone included. Its height is in `style.css` too: change both.
 - Names search landmarks, and keeps the header's search field open in Safari.
 - Lets the keyboard reach tables that scroll sideways.
@@ -110,20 +111,20 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | --- | --- | --- |
 | `gunnr-filled` | A Group block | Leaves the group out, heading included, when no list in it found a story |
 | `gunnr-no-stories` | A Group block with a No Results block | Leaves the group out once there is a story |
-| `gunnr-numbered-picture` | A Featured Image block | The story does not count as shown, so a row further down can still have it |
 | `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
 
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.
 
 | Value | Stories |
 | --- | --- |
-| `lead`, `picks` | Sticky stories first, then the newest, with sticky posts set to **Include**. No more than the number asked for, where WordPress adds sticky stories on top |
+| `lead` | Sticky stories first, then the newest, with sticky posts set to **Include**. No more than the number asked for, where WordPress adds sticky stories on top |
 | `latest`, `fresh` | The newest |
+| `picks` | The ones the block asks for, which are the sticky stories |
 | `spare` | A row that found no category. Empty on the front page until you choose one for it |
-| `more` | The newest, shown above or not |
+| `more` | The newest that are in neither `lead` nor `latest` |
 | `related` | Stories from the categories of the story being read |
 
-All but `more` and `related` leave out what the page has shown with a picture. On the front page, `fresh` needs at least five stories on the site, and `picks` and `more` seven.
+All but `more` and `related` leave out what the page has shown with a picture or a portrait, outside the `latest` list. On the front page, `fresh` needs at least five stories on the site, and `picks` seven.
 
 Both scripts need Python 3.10 or later and nothing else. Run them from the theme folder, and do not edit their output by hand: the next run overwrites it and deletes files it did not write.
 
