@@ -1154,10 +1154,6 @@ textarea {
 	line-height: inherit;
 }
 
-.wp-block-pullquote blockquote {
-	margin: 0;
-}
-
 .wp-block-separator {
 	border: 0;
 	border-block-start: 1px solid currentColor;
@@ -1169,14 +1165,8 @@ textarea {
 	width: 100%;
 }
 
-.wp-block-table {
-	overflow-x: auto;
-}
-
 .wp-block-table table {
-	border-collapse: collapse;
 	font-variant-numeric: lining-nums;
-	width: 100%;
 }
 
 .wp-block-table :is(th, td) {
@@ -1210,6 +1200,7 @@ textarea {
 
 .is-style-facts :is(th, td):last-child {
 	overflow-wrap: anywhere;
+	padding-inline-end: 0;
 	text-align: end;
 }
 
@@ -1224,10 +1215,6 @@ textarea {
 	color: var(--wp--preset--color--muted);
 	padding-inline-start: 0;
 	white-space: nowrap;
-}
-
-.is-style-facts :is(th, td):last-child {
-	padding-inline-end: 0;
 }
 
 .is-style-timeline td {
