@@ -37,7 +37,7 @@ Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again 
 - Pages: Home (front page), Latest (posts page), About, Contact, Newsletter, League Table and Fixtures.
 - One navigation menu with the eight sections.
 - The default "Hello world!" post, "Sample Page" and any other published navigation menu are set to draft.
-- Posts and pages of an earlier version of the demo go to the trash.
+- Posts and pages of an earlier version of the demo go to the trash. Its former writers are deleted, with their portraits, and anything they still own goes to Marisol Quint.
 
 The voice is US English, calm and a little dry: soccer and field, with match, club and league where the game uses them.
 

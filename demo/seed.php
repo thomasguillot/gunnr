@@ -277,6 +277,27 @@ foreach ( get_posts(
 	wp_trash_post( $old );
 }
 
+// Writers of an earlier version are deleted, with their portraits. What they still own goes to the chief reporter.
+require_once ABSPATH . 'wp-admin/includes/user.php';
+foreach ( $data['former'] as $login => $name ) {
+	$user = get_user_by( 'login', $login );
+	if ( $user && $login . '@yourgroovydomain.com' === $user->user_email && $name === $user->display_name ) {
+		wp_delete_user( $user->ID, $authors['marisol'] );
+	}
+	foreach ( get_posts(
+		array(
+			'post_type'   => 'attachment',
+			'post_status' => 'inherit',
+			'meta_key'    => GUNNR_DEMO_META,
+			'meta_value'  => 'image-avatars/' . sanitize_title( $name ),
+			'fields'      => 'ids',
+			'numberposts' => -1,
+		)
+	) as $portrait ) {
+		wp_delete_attachment( $portrait, true );
+	}
+}
+
 // export-static.py needs this to choose a style and to leave out the live match.
 if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/static-export-switch.php', WPMU_PLUGIN_DIR . '/gunnr-static-export-switch.php' ) ) {
 	WP_CLI::warning( 'Could not install the static export switch in ' . WPMU_PLUGIN_DIR );

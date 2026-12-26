@@ -48,9 +48,13 @@ return array(
 	'authors'    => array(
 		'marisol' => array( 'Marisol', 'Quint', 'Chief reporter. Has covered every Port Ellery home match since 2014, the good one included, and files from the same seat because the socket works.' ),
 		'theo' => array( 'Theo', 'Varley', 'Analysis editor. Former youth coach, current owner of eleven whiteboards. Writes about why things happen on a field.' ),
-		'june' => array( 'June', 'Halloran', 'Writer at large. Long reads, short opinions, and a soft spot for goalkeepers.' ),
+		'elliott' => array( 'Elliott', 'Moriya', 'Writer at large. Arrived in 2016 to write one long read and is still polishing the ending. Will defend a goalkeeper in any argument.' ),
 		'wes' => array( 'Wes', 'Calloway', 'News editor. Reads the league’s minutes so that you do not have to.' ),
-		'anika' => array( 'Anika', 'Dessai', 'Covers the women’s team and the academy. Has been to every ground in the league, by bus.' ),
+		'nadir' => array( 'Nadir', 'Sabet', 'Covers the women’s team and the academy. Knows most of the league’s bus drivers by name, and two of their dogs.' ),
+	),
+	'former'     => array(
+		'june' => 'June Halloran',
+		'anika' => 'Anika Dessai',
 	),
 	'categories' => array(
 		'Match Reports' => array( 'match-reports', 'The champions’ season, one afternoon at a time, from the press row.' ),
@@ -123,7 +127,7 @@ return array(
 		'cal-osterman-interview' => array(
 			'title'    => '“Now they want us”: Cal Osterman on defending the title',
 			'date'     => '2026-12-19 14:00:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'News',
 			'tags'     => array( 'port ellery', 'osterman', 'interviews' ),
 			'image'    => 'captain',
@@ -141,7 +145,7 @@ return array(
 		'the-team-everybody-wants-to-beat' => array(
 			'title'    => 'It is good to be the team everybody wants to beat',
 			'date'     => '2026-12-18 08:00:00',
-			'author'   => 'june',
+			'author'   => 'elliott',
 			'category' => 'Opinion',
 			'tags'     => array( 'port ellery', 'title race' ),
 			'image'    => 'team-to-beat',
@@ -150,7 +154,7 @@ return array(
 		'the-day-the-title-came-home' => array(
 			'title'    => 'The day the title came home',
 			'date'     => '2026-12-17 07:00:00',
-			'author'   => 'june',
+			'author'   => 'elliott',
 			'category' => 'Long Reads',
 			'tags'     => array( 'port ellery', 'title race', 'history' ),
 			'image'    => 'title-parade',
@@ -170,7 +174,7 @@ return array(
 		'the-drummers-of-section-14' => array(
 			'title'    => 'The drummers of Section 14',
 			'date'     => '2026-12-16 07:00:00',
-			'author'   => 'june',
+			'author'   => 'elliott',
 			'category' => 'Long Reads',
 			'tags'     => array( 'supporters', 'lantern yard' ),
 			'image'    => 'big-drum',
@@ -180,7 +184,7 @@ return array(
 		'league-to-try-silent-benches' => array(
 			'title'    => 'League to try silent benches in January',
 			'date'     => '2026-12-15 13:20:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'News',
 			'tags'     => array( 'seaboard league', 'rules' ),
 			'image'    => 'silent-bench',
@@ -189,7 +193,7 @@ return array(
 		'let-the-goalkeeper-take-the-free-kick' => array(
 			'title'    => 'Let the goalkeeper take the free kick',
 			'date'     => '2026-12-14 08:00:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Opinion',
 			'tags'     => array( 'goalkeepers' ),
 			'image'    => 'keeper-free-kick',
@@ -216,7 +220,7 @@ return array(
 		'halvery-hits-fifty-and-shrugs' => array(
 			'title'    => 'Halvery hits fifty, and shrugs',
 			'date'     => '2026-12-11 12:00:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Women’s Team',
 			'tags'     => array( 'port ellery women', 'halvery' ),
 			'image'    => 'tap-in',
@@ -235,7 +239,7 @@ return array(
 		'a-weekend-in-lakemont' => array(
 			'title'    => 'A weekend in Lakemont, with a match at the end',
 			'date'     => '2026-12-09 08:00:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Off the Field',
 			'tags'     => array( 'travel', 'lakemont athletic' ),
 			'image'    => 'inland-line',
@@ -253,7 +257,7 @@ return array(
 		'the-soup-place-that-closes-at-two' => array(
 			'title'    => 'The soup place that closes at two',
 			'date'     => '2026-12-07 07:30:00',
-			'author'   => 'june',
+			'author'   => 'elliott',
 			'category' => 'Off the Field',
 			'tags'     => array( 'food', 'lantern yard' ),
 			'image'    => 'soup',
@@ -280,7 +284,7 @@ return array(
 		'the-last-hand-painted-scoreboard' => array(
 			'title'    => 'The last hand-painted scoreboard in the league',
 			'date'     => '2026-12-03 07:00:00',
-			'author'   => 'june',
+			'author'   => 'elliott',
 			'category' => 'Long Reads',
 			'tags'     => array( 'lantern yard', 'history' ),
 			'image'    => 'scoreboard',
@@ -290,7 +294,7 @@ return array(
 		'eleven-thousand-on-a-tuesday' => array(
 			'title'    => 'Eleven thousand on a Tuesday night',
 			'date'     => '2026-12-01 22:15:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Women’s Team',
 			'tags'     => array( 'port ellery women', 'attendance' ),
 			'image'    => 'tuesday-night',
@@ -326,7 +330,7 @@ return array(
 		'the-3-4-3-nobody-has-solved' => array(
 			'title'    => 'The 3-4-3 nobody has solved',
 			'date'     => '2026-11-24 10:30:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Women’s Team',
 			'tags'     => array( 'tactics', 'port ellery women' ),
 			'image'    => 'paper-plate',
@@ -344,7 +348,7 @@ return array(
 		'forty-cones-and-two-good-coaches' => array(
 			'title'    => 'A field, forty cones and two good coaches',
 			'date'     => '2026-11-19 08:00:00',
-			'author'   => 'june',
+			'author'   => 'elliott',
 			'category' => 'Academy',
 			'tags'     => array( 'academy', 'coaching' ),
 			'image'    => 'forty-cones',
@@ -362,7 +366,7 @@ return array(
 		'every-ground-by-bus' => array(
 			'title'    => 'Every ground in the league, by bus',
 			'date'     => '2026-11-12 07:00:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Long Reads',
 			'tags'     => array( 'travel', 'supporters' ),
 			'image'    => 'bus-stop',
@@ -372,7 +376,7 @@ return array(
 		'strandley-seventeen-starts-on-sunday' => array(
 			'title'    => 'Strandley, seventeen, starts on Sunday',
 			'date'     => '2026-11-06 12:30:00',
-			'author'   => 'anika',
+			'author'   => 'nadir',
 			'category' => 'Academy',
 			'tags'     => array( 'academy', 'port ellery women' ),
 			'image'    => 'first-start',
@@ -385,7 +389,7 @@ return array(
 		'c3' => array( 'brandvold-late-winner-port-ellery-top', '', 'Glen Aster', '2026-12-21 08:15:00', 'Fort Adeline supporter here. It was a goal kick. It was also a very good match.' ),
 		'c4' => array( 'the-team-everybody-wants-to-beat', '', 'Hana Brisk', '2026-12-18 10:12:00', 'Lakemont supporter. Your pies are still nice. See you on Sunday.' ),
 		'c5' => array( 'the-drummers-of-section-14', '', 'Ruben Tack', '2026-12-16 09:30:00', 'My daughter is the one who signed twice. She has been practicing on a cake tin.' ),
-		'c6' => array( 'the-drummers-of-section-14', 'c5', 'june', '2026-12-16 11:05:00', 'Tell her Bernadette has seen the signatures.' ),
+		'c6' => array( 'the-drummers-of-section-14', 'c5', 'elliott', '2026-12-16 11:05:00', 'Tell her Bernadette has seen the signatures.' ),
 		'c7' => array( 'champions-three-points-clear', '', 'Moira Fenn', '2026-12-23 13:44:00', 'I waited 39 years for the first one. I can wait until May for the next.' ),
 	),
 );

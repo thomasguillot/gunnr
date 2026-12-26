@@ -154,9 +154,9 @@ const confetti = ( n, low, colors ) => Array.from( { length: n }, () => at( ( ra
 /* A writer from the chest up, in the middle 600 of the box. Hair has a part behind the head and one in front. */
 const hairs = {
 	waves: [ 'M450 88C346 88 310 160 318 236C322 284 282 316 290 372C296 416 340 440 380 428H520C560 440 604 416 610 372C618 316 578 284 582 236C590 160 554 88 450 88Z', 'M344 262C326 136 396 98 452 98C522 98 576 140 556 262C548 214 500 196 428 146C414 194 366 208 344 262Z' ],
-	bob: [ 'M450 88C342 88 316 158 316 240V322C316 350 346 354 372 346H528C554 354 584 350 584 322V240C584 158 558 88 450 88Z', 'M344 236C336 132 396 100 450 100C516 100 564 134 556 236C536 222 524 200 518 176C470 202 412 206 376 194C364 206 350 218 344 236Z' ],
+	swept: [ '', 'M350 250C332 204 330 138 380 114C430 86 520 88 550 128C574 160 566 206 550 250C550 222 542 194 522 174C496 179 440 176 398 148C374 172 354 206 350 250Z' ],
 	quiff: [ '', 'M350 244C328 200 330 138 370 122C392 76 508 70 544 110C578 134 566 200 550 244C548 214 540 192 526 176C480 188 424 180 392 158C388 186 362 206 350 244Z' ],
-	bun: [ 'M450 34A52 52 0 1 1 450 138A52 52 0 1 1 450 34Z', 'M348 246C330 132 396 102 450 102C504 102 570 132 552 246C546 196 516 162 450 152C384 162 354 196 348 246Z' ],
+	wavy: [ '', 'M350 248C336 214 330 176 344 152C340 120 372 96 402 104C420 78 462 74 484 92C514 78 550 98 554 130C574 152 568 212 550 248C550 216 542 194 522 176C504 188 484 184 468 168C450 184 422 184 404 166C392 188 362 206 350 248Z' ],
 	cropped: [ '', 'M364 172C340 188 334 224 352 266H364C374 236 374 202 364 172ZM536 172C560 188 566 224 548 266H536C526 236 526 202 536 172Z' ],
 };
 const sleeve = path( 'M619.5 430Q712.5 490 720 640H640Q640 524 619.5 430Z', 'ink', 'opacity=".22"' );
@@ -167,14 +167,14 @@ const tops = {
 	shirt: ( c, collar, tie ) => path( 'M180 640Q190 440 352 400L450 470L548 400Q710 440 720 640Z', c ) + sleeve + path( 'M432 450H468L474 484L466 640H434L426 484Z', tie ) + path( 'M378 384L450 452L406 508L346 408ZM522 384L450 452L494 508L554 408Z', collar ),
 	crew: ( c, trim ) => path( 'M180 640Q190 440 352 400Q450 500 548 400Q710 440 720 640Z', c ) + sleeve + path( 'M346 404Q450 500 554 404', 'line', 'style="stroke:var(--' + trim + ');stroke-width:20"' ),
 };
-const portrait = ( { skin = 'clay', hair = 'waves', color = 'ink', beard = '', top = [ 'jacket', 'sea', 'ink', 'chalk' ], glasses = '', earrings = '', older = false, grin = false } = {} ) => {
+const portrait = ( { skin = 'clay', hair = 'waves', color = 'ink', beard = '', stubble = false, top = [ 'jacket', 'sea', 'ink', 'chalk' ], glasses = '', earrings = '', older = false, grin = false } = {} ) => {
 	const ink = ( data, w = 8, c = 'ink' ) => path( data, 'line', 'style="stroke:var(--' + c + ');stroke-width:' + w + '"' );
 	const [ behind, front ] = hairs[ hair ];
 	const [ kind, ...colors ] = top;
 	return at( 450, 306, 1.24, 0, '<g transform="translate(-450 -254)">' + path( behind, color ) +
 		path( 'M384 320V386Q380 400 350 404Q450 520 550 404Q520 400 516 386V320Z', skin ) + path( 'M384 330H516V366Q450 418 384 366Z', 'ink', 'opacity=".22"' ) + tops[ kind ]( ...colors ) +
-		( [ 'waves', 'bob' ].includes( hair ) ? '' : circle( 354, 254, 21, skin ) + circle( 546, 254, 21, skin ) + rect( 350, 206, 200, 48, skin ) ) + rect( 356, 128, 188, 236, skin, 'rx="92"' ) +
-		( beard ? path( 'M352 236Q362 290 398 294Q450 278 502 294Q538 290 548 236V276C548 338 506 378 450 378S352 338 352 276Z', beard ) : '' ) + path( front, color ) +
+		( hair === 'waves' ? '' : circle( 354, 254, 21, skin ) + circle( 546, 254, 21, skin ) + rect( 350, 206, 200, 48, skin ) ) + rect( 356, 128, 188, 236, skin, 'rx="92"' ) +
+		( beard ? path( 'M352 236Q362 290 398 294Q450 278 502 294Q538 290 548 236V276C548 338 506 378 450 378S352 338 352 276Z', beard ) : '' ) + ( stubble ? path( 'M356 236Q364 290 398 294Q450 278 502 294Q536 290 544 236V272A92 92 0 0 1 356 272Z', 'ink', 'opacity=".3"' ) : '' ) + path( front, color ) +
 		( older ? ink( beard ? 'M422 184Q450 177 478 184' : 'M398 296Q392 306 396 316M502 296Q508 306 504 316', 5 ) : '' ) +
 		circle( 412, 246, 10.5, 'ink' ) + circle( 488, 246, 10.5, 'ink' ) + ( glasses ? '' : ink( 'M392 220Q410 210 430 218M470 218Q490 210 508 220', 9, color ) ) + ink( 'M451 252L442 284H459', 7 ) +
 		( grin ? path( 'M412 304Q450 316 488 304Q482 342 450 342T412 304Z', 'chalk' ) + ink( 'M412 304Q450 316 488 304Q482 342 450 342T412 304Z', 6 ) : ink( 'M420 312Q450 334 482 310' ) ) +

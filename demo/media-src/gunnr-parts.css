@@ -14,6 +14,7 @@
 	--bark: #b0683f;
 	--sand: #f3bd98;
 	--rust: #ab4a1d;
+	--slate: #6c747c;
 }
 
 html,
@@ -44,6 +45,7 @@ svg {
 .bark { fill: var(--bark); }
 .sand { fill: var(--sand); }
 .rust { fill: var(--rust); }
+.slate { fill: var(--slate); }
 
 .line {
 	fill: none;
