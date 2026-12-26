@@ -97,7 +97,7 @@ if ( $avatar_plugin ) {
 }
 
 $pages = array();
-$urls  = array();
+$urls  = gunnr_demo_urls( array_keys( $data['pages'] ) );
 foreach ( $data['pages'] as $slug => $title ) {
 	$pages[ $slug ] = gunnr_demo_post(
 		'page-' . $slug,
@@ -109,7 +109,6 @@ foreach ( $data['pages'] as $slug => $title ) {
 			'post_author'    => $authors['marisol'],
 		)
 	);
-	$urls[ $slug ]  = wp_make_link_relative( home_url( '/' . ( 'home' === $slug ? '' : $slug . '/' ) ) );
 }
 foreach ( $pages as $slug => $id ) {
 	wp_update_post(
@@ -245,14 +244,7 @@ foreach ( $others as $other ) {
 }
 
 // The live match is all Gaffr blocks, so without the plugin there is nothing to show.
-$live = get_posts(
-	array(
-		'post_status' => 'any',
-		'meta_key'    => GUNNR_DEMO_META,
-		'meta_value'  => 'post-live-match',
-		'numberposts' => 1,
-	)
-);
+$live = gunnr_demo_live_match();
 foreach ( $live as $item ) {
 	wp_update_post(
 		array(

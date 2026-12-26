@@ -60,6 +60,14 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 		return;
 	}
 
+	// The pages of the demo say that the match is on, and it is left out here.
+	add_filter(
+		'the_content',
+		static function ( $content ) {
+			return str_replace( '<td>Live now</td>', "<td>3:00\u{A0}PM</td>", $content );
+		}
+	);
+
 	// Entries keep arriving from the server, which a static copy does not have.
 	add_action(
 		'pre_get_posts',

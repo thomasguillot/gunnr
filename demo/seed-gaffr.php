@@ -47,40 +47,6 @@ foreach ( $data['images'] as $name => $title ) {
 }
 $images[ $live['image'] ] = gunnr_demo_image( $live['image'], $live['alt'] );
 
-foreach ( array(
-	'page' => array_keys( $data['pages'] ),
-	'post' => array_keys( $data['posts'] ),
-) as $type => $slugs ) {
-	foreach ( $slugs as $slug ) {
-		$path  = $type . 's/' . $slug . '.html';
-		$found = get_page_by_path( $slug, OBJECT, $type );
-		if ( $found && is_readable( __DIR__ . '/content/gaffr/' . $path ) ) {
-			wp_update_post(
-				wp_slash(
-					array(
-						'ID'           => $found->ID,
-						'post_content' => gunnr_demo_content( $path, array(), $images ),
-					)
-				)
-			);
-		}
-	}
-}
-
-foreach ( array( 'home', 'fixtures' ) as $slug ) {
-	$found = get_page_by_path( $slug );
-	if ( $found ) {
-		wp_update_post(
-			wp_slash(
-				array(
-					'ID'           => $found->ID,
-					'post_content' => preg_replace( '#(<td>Lakemont Athletic(?: v Port Ellery|, away)</td><td>)3:00[^<]*#', '$1Live now', $found->post_content ),
-				)
-			)
-		);
-	}
-}
-
 $now     = time();
 $post_id = gunnr_demo_post(
 	'post-live-match',
@@ -98,6 +64,28 @@ $post_id = gunnr_demo_post(
 );
 wp_set_post_terms( $post_id, $live['tags'], 'post_tag' );
 set_post_thumbnail( $post_id, $images[ $live['image'] ] );
+
+// The pages say that the match is on, so they come after it.
+$urls = gunnr_demo_urls( array_keys( $data['pages'] ) );
+foreach ( array(
+	'page' => array_keys( $data['pages'] ),
+	'post' => array_keys( $data['posts'] ),
+) as $type => $slugs ) {
+	foreach ( $slugs as $slug ) {
+		$path  = $type . 's/' . $slug . '.html';
+		$found = get_page_by_path( $slug, OBJECT, $type );
+		if ( $found && ( 'page' === $type || is_readable( __DIR__ . '/content/gaffr/' . $path ) ) ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $found->ID,
+						'post_content' => gunnr_demo_content( $path, $urls, $images ),
+					)
+				)
+			);
+		}
+	}
+}
 
 $old = get_posts(
 	array(
