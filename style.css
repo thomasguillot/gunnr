@@ -665,8 +665,15 @@ textarea {
 	--gunnr-room: min(17rem, 100vw - var(--gunnr-edge) * 2 - 10rem);
 	font-size: clamp(1.125rem, var(--gunnr-room) / (var(--gunnr-letters, 6) * var(--gunnr-advance)), 3rem);
 	line-height: var(--wp--custom--typography--wordmark-leading);
-	max-width: calc(var(--gunnr-letters, 6) * var(--gunnr-advance) * 1em);
 	text-wrap: balance;
+}
+
+.gunnr-wordmark .wp-block-site-title:not(:has(.gunnr-name-line)) {
+	max-width: calc(var(--gunnr-letters, 6) * var(--gunnr-advance) * 1em);
+}
+
+.gunnr-wordmark .gunnr-name-line {
+	display: block;
 }
 
 .wp-block-site-title {

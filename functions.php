@@ -40,43 +40,102 @@ if ( ! function_exists( 'gunnr_asset_version' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'gunnr_text_width' ) ) :
+	/**
+	 * Counts the letters in a text.
+	 *
+	 * M and W are much wider than the rest, so two of them count as three letters.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $text Text.
+	 * @return int Number of letters.
+	 */
+	function gunnr_text_width( $text ) {
+		$letters = function_exists( 'mb_strwidth' ) ? mb_strwidth( $text ) : mb_strlen( $text );
+
+		return $letters + (int) floor( preg_match_all( '/[mw]/i', $text ) / 2 );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_name_lines' ) ) :
+	/**
+	 * Divides the site title into the lines it is set in.
+	 *
+	 * Up to twelve letters stay on one line; a longer title takes two, as even as
+	 * its words allow.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $name Site title, without markup or entities.
+	 * @return string[] One or two lines.
+	 */
+	function gunnr_name_lines( $name ) {
+		$words = preg_split( '/\s+/u', trim( $name ) );
+		$words = false === $words ? array( $name ) : $words;
+		$lines = array( implode( ' ', $words ) );
+		$count = gunnr_text_width( $lines[0] );
+
+		if ( $count > 12 ) {
+			for ( $i = 1, $total = count( $words ); $i < $total; $i++ ) {
+				$split = array( implode( ' ', array_slice( $words, 0, $i ) ), implode( ' ', array_slice( $words, $i ) ) );
+				$width = max( array_map( 'gunnr_text_width', $split ) );
+				if ( $width < $count ) {
+					$lines = $split;
+					$count = $width;
+				}
+			}
+		}
+
+		return $lines;
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	/**
 	 * Tells the stylesheet how long the site title is.
 	 *
 	 * Where the title is set large, its size follows from the number of letters
-	 * in a line. Up to twelve stay on one line; a longer title takes two. M and
-	 * W are much wider than the rest, so two of them count as three letters.
+	 * in its longest line.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @return string A CSS rule.
 	 */
 	function gunnr_name_styles() {
-		$name  = trim( html_entity_decode( wp_strip_all_tags( get_bloginfo( 'name' ) ), ENT_QUOTES, 'UTF-8' ) );
-		$width = static function ( $text ) {
-			$letters = function_exists( 'mb_strwidth' ) ? mb_strwidth( $text ) : mb_strlen( $text );
-			return $letters + (int) floor( preg_match_all( '/[mw]/i', $text ) / 2 );
-		};
-		$count = max( 1, $width( $name ) );
-		$words = preg_split( '/\s+/u', $name );
-		$words = false === $words ? array( $name ) : $words;
+		$lines = gunnr_name_lines( html_entity_decode( wp_strip_all_tags( get_bloginfo( 'name' ) ), ENT_QUOTES, 'UTF-8' ) );
 
-		if ( $count > 12 && count( $words ) > 1 ) {
-			for ( $i = 1, $total = count( $words ); $i < $total; $i++ ) {
-				$count = min(
-					$count,
-					max(
-						$width( implode( ' ', array_slice( $words, 0, $i ) ) ),
-						$width( implode( ' ', array_slice( $words, $i ) ) )
-					)
-				);
-			}
-		}
-
-		return ':root{--gunnr-letters:' . $count . '}';
+		return ':root{--gunnr-letters:' . max( 1, ...array_map( 'gunnr_text_width', $lines ) ) . '}';
 	}
 endif;
+
+if ( ! function_exists( 'gunnr_mark_name_lines' ) ) :
+	/**
+	 * Marks the lines of the site title.
+	 *
+	 * A box around text that wraps by itself keeps the width of the text on one
+	 * line. With lines of their own, the block of color in the header fits the
+	 * longest one.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Site Title block.
+	 * @return string Markup with a span around each line.
+	 */
+	function gunnr_mark_name_lines( $block_content ) {
+		return (string) preg_replace_callback(
+			'#>([^<>]*[^<>\s][^<>]*)<#',
+			static function ( $text ) {
+				$lines = gunnr_name_lines( html_entity_decode( $text[1], ENT_QUOTES, 'UTF-8' ) );
+
+				return '><span class="gunnr-name-line">' . implode( '</span> <span class="gunnr-name-line">', array_map( 'esc_html', $lines ) ) . '</span><';
+			},
+			$block_content,
+			1
+		);
+	}
+endif;
+add_filter( 'render_block_core/site-title', 'gunnr_mark_name_lines' );
 
 if ( ! function_exists( 'gunnr_add_name_styles_to_editor' ) ) :
 	/**

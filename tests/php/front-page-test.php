@@ -589,4 +589,14 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 
 		$this->assertSame( ":root{--gunnr-letters:$letters}", gunnr_name_styles() );
 	}
+
+	/**
+	 * The block of color in the header fits the lines, and the link holds them both.
+	 */
+	public function test_the_site_title_is_printed_in_its_lines() {
+		update_option( 'blogname', 'Salt &amp; Ink of the Harbor' );
+		$title = do_blocks( '<!-- wp:site-title /-->' );
+
+		$this->assertStringContainsString( '><span class="gunnr-name-line">Salt &amp; Ink</span> <span class="gunnr-name-line">of the Harbor</span></a>', $title );
+	}
 }
