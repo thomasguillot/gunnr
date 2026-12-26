@@ -1,25 +1,49 @@
-# Demo site
+# Demo sites
 
-Gunnr, the magazine, covers the fictional Seaboard League from the fictional city of Port Ellery, whose team is top of the table and the reigning champion. Every club, player, coach, writer and place is made up. `demo/` is listed in `.distignore` and is not part of a release.
+Three made-up magazines show Gunnr at work on three subjects. Every person, place, club, band and restaurant in them is made up. `demo/` is listed in `.distignore` and is not part of a release.
 
-## Seed an env
+| Folder | Magazine | About | Style | Stories |
+| --- | --- | --- | --- | --- |
+| `ellery-post` | The Ellery Post | Soccer in Port Ellery, whose team is the reigning champion | Signal | 32 |
+| `two-blocks-over` | Two Blocks Over | Food, shops and walks in the city of Marrowby | Citrus, by day | 22 |
+| `doors-at-eight` | Doors at Eight | Records, films and clubs in the city of Garrowmouth | Velvet, by night | 23 |
 
-Use a WordPress site with no content of its own, with this theme available as `wp-content/themes/gunnr`. Replace `<container>` with the env's container name. In a Newspack workspace env the theme is linked in with `docker exec <container> /var/scripts/link-repos.sh`.
+## Open one in your browser
+
+Each magazine has a blueprint for [WordPress Playground](https://playground.wordpress.net/): `demo/<folder>/blueprint.json`. The one at the top of the repository, `blueprint.json`, opens The Ellery Post.
+
+- [The Ellery Post](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/ellery-post/blueprint.json)
+- [Two Blocks Over](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/two-blocks-over/blueprint.json)
+- [Doors at Eight](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/doors-at-eight/blueprint.json)
+
+## Seed a site
+
+Use a WordPress site with no content of its own, with this theme available as `wp-content/themes/gunnr`. The commands are for WordPress in a container: replace `<container>` with its name. Without a container, run what is between the quotes in the folder of the site.
 
 ```sh
 docker exec <container> sh -c "cd /var/www/html && wp plugin deactivate --all --allow-root && wp plugin install simple-local-avatars --allow-root && wp theme activate gunnr --allow-root"
-docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed.php --allow-root"
+docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed.php two-blocks-over --allow-root"
 ```
 
-To seed again, run only the second line. It restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
+The last word is the folder of the magazine. Without one, the seed takes `ellery-post`.
 
-The authors' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). The seed activates it. Without it, the seed warns and carries on without portraits.
+To seed again, run only the second line. It restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, and the style of the site, so make lasting changes in the files here.
+
+To change to another magazine, seed that one. It replaces the one that is there:
+
+- Its posts and pages go to the trash. They come back when it is seeded again.
+- Its writers, comments and pictures are deleted, and so are its sections and tags that no other story uses.
+- What the seed did not make stays. A story of your own that belongs to a deleted writer goes to the first writer of the new magazine.
+
+Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The default "Hello world!" post, "Sample Page" and any other published navigation menu are set to draft.
+
+The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). The seed activates it. Without it, the seed warns and carries on without portraits.
 
 ## Add a live match
 
-The demo is complete without it.
+This is for The Ellery Post only, which is complete without it.
 
-This needs the [Gaffr](https://github.com/thomasguillot/gaffr) plugin, active, and goes on top of the site: run `seed.php` first.
+This needs the [Gaffr](https://github.com/thomasguillot/gaffr) plugin, active, and goes on top of the site: seed `ellery-post` first.
 
 ```sh
 docker exec <container> sh -c "cd /var/www/html && wp plugin activate gaffr --allow-root"
@@ -28,20 +52,24 @@ docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/theme
 
 It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 21 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the line-ups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
 
-Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. To go back to the site without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
+Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. Seeding another magazine takes the live match away. To go back to The Ellery Post without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
 
-## What the site contains
+## What every front page needs
 
-- 33 stories in eight sections, dated November 6 to December 23, 2026, three of them sticky and four with the Long Read template. All but a few are about soccer; Off the Field holds food, film and travel.
-- Five writers with portraits and biographies, and seven comments on four stories.
-- Pages: Home (front page), Latest (posts page), About, Contact, Newsletter, League Table and Fixtures.
-- One navigation menu with the eight sections.
-- The default "Hello world!" post, "Sample Page" and any other published navigation menu are set to draft.
-- Posts and pages of an earlier version of the demo go to the trash. Its former writers are deleted, with their portraits, and anything they still own goes to Marisol Quint.
+The front page fills itself from what is there. To keep all of its rows full, a magazine has:
 
-The voice is US English, calm and a little dry: soccer and field, with match, club and league where the game uses them. Only the tagline and the About page also say football, so that a search for either word finds the site.
+- one sticky story with the newest date, for the lead;
+- four more sticky stories for the editor's picks, none of which shows in a row above: not among the newest of the three largest sections, nor in Opinion, nor the newest long read;
+- six stories in the largest section, or five when the lead is not one of them, four in the next and three in the third, not counting the lead;
+- four opinion columns by four writers, and at least one story in Long Reads with the Long Read template.
 
 ## Facts to keep straight
+
+All three are in US English, calm and a little dry. The stories are dated from November 6 to December 23, 2026.
+
+### The Ellery Post
+
+Soccer and field, with match, club and league where the game uses them. Only the tagline and the About page also say football, so that a search for either word finds the site. Five writers: Marisol Quint, Theo Varley, Elliott Moriya, Wes Calloway and Nadir Sabet.
 
 - Last season: 28 matches, Port Ellery 63 points, Fort Adeline 61, Lakemont Athletic 55. The title was won on the last day, May 17, 2026, 2–1 at home to Bell River, by Cal Osterman in the 84th minute. It was the first since 1987.
 - This season, after matchday 17 of 28: Port Ellery 37 points (11 won, 4 drawn, 2 lost, goals 36:18), Lakemont Athletic 34, Fort Adeline 32.
@@ -49,38 +77,67 @@ The voice is US English, calm and a little dry: soccer and field, with match, cl
 - The last five: 1–1 at Three Pines, 4–0 against Ashgrove, 0–0 at Saltmarsh, 1–0 at Bell River, 3–2 against Fort Adeline.
 - Next: Lakemont Athletic away on December 27, matchday 18. The live match is that one.
 - The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrigan 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahlgren 62', a red one for Kerrigan 66', after a review on the screen at 65'. Solano for Fenn 60', Hartigan for Marsh 64'. The captains are Kerrigan and Osterman.
+- Emmerich Pollard's barber shop is at 6 Tallow Street. The magazine is at number 14, above the locksmith.
+
+### Two Blocks Over
+
+- Four writers: Rosalind Obeng (editor, restaurants), Walt Pembry (walks, trades, buses), Minh Averill (recipes, lists) and Yusra Haddin (small shops, bakeries).
+- Marrowby lies on both sides of the Sill: the High Side and the Low Side. The ferry *Patience* and a bridge connect them. The night boat stopped in October 2009 and came back on December 18, 2026.
+- The market hall is on Orchard Square. Its roof fell in January 2025 and was finished in December 2026. It has 63 stalls.
+- Thimble Street has 31 places to eat. The long table is on the third Sunday of June, since 1997.
+- The magazine is at 40 Fennel Street, above the umbrella hospital, and started in 2017. It visits a place three times before it writes about it.
+- There is one heron, or there are two.
+
+### Doors at Eight
+
+- Four writers: Leif Baptiste (editor, records), Tamsin Vour (clubs, workshops), Ruth Nakashiro (film, choirs) and Joaquin Verdell (interviews, brass bands).
+- The Lint Trap is the club under a laundromat on Halyard Street, since 1996. It holds 140 people. Odette Farrow-Lim owns both, and Gus Tremmel does the sound.
+- The musicians: Hollis Underpass ("Elevator Season"), Ottoline Marsh ("Quiet Carriage"), Brass Kettle Nine ("Every Lit Window") and The Damp Cassettes, who are Jo Pellam, Priti Vance and Teddy Osk-Marlow, with a pink van called Janet.
+- The picture house on Alcazar Street has 88 seats and shows "Low Water".
+- Scores go from one to five. Five is rare.
+- The magazine is at 22 Halyard Street, over a shop that repairs accordions, and started in 2012.
 
 ## Files
 
 | Path | What it holds |
 | --- | --- |
-| `seed.php` | Creates and updates the site |
-| `seed-gaffr.php` | Adds the live match and Gaffr's blocks. Runs after `seed.php` |
+| `seed.php` | Creates and updates the site for one magazine |
+| `seed-gaffr.php` | Adds the live match and Gaffr's blocks to The Ellery Post. Runs after `seed.php` |
 | `helpers.php` | What the two seeds share |
-| `content/data.php` | Titles, authors, dates, sections, tags, excerpts, comments and menu |
-| `content/pages/`, `content/posts/` | Block markup, one file per page or story, named by slug |
-| `content/gaffr/` | The live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
-| `media/` | The pictures |
-| `media/avatars/` | The writers' portraits |
-| `media-src/` | One HTML source per picture, the portraits in `avatars/`, and the stylesheet and the drawing helpers they share |
-| `render-media.sh` | Renders the sources to `media/` |
+| `drawing/` | The drawing helpers and the stylesheet that all pictures share |
+| `render-media.sh` | Renders the pictures of a magazine |
 | `static-export-switch.php` | A must-use plugin that shows the site in another style on request |
 | `export-static.py` | Saves the site as plain files |
 
-In the block markup, `{{url:slug}}` is replaced by a page's address, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
+And in the folder of each magazine:
+
+| Path | What it holds |
+| --- | --- |
+| `blueprint.json` | Opens the magazine in WordPress Playground |
+| `data.php` | Name, style, titles, authors, dates, sections, tags, excerpts, comments and menu |
+| `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
+| `media/` | The pictures, and the writers' portraits in `avatars/` |
+| `media-src/` | One HTML source per picture, and the magazine's palette |
+| `gaffr/` | Only in `ellery-post`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
+
+In the block markup, `{{url:slug}}` is replaced by the address of a page or story, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
+
+A folder with a `data.php` is a magazine: to add a fourth, copy one and change what is in it.
 
 ## Pictures
 
-The pictures are drawn in SVG by a few lines of script and rendered at 1800 x 1200, the portraits at 1024 x 1024. `gunnr-parts.js` holds what they share: players in a few poses, the writers' faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. Keep to the palette in `gunnr-parts.css`, and to people, places and things that belong to no real club or brand. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
+The pictures are drawn in SVG by a few lines of script and rendered as WebP at 1800 x 1200, the portraits at 1024 x 1024. `drawing/parts.js` holds what they share: people in a few poses, the writers' faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors, and to people, places and things that belong to nobody real. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
+
+Lists crop the pictures from 21:9 to 4:5, and the headline of the lead story covers the lower left. Keep the subject in the middle: in a drawing of 900 by 600, between 210 and 690 across and 75 and 525 down. Citrus and Velvet print the pictures in lists in their own tones, so light and dark have to tell things apart, not color alone.
 
 ```sh
-demo/render-media.sh
-demo/render-media.sh champions fog avatars/theo-varley
+demo/render-media.sh two-blocks-over
+demo/render-media.sh ellery-post champions fog avatars/theo-varley
 ```
 
-The first line renders every picture, the second only the ones named. Rendering needs Google Chrome or Chromium; set `CHROME` if the script does not find it. Then run the seed, which replaces a picture in the media library when its file has changed. The alternative texts are in `content/data.php`.
+The first line renders every picture of a magazine, the second only the ones named. Rendering needs Google Chrome or Chromium; set `CHROME` if the script does not find it. Then run the seed, which replaces a picture in the media library when its file has changed. The alternative texts are in `data.php`.
 
-Three pictures are also in the theme, smaller, as `assets/images/harbor.jpg` (from `night-ferry`), `market.jpg` (from `market-roof`) and `street.jpg` (from `bus-stop`). The Photo Essay pattern uses them; the first two are not in the demo itself.
+Three pictures are also in the theme, smaller and in the palette of The Ellery Post, as `assets/images/harbor.jpg` (from `night-ferry`), `market.jpg` (from `market-roof`) and `street.jpg` (from `bus-stop`). The Photo Essay pattern uses them. The sources of the first two are in `two-blocks-over`.
 
 ## Look at a style without saving it
 
@@ -94,7 +151,7 @@ The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request 
 demo/export-static.py https://gunnr.test https://gunnr.example.com --style gazette --search goal
 ```
 
-The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a style; without it the copy shows the one the site has saved. The live match is left out, because its page asks the server for news; the report and the league table keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
+The search word fits The Ellery Post: choose one that is in the magazine you export. The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a style; without it the copy shows the one the site has saved. The live match is left out, because its page asks the server for news; the report and the league table keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
 
 ## Try it locally in Playground
 
@@ -102,4 +159,4 @@ The first address is the demo site, the second the address the copy will be serv
 npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. A change to the steps in one needs the same change in the other.
+[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. For another magazine, change the last word of its `wp-cli` step. A change to the steps in one blueprint needs the same change in the others.

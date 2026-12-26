@@ -91,7 +91,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
 | `tests/` | See Development |
-| `demo/` | The demo site |
+| `demo/` | Three demo magazines |
 
 `functions.php`, from top to bottom:
 
@@ -229,13 +229,17 @@ All of them are core blocks.
 
 ## Try it in Playground
 
-[Open Gunnr in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/blueprint.json). It runs in your browser with the demo content, and nothing is saved to a server.
+Open Gunnr in WordPress Playground, as one of three made-up magazines:
 
-The link works once this repository is public and `demo/` and `blueprint.json` are on `main`.
+- [The Ellery Post](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/ellery-post/blueprint.json), soccer, in the Signal style
+- [Two Blocks Over](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/two-blocks-over/blueprint.json), food and the city, in Citrus
+- [Doors at Eight](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/doors-at-eight/blueprint.json), music and film, in Velvet
 
-## Demo site
+They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens the first one.
 
-`demo/` seeds a fictional soccer magazine, whose home team is the reigning champion. It shows the general layouts at work on one subject. A second seed adds a live match for sites with Gaffr. See [demo/README.md](demo/README.md).
+## Demo sites
+
+`demo/` seeds one of three made-up magazines, about soccer, about food and the city, and about music and film. They show the same layouts at work on different subjects. A second seed adds a live match to the soccer magazine for sites with Gaffr. See [demo/README.md](demo/README.md).
 
 ## Credits
 
