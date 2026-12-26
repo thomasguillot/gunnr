@@ -413,7 +413,7 @@ theme = {
                 "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}},
             },
             "core/post-author-biography": {"typography": {"fontSize": "1.125rem", "lineHeight": "1.45"}},
-            "core/post-author-name": {"typography": {**SMALL, "fontWeight": "700"}, "elements": QUIET_LINK},
+            "core/post-author-name": {"color": {"text": c("ink")}, "typography": {**SMALL, "fontWeight": "700"}, "elements": QUIET_LINK},
             "core/post-comments-form": {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.4"}},
             "core/post-date": META,
             "core/post-excerpt": {"typography": {"fontSize": "1.125rem", "lineHeight": "1.42"}},

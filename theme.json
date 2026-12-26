@@ -858,6 +858,9 @@
 				}
 			},
 			"core/post-author-name": {
+				"color": {
+					"text": "var(--wp--preset--color--ink)"
+				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--sans)",
 					"fontSize": "var(--wp--preset--font-size--sm)",

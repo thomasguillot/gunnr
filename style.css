@@ -202,10 +202,6 @@ textarea {
 	padding-block: 0.1875rem;
 }
 
-.wp-block-post-author-name {
-	color: var(--wp--preset--color--ink);
-}
-
 .wp-block-avatar {
 	flex: none;
 	line-height: 0;
