@@ -17,7 +17,7 @@ Contrast was measured from the rendered colors of all text on the same pages and
 
 In the Gaffr plugin's blocks, on a live match, a report and a league table, the lowest value for text is 5.18:1 (Signal, Night). The star on a pinned entry of a live blog is an icon and has 3.19:1 (Signal, Night).
 
-By keyboard, in Chrome, in Signal, Night at 1280 pixels: the first 70 stops on the front page and every stop on an article. Each was visible and had an outline of at least 2 pixels. At 390 pixels, the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button.
+By keyboard, in Chrome, in Signal, Night at 1280 pixels: every stop on the front page, a section front, the blog home and a long read. Pictures of each stop, with and without its outline, were compared, and the outline showed every time. On a label over a band of the same color, only the part of it inside the label shows. The outline of the lead picture was looked at in Signal, Concrete, Citrus and Velvet, Day as well. At 390 pixels, the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button.
 
 Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in the natural side of all six styles, and in Signal from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box. The same held with a site title of 30 letters, in two words or more and in one, and with headlines made of two very long words, at 320 to 1440 pixels.
 

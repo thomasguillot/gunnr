@@ -239,6 +239,11 @@ textarea {
 	border-radius: var(--wp--custom--shape--radius);
 }
 
+.gunnr-lead-picture a:focus-visible {
+	box-shadow: 0 0 0 3px var(--wp--preset--color--base);
+	outline-color: var(--wp--preset--color--ink);
+}
+
 .gunnr-lead-band {
 	background: linear-gradient(var(--wp--custom--color--band), var(--wp--custom--color--band)) 0 0 / 100% clamp(9rem, 24vw, 19rem) no-repeat;
 	color: var(--wp--custom--color--brand);
