@@ -90,7 +90,7 @@
 				"field": "light-dark(color-mix(in oklab, #0c1c4a 62%, #ffdd33), color-mix(in oklab, #fff8d6 62%, #0c1c4a))"
 			},
 			"shape": {
-				"texture": "linear-gradient(to right, transparent 0 62%, color-mix(in oklab, currentColor 7%, transparent) 62%)",
+				"texture": "repeating-linear-gradient(110deg, transparent 0 clamp(4.5rem, 10vw, 9rem), color-mix(in oklab, currentColor 7%, transparent) calc(clamp(4.5rem, 10vw, 9rem) + 1px) calc(2 * clamp(4.5rem, 10vw, 9rem)), transparent calc(2 * clamp(4.5rem, 10vw, 9rem) + 1px))",
 				"radius": "0px",
 				"control": "0px",
 				"field": "0px",

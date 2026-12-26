@@ -171,12 +171,12 @@ function measure( { style, scheme, base, surfaces, pairs } ) {
 
 const theme = read( 'theme.json' );
 
-// Most textures are thin lines or dots. One that ends in a solid block of tone is a
-// background of its own, and the palette of any style can be under it.
+// Most textures are thin lines or dots. Stripes are wide enough for words, so they
+// are a background of their own, and the palette of any style can be under them.
 const shares = [ 'theme.json', ...list( '' ) ].flatMap( ( file ) =>
 	[
 		...read( file ).settings.custom.shape.texture.matchAll(
-			/currentColor (\d+)%, transparent\) \d+%\)/g
+			/currentColor (\d+)%, transparent\) calc\(clamp\(/g
 		),
 	].map( ( [ , share ] ) => Number( share ) )
 );

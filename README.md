@@ -34,7 +34,7 @@ Everything is under Appearance, Editor, Styles.
 | Signal (the default) | Day | White, red, near-black | Bold capitals over sentence-case headlines | None | Square |
 | Gazette | Night | Navy and pale gold | Serif headlines | Column lines | Square, thin rules |
 | Velvet | Night | Black and pink | Lighter capitals | Halftone dots | Round, pill labels |
-| Citrus | Day | Yellow and navy | Heavy capitals, set tight | One block of tone | Square, thick rules |
+| Citrus | Day | Yellow and navy | Heavy capitals, set tight | Broad diagonal stripes | Square, thick rules |
 | Fern | Night | Green and off-white | Medium weight, sentence case | Ruled paper | Slightly round |
 | Concrete | Day | Gray and orange | Heavy, sentence case, sans-serif text | Grid paper | Nearly square, thin rules |
 

@@ -143,11 +143,14 @@ def tone(pct):
     return f"color-mix(in oklab, currentColor {pct}%, transparent)"
 
 
+# The pixel between two stripes keeps their slanted edges from looking jagged.
+STRIPE = "clamp(4.5rem, 10vw, 9rem)"
+
 TEXTURES = {
     "none": "none",
     "columns": f"repeating-linear-gradient(to right, {tone(14)} 0 1px, transparent 1px calc(100% / 12))",
     "halftone": f"radial-gradient({tone(14)} 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
-    "block": f"linear-gradient(to right, transparent 0 62%, {tone(7)} 62%)",
+    "stripes": f"repeating-linear-gradient(110deg, transparent 0 {STRIPE}, {tone(7)} calc({STRIPE} + 1px) calc(2 * {STRIPE}), transparent calc(2 * {STRIPE} + 1px))",
     "ruled": f"repeating-linear-gradient(to bottom, transparent 0 calc(1.5rem - 1px), {tone(12)} calc(1.5rem - 1px) 1.5rem)",
     "grid": f"linear-gradient(to right, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem, linear-gradient(to bottom, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem",
 }
@@ -157,7 +160,7 @@ SHAPE = {
     "signal": {"texture": "none", "type": "poster", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
     "gazette": {"texture": "columns", "type": "broadsheet", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
     "velvet": {"texture": "halftone", "type": "marquee", "radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
-    "citrus": {"texture": "block", "type": "banner", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
+    "citrus": {"texture": "stripes", "type": "banner", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
     "fern": {"texture": "ruled", "type": "essay", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
     "concrete": {"texture": "grid", "type": "plain", "radius": "2px", "control": "2px", "field": "2px", "labelRadius": "2px", "rule": "2px", "bar": "2px"},
 }

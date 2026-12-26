@@ -30,7 +30,7 @@ Black and pink, with lighter capitals, round corners, pill labels and halftone d
 
 ## Citrus
 
-Yellow and navy, with heavy capitals set tight, thick rules and one block of tone.
+Yellow and navy, with heavy capitals set tight, thick rules and broad diagonal stripes, like a market awning.
 
 <!-- site: StyleShots family="citrus" -->
 
