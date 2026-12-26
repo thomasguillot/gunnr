@@ -1579,6 +1579,10 @@ textarea {
 		flex-direction: column;
 		gap: 1rem;
 	}
+
+	.gunnr-writer > * {
+		max-width: 100%;
+	}
 }
 
 @media (min-width: 601px) {
