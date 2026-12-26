@@ -359,6 +359,8 @@ if ( ! function_exists( 'gunnr_size_tall_pictures' ) ) :
 	 *
 	 * The browser picks a file by the width of the picture alone. A wide photo
 	 * in a tall frame is scaled by its height, so it would come out blurred.
+	 * That is any picture with a tall shape, and the one that opens a long read:
+	 * its height follows the screen, in style.css, so the frame is tall on phones.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -367,14 +369,20 @@ if ( ! function_exists( 'gunnr_size_tall_pictures' ) ) :
 	 * @return string Markup with a larger size hint for tall frames.
 	 */
 	function gunnr_size_tall_pictures( $block_content, $block ) {
-		$ratio = isset( $block['attrs']['aspectRatio'] ) && is_string( $block['attrs']['aspectRatio'] ) ? explode( '/', $block['attrs']['aspectRatio'] ) : array();
-		if ( 2 !== count( $ratio ) || (float) $ratio[0] >= (float) $ratio[1] ) {
+		$ratio  = isset( $block['attrs']['aspectRatio'] ) && is_string( $block['attrs']['aspectRatio'] ) ? explode( '/', $block['attrs']['aspectRatio'] ) : array();
+		$opener = in_array( 'gunnr-opener-picture', gunnr_block_classes( $block ), true );
+		if ( ! $opener && ( 2 !== count( $ratio ) || (float) $ratio[0] >= (float) $ratio[1] ) ) {
 			return $block_content;
 		}
 
 		$tags = new WP_HTML_Tag_Processor( $block_content );
 		if ( $tags->next_tag( 'img' ) && $tags->get_attribute( 'srcset' ) ) {
-			$tags->set_attribute( 'sizes', '(max-width: 960px) 100vw, 45rem' );
+			$sizes = '(max-width: 960px) 100vw, 45rem';
+			if ( $opener ) {
+				$shape = round( (int) $tags->get_attribute( 'width' ) / max( 1, (int) $tags->get_attribute( 'height' ) ), 3 );
+				$sizes = "max(100vw, $shape * clamp(22rem, 78vh, 52rem))";
+			}
+			$tags->set_attribute( 'sizes', $sizes );
 		}
 
 		return $tags->get_updated_html();

@@ -49,6 +49,32 @@ function lightestLabel() {
 	);
 }
 
+// Runs in the browser. The file it chose for a picture that fills its frame, and the width that takes.
+function chosenFile() {
+	const image = document.querySelector( '.gunnr-opener-picture img' );
+	const frame = image.getBoundingClientRect();
+	const files = image.srcset.split( ', ' ).map( ( file ) => {
+		const [ url, width ] = file.split( ' ' );
+		return { url, width: parseInt( width ) };
+	} );
+	const { width } = files.find( ( { url } ) => url === image.currentSrc );
+	const shape =
+		image.getAttribute( 'width' ) / image.getAttribute( 'height' );
+	return {
+		width,
+		needed:
+			Math.max( frame.width, frame.height * shape ) *
+			window.devicePixelRatio,
+		largest: Math.max( ...files.map( ( file ) => file.width ) ),
+		smaller: Math.max(
+			0,
+			...files
+				.map( ( file ) => file.width )
+				.filter( ( other ) => other < width )
+		),
+	};
+}
+
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const browser = await chromium.launch();
@@ -94,6 +120,32 @@ try {
 			float === expected,
 			float
 		);
+	}
+
+	for ( const [ width, height, density ] of [
+		[ 390, 844, 1 ],
+		[ 390, 844, 2 ],
+		[ 390, 844, 3 ],
+		[ 1280, 900, 1 ],
+	] ) {
+		const screen = await browser.newPage( {
+			viewport: { width, height },
+			deviceScaleFactor: density,
+		} );
+		await screen.goto( urls.opener );
+		const file = await screen.evaluate( chosenFile );
+		// Browsers settle for a file that is slightly too small.
+		check(
+			`A long read opens on a sharp picture, ${ width } wide at ${ density }x`,
+			file.width >= Math.min( file.needed * 0.8, file.largest ),
+			JSON.stringify( file )
+		);
+		check(
+			`It is no larger than that takes, ${ width } wide at ${ density }x`,
+			file.smaller < file.needed,
+			JSON.stringify( file )
+		);
+		await screen.close();
 	}
 
 	await page.goto( urls.product );

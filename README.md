@@ -98,7 +98,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 - Registers the pattern categories.
 - Picks the category of each front page row, and the stories in each list. The slugs that make a category an opinion or a long read section are in `gunnr_front_section()` and nowhere else.
 - Notes the stories shown with a picture, and drops rows without stories.
-- Asks for a larger file when a picture is cropped taller than wide.
+- Asks for a larger file when a picture is cropped taller than wide, the opening of a long read on a phone included. Its height is in `style.css` too: change both.
 - Names search landmarks, and keeps the header's search field open in Safari.
 - Lets the keyboard reach tables that scroll sideways.
 - Marks no page as the current one in menus while something else is shown.
@@ -111,6 +111,7 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-filled` | A Group block | Leaves the group out, heading included, when no list in it found a story |
 | `gunnr-no-stories` | A Group block with a No Results block | Leaves the group out once there is a story |
 | `gunnr-numbered-picture` | A Featured Image block | The story does not count as shown, so a row further down can still have it |
+| `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
 
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.
 

@@ -21,7 +21,7 @@ if ( array( 'remove' ) === $args ) {
 	return;
 }
 
-$writer   = wp_insert_user(
+$writer = wp_insert_user(
 	array(
 		'user_login'   => 'gunnr-test-writer',
 		'user_pass'    => wp_generate_password(),
@@ -29,7 +29,7 @@ $writer   = wp_insert_user(
 		'role'         => 'author',
 	)
 );
-$story    = wp_insert_post(
+$story  = wp_insert_post(
 	array(
 		'post_title'    => 'A story without a picture',
 		'post_content'  => '<!-- wp:paragraph --><p>The first paragraph of a long read.</p><!-- /wp:paragraph -->',
@@ -38,6 +38,24 @@ $story    = wp_insert_post(
 		'page_template' => 'single-long-read',
 	)
 );
+$file   = wp_tempnam( 'gunnr-test.jpg' );
+imagejpeg( imagecreatetruecolor( 2400, 1600 ), $file );
+$opener  = wp_insert_post(
+	array(
+		'post_title'    => 'A story with a picture',
+		'post_status'   => 'publish',
+		'post_author'   => $writer,
+		'page_template' => 'single-long-read',
+	)
+);
+$picture = media_handle_sideload(
+	array(
+		'name'     => 'gunnr-test.jpg',
+		'tmp_name' => $file,
+	),
+	$opener
+);
+set_post_thumbnail( $opener, $picture );
 $checkout = wp_insert_post(
 	array(
 		'post_type'    => 'page',
@@ -51,13 +69,14 @@ $product->set_name( 'Mug' );
 $product->set_regular_price( '12' );
 $product->save();
 
-update_option( 'gunnr_test_pages', array( $story, $checkout, $product->get_id() ) );
+update_option( 'gunnr_test_pages', array( $story, $opener, $picture, $checkout, $product->get_id() ) );
 update_option( 'woocommerce_coming_soon', 'no' );
 
 echo wp_json_encode(
 	array(
 		'writer'   => get_author_posts_url( $writer ),
 		'story'    => get_permalink( $story ),
+		'opener'   => get_permalink( $opener ),
 		'product'  => $product->get_permalink(),
 		'checkout' => add_query_arg( 'add-to-cart', $product->get_id(), get_permalink( $checkout ) ),
 	)
