@@ -139,7 +139,7 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 `bin/`, `demo/`, `tests/`, `blueprint.json`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is a capture of the demo's front page in the default style, signed out. Retake it when the design changes.
+`screenshot.png` (1200×900) is a capture of the front page of Two Blocks Over, one of the demo magazines, in the default style, signed out. Retake it when the design changes.
 
 ## Development
 
@@ -235,7 +235,7 @@ Open Gunnr in WordPress Playground, as one of three made-up magazines:
 - [Two Blocks Over](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/two-blocks-over/blueprint.json), food and the city, in Citrus
 - [Doors at Eight](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/doors-at-eight/blueprint.json), music and film, in Velvet
 
-They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens the first one.
+They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens Two Blocks Over, the magazine in the screenshot.
 
 ## Demo sites
 
