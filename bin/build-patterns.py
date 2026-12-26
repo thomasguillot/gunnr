@@ -526,17 +526,28 @@ template("front-page", "Front Page", "front-page, home", "The lead story and the
          setup="$gunnr_page  = 'page' === get_option( 'show_on_front' ) ? get_post( get_option( 'page_on_front' ) ) : null;\n$gunnr_empty = ! wp_count_posts()->publish && ( ! $gunnr_page || '' === trim( $gunnr_page->post_content ) );")
 
 PAGING = '<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->\n<!-- wp:query-pagination-previous /-->\n\n<!-- wp:query-pagination-numbers /-->\n\n<!-- wp:query-pagination-next /-->\n<!-- /wp:query-pagination -->'
-NOTHING = wrap("query-no-results", [p("Nothing here yet. Try another section, or search for a word from the story.", "is-style-lead")])
+
+
+def nothing(text):
+    return wrap("query-no-results", [p(text, "is-style-lead")])
+
+
+def story_lines(when_empty):
+    return query([group([d("post-date"), group([kicker(), title(2, "xl"), excerpt(40), d("post-author-name", isLink=True)], "gunnr-card-text", gap="0.375rem"), picture("3/2")], "gunnr-line")], 10, inherit=True, gap="0", align="wide", order_c="gunnr-ruled", after=[PAGING, nothing(when_empty)])
+
+
+EMPTY_LIST = "No stories here yet."
 
 pattern("hidden-story-front", "Section Front Stories", "The stories of the current query: the first two large, the rest as a grid of cards.", [], "", group([
-    query([card(level=2)], 10, layout=grid(3, "17rem"), inherit=True, gap=sp("60"), align="wide", order_c="gunnr-front", after=[PAGING, NOTHING]),
+    query([card(level=2)], 10, layout=grid(3, "17rem"), inherit=True, gap=sp("60"), align="wide", order_c="gunnr-front", after=[PAGING, nothing(EMPTY_LIST)]),
 ], pad={"top": sp("60"), "bottom": sp("80")}, **BAND), inserter=False)
 
-pattern("hidden-story-lines", "Story Lines", "The stories of the current query as a ruled list with dates and small pictures.", [], "",
-        query([group([d("post-date"), group([kicker(), title(2, "xl"), excerpt(40), d("post-author-name", isLink=True)], "gunnr-card-text", gap="0.375rem"), picture("3/2")], "gunnr-line")], 10, inherit=True, gap="0", align="wide", order_c="gunnr-ruled", after=[PAGING, NOTHING]), inserter=False)
+pattern("hidden-story-lines", "Story Lines", "The stories of the current query as a ruled list with dates and small pictures.", [], "", story_lines(EMPTY_LIST), inserter=False)
+
+pattern("hidden-search-lines", "Search Lines", "The stories that a search found, as a ruled list with dates and small pictures.", [], "", story_lines("Nothing found. Try another word."), inserter=False)
 
 template("index", "Blog Home", "index, home", "All stories as a dated list.", [
-    group([h(1, "Latest", "is-style-poster", align="wide"), ref("hidden-story-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("50"), **BAND)])
+    group([h(1, "All stories", "is-style-poster", align="wide"), ref("hidden-story-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("50"), **BAND)])
 
 template("archive", "Section Front", "archive", "A section: its name at poster size on the main color of the style, its description, then its stories.", [
     section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description")], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-textured gunnr-section-front", pad="60"),
@@ -547,7 +558,7 @@ template("author", "Author", "author", "A writer: portrait, name and biography, 
     group([ref("hidden-story-lines")], pad={"top": sp("50"), "bottom": sp("80")}, **BAND)])
 
 template("search", "Search", "search", "A large search field, the words searched for and the stories found.", [
-    group([group([d("query-title", type="search", level=1), d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", gap=sp("40")), ref("hidden-story-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("60"), **BAND)])
+    group([group([d("query-title", type="search", level=1), d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", gap=sp("40")), ref("hidden-search-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("60"), **BAND)])
 
 template("404", "Not Found", "404", "The not-found page: a large number, a search field and the latest headlines.", [
     section([group([p('<span aria-hidden="true">404</span>', "is-style-number", raw=True), h(1, "This page is not here", "is-style-section"), p("It has moved, or the address has a typo. Search for it, or read one of the stories below.", "is-style-lead"),

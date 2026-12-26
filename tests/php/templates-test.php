@@ -119,6 +119,24 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A list without stories and a search without results are not the same news.
+	 */
+	public function test_an_empty_search_does_not_read_like_an_empty_section() {
+		$this->go_to( home_url( '/?s=nothing-has-this-word' ) );
+		$search = do_blocks( '<!-- wp:pattern {"slug":"gunnr/hidden-search"} /-->' );
+		$this->assertStringContainsString( 'Nothing found.', $search );
+		$this->assertStringNotContainsString( 'No stories here yet.', $search );
+	}
+
+	/**
+	 * Readers get to the page with every story through a link of the front page.
+	 */
+	public function test_the_blog_home_is_called_what_the_link_to_it_says() {
+		$html = do_blocks( '<!-- wp:pattern {"slug":"gunnr/hidden-index"} /-->' );
+		$this->assertStringContainsString( '>' . gunnr_front_section( 9 )['more'] . '</h1>', $html );
+	}
+
+	/**
 	 * Any page but the shop keeps the front page template.
 	 */
 	public function test_an_ordinary_homepage_uses_the_front_page_template() {

@@ -50,7 +50,7 @@
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( 'Nothing here yet. Try another section, or search for a word from the story.', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'No stories here yet.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query --></div>

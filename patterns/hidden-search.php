@@ -22,7 +22,7 @@
 <!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search stories', 'gunnr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search stories', 'gunnr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:pattern {"slug":"gunnr/hidden-story-lines"} /--></div>
+<!-- wp:pattern {"slug":"gunnr/hidden-search-lines"} /--></div>
 <!-- /wp:group -->
 </main>
 <!-- /wp:group -->
