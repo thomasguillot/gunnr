@@ -19,6 +19,10 @@ Gunnr needs no plugins.
 
 Your posts and pages stay as they are. If you change your mind, activate your old theme again.
 
+## Update the theme
+
+Gunnr is downloaded from GitHub for now, so WordPress does not tell you about new versions. To update, download the new `gunnr.zip`, upload it the same way and choose **Replace installed with uploaded**. Your stories, styles and changes in the Site Editor stay.
+
 ## Take a first look
 
 Open your site. The front page has already filled itself with your stories. If it looks empty, it needs more of them, and pictures. [How the front page works](front-page.md) says what shows when.

@@ -2,7 +2,7 @@
 
 Report a problem, fix one, or make the documentation better.
 
-Gunnr is free software, made by one person in his spare time. Help is welcome, and small things count.
+Gunnr is free software. Help is welcome, and small things count.
 
 ## Report a problem
 
