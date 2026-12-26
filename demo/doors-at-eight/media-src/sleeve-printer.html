@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>sleeve-printer</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'red', ( x, y ) => Math.hypot( x - 450, y - 280 ) / 620 - 0.14, 12 ) );
+const fist = ( x, y, turn, skin, sleeve, flip = 1 ) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + turn + ') scale(' + flip + ' 1)">' + path( 'M20 0H150', 'line', 'style="stroke:var(--' + skin + ');stroke-width:50;stroke-linecap:butt"' ) + path( 'M116 0H620', 'line', 'style="stroke:var(--' + sleeve + ');stroke-width:78;stroke-linecap:butt"' ) + rect( 108, -39, 15, 78, 'chalk' ) + rect( -36, -34, 74, 68, skin, 'rx="26"' ) + path( 'M-30 -14H-2M-32 2H0M-30 18H-2', 'line', 'style="stroke:var(--ink);stroke-width:4;opacity:.4"' ) + '</g>';
+add( rect( 214, 92, 488, 420, 'ink', 'opacity=".3"' ) + rect( 200, 76, 488, 420, 'umber' ) + rect( 236, 112, 416, 348, 'paper' ) );
+add( circle( 444, 286, 126, 'red' ) + circle( 444, 286, 46, 'paper' ) + circle( 444, 286, 14, 'red' ) + rect( 236, 112, 416, 150, 'sky', 'opacity=".75"' ) + path( 'M444 160A126 126 0 0 1 567 262H321A126 126 0 0 1 444 160Z', 'tide', 'opacity=".55"' ) );
+add( rect( 250, 258, 388, 26, 'deep' ) + rect( 250, 222, 388, 40, 'tide', 'rx="8"' ) );
+add( fist( 330, 236, 118, 'bark', 'leaf' ) + fist( 560, 236, 62, 'bark', 'leaf' ) );
+</script>
+</body>
+</html>

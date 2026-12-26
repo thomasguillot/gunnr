@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>projector</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'ink' );
+add( poly( [ [ 300, 246 ], [ 900, 60 ], [ 900, 470 ] ], 'gold', 'opacity=".9"' ) + dots( 'paper', ( x, y ) => x > 330 && y > 246 - ( x - 300 ) * 0.29 && y < 246 + ( x - 300 ) * 0.36 ? ( x - 300 ) / 640 : 0, 12, [ 320, 60, 580, 420 ] ) );
+add( circle( 178, 176, 92, 'red' ) + [ 0, 72, 144, 216, 288 ].map( ( a ) => circle( 178 + 54 * Math.cos( a * Math.PI / 180 ), 176 + 54 * Math.sin( a * Math.PI / 180 ), 20, 'ink' ) ).join( '' ) + circle( 178, 176, 12, 'paper' ) );
+add( rect( 96, 214, 180, 108, 'leaf', 'rx="12"' ) + rect( 96, 214, 180, 20, 'sky', 'rx="10"' ) + poly( [ [ 274, 232 ], [ 312, 218 ], [ 312, 278 ], [ 274, 264 ] ], 'slate' ) + circle( 146, 276, 24, 'ink' ) + circle( 146, 276, 9, 'gold' ) + rect( 190, 262, 60, 10, 'ink', 'rx="5"' ) + rect( 190, 284, 60, 10, 'ink', 'rx="5"' ) + path( 'M140 322L90 620M232 322L282 620M186 322V620', 'line', 'style="stroke:var(--slate);stroke-width:15"' ) );
+const sitter = ( x, y, c, extra ) => at( x, y, 1, 0, path( 'M-74 170V56Q-70 14 -22 8H22Q70 14 74 56V170Z', c ) + rect( -14, -18, 28, 36, c ) + circle( 0, -44, 38, c ) + extra );
+add( sitter( 382, 402, 'sea', circle( 22, -84, 17, 'sea' ) ) + sitter( 560, 414, 'tide', '' ) + sitter( 738, 402, 'sea', path( 'M-46 -44a46 46 0 0 1 92 0V16H-46Z', 'sea' ) ) );
+add( [ 382, 560, 738 ].map( ( x ) => rect( x - 80, 478, 160, 140, 'red', 'rx="20"' ) + rect( x - 80, 478, 160, 12, 'deep', 'rx="6"' ) ).join( '' ) );
+</script>
+</body>
+</html>

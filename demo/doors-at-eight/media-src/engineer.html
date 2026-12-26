@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>engineer</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'leaf' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 450, y - 260 ) / 520 - 0.1, 13 ) + circle( 450, 256, 204, 'sky' ) );
+add( at( 450, 286, 0.84, 0, '<g transform="translate(-450 -306)">' + portrait( { skin: 'clay', hair: 'swept', color: 'slate', older: true, top: [ 'roll', 'ink', 'slate' ] } ) + '</g>' ) );
+add( path( 'M352 214C346 70 554 70 548 214', 'line', 'style="stroke:var(--red);stroke-width:18"' ) + rect( 326, 196, 38, 74, 'red', 'rx="16"' ) + rect( 536, 196, 38, 74, 'red', 'rx="16"' ) + rect( 352, 204, 14, 58, 'ink', 'rx="7"' ) + rect( 534, 204, 14, 58, 'ink', 'rx="7"' ) );
+add( poly( [ [ 90, 440 ], [ 810, 440 ], [ 960, 610 ], [ -60, 610 ] ], 'sea' ) + poly( [ [ 90, 440 ], [ 810, 440 ], [ 822, 454 ], [ 78, 454 ] ], 'tide' ) );
+for ( let i = 0; i < 14; i++ ) {
+	const x = 112 + i * 52;
+	add( circle( x, 476, 9, [ 'gold', 'red', 'sky' ][ i % 3 ] ) + rect( x - 3, 496, 6, 90, 'ink' ) + rect( x - 13, 506 + ( i * 37 ) % 52, 26, 14, 'paper', 'rx="4"' ) );
+}
+</script>
+</body>
+</html>

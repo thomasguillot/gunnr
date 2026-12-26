@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>earplugs</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 540 - 0.08, 12 ) );
+[ 262, 214, 166 ].forEach( ( r, i ) => add( path( 'M' + ( 250 - r * 0.7 ) + ' ' + ( 300 - r * 0.72 ) + 'A' + r + ' ' + r + ' 0 0 0 ' + ( 250 - r * 0.7 ) + ' ' + ( 300 + r * 0.72 ), 'line', 'style="stroke:var(--' + [ 'red', 'gold', 'sky' ][ i ] + ');stroke-width:16"' ) ) );
+add( path( 'M430 482C392 470 398 420 376 388C330 336 316 262 344 196C384 104 520 78 600 150C668 214 650 312 600 362C560 402 556 430 540 464C518 508 468 504 430 482Z', 'sand' ) + path( 'M392 330C360 236 410 156 492 158C574 162 604 240 572 306C552 340 520 350 512 392C504 432 478 446 456 436', 'line', 'style="stroke:var(--clay);stroke-width:18"' ) + path( 'M420 300C452 280 446 230 500 226C540 226 540 280 506 300C484 316 470 330 474 356C440 356 416 332 420 300Z', 'clay' ) );
+add( at( 418, 316, 1, -8, path( 'M20 -17L-30 -30H-88a30 30 0 0 0 0 60H-30L20 17Z', 'gold' ) + path( 'M-30 -30V30M-6 -24V24', 'line', 'style="stroke:var(--rust);stroke-width:6"' ) ) + path( 'M298 334C240 372 280 470 200 500S90 560 60 620', 'line', 'style="stroke:var(--sky);stroke-width:8"' ) );
+add( circle( 498, 428, 9, 'paper' ) );
+</script>
+</body>
+</html>

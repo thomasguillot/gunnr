@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>singer</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => Math.hypot( x - 450, y - 290 ) / 470 - 0.18, 14 ) + circle( 450, 300, 222, 'gold' ) );
+add( at( 450, 326, 0.88, 0, '<g transform="translate(-450 -306)">' + portrait( { skin: 'umber', hair: 'afro', color: 'ink', earrings: 'sky', top: [ 'jacket', 'tide', 'sea', 'paper' ] } ) + '</g>' ) );
+add( path( 'M724 620L610 420', 'line', 'style="stroke:var(--slate);stroke-width:15"' ) + at( 604, 410, 1, -30, rect( -17, -14, 34, 96, 'ink', 'rx="10"' ) + rect( -34, -86, 68, 84, 'slate', 'rx="32"' ) + path( 'M-32 -58H32M-32 -36H32M-14 -84V-6M14 -84V-6', 'line', 'style="stroke:var(--ink);stroke-width:4"' ) + rect( -36, -14, 72, 14, 'gold', 'rx="5"' ) ) );
+</script>
+</body>
+</html>

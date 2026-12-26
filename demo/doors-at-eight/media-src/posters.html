@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>posters</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'deep' );
+for ( let r = 0; r < 13; r++ ) {
+	for ( let x = -50 + ( r % 2 ) * 48; x < W; x += 96 ) {
+		add( rect( x, r * 48, 90, 42, 'red', 'opacity=".28"' ) );
+	}
+}
+const sheet = ( x, y, w, h, turn, c, art ) => add( at( x, y, 1, turn, rect( -w / 2 + 7, -h / 2 + 9, w, h, 'ink', 'opacity=".4"' ) + rect( -w / 2, -h / 2, w, h, c ) + art ) );
+const words = ( y, w, c ) => rect( -w / 2, y, w, 9, c ) + rect( -w / 2, y + 17, w * 0.6, 6, c );
+sheet( 120, 190, 190, 250, -4, 'gold', circle( 0, -28, 62, 'red' ) + circle( 0, -28, 22, 'gold' ) + words( 76, 140, 'ink' ) );
+sheet( 120, 452, 200, 236, 3, 'sky', [ 0, 1, 2, 3, 4 ].map( ( i ) => rect( -78 + i * 34, 30 - [ 60, 100, 40, 120, 76 ][ i ], 22, [ 60, 100, 40, 120, 76 ][ i ], 'tide' ) ).join( '' ) + words( 62, 150, 'ink' ) );
+sheet( 780, 178, 196, 250, 4, 'leaf', path( 'M-70 40L0 -90L70 40Z', 'sky' ) + circle( 0, 0, 22, 'ink' ) + words( 74, 140, 'paper' ) );
+sheet( 786, 446, 190, 240, -3, 'paper', path( 'M-30 40V-70L56 -92V20', 'line dark', 'style="stroke-width:12"' ) + '<ellipse cx="-46" cy="42" rx="25" ry="18" class="red"/><ellipse cx="40" cy="22" rx="25" ry="18" class="red"/>' + words( 72, 140, 'ink' ) );
+sheet( 336, 300, 214, 300, -2, 'paper', path( 'M-70 -110H70V-20Q70 50 0 50T-70 -20Z', 'tide' ) + circle( -28, -44, 15, 'gold' ) + circle( 28, -44, 15, 'gold' ) + path( 'M-30 2Q0 26 30 2', 'line', 'style="stroke:var(--gold);stroke-width:8"' ) + words( 86, 164, 'ink' ) );
+sheet( 566, 306, 216, 304, 2.5, 'red', rect( -60, -114, 120, 156, 'ink', 'rx="8"' ) + circle( 0, -16, 38, 'slate' ) + circle( 0, -16, 14, 'gold' ) + circle( 0, -84, 16, 'slate' ) + words( 88, 164, 'paper' ) );
+</script>
+</body>
+</html>

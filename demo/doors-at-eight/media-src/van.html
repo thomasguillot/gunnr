@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>van</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => 0.95 - y / 430, 12 ) + circle( 220, 178, 62, 'paper' ) + circle( 200, 164, 11, 'sky' ) + circle( 238, 198, 15, 'sky' ) );
+[ [ 90, 130 ], [ 350, 110 ], [ 470, 150 ], [ 610, 96 ], [ 740, 150 ], [ 840, 112 ], [ 330, 210 ] ].forEach( ( [ x, y ] ) => add( circle( x, y, 4, 'chalk' ) ) );
+add( path( 'M-20 420Q130 270 310 370T640 330T920 390V620H-20Z', 'tide' ) + rect( 0, 424, W, 180, 'ink' ) + rect( 0, 424, W, 8, 'slate' ) + path( 'M-10 540H920', 'line dash', 'style="stroke:var(--gold);stroke-width:9"' ) );
+add( poly( [ [ 652, 400 ], [ 920, 350 ], [ 920, 520 ], [ 652, 430 ] ], 'gold', 'opacity=".6"' ) );
+add( '<ellipse cx="452" cy="486" rx="226" ry="13" class="sea"/>' + path( 'M236 252a26 26 0 0 1 26 -26H548q30 0 46 28L632 330L656 344a22 22 0 0 1 12 20V456a14 14 0 0 1 -14 14H250a14 14 0 0 1 -14 -14Z', 'red' ) + path( 'M236 372H668V398H236Z', 'paper' ) + path( 'M520 250H544q14 0 22 14L604 334H520Z', 'sky' ) + rect( 266, 250, 104, 80, 'sky', 'rx="6"' ) + rect( 388, 250, 104, 80, 'sky', 'rx="6"' ) + path( 'M506 240V466', 'line', 'style="stroke:var(--deep);stroke-width:5"' ) + rect( 522, 408, 30, 8, 'deep', 'rx="4"' ) );
+add( circle( 554, 306, 17, 'umber' ) + path( 'M536 304a18 18 0 0 1 35 -6q-16 -2 -22 -1q-5 2 -6 9z', 'ink' ) + path( 'M534 334q2 -14 20 -14t24 14z', 'gold' ) + circle( 318, 306, 17, 'sand' ) + path( 'M300 304a18 18 0 0 1 35 -6q-16 -2 -22 -1q-5 2 -6 9z', 'rust' ) + path( 'M294 330q2 -12 24 -12t24 12z', 'leaf' ) + circle( 440, 306, 17, 'clay' ) + path( 'M422 304a18 18 0 0 1 35 -6q-16 -2 -22 -1q-5 2 -6 9z', 'ink' ) + path( 'M416 330q2 -12 24 -12t24 12z', 'tide' ) );
+add( path( 'M250 226H540', 'line', 'style="stroke:var(--slate);stroke-width:8"' ) + rect( 276, 172, 118, 50, 'umber', 'rx="8"' ) + rect( 408, 186, 98, 36, 'leaf', 'rx="6"' ) + path( 'M300 172V222M370 172V222', 'line', 'style="stroke:var(--gold);stroke-width:6"' ) );
+add( [ 326, 580 ].map( ( x ) => circle( x, 466, 40, 'ink' ) + circle( x, 466, 32, 'slate' ) + circle( x, 466, 13, 'paper' ) ).join( '' ) + rect( 646, 398, 26, 26, 'gold', 'rx="8"' ) );
+</script>
+</body>
+</html>

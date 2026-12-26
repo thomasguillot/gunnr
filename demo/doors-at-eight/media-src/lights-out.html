@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>lights-out</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'ink' );
+add( dots( 'sea', ( x, y ) => y / 420, 12, [ 0, 0, W, 440 ] ) );
+[ [ 80, 90 ], [ 180, 150 ], [ 300, 70 ], [ 420, 120 ], [ 540, 84 ], [ 690, 130 ], [ 800, 80 ], [ 850, 170 ], [ 236, 206 ], [ 620, 190 ] ].forEach( ( [ x, y ] ) => add( circle( x, y, 4, 'chalk' ) ) );
+add( path( 'M214 420V250Q450 60 686 250V420Z', 'sea' ) + path( 'M250 420V264Q450 104 650 264V420Z', 'ink' ) + rect( 190, 408, 520, 24, 'sea' ) );
+[ 350, 450, 550 ].forEach( ( x, i ) => add( player( x, 338, 0.7, 'stand', { shirt: 'tide', shorts: 'sea', socks: 'sea', skin: [ 'umber', 'bark', 'clay' ][ i ], hair: 'sea', cut: i ? 'short' : 'long' } ) ) );
+add( path( 'M0 430Q450 392 900 430V600H0Z', 'sea' ) );
+const holder = ( x, y, s, c, light ) => dots( light, ( a, b ) => 0.85 - Math.hypot( a - x - 34 * s, b - y + 74 * s ) / ( 62 * s ), 9, [ x - 40 * s, y - 146 * s, 148 * s, 148 * s ] ) + path( 'M' + ( x + 30 * s ) + ' ' + ( y + 44 * s ) + 'L' + ( x + 34 * s ) + ' ' + ( y - 58 * s ), 'line', 'style="stroke:var(--' + c + ');stroke-width:' + 17 * s + '"' ) + rect( x + 23 * s, y - 88 * s, 22 * s, 34 * s, 'paper', 'rx="4"' ) + circle( x, y, 25 * s, c ) + rect( x - 9 * s, y + 18 * s, 18 * s, 20 * s, c ) + path( 'M' + ( x - 46 * s ) + ' ' + ( y + 150 * s ) + 'V' + ( y + 70 * s ) + 'Q' + ( x - 44 * s ) + ' ' + ( y + 34 * s ) + ' ' + x + ' ' + ( y + 34 * s ) + 'T' + ( x + 46 * s ) + ' ' + ( y + 70 * s ) + 'V' + ( y + 150 * s ) + 'Z', c );
+[ [ 120, 'tide' ], [ 236, 'deep' ], [ 356, 'tide' ], [ 474, 'deep' ], [ 592, 'tide' ], [ 710, 'deep' ], [ 826, 'tide' ] ].forEach( ( [ x, c ], i ) => add( holder( x, 456 + ( i % 2 ) * 8, 0.8, c, i % 3 ? 'gold' : 'red' ) ) );
+[ [ 50, 'ink' ], [ 212, 'leaf' ], [ 372, 'ink' ], [ 536, 'leaf' ], [ 700, 'ink' ], [ 858, 'leaf' ] ].forEach( ( [ x, c ], i ) => add( holder( x, 560, 1.05, c, i % 2 ? 'gold' : 'sky' ) ) );
+</script>
+</body>
+</html>

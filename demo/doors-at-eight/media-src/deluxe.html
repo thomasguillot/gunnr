@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>deluxe</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 250 ) / 460, 12 ) + rect( 0, 494, W, 106, 'red' ) + rect( 0, 494, W, 10, 'deep' ) );
+const box = ( x, y, w, h, turn, c, lid, ribbon ) => at( x, y, 1, turn, rect( -w / 2, -h, w, h, c ) + rect( -w / 2 - 8, -h, w + 16, h * 0.34, lid ) + rect( -13, -h, 26, h, ribbon ) );
+add( '<ellipse cx="450" cy="500" rx="230" ry="16" class="ink" opacity=".35"/>' );
+add( box( 450, 496, 380, 104, 0, 'tide', 'sea', 'gold' ) + box( 466, 392, 316, 88, -2, 'gold', 'clay', 'red' ) + box( 440, 306, 262, 76, 3, 'leaf', 'sea', 'sky' ) + box( 462, 230, 200, 62, -4, 'deep', 'red', 'paper' ) );
+add( at( 456, 124, 1, 8, circle( 0, 0, 44, 'ink' ) + circle( 0, 0, 34, '', 'fill="none" stroke="var(--slate)" stroke-width="3"' ) + circle( 0, 0, 16, 'gold' ) + circle( 0, 0, 3, 'paper' ) ) );
+add( path( 'M690 190Q716 220 706 262M212 200Q190 232 200 272', 'line', 'style="stroke:var(--tide);stroke-width:9"' ) );
+</script>
+</body>
+</html>

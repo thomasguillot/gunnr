@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>festival</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'red', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 330 ) / 420, 13 ) );
+add( path( 'M-20 430Q200 350 450 400T920 380V620H-20Z', 'sea' ) );
+add( path( 'M214 452V250Q450 40 686 250V452Z', 'ink' ) + path( 'M246 452V264Q450 88 654 264V452Z', 'deep' ) + [ -60, -30, 0, 30, 60 ].map( ( a, i ) => poly( [ [ 450 + a * 1.4, 180 ], [ 450 + a * 1.4 + 10, 180 ], [ 450 + a * 3.4 + 30, 440 ], [ 450 + a * 3.4 - 30, 440 ] ], i % 2 ? 'gold' : 'red', 'opacity=".55"' ) ).join( '' ) );
+add( rect( 206, 270, 40, 182, 'ink' ) + rect( 654, 270, 40, 182, 'ink' ) + [ 296, 340, 384, 428 ].map( ( y ) => circle( 226, y, 13, 'slate' ) + circle( 674, y, 13, 'slate' ) ).join( '' ) + rect( 190, 440, 520, 26, 'slate' ) );
+add( player( 350, 364, 0.72, [ 0, -128, 0, -92, -34, -64, 6, -44, 40, -62, 66, -84, -14, 48, -20, 100, 14, 48, 18, 100 ], { shirt: 'sky', shorts: 'ink', socks: 'ink', skin: 'bark', cut: 'long' } ) + at( 350, 336, 0.72, -24, rect( 10, -7, 84, 12, 'umber' ) + '<ellipse cx="-8" cy="0" rx="28" ry="21" class="gold"/>' ) );
+add( player( 556, 364, 0.72, 'cheer', { shirt: 'gold', shorts: 'leaf', socks: 'leaf', skin: 'sand', hair: 'rust' } ) );
+add( player( 455, 356, 0.66, [ 0, -128, 0, -92, -40, -70, -52, -36, 40, -70, 56, -104, -10, 20, -10, 40, 10, 20, 10, 40 ], { shirt: 'red', shorts: 'ink', socks: 'ink', skin: 'umber' } ) + rect( 422, 380, 66, 60, 'paper', 'rx="6"' ) + '<ellipse cx="455" cy="380" rx="33" ry="9" class="slate"/>' + path( 'M398 344H430M480 338H512', 'line', 'style="stroke:var(--gold);stroke-width:7"' ) + path( 'M414 344V438M496 338V438', 'line thin' ) );
+[ [ 70, 410, 'gold' ], [ 830, 398, 'sky' ] ].forEach( ( [ x, y, c ] ) => add( poly( [ [ x, y - 120 ], [ x + 100, y + 40 ], [ x - 100, y + 40 ] ], c ) + poly( [ [ x, y - 120 ], [ x + 26, y + 40 ], [ x - 26, y + 40 ] ], 'ink' ) + path( 'M' + x + ' ' + ( y - 120 ) + 'v-34', 'line' ) + poly( [ [ x, y - 154 ], [ x + 38, y - 142 ], [ x, y - 130 ] ], 'red' ) ) );
+add( crowd( 492, 2, 100, [ 'red', 'leaf', 'gold', 'ink', 'sky' ], 0.5 ) );
+</script>
+</body>
+</html>

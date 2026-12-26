@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>dishes</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+for ( let r = 0; r < 8; r++ ) {
+	for ( let x = -40 + ( r % 2 ) * 45; x < W; x += 90 ) {
+		add( rect( x, r * 62, 84, 56, 'sea', 'rx="3" opacity=".45"' ) );
+	}
+}
+add( rect( 0, 446, W, 154, 'paper' ) + rect( 0, 446, W, 12, 'slate' ) );
+add( path( 'M116 446V210a52 52 0 0 1 104 0V244', 'line', 'style="stroke:var(--slate);stroke-width:26;stroke-linecap:butt"' ) + rect( 84, 420, 64, 30, 'slate', 'rx="6"' ) + rect( 202, 240, 36, 18, 'ink' ) + path( 'M220 262V300', 'line', 'style="stroke:var(--sky);stroke-width:12"' ) + path( 'M220 330c12 16 12 28 0 28s-12 -12 0 -28z', 'sky' ) );
+const record = ( x, c ) => '<g><ellipse cx="' + ( x + 8 ) + '" cy="296" rx="74" ry="142" class="ink" opacity=".35"/><ellipse cx="' + x + '" cy="290" rx="74" ry="142" class="ink"/>' + [ 0.84, 0.7, 0.56 ].map( ( k ) => '<ellipse cx="' + x + '" cy="290" rx="' + 74 * k + '" ry="' + 142 * k + '" fill="none" stroke="var(--slate)" stroke-width="3"/>' ).join( '' ) + '<ellipse cx="' + x + '" cy="290" rx="26" ry="50" class="' + c + '"/><ellipse cx="' + x + '" cy="290" rx="4" ry="8" class="paper"/></g>';
+add( [ [ 736, 'sky' ], [ 640, 'gold' ], [ 544, 'red' ], [ 448, 'leaf' ], [ 352, 'clay' ] ].map( ( [ x, c ] ) => record( x, c ) ).join( '' ) );
+add( path( 'M290 392H800M290 446H800', 'line', 'style="stroke:var(--gold);stroke-width:12"' ) + [ 300, 396, 492, 588, 684, 788 ].map( ( x ) => path( 'M' + x + ' 360V446', 'line', 'style="stroke:var(--gold);stroke-width:9"' ) ).join( '' ) );
+[ [ 296, 172, 20 ], [ 330, 126, 12 ], [ 430, 118, 16 ], [ 690, 116, 15 ], [ 806, 176, 22 ], [ 262, 402, 14 ] ].forEach( ( [ x, y, r ] ) => add( circle( x, y, r, 'sky', 'opacity=".6"' ) + circle( x - r * 0.3, y - r * 0.3, r * 0.28, 'chalk' ) ) );
+</script>
+</body>
+</html>

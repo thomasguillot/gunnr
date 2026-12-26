@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>every-window</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => Math.hypot( x - 470, y - 300 ) / 560 - 0.1, 13 ) );
+add( circle( 582, 312, 166, 'ink', 'opacity=".5"' ) + circle( 572, 300, 166, 'ink' ) );
+[ 146, 128, 110, 92 ].forEach( ( r ) => add( circle( 572, 300, r, '', 'fill="none" stroke="var(--slate)" stroke-width="3"' ) ) );
+add( circle( 572, 300, 54, 'sky' ) + circle( 572, 300, 9, 'paper' ) );
+add( rect( 230, 138, 344, 344, 'ink', 'opacity=".5"' ) + rect( 218, 126, 344, 344, 'tide' ) );
+const panes = [ 'gold', 'sea', 'sea', 'sea', 'sky', 'sea', 'gold', 'sea', 'paper' ];
+panes.forEach( ( c, i ) => {
+	const [ x, y ] = [ 246 + ( i % 3 ) * 102, 154 + Math.floor( i / 3 ) * 102 ];
+	add( rect( x, y, 84, 84, 'ink' ) + rect( x + 8, y + 8, 68, 68, c ) );
+} );
+add( circle( 288, 206, 13, 'ink' ) + path( 'M266 230q2 -20 22 -20t22 20z', 'ink' ) + path( 'M362 320v-22q0 -8 8 -8h44q8 0 8 8v22z', 'red' ) + path( 'M392 290v-14', 'line dark', 'style="stroke-width:4"' ) + rect( 264, 414, 48, 20, 'ink' ) + rect( 270, 396, 14, 18, 'deep' ) + path( 'M480 434l12 -40l12 40z', 'leaf' ) + path( 'M492 394V386', 'line dark', 'style="stroke-width:4"' ) );
+[ 246, 348, 450 ].forEach( ( x ) => [ 238, 340, 442 ].forEach( ( y ) => add( rect( x - 4, y - 4, 92, 8, 'gold' ) ) ) );
+</script>
+</body>
+</html>

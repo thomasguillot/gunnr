@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>clapping</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 450, y - 290 ) / 520 - 0.1, 12 ) + circle( 450, 280, 196, 'gold' ) );
+const palm = ( skin, line, sleeve ) => [ [ -34, -150, 8 ], [ -4, -170, 2 ], [ 26, -162, -4 ], [ 54, -132, -10 ] ].map( ( [ x, y ] ) => path( 'M' + x + ' ' + y + 'V0', 'line', 'style="stroke:var(--' + skin + ');stroke-width:29"' ) ).join( '' ) + path( 'M-48 -30H68V60Q60 110 40 120H-20Q-46 100 -48 60Z', skin ) + path( 'M-19 -128V-32M11 -140V-32M40 -122V-32', 'line', 'style="stroke:var(--' + line + ');stroke-width:4"' ) + path( 'M-36 50Q-84 14 -76 -44', 'line', 'style="stroke:var(--' + skin + ');stroke-width:30"' ) + rect( -26, 104, 74, 70, skin ) + rect( -44, 160, 110, 220, sleeve ) + rect( -44, 160, 110, 16, 'chalk' );
+add( at( 372, 300, 1.12, 28, palm( 'umber', 'ink', 'red' ) ) + '<g transform="translate(528 300) rotate(-28) scale(-1.12 1.12)">' + palm( 'sand', 'clay', 'leaf' ) + '</g>' );
+add( path( 'M450 92V56M364 104L344 70M536 104L556 70M286 146L256 120M614 146L644 120', 'line', 'style="stroke-width:12"' ) );
+</script>
+</body>
+</html>

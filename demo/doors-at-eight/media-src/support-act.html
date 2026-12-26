@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>support-act</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'ink' );
+add( rect( 0, 60, W, 400, 'sea' ) + Array.from( { length: 15 }, ( _, i ) => rect( i * 62, 60, 30, 400, 'ink', 'opacity=".35"' ) ).join( '' ) );
+add( poly( [ [ 426, -10 ], [ 474, -10 ], [ 574, 470 ], [ 326, 470 ] ], 'gold', 'opacity=".55"' ) );
+add( rect( 0, 452, W, 150, 'tide' ) + rect( 0, 452, W, 12, 'red' ) + '<ellipse cx="450" cy="484" rx="140" ry="24" class="gold"/>' );
+add( player( 450, 384, 0.92, [ 0, -128, 0, -92, -36, -60, 10, -44, 42, -60, 70, -84, -12, 48, -14, 100, 12, 48, 14, 100 ], { shirt: 'red', shorts: 'ink', socks: 'ink', skin: 'sand', hair: 'rust', cut: 'long' } ) + at( 450, 348, 0.92, -22, rect( 14, -7, 88, 13, 'umber' ) + path( 'M-40 0C-40 -34 -12 -30 2 -22S24 -20 24 0S14 22 2 22S-40 34 -40 0Z', 'clay' ) + circle( -6, 0, 9, 'ink' ) ) + circle( 456, 343, 8, 'sand' ) );
+add( path( 'M506 484V268', 'line', 'style="stroke:var(--chalk);stroke-width:6"' ) + at( 500, 264, 1, -40, rect( -8, -16, 16, 28, 'chalk', 'rx="8"' ) ) );
+add( path( 'M640 456V356Q640 300 700 296Q720 250 772 262Q826 258 838 312Q880 330 876 456Z', 'leaf' ) + path( 'M690 456Q700 380 690 320M756 456Q748 360 766 290M822 456Q826 380 816 330', 'line', 'style="stroke:var(--sea);stroke-width:6"' ) + path( 'M60 456V340Q64 296 116 300L206 300Q240 300 240 340V456Z', 'leaf' ) + path( 'M110 456Q116 380 106 320M180 456Q176 370 190 312', 'line', 'style="stroke:var(--sea);stroke-width:6"' ) );
+add( crowd( 548, 1, 84, [ 'ink', 'sea', 'deep' ], 0 ) );
+</script>
+</body>
+</html>

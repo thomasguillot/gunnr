@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>elevator</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'tide', ( x, y ) => 0.95 - Math.hypot( x - 470, y - 300 ) / 520, 13 ) );
+add( circle( 582, 312, 166, 'ink', 'opacity=".5"' ) + circle( 572, 300, 166, 'ink' ) );
+[ 146, 128, 110, 92 ].forEach( ( r ) => add( circle( 572, 300, r, '', 'fill="none" stroke="var(--slate)" stroke-width="3"' ) ) );
+add( circle( 572, 300, 54, 'red' ) + circle( 572, 300, 9, 'paper' ) );
+add( rect( 230, 138, 344, 344, 'ink', 'opacity=".5"' ) + rect( 218, 126, 344, 344, 'gold' ) );
+add( rect( 268, 208, 244, 262, 'deep' ) + rect( 282, 222, 216, 248, 'sky' ) + dots( 'chalk', ( x, y ) => 1 - ( y - 222 ) / 200, 11, [ 320, 230, 140, 226 ] ) );
+add( path( 'M390 470V300', 'line', 'style="stroke:var(--ink);stroke-width:4;opacity:.3"' ) + at( 390, 372, 0.92, 0, '<g transform="translate(0 0)">' + player( 0, 0, 1, 'stand', { shirt: 'tide', shorts: 'ink', socks: 'ink', skin: 'bark', sleeves: 'long' } ) + '</g>' ) );
+add( rect( 282, 222, 66, 248, 'red' ) + rect( 432, 222, 66, 248, 'red' ) + rect( 338, 222, 10, 248, 'deep' ) + rect( 432, 222, 10, 248, 'deep' ) );
+add( circle( 390, 170, 24, 'ink' ) + poly( [ [ 390, 154 ], [ 406, 180 ], [ 374, 180 ] ], 'gold' ) );
+</script>
+</body>
+</html>

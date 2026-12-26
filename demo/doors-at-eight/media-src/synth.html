@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>synth</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 560 - 0.12, 12 ) );
+add( rect( 136, 142, 640, 356, 'ink', 'rx="18" opacity=".4"' ) + rect( 122, 126, 640, 356, 'umber', 'rx="16"' ) + rect( 144, 126, 596, 356, 'sea' ) );
+for ( let i = 0; i < 9; i++ ) {
+	add( rect( 162 + i * 32, 144, 20, 116, 'slate', 'rx="10"' ) );
+}
+add( [ 0, 1, 2, 3 ].map( ( i ) => circle( 490 + i * 62, 172, 23, 'ink' ) + at( 490 + i * 62, 172, 1, [ -50, 20, 80, -10 ][ i ], rect( -3, -22, 6, 18, [ 'gold', 'sky', 'gold', 'red' ][ i ] ) ) + circle( 490 + i * 62, 236, 12, 'ink' ) + circle( 490 + i * 62, 236, 5, 'slate' ) ).join( '' ) );
+add( rect( 162, 286, 560, 178, 'paper' ) + Array.from( { length: 11 }, ( _, i ) => rect( 162 + i * 50.9 + 49, 286, 3, 178, 'ink' ) ).join( '' ) + [ 0, 1, 3, 4, 5, 7, 8 ].map( ( i ) => rect( 162 + i * 50.9 + 34, 286, 32, 104, 'ink', 'rx="3"' ) ).join( '' ) );
+add( path( 'M490 236C500 330 600 330 614 236M552 236C560 380 300 390 252 204M676 236C700 330 800 300 910 350', 'line', 'style="stroke:var(--gold);stroke-width:9"' ) + path( 'M552 236C560 380 300 390 252 204', 'line', 'style="stroke:var(--sky);stroke-width:9"' ) + [ [ 490, 236 ], [ 614, 236 ], [ 552, 236 ], [ 676, 236 ], [ 252, 204 ] ].map( ( [ x, y ] ) => circle( x, y, 9, 'paper' ) ).join( '' ) );
+</script>
+</body>
+</html>

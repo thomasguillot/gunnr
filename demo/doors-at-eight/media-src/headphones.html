@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>headphones</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'leaf' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 470, y - 300 ) / 560 - 0.08, 13 ) );
+add( circle( 582, 312, 166, 'ink', 'opacity=".5"' ) + circle( 572, 300, 166, 'ink' ) );
+[ 146, 128, 110, 92 ].forEach( ( r ) => add( circle( 572, 300, r, '', 'fill="none" stroke="var(--slate)" stroke-width="3"' ) ) );
+add( circle( 572, 300, 54, 'gold' ) + circle( 572, 300, 9, 'paper' ) );
+add( rect( 230, 138, 344, 344, 'ink', 'opacity=".5"' ) + rect( 218, 126, 344, 344, 'sea' ) );
+add( rect( 250, 160, 280, 190, 'ink', 'rx="26"' ) + rect( 262, 172, 256, 166, 'tide', 'rx="18"' ) + circle( 460, 222, 30, 'paper' ) + path( 'M262 300Q330 236 400 284T518 262V320a18 18 0 0 1 -18 18H280a18 18 0 0 1 -18 -18Z', 'leaf' ) + path( 'M262 322H518', 'line', 'style="stroke:var(--gold);stroke-width:6"' ) );
+add( path( 'M218 372H562V470H218Z', 'deep' ) + rect( 256, 366, 116, 104, 'red', 'rx="16"' ) + rect( 408, 366, 116, 104, 'red', 'rx="16"' ) + rect( 256, 366, 116, 30, 'paper', 'rx="12"' ) + rect( 408, 366, 116, 30, 'paper', 'rx="12"' ) );
+add( path( 'M284 430C284 386 344 386 344 430', 'line dark', 'style="stroke-width:10"' ) + rect( 272, 424, 22, 34, 'ink', 'rx="8"' ) + rect( 334, 424, 22, 34, 'ink', 'rx="8"' ) );
+</script>
+</body>
+</html>

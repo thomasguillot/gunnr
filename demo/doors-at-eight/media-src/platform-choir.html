@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>platform-choir</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'sea', ( x, y ) => 0.9 - y / 480, 12 ) + poly( [ [ 0, 60 ], [ 900, 60 ], [ 900, 112 ], [ 0, 112 ] ], 'ink' ) + [ 60, 840 ].map( ( x ) => rect( x - 12, 110, 24, 340, 'ink' ) ).join( '' ) );
+add( path( 'M450 112V130', 'line dark' ) + circle( 450, 158, 38, 'ink' ) + circle( 450, 158, 30, 'paper' ) + path( 'M450 158V138M450 158L463 167', 'line dark' ) );
+[ 240, 660 ].forEach( ( x ) => add( path( 'M' + x + ' 112V140', 'line dark' ) + poly( [ [ x - 34, 150 ], [ x + 34, 150 ], [ x + 120, 430 ], [ x - 120, 430 ] ], 'gold', 'opacity=".4"' ) + path( 'M' + ( x - 36 ) + ' 152Q' + x + ' 122 ' + ( x + 36 ) + ' 152Z', 'red' ) ) );
+add( rect( 0, 436, W, 74, 'slate' ) + rect( 0, 436, W, 12, 'gold' ) + rect( 0, 510, W, 90, 'ink' ) + path( 'M0 542H900M0 578H900', 'line', 'style="stroke:var(--slate);stroke-width:7"' ) + Array.from( { length: 13 }, ( _, i ) => rect( i * 74 + 10, 536, 16, 48, 'umber' ) ).join( '' ) );
+const sing = [ 0, -128, 0, -92, -32, -64, -8, -58, 32, -64, 8, -58, -12, 48, -14, 93, 12, 48, 14, 93 ];
+[ [ 178, 'gold', 'umber', 'ink', 'bun' ], [ 286, 'red', 'sand', 'rust', 'short' ], [ 394, 'leaf', 'bark', 'ink', 'long' ], [ 506, 'sky', 'umber', 'ink', 'short' ], [ 614, 'gold', 'clay', 'chalk', 'bun' ], [ 722, 'red', 'bark', 'ink', 'short' ] ].forEach( ( [ x, shirt, skin, hair, cut ], i ) => add( '<ellipse cx="' + x + '" cy="462" rx="44" ry="7" class="ink" opacity=".35"/>' + player( x, 352 + ( i % 2 ) * 4, 1.04, sing, { shirt, skin, hair, cut, shorts: 'sea', socks: 'sea', sleeves: 'long' } ) + rect( x - 21, 280 + ( i % 2 ) * 4, 20, 27, 'paper' ) + rect( x + 1, 280 + ( i % 2 ) * 4, 20, 27, 'chalk' ) + '<ellipse cx="' + ( x + 8 ) + '" cy="' + ( 228 + ( i % 2 ) * 4 ) + '" rx="4" ry="6" class="ink"/>' ) );
+</script>
+</body>
+</html>

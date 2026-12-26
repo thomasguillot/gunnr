@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>lobby-piano</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'leaf' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 430, y - 240 ) / 520 - 0.1, 12 ) + circle( 450, 250, 196, 'gold' ) + rect( 0, 478, W, 122, 'red' ) + path( 'M0 512H900M0 560H900', 'line', 'style="stroke:var(--deep);stroke-width:10"' ) );
+add( path( 'M420 268L700 118Q726 112 726 140V290Z', 'ink' ) + path( 'M612 296L650 160', 'line', 'style="stroke:var(--gold);stroke-width:6"' ) );
+add( path( 'M392 286H740Q762 288 760 318V346H392Z', 'ink' ) + rect( 392, 286, 366, 8, 'slate' ) + rect( 358, 314, 62, 15, 'paper' ) + rect( 352, 328, 70, 18, 'ink', 'rx="5"' ) + [ 420, 700 ].map( ( x ) => path( 'M' + x + ' 346L' + ( x + 5 ) + ' 470H' + ( x + 15 ) + 'L' + ( x + 24 ) + ' 346Z', 'ink' ) + circle( x + 10, 476, 9, 'gold' ) ).join( '' ) + path( 'M560 346V462M546 464H578', 'line', 'style="stroke:var(--gold);stroke-width:7"' ) );
+add( rect( 206, 392, 118, 16, 'deep', 'rx="8"' ) + path( 'M224 408L214 484M306 408L316 484', 'line dark', 'style="stroke-width:10"' ) );
+add( player( 262, 380, 1.18, [ 12, -126, 0, -92, 22, -54, 76, -50, 38, -58, 86, -56, 50, -6, 48, 80, 62, -4, 70, 80 ], { shirt: 'tide', shorts: 'ink', socks: 'ink', skin: 'bark', hair: 'chalk', cut: 'bun', sleeves: 'long' } ) );
+add( path( 'M432 178V130L470 120V168', 'line dark', 'style="stroke-width:7"' ) + '<ellipse cx="422" cy="180" rx="12" ry="9" class="ink"/><ellipse cx="460" cy="170" rx="12" ry="9" class="ink"/>' );
+add( path( 'M806 478V350', 'line', 'style="stroke:var(--sea);stroke-width:8"' ) + path( 'M806 380C760 360 748 300 760 262C800 290 812 330 806 380ZM806 380C850 350 866 300 850 252C812 286 800 330 806 380ZM806 392C776 392 748 372 736 340C774 342 798 364 806 392Z', 'sky' ) + path( 'M770 430H842L830 490H782Z', 'red' ) );
+</script>
+</body>
+</html>
