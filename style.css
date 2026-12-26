@@ -652,6 +652,17 @@ textarea {
 	gap: 0.5rem;
 }
 
+.wp-block-search__button-inside .wp-block-search__inside-wrapper {
+	background-color: var(--wp--preset--color--base);
+	border-color: var(--wp--custom--color--field);
+	border-radius: var(--wp--custom--shape--field);
+}
+
+.wp-block-search__button-inside .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--ink);
+	outline-offset: 1px;
+}
+
 .wp-block-search__input {
 	appearance: none;
 	flex: 1 1 auto;
