@@ -67,6 +67,20 @@ foreach ( array(
 	}
 }
 
+foreach ( array( 'home', 'fixtures' ) as $slug ) {
+	$found = get_page_by_path( $slug );
+	if ( $found ) {
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $found->ID,
+					'post_content' => preg_replace( '#(<td>Lakemont Athletic(?: v Port Ellery|, away)</td><td>)3:00[^<]*#', '$1Live now', $found->post_content ),
+				)
+			)
+		);
+	}
+}
+
 $now     = time();
 $post_id = gunnr_demo_post(
 	'post-live-match',
