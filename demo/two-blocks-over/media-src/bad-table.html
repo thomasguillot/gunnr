@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>bad-table</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'clay' );
+add( dots( 'gold', ( x, y ) => 0.9 - Math.hypot( x - 300, y - 200 ) / 420, 12 ) + rect( 0, 486, W, 114, 'sea' ) );
+for ( let i = 0; i < 10; i++ ) {
+	add( poly( [ [ i * 100 - 40, 486 ], [ i * 100 + 10, 486 ], [ i * 120 - 90, 600 ], [ i * 120 - 160, 600 ] ], 'tide', 'opacity=".6"' ) );
+}
+add( rect( 566, 82, 214, 410, 'ink' ) + rect( 580, 96, 186, 396, 'gold' ) + dots( 'chalk', ( x, y ) => 0.8 - ( y - 96 ) / 420, 12, [ 588, 104, 168, 370 ] ) );
+add( player( 690, 380, 1.02, [ 0, -128, 0, -92, -44, -84, -64, -118, 34, -56, 30, -12, -14, 48, -20, 100, 14, 48, 18, 100 ], { shirt: 'chalk', shorts: 'ink', socks: 'ink', skin: 'umber', sleeves: 'long', apron: 'red' } ) );
+add( rect( 576, 252, 100, 10, 'slate', 'rx="5"' ) + path( 'M596 252a30 30 0 0 1 60 0z', 'chalk' ) + circle( 626, 220, 5, 'ink' ) );
+add( poly( [ [ 580, 96 ], [ 498, 76 ], [ 498, 536 ], [ 580, 492 ] ], 'red' ) + '<ellipse cx="538" cy="208" rx="22" ry="38" class="ink"/><ellipse cx="538" cy="208" rx="15" ry="30" class="sky"/>' + poly( [ [ 580, 420 ], [ 498, 446 ], [ 498, 536 ], [ 580, 492 ] ], 'slate' ) );
+add( path( 'M480 130Q452 150 446 186M472 90Q428 110 412 150', 'line', 'style="stroke-width:8"' ) );
+add( path( 'M176 402V500M262 402V500M176 402H262M178 404V288', 'line', 'style="stroke:var(--umber);stroke-width:12"' ) );
+add( player( 214, 396, 1.08, [ 8, -128, 0, -92, -26, -54, 22, -34, 34, -58, 74, -40, 48, -6, 46, 90, 58, -4, 66, 90 ], { shirt: 'leaf', shorts: 'ink', socks: 'ink', skin: 'sand', hair: 'rust', sleeves: 'long' } ) );
+add( path( 'M372 372V500M334 502H410', 'line dark', 'style="stroke-width:13"' ) + path( 'M288 356H456L440 416Q420 400 402 416T366 416T328 416T304 412Z', 'chalk' ) + '<ellipse cx="372" cy="356" rx="86" ry="13" class="paper"/><ellipse cx="350" cy="354" rx="36" ry="7" class="tide"/>' + rect( 412, 312, 11, 40, 'chalk' ) + path( 'M417 292q12 14 0 20q-12 -6 0 -20z', 'red' ) );
+</script>
+</body>
+</html>

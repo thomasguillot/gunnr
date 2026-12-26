@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>ferry-deck</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => 0.95 - y / 380, 12 ) + circle( 648, 172, 56, 'gold' ) );
+let skyline = '';
+for ( let x = -10; x < W; x += 50 ) {
+	const h = 30 + random() * 74;
+	skyline += rect( x, 300 - h, 52, h, 'ink' );
+	for ( let y = 310 - h; y < 288; y += 20 ) {
+		skyline += random() < 0.5 ? rect( x + 10, y, 9, 10, 'gold' ) : '';
+		skyline += random() < 0.4 ? rect( x + 30, y, 9, 10, 'paper' ) : '';
+	}
+}
+add( skyline + rect( 0, 298, W, 302, 'tide' ) + waves( 306, 'sky', 6, 470 ) + poly( [ [ 612, 300 ], [ 684, 300 ], [ 720, 480 ], [ 576, 480 ] ], 'sky', 'opacity=".45"' ) );
+const back = ( x, shirt, skin, hair, extra = '' ) => path( 'M' + ( x - 58 ) + ' 620V372Q' + ( x - 56 ) + ' 322 ' + ( x - 18 ) + ' 314H' + ( x + 18 ) + 'Q' + ( x + 56 ) + ' 322 ' + ( x + 58 ) + ' 372V620Z', shirt ) + rect( x - 14, 288, 28, 34, skin ) + circle( x - 36, 262, 9, skin ) + circle( x + 36, 262, 9, skin ) + circle( x, 258, 37, hair ) + extra;
+add( back( 372, 'red', 'umber', 'chalk', circle( 372, 216, 18, 'chalk' ) ) + back( 492, 'leaf', 'sand', 'rust', path( 'M452 256a40 40 0 0 1 80 0H452Z', 'gold' ) + circle( 492, 212, 11, 'paper' ) ) );
+add( path( 'M0 424H900M0 500H900M0 574H900', 'line', 'style="stroke-width:12"' ) + [ 40, 210, 290, 594, 690, 860 ].map( ( x ) => path( 'M' + x + ' 424V620', 'line', 'style="stroke-width:12"' ) ).join( '' ) );
+add( circle( 160, 490, 66, '', 'fill="none" stroke="var(--red)" stroke-width="34"' ) + [ 45, 135, 225, 315 ].map( ( a ) => at( 160, 490, 1, a, rect( 48, -13, 36, 26, 'chalk' ) ) ).join( '' ) );
+</script>
+</body>
+</html>

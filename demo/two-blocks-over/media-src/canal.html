@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>canal</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'paper', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 170 ) / 420, 12 ) );
+[ [ 0, 170, 120, 'red' ], [ 112, 200, 96, 'clay' ], [ 690, 190, 100, 'leaf' ], [ 782, 160, 130, 'red' ] ].forEach( ( [ x, y, w, c ] ) => add( rect( x, y, w, 220, c ) + poly( [ [ x, y ], [ x + w / 2, y - 48 ], [ x + w, y ] ], 'ink' ) + [ 0, 1, 2 ].map( ( r ) => rect( x + 18, y + 20 + r * 52, 24, 32, 'paper' ) + rect( x + w - 42, y + 20 + r * 52, 24, 32, 'paper' ) ).join( '' ) ) );
+add( rect( 0, 372, W, 228, 'tide' ) + waves( 398, 'sky', 6 ) );
+add( path( 'M170 392V350Q450 150 730 350V392H640Q600 262 450 262T260 392Z', 'slate' ) + path( 'M170 350Q450 150 730 350', 'line', 'style="stroke:var(--ink);stroke-width:14"' ) + path( 'M170 306Q450 106 730 306', 'line dark', 'style="stroke-width:8"' ) + [ 210, 290, 370, 450, 530, 610, 690 ].map( ( x ) => path( 'M' + x + ' ' + ( 350 - 100 * ( 1 - ( ( x - 450 ) / 280 ) ** 2 ) ) + 'V' + ( 306 - 100 * ( 1 - ( ( x - 450 ) / 280 ) ** 2 ) ), 'line dark', 'style="stroke-width:7"' ) ).join( '' ) );
+add( path( 'M260 398Q300 470 450 470T640 398', 'sea', 'opacity=".45"' ) );
+add( path( 'M0 500Q240 474 470 508T900 494V600H0Z', 'leaf' ) );
+add( path( 'M268 452V524M428 452V524', 'line dark', 'style="stroke-width:11"' ) + rect( 236, 446, 224, 14, 'umber', 'rx="4"' ) + rect( 236, 384, 224, 14, 'umber', 'rx="4"' ) + rect( 236, 408, 224, 14, 'umber', 'rx="4"' ) + path( 'M256 384V450M440 384V450', 'line dark', 'style="stroke-width:9"' ) );
+add( player( 328, 438, 1.05, 'sit', { shirt: 'red', shorts: 'sea', socks: 'sea', skin: 'sand', hair: 'chalk', sleeves: 'long' } ) + path( 'M306 301a26 24 0 0 1 48 -4h12v8h-58z', 'tide' ) );
+add( path( 'M606 520V446M622 520V446', 'line', 'style="stroke:var(--rust);stroke-width:6"' ) + path( 'M556 440C570 398 616 386 646 402C660 420 650 448 616 452C590 454 570 450 556 440Z', 'chalk' ) + path( 'M632 418C668 400 620 360 648 330', 'line', 'style="stroke-width:16"' ) + circle( 654, 326, 15, 'chalk' ) + path( 'M664 320L714 334L664 336Z', 'red' ) + path( 'M652 314Q632 304 616 310', 'line dark', 'style="stroke-width:6"' ) + circle( 658, 324, 3.5, 'ink' ) );
+</script>
+</body>
+</html>

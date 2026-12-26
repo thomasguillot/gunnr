@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>night-ferry</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => 0.95 - y / 420, 12 ) );
+add( circle( 690, 150, 84, 'gold' ) + dots( 'clay', ( x, y ) => Math.hypot( x - 690, y - 150 ) < 80 ? ( x - 640 + y - 100 ) / 210 : 0, 10, [ 600, 60, 180, 180 ] ) );
+let town = '';
+let lit = '';
+for ( let x = -10; x < W; x += 46 ) {
+	const h = 40 + random() * 90;
+	town += rect( x, 362 - h, 48, h, 'ink' );
+	for ( let y = 374 - h; y < 350; y += 22 ) {
+		lit += random() < 0.5 ? rect( x + 9, y, 8, 10, 'gold' ) : '';
+		lit += random() < 0.4 ? rect( x + 28, y, 8, 10, 'gold' ) : '';
+	}
+}
+add( town + lit + rect( 0, 360, W, 240, 'tide' ) + waves( 372, 'sea', 9 ) );
+add( path( 'M600 380L560 600H820L780 380Z', 'sky', 'opacity=".4"' ) );
+add( at( 380, 372, 1, 0, poly( [ [ -250, 20 ], [ 270, 20 ], [ 226, 104 ], [ -206, 104 ] ], 'red' ) + rect( -250, 20, 520, 14, 'chalk' ) + rect( -190, -44, 390, 64, 'chalk' ) + rect( -120, -96, 230, 52, 'chalk' ) + rect( -34, -168, 74, 72, 'red' ) + rect( -34, -150, 74, 16, 'ink' ) + [ -170, -124, -78, -32, 14, 60, 106, 152 ].map( ( x ) => rect( x, -28, 30, 30, 'gold' ) ).join( '' ) + [ -104, -66, -28, 10, 48, 82 ].map( ( x ) => rect( x, -82, 22, 24, 'ink' ) ).join( '' ) + path( 'M200 -44V-140', 'line', '' ) + circle( 200, -146, 9, 'gold' ) ) );
+add( waves( 474, 'chalk', 2, 560 ) );
+</script>
+</body>
+</html>

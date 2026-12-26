@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>counter</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'tide', ( x, y ) => 0.85 - Math.hypot( ( x - 450 ) * 0.8, y - 230 ) / 420, 13 ) + circle( 450, 236, 176, 'paper' ) );
+[ 214, 686 ].forEach( ( x ) => add( path( 'M' + x + ' -10V96', 'line dark' ) + poly( [ [ x - 46, 140 ], [ x + 46, 140 ], [ x + 128, 360 ], [ x - 128, 360 ] ], 'gold', 'opacity=".42"' ) + path( 'M' + ( x - 50 ) + ' 142Q' + ( x - 46 ) + ' 92 ' + x + ' 92T' + ( x + 50 ) + ' 142Z', 'red' ) + rect( x - 50, 138, 100, 9, 'gold' ) ) );
+add( at( 450, 262, 0.52, 0, '<g transform="translate(-450 -306)">' + portrait( { skin: 'clay', hair: 'swept', color: 'ink', top: [ 'crew', 'chalk', 'red' ], stubble: true } ) + '</g>' ) );
+add( rect( 0, 372, W, 40, 'clay' ) + rect( 0, 412, W, 188, 'umber' ) + rect( 0, 412, W, 10, 'ink', 'opacity=".3"' ) );
+const bowl = ( x, c ) => path( 'M' + ( x - 44 ) + ' 338H' + ( x + 44 ) + 'Q' + ( x + 40 ) + ' 372 ' + ( x + 16 ) + ' 376H' + ( x - 16 ) + 'Q' + ( x - 40 ) + ' 372 ' + ( x - 44 ) + ' 338Z', c ) + path( 'M' + ( x - 16 ) + ' 322q-10 -12 0 -24t0 -24M' + ( x + 14 ) + ' 322q-10 -12 0 -24t0 -24', 'line', 'style="stroke-width:5"' );
+add( bowl( 214, 'gold' ) + bowl( 686, 'sky' ) );
+const guest = ( x, shirt, skin, hair, behind = '' ) => path( 'M' + ( x - 8 ) + ' 520H' + ( x + 8 ) + 'V620H' + ( x - 8 ) + 'Z', 'slate' ) + rect( x - 52, 500, 104, 22, 'red', 'rx="11"' ) + path( 'M' + ( x - 62 ) + ' 506C' + ( x - 76 ) + ' 430 ' + ( x - 60 ) + ' 396 ' + ( x - 18 ) + ' 390H' + ( x + 18 ) + 'C' + ( x + 60 ) + ' 396 ' + ( x + 76 ) + ' 430 ' + ( x + 62 ) + ' 506Z', shirt ) + rect( x - 14, 366, 28, 34, skin ) + circle( x - 34, 344, 9, skin ) + circle( x + 34, 344, 9, skin ) + circle( x, 340, 35, hair ) + behind;
+add( guest( 116, 'leaf', 'sand', 'rust' ) + guest( 312, 'sky', 'umber', 'ink', circle( 312, 306, 17, 'ink' ) ) + guest( 588, 'red', 'umber', 'ink' ) + guest( 784, 'tide', 'bark', 'ink' ) );
+</script>
+</body>
+</html>

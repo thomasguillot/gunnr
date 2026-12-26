@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>beans</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'leaf' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 450, y - 280 ) / 640 - 0.14, 12 ) + circle( 450, 288, 214, 'paper' ) + rect( 0, 474, W, 126, 'umber' ) + rect( 0, 474, W, 12, 'rust' ) );
+add( path( 'M390 196q-22 -26 0 -52t0 -48M450 196q-22 -26 0 -52t0 -48M510 196q-22 -26 0 -52t0 -48', 'line', 'style="stroke:var(--sky);stroke-width:11"' ) );
+add( path( 'M572 230L668 98', 'line', 'style="stroke:var(--slate);stroke-width:16"' ) + circle( 672, 92, 13, 'slate' ) );
+add( '<ellipse cx="450" cy="236" rx="176" ry="36" class="deep"/><ellipse cx="450" cy="240" rx="158" ry="27" class="rust"/>' );
+[ [ 340, 240 ], [ 376, 230 ], [ 392, 250 ], [ 424, 236 ], [ 456, 250 ], [ 470, 230 ], [ 504, 244 ], [ 536, 232 ], [ 556, 248 ] ].forEach( ( [ x, y ], i ) => add( '<ellipse cx="' + x + '" cy="' + y + '" rx="13" ry="8" class="' + ( i % 3 ? 'paper' : 'sand' ) + '" transform="rotate(' + i * 33 + ' ' + x + ' ' + y + ')"/>' ) );
+add( path( 'M274 240C274 280 626 280 626 240V430Q626 476 580 476H320Q274 476 274 430Z', 'red' ) + path( 'M560 262Q608 256 626 240V430Q626 476 580 476H520Q566 440 560 262Z', 'deep' ) + path( 'M276 300H242V346H276M624 300H658V346H624', 'line', 'style="stroke:var(--deep);stroke-width:20;stroke-linejoin:round"' ) );
+const bowls = ( x, list ) => list.map( ( c, i ) => path( 'M' + ( x - 58 ) + ' ' + ( 424 - i * 22 ) + 'H' + ( x + 58 ) + 'Q' + ( x + 50 ) + ' ' + ( 470 - i * 22 ) + ' ' + ( x + 24 ) + ' ' + ( 476 - i * 22 ) + 'H' + ( x - 24 ) + 'Q' + ( x - 50 ) + ' ' + ( 470 - i * 22 ) + ' ' + ( x - 58 ) + ' ' + ( 424 - i * 22 ) + 'Z', c ) ).join( '' );
+add( bowls( 140, [ 'sky', 'gold', 'tide', 'chalk' ] ) + bowls( 762, [ 'gold', 'chalk' ] ) );
+</script>
+</body>
+</html>

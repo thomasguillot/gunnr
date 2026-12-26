@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>string-shop</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'paper' );
+add( dots( 'gold', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 300 ) / 560, 13 ) );
+const twine = ( x, y, r, c, line, turn ) => circle( x + 5, y + 4, r, 'ink', 'opacity=".2"' ) + circle( x, y, r, c ) + at( x, y, r / 60, turn, path( 'M-54 -22Q0 -52 54 -22M-59 -2Q0 -34 59 -2M-57 18Q0 -14 57 18M-46 38Q0 10 46 38M-20 -56Q28 -20 34 48M-40 -44Q10 -8 12 58', 'line', 'style="stroke:var(--' + line + ');stroke-width:5"' ) );
+const shelf = ( y ) => rect( 0, y, W, 20, 'umber' ) + rect( 0, y + 20, W, 8, 'ink', 'opacity=".25"' );
+add( shelf( 206 ) + shelf( 372 ) + shelf( 538 ) );
+add( twine( 96, 152, 54, 'red', 'deep', 0 ) + twine( 222, 160, 46, 'sky', 'tide', 60 ) + twine( 338, 148, 58, 'leaf', 'sea', 20 ) + twine( 468, 156, 50, 'gold', 'rust', 100 ) + twine( 590, 150, 56, 'tide', 'ink', 40 ) + twine( 712, 162, 44, 'clay', 'rust', 10 ) + twine( 820, 152, 54, 'chalk', 'slate', 70 ) );
+add( twine( 88, 326, 46, 'tide', 'sky', 30 ) + twine( 196, 318, 54, 'clay', 'umber', 80 ) + twine( 700, 320, 52, 'leaf', 'paper', 15 ) + twine( 816, 326, 46, 'red', 'gold', 50 ) );
+add( twine( 128, 482, 56, 'gold', 'clay', 10 ) + twine( 252, 490, 48, 'chalk', 'slate', 40 ) + twine( 372, 484, 54, 'sea', 'tide', 90 ) + twine( 622, 488, 50, 'clay', 'rust', 25 ) + twine( 746, 482, 56, 'sky', 'tide', 65 ) );
+add( twine( 450, 266, 106, 'red', 'paper', 20 ) + path( 'M534 330C600 372 560 430 510 420S470 470 520 520S640 560 600 640', 'line hot', 'style="stroke-width:7"' ) );
+</script>
+</body>
+</html>

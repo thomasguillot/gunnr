@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>sandwich</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'tide', ( x, y ) => Math.hypot( x - 450, y - 280 ) / 640 - 0.18, 12 ) + circle( 450, 290, 224, 'sea' ) );
+add( '<ellipse cx="450" cy="484" rx="260" ry="26" class="ink" opacity=".3"/><ellipse cx="450" cy="470" rx="260" ry="26" class="chalk"/>' );
+add( rect( 262, 400, 376, 62, 'clay', 'rx="24"' ) + rect( 276, 400, 348, 34, 'sand', 'rx="10"' ) );
+add( path( 'M250 398q24 -34 50 -10t50 0t50 0t50 0t50 0t50 0t50 0t42 8q-20 26 -46 8t-50 4t-50 0t-50 0t-50 0t-50 0t-46 -8Z', 'leaf' ) );
+add( rect( 268, 348, 364, 30, 'red', 'rx="14"' ) + [ 300, 360, 420, 480, 540, 600 ].map( ( x ) => '<ellipse cx="' + x + '" cy="363" rx="13" ry="7" class="sand"/>' ).join( '' ) );
+add( poly( [ [ 262, 320 ], [ 638, 320 ], [ 620, 348 ], [ 572, 348 ], [ 548, 384 ], [ 520, 348 ], [ 374, 348 ], [ 350, 372 ], [ 330, 348 ], [ 280, 348 ] ], 'gold' ) + rect( 262, 320, 376, 6, 'clay', 'opacity=".6"' ) );
+add( rect( 272, 290, 356, 32, 'deep', 'rx="14"' ) + rect( 280, 266, 340, 26, 'red', 'rx="12"' ) + path( 'M264 268q20 -26 46 -8t46 0t46 0t46 0t46 0t46 0t46 0t50 8Z', 'leaf' ) );
+add( path( 'M266 254C262 150 350 122 450 122S638 150 634 254Q634 266 620 266H280Q266 266 266 254Z', 'clay' ) + path( 'M282 252C300 236 600 236 618 252V266H282Z', 'sand' ) + [ [ 350, 172 ], [ 410, 150 ], [ 470, 164 ], [ 530, 152 ], [ 574, 190 ], [ 320, 208 ], [ 440, 196 ] ].map( ( [ x, y ], i ) => '<ellipse cx="' + x + '" cy="' + y + '" rx="10" ry="5" class="paper" transform="rotate(' + i * 40 + ' ' + x + ' ' + y + ')"/>' ).join( '' ) );
+add( path( 'M450 60V200', 'line', 'style="stroke:var(--umber);stroke-width:7"' ) + circle( 450, 78, 17, 'leaf' ) + circle( 450, 78, 6, 'red' ) );
+</script>
+</body>
+</html>

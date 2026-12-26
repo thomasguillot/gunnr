@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>hill</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.95 - Math.hypot( x - 220, y - 150 ) / 380, 12 ) + circle( 206, 176, 58, 'gold' ) );
+const base = ( x ) => 520 - x * 0.27;
+[ [ 20, 150, 170, 'red' ], [ 172, 130, 210, 'paper' ], [ 306, 150, 180, 'gold' ], [ 460, 126, 230, 'leaf' ], [ 590, 146, 190, 'clay' ], [ 740, 170, 230, 'red' ] ].forEach( ( [ x, w, h, c ], i ) => {
+	const top = base( x + w / 2 ) - h;
+	add( rect( x, top, w, h + 90, c ) + ( i % 2 ? rect( x - 6, top - 12, w + 12, 16, 'ink' ) : poly( [ [ x - 10, top ], [ x + w / 2, top - 56 ], [ x + w + 10, top ] ], 'ink' ) ) );
+	for ( let r = top + 24; r < base( x + w ) - 62; r += 58 ) {
+		for ( let a = x + 20; a < x + w - 30; a += 44 ) {
+			add( rect( a, r, 26, 36, i === 1 ? 'tide' : 'paper', 'rx="3"' ) + rect( a, r + 16, 26, 4, 'ink' ) );
+		}
+	}
+} );
+add( poly( [ [ 0, base( 0 ) - 14 ], [ W, base( W ) - 14 ], [ W, base( W ) + 8 ], [ 0, base( 0 ) + 8 ] ], 'slate' ) + poly( [ [ 0, base( 0 ) + 6 ], [ W, base( W ) + 6 ], [ W, H ], [ 0, H ] ], 'ink' ) + path( 'M0 ' + ( base( 0 ) + 90 ) + 'L900 ' + ( base( 900 ) + 90 ), 'line dash', '' ) );
+const stop = ( x ) => rect( x - 4, base( x ) - 108, 8, 104, 'ink' ) + circle( x, base( x ) - 118, 24, 'tide' ) + rect( x - 11, base( x ) - 127, 22, 15, 'chalk', 'rx="3"' );
+add( stop( 170 ) + stop( 742 ) );
+add( at( 452, base( 452 ) - 20, 1.1, -15.1, path( 'M-124 -56a14 14 0 0 1 14 -14H100q20 0 24 20L130 24V54a8 8 0 0 1 -8 8H-124Z', 'red' ) + [ -108, -62, -16, 30 ].map( ( x ) => rect( x, -50, 38, 44, 'sky', 'rx="4"' ) ).join( '' ) + path( 'M78 -50H102q8 0 10 8L117 -6H78Z', 'sky' ) + path( 'M-124 14H129L130 26H-124Z', 'chalk' ) + rect( 118, 36, 12, 12, 'gold', 'rx="3"' ) + [ -72, 74 ].map( ( x ) => circle( x, 60, 24, 'slate' ) + circle( x, 60, 10, 'chalk' ) ).join( '' ) ) );
+</script>
+</body>
+</html>

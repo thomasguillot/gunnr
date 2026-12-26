@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>umbrella</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.85 - y / 640, 12 ) );
+add( path( Array.from( { length: 44 }, () => { const x = random() * 960; const y = random() * 600; return x > 180 && x < 730 && y > 70 ? '' : 'M' + x.toFixed( 0 ) + ' ' + y.toFixed( 0 ) + 'l-9 30'; } ).join( '' ), 'line thin', 'style="stroke:var(--tide)"' ) );
+add( path( 'M450 120V452a34 34 0 0 1 -68 0', 'line dark', 'style="stroke-width:14"' ) + rect( 444, 78, 12, 40, 'ink', 'rx="5"' ) );
+const rib = [ 194, 296, 398, 502, 604, 706 ];
+[ 'red', 'gold', 'red', 'gold', 'red' ].forEach( ( c, i ) => add( path( 'M450 104Q' + ( rib[ i ] + ( rib[ i ] - 450 ) * 0.1 ) + ' ' + ( 120 + Math.abs( rib[ i ] - 450 ) * 0.12 ) + ' ' + rib[ i ] + ' 324Q' + ( rib[ i ] + 51 ) + ' 288 ' + rib[ i + 1 ] + ' 324Q' + ( rib[ i + 1 ] + ( rib[ i + 1 ] - 450 ) * 0.1 ) + ' ' + ( 120 + Math.abs( rib[ i + 1 ] - 450 ) * 0.12 ) + ' 450 104Z', c ) ) );
+add( at( 566, 214, 1, 24, rect( -36, -30, 72, 60, 'paper', 'rx="4"' ) + path( 'M-36 -18h-9M-36 0h-9M-36 18h-9M36 -18h9M36 0h9M36 18h9M-22 -30v-9M0 -30v-9M22 -30v-9M-22 30v9M0 30v9M22 30v9', 'line dark', 'style="stroke-width:5"' ) + path( 'M-20 -12H20M-20 4H20M-20 18H20', 'line', 'style="stroke:var(--tide);stroke-width:5"' ) ) );
+</script>
+</body>
+</html>

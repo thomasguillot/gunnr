@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>cabbage</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'clay', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 560 - 0.12, 12 ) );
+add( at( 420, 300, 1, 24, rect( 190, -24, 300, 60, 'ink', 'rx="24" opacity=".25"' ) + rect( 180, -34, 300, 60, 'ink', 'rx="24"' ) + circle( 446, -4, 13, 'gold' ) ) );
+add( circle( 430, 318, 208, 'ink', 'opacity=".25"' ) + circle( 420, 300, 208, 'ink' ) + circle( 420, 300, 182, 'sea' ) );
+const wedge = ( x, y, turn, s ) => at( x, y, s, turn, path( 'M-92 34C-84 -52 84 -52 92 34C60 56 -60 56 -92 34Z', 'ink', 'opacity=".35" transform="translate(4 10)"' ) + path( 'M-92 34C-84 -52 84 -52 92 34C60 56 -60 56 -92 34Z', 'leaf' ) + path( 'M-74 32C-64 -32 64 -32 74 32C48 46 -48 46 -74 32Z', 'paper' ) + path( 'M-56 30C-48 -14 48 -14 56 30M-36 32C-30 4 30 4 36 32M-16 34C-12 18 12 18 16 34', 'line', 'style="stroke:var(--leaf);stroke-width:7"' ) + path( 'M-20 48H20L12 24H-12Z', 'gold' ) + path( 'M-78 22L-66 -8M78 22L66 -8M-40 -26L-20 -32M40 -26L20 -32', 'line', 'style="stroke:var(--rust);stroke-width:9"' ) );
+add( wedge( 420, 200, 180, 1.12 ) + wedge( 334, 352, 60, 1.12 ) + wedge( 506, 352, -60, 1.12 ) );
+[ [ 420, 300 ], [ 384, 276 ], [ 458, 280 ], [ 424, 336 ], [ 420, 440 ], [ 300, 256 ], [ 546, 260 ] ].forEach( ( [ x, y ], i ) => add( circle( x, y, 6 + i % 3 * 2, i % 2 ? 'gold' : 'red' ) ) );
+add( at( 716, 168, 1.1, 14, rect( -60, -40, 130, 80, 'ink', 'rx="8" opacity=".2" transform="translate(6 9)"' ) + rect( -60, -40, 130, 80, 'chalk', 'rx="8"' ) + rect( -44, -28, 88, 56, 'paper', 'rx="4"' ) + rect( -44, -28, 56, 56, 'gold', 'rx="4"' ) + path( 'M12 -28V28', 'line', 'style="stroke:var(--rust);stroke-width:4"' ) ) );
+</script>
+</body>
+</html>

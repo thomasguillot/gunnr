@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>long-street</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 190 ) / 360, 12 ) + circle( 450, 214, 62, 'gold' ) );
+add( rect( 0, 300, W, 300, 'slate' ) );
+const block = ( side, c, near, far, top ) => {
+	const px = ( x ) => side < 0 ? x : W - x;
+	add( poly( [ [ px( near ), top ], [ px( far ), 214 - ( 214 - top ) * ( ( 430 - far ) / ( 430 - near ) ) ], [ px( far ), 292 + ( 330 - far ) * 0.581 ], [ px( near ), 292 + ( 330 - near ) * 0.581 ] ], c ) );
+};
+[ [ -40, 110, 'red', 10 ], [ 110, 208, 'gold', 72 ], [ 208, 278, 'leaf', 96 ], [ 278, 330, 'clay', 134 ] ].forEach( ( [ a, b, c, top ] ) => block( -1, c, a, b, top ) );
+[ [ -40, 110, 'leaf', 26 ], [ 110, 208, 'red', 62 ], [ 208, 278, 'clay', 110 ], [ 278, 330, 'gold', 126 ] ].forEach( ( [ a, b, c, top ] ) => block( 1, c, a, b, top ) );
+[ [ 26, 120, 44, 62 ], [ 26, 236, 44, 62 ], [ 136, 150, 30, 46 ], [ 136, 236, 30, 46 ], [ 226, 176, 20, 32 ], [ 226, 236, 20, 32 ] ].forEach( ( [ x, y, w, h ] ) => add( rect( x, y, w, h, 'paper', 'rx="3"' ) + rect( W - x - w, y, w, h, 'paper', 'rx="3"' ) ) );
+add( poly( [ [ 330, 292 ], [ 570, 292 ], [ 1100, 600 ], [ -200, 600 ] ], 'slate' ) );
+[ [ 150, 116 ], [ 230, 168 ] ].forEach( ( [ x, y ] ) => add( path( 'M' + x + ' ' + y + 'Q450 ' + ( y + 74 ) + ' ' + ( W - x ) + ' ' + y, 'line dark thin' ) + [ 0.12, 0.26, 0.4, 0.6, 0.74, 0.88 ].map( ( k, i ) => circle( x + ( W - 2 * x ) * k, y + 148 * k * ( 1 - k ) + 9, 9, [ 'red', 'gold', 'chalk' ][ i % 3 ] ) ).join( '' ) ) );
+const seat = ( side, k, shirt, skin, hair ) => at( 450 + side * ( 40 + 172 * k ), 300 + 190 * k, 0.32 + 0.95 * k, 0, path( 'M-40 70V14Q-40 -22 0 -22T40 14V70Z', shirt ) + rect( -9, -42, 18, 26, skin ) + circle( 0, -56, 25, skin ) + path( side < 0 ? 'M-26 -52a26 26 0 0 1 51 -11q-24 -3 -32 -1q-7 3 -9 15z' : 'M26 -52a26 26 0 0 0 -51 -11q24 -3 32 -1q7 3 9 15z', hair ) );
+const people = [ [ 0.06, 'red', 'clay', 'ink' ], [ 0.2, 'tide', 'umber', 'ink' ], [ 0.38, 'gold', 'sand', 'rust' ], [ 0.62, 'leaf', 'bark', 'ink' ], [ 0.94, 'red', 'sand', 'chalk' ] ];
+people.forEach( ( [ k, a, b, c ], i ) => add( seat( -1, k, a, b, c ) + seat( 1, k, [ 'leaf', 'chalk', 'tide', 'red', 'gold' ][ i ], [ 'umber', 'sand', 'clay', 'umber', 'bark' ][ i ], [ 'ink', 'gold', 'ink', 'ink', 'ink' ][ i ] ) ) );
+add( poly( [ [ 424, 300 ], [ 476, 300 ], [ 640, 610 ], [ 260, 610 ] ], 'chalk' ) + poly( [ [ 446, 300 ], [ 454, 300 ], [ 482, 610 ], [ 418, 610 ] ], 'red' ) );
+[ [ 0.12, 'gold' ], [ 0.3, 'tide' ], [ 0.52, 'gold' ], [ 0.8, 'tide' ] ].forEach( ( [ k, c ] ) => add( [ -1, 1 ].map( ( s ) => '<ellipse cx="' + ( 450 + s * ( 16 + 82 * k ) ) + '" cy="' + ( 304 + 270 * k ) + '" rx="' + ( 8 + 34 * k ) + '" ry="' + ( 3 + 14 * k ) + '" class="' + c + '"/>' ).join( '' ) ) );
+</script>
+</body>
+</html>

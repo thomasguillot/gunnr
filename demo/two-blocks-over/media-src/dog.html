@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>dog</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => Math.hypot( x - 450, y - 270 ) / 560 - 0.16, 12 ) + circle( 450, 262, 186, 'gold' ) );
+add( path( 'M330 400C330 330 350 300 380 290H520C550 300 570 330 570 400Z', 'clay' ) );
+add( path( 'M350 270C338 150 562 150 550 270C552 330 520 372 450 372S348 330 350 270Z', 'clay' ) + path( 'M450 178C486 178 486 236 478 270H422C414 236 414 178 450 178Z', 'paper' ) );
+add( path( 'M366 196C320 176 286 210 284 262C284 304 304 330 326 322C354 312 352 250 380 212Z', 'umber' ) + path( 'M534 196C580 176 614 210 616 262C616 304 596 330 574 322C546 312 548 250 520 212Z', 'umber' ) );
+add( '<ellipse cx="450" cy="318" rx="58" ry="44" class="paper"/>' + path( 'M424 290Q450 280 476 290Q472 316 450 318Q428 316 424 290Z', 'ink' ) + path( 'M450 318V332M450 332Q432 350 414 338M450 332Q468 350 486 338', 'line dark', 'style="stroke-width:7"' ) );
+add( circle( 402, 254, 13, 'ink' ) + circle( 498, 254, 13, 'ink' ) + circle( 406, 249, 4, 'chalk' ) + circle( 502, 249, 4, 'chalk' ) + path( 'M382 226Q396 214 412 220M488 220Q504 214 518 226', 'line dark', 'style="stroke-width:7"' ) );
+add( rect( 0, 392, W, 220, 'chalk' ) );
+for ( let i = 0; i < 16; i++ ) {
+	for ( let r = 0; r < 3; r++ ) {
+		add( ( i + r ) % 2 ? rect( i * 60, 416 + r * 62, 60, 62, 'tide' ) : '' );
+	}
+}
+add( rect( 0, 392, W, 24, 'sky' ) );
+[ 372, 528 ].forEach( ( x ) => add( rect( x - 36, 374, 72, 52, 'paper', 'rx="24"' ) + path( 'M' + ( x - 12 ) + ' 400V422M' + ( x + 12 ) + ' 400V422', 'line dark', 'style="stroke-width:5"' ) ) );
+add( '<ellipse cx="688" cy="420" rx="92" ry="17" class="ink" opacity=".25"/><ellipse cx="688" cy="410" rx="92" ry="17" class="paper"/>' + path( 'M620 398C628 350 668 336 696 340C732 340 754 366 758 398C740 408 722 392 708 394C690 390 668 392 654 402C642 408 628 408 620 398Z', 'clay' ) + path( 'M656 350L668 390M690 342V388M724 350L712 388', 'line', 'style="stroke:var(--rust);stroke-width:6"' ) );
+</script>
+</body>
+</html>

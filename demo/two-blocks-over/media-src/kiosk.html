@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>kiosk</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => Math.hypot( x - 450, y - 260 ) / 520 - 0.12, 12 ) + rect( 0, 496, W, 104, 'clay' ) + rect( 0, 496, W, 8, 'umber' ) );
+add( '<ellipse cx="450" cy="522" rx="150" ry="16" class="ink"/>' + rect( 322, 196, 256, 322, 'sea' ) + path( 'M322 200C322 128 380 104 450 104S578 128 578 200Z', 'leaf' ) + circle( 450, 98, 13, 'gold' ) + rect( 306, 192, 288, 18, 'ink', 'rx="6"' ) + rect( 306, 494, 288, 28, 'ink', 'rx="6"' ) );
+add( rect( 336, 224, 104, 134, 'gold' ) + circle( 388, 286, 34, 'red' ) + path( 'M352 338H424M352 236H400', 'line dark', 'style="stroke-width:7"' ) );
+add( rect( 452, 224, 112, 116, 'paper' ) + path( 'M470 316V268q0 -22 38 -22t38 22v48z', 'tide' ) + rect( 464, 322, 88, 7, 'ink' ) );
+add( rect( 336, 370, 104, 112, 'sky' ) + path( 'M352 462L388 392L424 462Z', 'leaf' ) + path( 'M352 380H392', 'line dark', 'style="stroke-width:7"' ) );
+add( rect( 452, 352, 112, 130, 'clay' ) + path( 'M474 416h68q-4 34 -24 38h-20q-20 -4 -24 -38z', 'paper' ) + path( 'M496 402q-8 -10 0 -20M518 402q-8 -10 0 -20', 'line' ) + rect( 464, 466, 88, 7, 'ink' ) );
+add( player( 226, 404, 1.12, [ 0, -128, 0, -92, -32, -58, -36, -16, 42, -72, 58, -104, -12, 48, -14, 93, 12, 48, 14, 93 ], { shirt: 'gold', shorts: 'tide', socks: 'tide', skin: 'umber', sleeves: 'long', cut: 'bun' } ) );
+add( player( 690, 404, 1.12, 'stand', { shirt: 'tide', shorts: 'paper', socks: 'paper', skin: 'sand', hair: 'rust', sleeves: 'long', flip: true } ) );
+</script>
+</body>
+</html>

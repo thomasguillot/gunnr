@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>grinder</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'clay', ( x, y ) => Math.hypot( x - 430, y - 320 ) / 560 - 0.12, 12 ) );
+add( path( 'M330 340L270 640M500 340L560 640', 'line', 'style="stroke:var(--umber);stroke-width:26"' ) + rect( 206, 520, 420, 26, 'umber' ) );
+add( circle( 424, 332, 156, 'ink' ) + circle( 415, 322, 156, 'slate' ) + dots( 'sea', ( x, y ) => Math.hypot( x - 415, y - 322 ) < 148 ? ( x - 415 + y - 322 ) / 300 : 0, 11, [ 260, 170, 310, 310 ] ) + circle( 415, 322, 112, '', 'fill="none" stroke="var(--sky)" stroke-width="5" opacity=".5"' ) + circle( 415, 322, 44, 'red' ) + circle( 415, 322, 16, 'ink' ) );
+[ [ 430, 150, 380, 84 ], [ 412, 152, 336, 96 ], [ 398, 160, 300, 128 ], [ 442, 146, 424, 78 ], [ 388, 168, 276, 164 ] ].forEach( ( [ a, b, c, d ], i ) => add( path( 'M' + a + ' ' + b + 'L' + c + ' ' + d, 'line', 'style="stroke:var(--' + ( i % 2 ? 'chalk' : 'red' ) + ');stroke-width:8"' ) + circle( c - 18, d - 8, 6, i % 2 ? 'red' : 'chalk' ) ) );
+add( path( 'M446 170C500 128 580 118 652 132L640 178C580 186 510 188 446 170Z', 'chalk' ) + path( 'M446 170C510 178 580 180 640 170L640 178C580 186 510 188 446 170Z', 'sky' ) );
+add( at( 700, 170, 1, 10, path( 'M30 -30H260V40H30Z', 'clay' ) + path( 'M110 -48H300V64H110Z', 'red' ) + rect( 100, -48, 16, 112, 'chalk' ) + rect( -66, -22, 90, 34, 'ink', 'rx="10"' ) + rect( -34, -36, 84, 76, 'clay', 'rx="28"' ) + path( 'M-14 -4V34M6 -4V36M26 -4V34', 'line', 'style="stroke:var(--umber);stroke-width:5"' ) ) );
+</script>
+</body>
+</html>

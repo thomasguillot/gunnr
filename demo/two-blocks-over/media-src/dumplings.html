@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>dumplings</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'sea', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 560 - 0.12, 12 ) );
+add( circle( 462, 318, 214, 'ink', 'opacity=".35"' ) + circle( 450, 300, 214, 'clay' ) + circle( 450, 300, 214, '', 'fill="none" stroke="var(--rust)" stroke-width="7"' ) + circle( 450, 300, 184, 'rust' ) + circle( 450, 300, 178, 'paper' ) );
+add( path( 'M292 218H608M274 272H626M274 328H626M292 382H608', 'line', 'style="stroke:var(--gold);stroke-width:4;opacity:.7"' ) );
+const dumpling = ( x, y, turn ) => at( x, y, 1, turn, circle( 4, 8, 47, 'ink', 'opacity=".18"' ) + circle( 0, 0, 47, 'chalk' ) + path( Array.from( { length: 9 }, ( _, i ) => 'M0 0Q' + ( 26 * Math.cos( i * 0.698 + 0.35 ) ).toFixed( 1 ) + ' ' + ( 26 * Math.sin( i * 0.698 + 0.35 ) ).toFixed( 1 ) + ' ' + ( 38 * Math.cos( i * 0.698 ) ).toFixed( 1 ) + ' ' + ( 38 * Math.sin( i * 0.698 ) ).toFixed( 1 ) ).join( '' ), 'line', 'style="stroke:var(--sky);stroke-width:5"' ) + circle( 0, 0, 9, 'sky' ) );
+add( dumpling( 450, 300, 0 ) + Array.from( { length: 8 }, ( _, i ) => dumpling( 450 + 124 * Math.cos( i * Math.PI / 4 ), 300 + 124 * Math.sin( i * Math.PI / 4 ), i * 20 ) ).join( '' ) );
+add( path( 'M724 96L640 470M764 104L676 476', 'line', 'style="stroke:var(--ink);stroke-width:15;opacity:.25" transform="translate(8 10)"' ) + path( 'M724 96L640 470M764 104L676 476', 'line', 'style="stroke:var(--red);stroke-width:15"' ) + path( 'M724 96L712 150M764 104L752 156', 'line', 'style="stroke:var(--gold);stroke-width:15"' ) );
+add( circle( 176, 430, 60, 'ink', 'opacity=".25"' ) + circle( 168, 420, 60, 'paper' ) + circle( 168, 420, 44, 'rust' ) + circle( 154, 408, 8, 'gold' ) );
+</script>
+</body>
+</html>

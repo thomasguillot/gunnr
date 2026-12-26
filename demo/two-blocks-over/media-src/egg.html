@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>egg</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 560 - 0.14, 12 ) );
+add( circle( 462, 318, 212, 'ink', 'opacity=".3"' ) + circle( 450, 300, 212, 'sky' ) + circle( 450, 300, 170, 'chalk' ) );
+add( path( 'M352 250C340 176 440 150 486 186C540 172 584 214 566 262C600 320 552 380 500 366C460 410 372 396 366 342C324 324 324 274 352 250Z', 'paper' ) + path( 'M352 250C340 176 440 150 486 186C540 172 584 214 566 262C600 320 552 380 500 366C460 410 372 396 366 342C324 324 324 274 352 250Z', 'line', 'style="stroke:var(--clay);stroke-width:6"' ) );
+add( circle( 446, 276, 58, 'gold' ) + path( 'M412 262Q418 238 440 234', 'line', 'style="stroke-width:9"' ) + [ [ 380, 300 ], [ 520, 240 ], [ 500, 320 ], [ 430, 356 ], [ 396, 224 ] ].map( ( [ x, y ] ) => circle( x, y, 4, 'ink' ) ).join( '' ) );
+add( at( 166, 300, 1, -4, path( 'M-34 -150V-60Q-34 -30 0 -30T34 -60V-150M-11 -150V-66M11 -150V-66', 'line', 'style="stroke:var(--paper);stroke-width:11"' ) + rect( -9, -32, 18, 210, 'paper', 'rx="9"' ) ) + at( 738, 300, 1, 4, path( 'M-14 -160Q30 -120 24 10H-14Z', 'paper' ) + rect( -14, 6, 20, 172, 'paper', 'rx="9"' ) ) );
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>noodle-cart</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => 0.95 - y / 460, 12 ) + rect( 0, 492, W, 108, 'ink' ) );
+add( path( Array.from( { length: 60 }, () => { const x = random() * 960; const y = random() * 480; return x > 226 && x < 690 && y > 60 ? '' : 'M' + x.toFixed( 0 ) + ' ' + y.toFixed( 0 ) + 'l-10 32'; } ).join( '' ), 'line thin', 'style="stroke:var(--sky)"' ) );
+add( '<ellipse cx="454" cy="548" rx="300" ry="18" class="gold" opacity=".25"/>' + poly( [ [ 250, 190 ], [ 660, 190 ], [ 640, 350 ], [ 270, 350 ] ], 'gold', 'opacity=".85"' ) + rect( 262, 186, 12, 180, 'umber' ) + rect( 636, 186, 12, 180, 'umber' ) );
+add( at( 470, 262, 0.42, 0, '<g transform="translate(-450 -306)">' + portrait( { skin: 'sand', hair: 'cropped', color: 'slate', cap: 'chalk', older: true, top: [ 'crew', 'tide', 'chalk' ] } ) + '</g>' ) );
+[ 0, 1, 2, 3, 4, 5, 6 ].forEach( ( i ) => add( path( 'M' + ( 246 + i * 60 ) + ' 116H' + ( 306 + i * 60 ) + 'L' + ( 298 + i * 67 - 20 ) + ' 188a33 28 0 0 1 -66 0Z', i % 2 ? 'chalk' : 'red' ) ) );
+add( rect( 232, 350, 448, 24, 'umber', 'rx="6"' ) + rect( 248, 374, 416, 102, 'red' ) + rect( 248, 374, 416, 12, 'deep' ) + [ 290, 390, 490, 590 ].map( ( x ) => rect( x - 26, 400, 80, 54, 'gold', 'rx="6"' ) ).join( '' ) );
+add( rect( 300, 300, 92, 50, 'slate', 'rx="6"' ) + rect( 292, 294, 108, 12, 'chalk', 'rx="6"' ) + path( 'M326 282q-14 -18 0 -36t0 -34M364 282q-14 -18 0 -36t0 -34', 'line', 'style="stroke-width:8"' ) );
+add( path( 'M560 318H640Q636 346 614 350H586Q564 346 560 318Z', 'sky' ) + path( 'M604 322L644 262M616 322L660 268', 'line', 'style="stroke:var(--red);stroke-width:5"' ) + path( 'M570 318q8 -14 18 0t18 0t18 0', 'line', 'style="stroke-width:6"' ) );
+add( [ 334, 578 ].map( ( x ) => circle( x, 484, 46, 'ink' ) + circle( x, 484, 38, '', 'fill="none" stroke="var(--slate)" stroke-width="7"' ) + path( 'M' + ( x - 36 ) + ' 484H' + ( x + 36 ) + 'M' + x + ' 448V520M' + ( x - 25 ) + ' 459L' + ( x + 25 ) + ' 509M' + ( x + 25 ) + ' 459L' + ( x - 25 ) + ' 509', 'line thin', 'style="stroke:var(--slate)"' ) + circle( x, 484, 9, 'gold' ) ).join( '' ) + path( 'M664 420H740', 'line', 'style="stroke:var(--umber);stroke-width:13"' ) );
+</script>
+</body>
+</html>

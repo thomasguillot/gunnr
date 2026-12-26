@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>short-menu</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'sky', ( x, y ) => 0.7 - Math.hypot( x - 450, y - 270 ) / 460, 12 ) );
+add( at( 450, 290, 1, -5, path( 'M-104 330L-100 190Q-90 130 0 120L140 40Q176 60 168 140L156 330Z', 'umber' ) + rect( -118, -196, 250, 340, 'ink', 'rx="8" opacity=".3"' ) + rect( -128, -208, 250, 340, 'paper', 'rx="8"' ) + rect( -112, -192, 218, 308, '', 'fill="none" stroke="var(--red)" stroke-width="5"' ) +
+	path( 'M-66 -128C-40 -160 14 -158 34 -128C14 -98 -40 -96 -66 -128ZM30 -128L64 -152V-104Z', 'tide' ) + circle( -40, -132, 5, 'paper' ) +
+	path( 'M-56 -52H50Q46 -8 16 -4H-22Q-52 -8 -56 -52Z', 'red' ) + path( 'M-20 -64q-8 -8 0 -16M14 -64q-8 -8 0 -16', 'line dark', 'style="stroke-width:5"' ) +
+	path( 'M-4 26C18 26 14 48 26 62C42 86 22 106 -4 106S-50 86 -34 62C-22 48 -26 26 -4 26Z', 'leaf' ) + path( 'M-4 28Q-2 12 10 8', 'line', 'style="stroke:var(--umber);stroke-width:6"' ) ) );
+add( at( 450, 290, 1, -5, [ 20, 62, 104 ].map( ( y ) => path( 'M150 ' + ( y + 18 ) + 'L106 ' + y, 'line', 'style="stroke:var(--umber);stroke-width:36"' ) ).join( '' ) + path( 'M152 58L108 40M152 100L108 82', 'line', 'style="stroke:var(--ink);stroke-width:4;opacity:.4"' ) + path( 'M-92 190Q-104 150 -74 104', 'line', 'style="stroke:var(--umber);stroke-width:40"' ) + path( 'M-126 236H178V360H-126Z', 'red' ) + path( 'M-126 238H178', 'line', 'style="stroke-width:16;stroke-linecap:butt"' ) ) );
+</script>
+</body>
+</html>
