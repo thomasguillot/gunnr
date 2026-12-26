@@ -1,0 +1,43 @@
+# Install Gunnr
+
+Put the theme on your site and see your own stories in it.
+
+This page is for site owners. It takes a few minutes, and you do not need to know any code.
+
+## What you need
+
+- WordPress 7.2 or later.
+- PHP 8.3 or later. Your host can tell you which version you have. In WordPress it is under **Tools**, **Site Health**, **Info**, **Server**.
+
+Gunnr needs no plugins.
+
+## Install the theme
+
+1. Download `gunnr.zip` from the [latest release](https://github.com/thomasguillot/gunnr/releases/latest).
+2. In WordPress, go to **Appearance**, **Themes** and choose **Add Theme**, then **Upload Theme**.
+3. Pick the zip file, choose **Install Now**, then **Activate**.
+
+Your posts and pages stay as they are. If you change your mind, activate your old theme again.
+
+## Take a first look
+
+Open your site. The front page has already filled itself with your stories. If it looks empty, it needs more of them, and pictures. [How the front page works](front-page.md) says what shows when.
+
+These are the first things to set:
+
+1. **Your name.** Go to **Appearance**, **Editor**, **Identity** and fill in the site title and tagline. The title is set large, and Gunnr sizes it to fit. You can add a logo here too.
+2. **Your menu.** Go to **Appearance**, **Editor**, **Navigation** and add your sections. Until you do, the header lists your pages.
+3. **Your style.** Go to **Appearance**, **Editor**, **Styles**, choose **Browse styles** and pick one of [the twelve](styles.md).
+
+<!-- site: Picture name="styles" -->
+
+Choose the **Review** button at the bottom of the screen, then **Save**. Until then, only you see the change.
+
+## Try it with the demo first
+
+Gunnr comes with a demo site: a made-up soccer magazine, with 33 stories. You can [open it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/blueprint.json) without installing anything. Nothing you do there is kept.
+
+## Next
+
+- [Publish your first stories](first-stories.md)
+- [Decide what the front page shows](front-page.md)

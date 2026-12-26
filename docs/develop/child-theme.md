@@ -1,0 +1,80 @@
+# Make a child theme
+
+Change Gunnr for one site, and keep getting its updates.
+
+This page is for developers. After it, you have a child theme with its own colors, CSS and patterns.
+
+You may not need one. Styles, menus, templates and patterns can all be changed in the editor, and an update leaves those changes alone. Use a child theme to keep changes in files, or to add code.
+
+## 1. Two files
+
+Make a folder in `wp-content/themes/`, such as `harbor-weekly`, with a `style.css`:
+
+```css
+/*
+Theme Name: Harbor Weekly
+Template: gunnr
+Version: 1.0.0
+*/
+
+.gunnr-header {
+	border-block-end-width: 4px;
+}
+```
+
+Gunnr loads its own stylesheet, but not yours. Add a `functions.php`:
+
+```php
+<?php
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'harbor-weekly', get_stylesheet_uri(), array( 'gunnr-style' ), wp_get_theme()->get( 'Version' ) );
+	}
+);
+```
+
+Activate it under **Appearance**, **Themes**. Gunnr must stay installed.
+
+## 2. Settings
+
+Add a `theme.json` with only what you change. WordPress takes the rest from Gunnr. This rounds the corners of pictures and buttons:
+
+```json
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"custom": {
+			"shape": {
+				"radius": "0.75rem",
+				"control": "0.75rem"
+			}
+		}
+	}
+}
+```
+
+A style that you pick in the editor comes after this file, and brings its own shape.
+
+## 3. A style of your own
+
+Copy a file from Gunnr’s `styles/` folder to `styles/` in the child theme. Give it a new `title` and change the colors. It appears in the editor beside Gunnr’s styles.
+
+Every color has a day and a night side, in `light-dark()`. The colors under `custom`, `color` repeat the palette for the section styles, so change both.
+
+## 4. Templates and patterns
+
+A file with the same name wins over Gunnr’s:
+
+- `patterns/newsletter.php` replaces the newsletter band. Keep the `Slug` line as it is.
+- `patterns/hidden-front-page.php` replaces the front page.
+- `parts/header.html` replaces the header.
+
+Change as few as you can. A file that you copy no longer gets Gunnr’s fixes.
+
+## 5. PHP
+
+Each function in Gunnr’s `functions.php` is only defined if it does not exist yet, and a child theme loads first. So you can write your own version under the same name. `gunnr_front_section()` is one that a site may want: it chooses the categories of the front page.
+
+Functions can change between versions. Look at the [changelog](../changelog.md) before you update.
