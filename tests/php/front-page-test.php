@@ -599,4 +599,13 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( '><span class="gunnr-name-line">Salt &amp; Ink</span> <span class="gunnr-name-line">of the Harbor</span></a>', $title );
 	}
+
+	/**
+	 * An ampersand is one letter where the title breaks too, not the five of its entity.
+	 */
+	public function test_the_site_title_breaks_by_its_letters() {
+		update_option( 'blogname', 'Ash &amp; Oak Quarterly' );
+
+		$this->assertStringContainsString( '<span class="gunnr-name-line">Ash &amp; Oak</span> <span class="gunnr-name-line">Quarterly</span>', do_blocks( '<!-- wp:site-title /-->' ) );
+	}
 }
