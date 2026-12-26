@@ -12,9 +12,9 @@
 <script>
 ground( 'deep' );
 add( dots( 'red', ( x, y ) => 1.05 - Math.hypot( x - 450, y - 230 ) / 420, 13 ) );
-add( circle( 450, 214, 176, 'red' ) + confetti( 90, 430, [ 'chalk', 'gold', 'sky' ] ) );
-add( path( 'M330 640L372 330M570 640L528 330', 'line', 'style="stroke:var(--red);stroke-width:64"' ) + path( 'M364 372L374 306M536 372L526 306', 'line', 'style="stroke:var(--clay);stroke-width:40"' ) );
-add( cup( 450, 322, 1.25 ) + rect( 352, 292, 42, 38, 'clay', 'rx="16"' ) + rect( 506, 292, 42, 38, 'clay', 'rx="16"' ) );
+add( circle( 450, 300, 262, 'red' ) + confetti( 90, 430, [ 'chalk', 'gold', 'sky' ] ) );
+add( path( 'M364 440L372 312M536 440L528 312', 'line', 'style="stroke:var(--clay);stroke-width:42"' ) + path( 'M346 640L363 424M554 640L537 424', 'line', 'style="stroke:var(--deep);stroke-width:74;stroke-linecap:butt"' ) + path( 'M328 428L398 433M572 428L502 433', 'line', 'style="stroke-width:14;stroke-linecap:butt"' ) );
+add( cup( 450, 322, 1.25 ) + rect( 346, 282, 54, 52, 'clay', 'rx="18"' ) + rect( 500, 282, 54, 52, 'clay', 'rx="18"' ) + path( 'M374 296H394M374 308H394M374 320H392M526 296H506M526 308H506M526 320H508', 'line', 'style="stroke:var(--umber);stroke-width:4"' ) );
 add( crowd( 470, 2, 112, [ 'chalk', 'sea', 'tide', 'ink' ], 0.6 ) );
 </script>
 </body>

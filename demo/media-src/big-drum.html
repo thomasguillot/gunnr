@@ -16,8 +16,9 @@ add( circle( 462, 318, 214, 'deep' ) + circle( 450, 306, 214, 'red' ) + circle( 
 for ( let i = 0; i < 12; i++ ) {
 	add( at( 450, 306, 1, i * 30, rect( -8, -218, 16, 44, 'gold' ) ) );
 }
-add( path( 'M190 70L398 262M710 70L502 262', 'line', 'style="stroke:var(--gold);stroke-width:18"' ) + circle( 404, 268, 30, 'chalk' ) + circle( 496, 268, 30, 'chalk' ) );
-add( path( 'M120 60L190 70M780 60L710 70', 'line', 'style="stroke:var(--clay);stroke-width:40"' ) + path( 'M-20 130L112 62M920 130L788 62', 'line', 'style="stroke:var(--red);stroke-width:62"' ) );
+add( path( 'M150 58L424 292M752 116L566 44', 'line', 'style="stroke:var(--gold);stroke-width:16"' ) + circle( 434, 300, 34, 'sea' ) + circle( 556, 40, 34, 'chalk' ) );
+const fist = ( side ) => '<g transform="translate(' + ( side < 0 ? 0 : W ) + ' 0) scale(' + -side + ' 1)">' + path( 'M60 156L176 98', 'line', 'style="stroke:var(--clay);stroke-width:42;stroke-linecap:butt"' ) + path( 'M-30 200L92 140', 'line', 'style="stroke:var(--red);stroke-width:68;stroke-linecap:butt"' ) + path( 'M78 110L108 170', 'line', 'style="stroke-width:14;stroke-linecap:butt"' ) + at( 190, 94, 1, 36, rect( -30, -28, 60, 56, 'clay', 'rx="20"' ) + path( 'M-13 -4V22M2 -4V22M17 -4V20', 'line', 'style="stroke:var(--umber);stroke-width:4"' ) ) + '</g>';
+add( fist( -1 ) + fist( 1 ) );
 add( crowd( 480, 2, 112, [ 'red', 'chalk', 'tide', 'sea' ], 0.5 ) );
 </script>
 </body>
