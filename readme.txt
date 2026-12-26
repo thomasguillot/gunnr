@@ -11,7 +11,7 @@ A magazine and blog theme with strong headlines, confident color and six styles,
 
 == Description ==
 
-Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the five newest stories carry large numerals, and every section opens under a rule. It suits any subject, from city news to food, travel, music or sport, for example soccer or football.
+Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the five newest stories carry large numerals, and every section opens under a rule. It suits any subject: city news, food, music, travel or sport.
 
 The front page fills itself from your stories and categories. Make a story sticky to lead with it.
 
@@ -61,10 +61,6 @@ After the first section row.
 
 The styles use modern CSS color functions. WordPress removes those when the person saving is not allowed to post unfiltered HTML, which is the case for site administrators on a multisite network. A network administrator can apply the style.
 
-= Does it have a live blog? =
-
-The theme does not. It dresses the blocks of the Gaffr plugin, for live and match coverage, in your style when that plugin is active.
-
 = Which browsers does it need? =
 
 Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120 and Safari 17.5 and later support.
@@ -113,4 +109,4 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The clubs, people and places named in the patterns and in the screenshot are made up.
+The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The people and places named in the patterns, and the clubs in the screenshot, are made up.
