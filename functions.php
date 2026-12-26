@@ -532,12 +532,18 @@ if ( ! function_exists( 'gunnr_make_table_scrollable_by_keyboard' ) ) :
 	 * @since Gunnr 1.0.0
 	 *
 	 * @param string $block_content Markup of the Table block.
-	 * @return string Markup with the figure focusable.
+	 * @return string Markup with the figure focusable, and named after its caption.
 	 */
 	function gunnr_make_table_scrollable_by_keyboard( $block_content ) {
 		$tags = new WP_HTML_Tag_Processor( $block_content );
 		if ( $tags->next_tag( 'figure' ) && null === $tags->get_attribute( 'tabindex' ) ) {
 			$tags->set_attribute( 'tabindex', '0' );
+
+			if ( null === $tags->get_attribute( 'aria-label' ) ) {
+				// Chrome does not name a figure after its caption, so the label repeats it.
+				$name = preg_match( '#<figcaption[^>]*>(.*?)</figcaption>#s', $block_content, $caption ) ? trim( wp_strip_all_tags( $caption[1] ) ) : '';
+				$tags->set_attribute( 'aria-label', '' === $name ? __( 'Table', 'gunnr' ) : html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			}
 		}
 
 		return $tags->get_updated_html();
