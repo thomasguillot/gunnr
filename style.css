@@ -1088,30 +1088,32 @@ textarea {
 }
 
 .wp-block-list.is-style-numerals {
-	counter-reset: rank;
 	list-style: none;
 	padding-inline-start: 0;
 }
 
 .wp-block-list.is-style-numerals > li {
-	align-items: center;
+	align-content: center;
 	border-block-end: 1px solid var(--wp--preset--color--line);
-	counter-increment: rank;
-	display: flex;
-	gap: 1rem;
 	margin: 0;
+	min-height: calc(var(--wp--custom--typography--rank-size) * var(--wp--custom--typography--numeral-leading));
 	padding-block: 0.75rem;
+	padding-inline-start: 3.75rem;
+	position: relative;
 }
 
 .wp-block-list.is-style-numerals > li::before {
 	color: var(--wp--preset--color--link);
-	content: counter(rank);
-	flex: none;
+	content: counter(list-item);
 	font-family: var(--wp--custom--typography--numeral);
 	font-size: var(--wp--custom--typography--rank-size);
 	font-weight: var(--wp--custom--typography--numeral-weight);
+	height: fit-content;
+	inset-block: 0;
+	inset-inline-start: 0;
 	line-height: var(--wp--custom--typography--numeral-leading);
-	min-width: 2.75rem;
+	margin-block: auto;
+	position: absolute;
 }
 
 .wp-block-quote:not(.is-style-loud, .is-style-plain) {
