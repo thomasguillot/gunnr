@@ -59,7 +59,7 @@ A style that you pick in the editor comes after this file, and brings its own sh
 
 ## 3. A style of your own
 
-Copy a file from Gunnr’s `styles/` folder to `styles/` in the child theme. Give it a new `title` and change the colors. It appears in the editor beside Gunnr’s styles.
+Copy a file from Gunnr’s `styles/` folder to `styles/` in the child theme, and give it a new file name, such as `harbor.json`. With the old name it replaces Gunnr’s style. Give it a new `title` and change the colors. It appears in the editor beside Gunnr’s styles.
 
 Every color has a day and a night side, in `light-dark()`. The colors under `custom`, `color` repeat the palette for the section styles, so change both.
 
@@ -70,6 +70,8 @@ A file with the same name wins over Gunnr’s:
 - `patterns/newsletter.php` replaces the newsletter band. Keep the `Slug` line as it is.
 - `patterns/hidden-front-page.php` replaces the front page.
 - `parts/header.html` replaces the header.
+
+WordPress caches the list of patterns, so a new file in `patterns/` does not show at once. While you work, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. When you publish, raise the `Version` in `style.css`.
 
 Change as few as you can. A file that you copy no longer gets Gunnr’s fixes.
 
