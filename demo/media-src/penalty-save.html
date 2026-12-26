@@ -12,14 +12,15 @@
 <script>
 add( rect( 0, 0, W, 420, 'tide' ) + dots( 'sea', ( x, y ) => 0.95 - y / 460, 12, [ 0, 0, W, 420 ] ) + grass( 416 ) );
 let net = '';
-for ( let i = 0; i <= 27; i++ ) {
+for ( let i = 0; i <= 26; i++ ) {
 	net += 'M' + ( 40 + i * 31 ) + ' 60V430';
 }
 for ( let i = 0; i <= 12; i++ ) {
-	net += 'M40 ' + ( 60 + i * 31 ) + 'H870';
+	net += 'M40 ' + ( 60 + i * 31 ) + 'H858';
 }
 add( path( net, 'line thin', 'style="stroke-width:2;opacity:.55"' ) + path( 'M34 440V54H866V440', 'line', 'style="stroke-width:20"' ) );
-add( player( 390, 270, 1.5, 'reach', { shirt: 'gold', shorts: 'ink', socks: 'gold', turn: 66 } ) + ball( 728, 172, 38 ) + path( 'M640 560Q700 420 720 240', 'line dash' ) );
+add( '<ellipse cx="400" cy="520" rx="190" ry="13" class="ink" opacity=".3"/>' + path( 'M640 560Q712 420 722 214', 'line dash' ) );
+add( player( 380, 296, 1.6, 'dive', { shirt: 'gold', shorts: 'ink', socks: 'gold', turn: 66 } ) + at( 380, 296, 1.6, 66, circle( -24, -188, 13, 'chalk' ) + circle( 18, -190, 13, 'chalk' ) ) + ball( 700, 156, 38 ) );
 </script>
 </body>
 </html>
