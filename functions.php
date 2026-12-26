@@ -280,8 +280,9 @@ if ( ! function_exists( 'gunnr_unnamed_category' ) ) :
 	 * Finds the category that holds stories without one, while it is as WordPress made it.
 	 *
 	 * It is called Uncategorized, in the language the site was installed in. Once
-	 * it has another name or slug, or the site has another default category, that
-	 * is a section like any other.
+	 * it has another name, or the site has another default category, that is a
+	 * section like any other. The slug does not count: WordPress translates it too,
+	 * and only knows that translation in the dashboard.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -294,9 +295,8 @@ if ( ! function_exists( 'gunnr_unnamed_category' ) ) :
 		}
 
 		$names = array( 'Uncategorized', get_translations_for_domain( 'default' )->translate( 'Uncategorized' ) );
-		$slugs = array( 'uncategorized', sanitize_title( $term->name ) );
 
-		return in_array( $term->name, $names, true ) && in_array( $term->slug, $slugs, true ) ? $term->term_id : 0;
+		return in_array( $term->name, $names, true ) ? $term->term_id : 0;
 	}
 endif;
 

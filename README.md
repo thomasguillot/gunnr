@@ -11,7 +11,7 @@ The front page fills itself:
 - The lead is the newest sticky story, or the newest story when none is sticky.
 - **Editor's picks** are the other sticky stories. Without any, the list is left out.
 - **More stories** goes on after the lead and the latest five. Without picks and newsletter box, it takes the whole width.
-- Section rows take your most used categories in turn, in alphabetical order when two are used as often. They count every story ever published. The default category is left out while it still has the name and slug that WordPress gave it, Uncategorized in the language of the site. Rename it, or choose another default, and it is a section like the others. A site without sections has no such rows.
+- Section rows take your most used categories in turn, in alphabetical order when two are used as often. They count every story ever published. The default category is left out while it still has the name that WordPress gave it, Uncategorized in the language of the site. Rename it, or choose another default, and it is a section like the others. A site without sections has no such rows.
 - The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`. Each takes the first it finds, and any other joins the section rows.
 - A story shown with its picture, or in the opinion row, does not come again in a row further down, nor as a pick.
 - Rows without stories are left out. One story takes the whole width; two or three more sit beside it with their pictures. Without any stories, the page says so.

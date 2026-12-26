@@ -176,7 +176,7 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * WordPress names it in the language of the site.
+	 * WordPress names it in the language of the site, with a slug that does not follow from the name.
 	 */
 	public function test_the_untouched_default_category_is_known_in_another_language() {
 		$default = (int) get_option( 'default_category' );
@@ -184,14 +184,14 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 			$default,
 			'category',
 			array(
-				'name' => 'Nicht einsortiert',
-				'slug' => 'nicht-einsortiert',
+				'name' => 'Без рубрики',
+				'slug' => 'bez-rubriki',
 			)
 		);
 		$this->assertSame( 0, gunnr_unnamed_category() );
-		$file = get_temp_dir() . 'gunnr-test-de.l10n.php';
+		$file = get_temp_dir() . 'gunnr-test-ru.l10n.php';
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A file for this test only.
-		file_put_contents( $file, "<?php return array( 'messages' => array( 'Uncategorized' => 'Nicht einsortiert' ) );" );
+		file_put_contents( $file, "<?php return array( 'messages' => array( 'Uncategorized' => 'Без рубрики' ) );" );
 		load_textdomain( 'default', substr( $file, 0, -strlen( '.l10n.php' ) ) . '.mo' );
 		$found = gunnr_unnamed_category();
 		unload_textdomain( 'default' );
