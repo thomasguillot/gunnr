@@ -14,7 +14,7 @@
 			"textTransform": "var(--wp--custom--typography--display-case)",
 			"letterSpacing": "var(--wp--custom--typography--display-tracking)",
 			"lineHeight": "var(--wp--custom--typography--display-leading)",
-			"fontSize": "var(--wp--preset--font-size--xxxl)"
+			"fontSize": "calc(var(--wp--preset--font-size--xxxl) * var(--wp--custom--typography--display-scale))"
 		}
 	}
 }

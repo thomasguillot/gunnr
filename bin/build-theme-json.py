@@ -4,12 +4,16 @@ Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 
 How the choices split, so that they can be combined in the Site Editor:
-- a kit (styles/*.json) sets everything: colors, texture, type, corners, the
-  shape of labels, and whether the site is light or dark.
-- a palette (styles/colors/) is a kit's colors alone. Everything in it sits under
+- a style (styles/*.json) sets everything: colors, texture, type, corners, rules,
+  and whether the site is light or dark.
+- a palette (styles/colors/) is a style's colors alone. Everything in it sits under
   a "color" key, which is what makes WordPress list it as a palette.
 - a type option (styles/typography/) sits under a "typography" key, for the same
   reason.
+
+To change a typeface, edit FACES (the files), TYPE (weight, spacing and line
+height of headlines) and FACE_SETTINGS (labels, numerals and the site title). No
+other file names a font or holds a value that depends on one.
 
 Every color holds its light and its dark side in light-dark(). The Ink section
 style works by switching to the other side.
@@ -22,61 +26,61 @@ SCHEMA = "https://schemas.wp.org/trunk/theme.json"
 NAMES = {
     "base": "Base", "surface": "Surface", "ink": "Ink", "muted": "Muted", "line": "Line",
     "accent": "Accent", "accent-ink": "Accent Ink", "link": "Link",
-    "trim": "Trim", "trim-ink": "Trim Ink", "pitch": "Pitch", "pitch-ink": "Pitch Ink",
+    "spot": "Spot", "spot-ink": "Spot Ink", "deep": "Deep", "deep-ink": "Deep Ink",
 }
 
-# The order is the order of NAMES. Each kit has a light side and a dark side.
-KITS = {
-    "home": {
-        "title": "Home", "scheme": "light",
-        "light": "#ffffff #f4f3f3 #17110f #615a59 #dcd8d7 #cf0a1d #ffffff #b80819 #17110f #ffffff #1d6a3b #ffffff",
-        "dark": "#171213 #241d1e #f8f4f3 #b9aeae #42383a #d8142a #ffffff #ff8b91 #f8f4f3 #171213 #185a32 #ffffff",
+# The order is the order of NAMES. Each style has a light side and a dark side.
+STYLES = {
+    "signal": {
+        "title": "Signal", "scheme": "light",
+        "light": "#ffffff #f4f3f3 #17110f #615a59 #dcd8d7 #cf0a1d #ffffff #b80819 #17110f #ffffff #173f4d #ffffff",
+        "dark": "#171213 #241d1e #f8f4f3 #b9aeae #42383a #d8142a #ffffff #ff8b91 #f8f4f3 #171213 #1b3f4b #ffffff",
     },
-    "away": {
-        "title": "Away", "scheme": "dark",
-        "light": "#ffffff #eef1f8 #0b1533 #4d587a #d2d9e8 #14296b #f6dfa6 #163a9e #d9b45b #0b1533 #1d6a3b #ffffff",
+    "gazette": {
+        "title": "Gazette", "scheme": "dark",
+        "light": "#ffffff #eef1f8 #0b1533 #4d587a #d2d9e8 #14296b #f6dfa6 #163a9e #d9b45b #0b1533 #5c1a2b #ffffff",
         "dark": "#0b1533 #14214a #eff3fc #a9b6d6 #2f3f70 #e6c67d #0b1533 #f0d89c #8fd0ee #0b1533 #14214a #eff3fc",
     },
-    "third": {
-        "title": "Third", "scheme": "dark",
+    "velvet": {
+        "title": "Velvet", "scheme": "dark",
         "light": "#ffd6e4 #ffc4d8 #160d11 #64404f #eba4bf #160d11 #ff9cc0 #8a0f48 #ffffff #160d11 #160d11 #ffd6e4",
         "dark": "#0d0b0c #1c191a #f8f5f6 #b5acb0 #3b3538 #ff5c9a #0d0b0c #ff8bb7 #ffffff #0d0b0c #1c191a #ffb3cf",
     },
-    "banana": {
-        "title": "Banana", "scheme": "light",
+    "citrus": {
+        "title": "Citrus", "scheme": "light",
         "light": "#ffdd33 #ffe978 #0c1c4a #3a4260 #d6b10f #0c1c4a #ffdd33 #0c1c4a #c4161c #ffffff #0c1c4a #ffdd33",
         "dark": "#0c1c4a #162962 #fff8d6 #b7bfdc #33457f #ffdd33 #0c1c4a #ffe566 #ff8a80 #0c1c4a #162962 #ffdd33",
     },
-    "grass": {
-        "title": "Grass", "scheme": "dark",
+    "fern": {
+        "title": "Fern", "scheme": "dark",
         "light": "#f2f8ee #e0ecd9 #0c2817 #47604f #c1d5bb #12683a #ffffff #0f5a31 #f4cf3a #0c2817 #12683a #ffffff",
         "dark": "#0f4a2a #0b3b21 #f6fbf3 #c3dcc8 #3f7b56 #f6fbf3 #0f4a2a #eaf7a8 #f4d64a #0c2817 #0b3b21 #f6fbf3",
     },
-    "terrace": {
-        "title": "Terrace", "scheme": "light",
+    "concrete": {
+        "title": "Concrete", "scheme": "light",
         "light": "#e5e5e2 #d7d7d3 #1a1b1c #4a4c4d #b5b6b2 #a83408 #ffffff #942d06 #1a1b1c #e5e5e2 #4a4c4d #ffffff",
         "dark": "#222426 #2d3033 #f0f0ed #b8bbba #4c5053 #ff8f45 #1a1b1c #ffab74 #f0f0ed #222426 #2d3033 #f0f0ed",
     },
 }
 
 
-# The strip behind the lead story. It is never the color of the title's pennant.
+# The strip behind the lead story. It is never the color of the title's block in the header.
 BANDS = {
-    "home": ("#17110f", "#2c2325"), "away": ("#d9e0f1", "#1b2b5e"), "third": ("#ff9cc0", "#262123"),
-    "banana": ("#ffef9f", "#1d3579"), "grass": ("#cfe3c6", "#0b3b21"), "terrace": ("#4a4c4d", "#34383b"),
+    "signal": ("#17110f", "#2c2325"), "gazette": ("#d9e0f1", "#1b2b5e"), "velvet": ("#ff9cc0", "#262123"),
+    "citrus": ("#ffef9f", "#1d3579"), "fern": ("#cfe3c6", "#0b3b21"), "concrete": ("#4a4c4d", "#34383b"),
 }
 
 
 # The tones of story pictures, shadows first, by day and by night. The middle one is
-# a step of the first color: without it, navy and yellow meet in a muddy gray. Home
+# a step of the first color: without it, navy and yellow meet in a muddy gray. Signal
 # keeps its pictures in full color; its tones are for pictures an editor opts in.
 TONES = {
-    "home": (("#17110f", "#cf0a1d", "#ffffff"), ("#17110f", "#cf0a1d", "#ffffff")),
-    "away": (("#14296b", "#3b55ad", "#f6e7c2"), ("#0b1533", "#3a5396", "#dfe7fb")),
-    "third": (("#160d11", "#8f2454", "#ff9cc0"), ("#0d0b0c", "#8a2f57", "#ffc4d8")),
-    "banana": (("#0c1c4a", "#2747a3", "#ffe978"), ("#0c1c4a", "#2f52b8", "#fff3b0")),
-    "grass": (("#0c3a20", "#2f8a52", "#f2f8ee"), ("#062414", "#2f7d46", "#dcefc4")),
-    "terrace": (("#1a1b1c", "#ecece9"), ("#141516", "#dededa")),
+    "signal": (("#17110f", "#cf0a1d", "#ffffff"), ("#17110f", "#cf0a1d", "#ffffff")),
+    "gazette": (("#14296b", "#3b55ad", "#f6e7c2"), ("#0b1533", "#3a5396", "#dfe7fb")),
+    "velvet": (("#160d11", "#8f2454", "#ff9cc0"), ("#0d0b0c", "#8a2f57", "#ffc4d8")),
+    "citrus": (("#0c1c4a", "#2747a3", "#ffe978"), ("#0c1c4a", "#2f52b8", "#fff3b0")),
+    "fern": (("#0c3a20", "#2f8a52", "#f2f8ee"), ("#062414", "#2f7d46", "#dcefc4")),
+    "concrete": (("#1a1b1c", "#ecece9"), ("#141516", "#dededa")),
 }
 
 
@@ -84,19 +88,19 @@ def ld(light, dark):
     return light if light == dark else f"light-dark({light}, {dark})"
 
 
-def sides(kit):
-    return [dict(zip(NAMES, KITS[kit][side].split())) for side in ("light", "dark")]
+def sides(style):
+    return [dict(zip(NAMES, STYLES[style][side].split())) for side in ("light", "dark")]
 
 
-def palette(kit):
-    """The Styles panel draws a palette from its first colors, so the ones that tell kits apart come first."""
-    light, dark = sides(kit)
-    order = ("accent", "base", "ink", "trim", "surface", "muted", "line", "accent-ink", "link", "trim-ink", "pitch", "pitch-ink")
+def palette(style):
+    """The Styles panel draws a palette from its first colors, so the ones that tell styles apart come first."""
+    light, dark = sides(style)
+    order = ("accent", "base", "ink", "spot", "surface", "muted", "line", "accent-ink", "link", "spot-ink", "deep", "deep-ink")
     return [{"color": ld(light[k], dark[k]), "name": NAMES[k], "slug": k} for k in order]
 
 
-def duotone(kit, scheme):
-    return [{"name": "Kit", "slug": "kit", "colors": list(TONES[kit][scheme == "dark"])}]
+def duotone(style, scheme):
+    return [{"name": "Print", "slug": "print", "colors": list(TONES[style][scheme == "dark"])}]
 
 
 def c(slug):
@@ -119,12 +123,12 @@ def custom(*path):
     return "var(--wp--custom--" + "--".join(path) + ")"
 
 
-def custom_color(kit):
+def custom_color(style):
     """The palette again, under names a section style can read while it redefines the palette."""
-    light, dark = sides(kit)
+    light, dark = sides(style)
     pick = lambda k: ld(light[k], dark[k])
-    return {"kit": pick("accent"), "kitInk": pick("accent-ink"), "pitch": pick("pitch"), "pitchInk": pick("pitch-ink"),
-            "band": ld(*BANDS[kit]),
+    return {"brand": pick("accent"), "brandInk": pick("accent-ink"), "deep": pick("deep"), "deepInk": pick("deep-ink"),
+            "band": ld(*BANDS[style]),
             "field": ld("color-mix(in oklab, %s 62%%, %s)" % (light["ink"], light["base"]), "color-mix(in oklab, %s 62%%, %s)" % (dark["ink"], dark["base"]))}
 
 
@@ -135,50 +139,59 @@ def tone(pct):
 
 
 TEXTURES = {
-    "hoops": f"repeating-linear-gradient(to bottom, {tone(9)} 0 1.5rem, transparent 1.5rem 3rem)",
-    "sash": f"linear-gradient(115deg, transparent 0 58%, {tone(9)} 58% 72%, transparent 72% 74%, {tone(9)} 74% 76%, transparent 76%)",
-    "dots": f"radial-gradient({tone(16)} 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
-    "chevrons": ", ".join(f"linear-gradient({a}deg, {tone(12)} 25%, transparent 25%) {pos} / 4rem 4rem" for a, pos in ((135, "-2rem 0"), (225, "-2rem 0"), (315, "0 0"), (45, "0 0"))),
-    "mown": f"repeating-linear-gradient(to right, {tone(8)} 0 5rem, transparent 5rem 10rem)",
-    "steps": f"repeating-linear-gradient(to bottom, {tone(14)} 0 1px, transparent 1px 0.625rem)",
+    "none": "none",
+    "columns": f"repeating-linear-gradient(to right, {tone(14)} 0 1px, transparent 1px calc(100% / 12))",
+    "halftone": f"radial-gradient({tone(14)} 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
+    "block": f"linear-gradient(to right, transparent 0 62%, {tone(9)} 62%)",
+    "ruled": f"repeating-linear-gradient(to bottom, transparent 0 calc(1.5rem - 1px), {tone(12)} calc(1.5rem - 1px) 1.5rem)",
+    "grid": f"linear-gradient(to right, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem, linear-gradient(to bottom, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem",
 }
 
-# What a kit changes besides color.
-CUT = {
-    "home": {"texture": "hoops", "type": "program", "radius": "0px", "control": "0px", "field": "0px", "fringe": "0.75rem", "labelRadius": "0px", "labelClip": "none", "rule": "4px"},
-    "away": {"texture": "sash", "type": "broadsheet", "radius": "0px", "control": "0px", "field": "0px", "fringe": "0px", "labelRadius": "0px", "labelClip": "none", "rule": "1px"},
-    "third": {"texture": "dots", "type": "numbers", "radius": "1rem", "control": "9999px", "field": "0.5rem", "fringe": "0px", "labelRadius": "9999px", "labelClip": "none", "rule": "2px"},
-    "banana": {"texture": "chevrons", "type": "numbers", "radius": "0px", "control": "0px", "field": "0px", "fringe": "0px", "labelRadius": "0px", "labelClip": "polygon(0.5rem 0, calc(100% - 0.5rem) 0, 100% 50%, calc(100% - 0.5rem) 100%, 0.5rem 100%, 0 50%)", "rule": "6px"},
-    "grass": {"texture": "mown", "type": "program", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "fringe": "0px", "labelRadius": "0.25rem", "labelClip": "none", "rule": "3px"},
-    "terrace": {"texture": "steps", "type": "plain", "radius": "2px", "control": "2px", "field": "2px", "fringe": "0px", "labelRadius": "2px", "labelClip": "none", "rule": "2px"},
+# What a style changes besides color. "bar" is the short mark above a section heading.
+SHAPE = {
+    "signal": {"texture": "none", "type": "poster", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
+    "gazette": {"texture": "columns", "type": "broadsheet", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
+    "velvet": {"texture": "halftone", "type": "marquee", "radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
+    "citrus": {"texture": "block", "type": "marquee", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
+    "fern": {"texture": "ruled", "type": "poster", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
+    "concrete": {"texture": "grid", "type": "plain", "radius": "2px", "control": "2px", "field": "2px", "labelRadius": "2px", "rule": "2px", "bar": "2px"},
+}
+
+# Values that depend on the typefaces, for everything but headlines. "wordmarkAdvance" is
+# the width of an average letter of the site title, as a share of its size.
+FACE_SETTINGS = {
+    "labelWeight": "800", "labelCase": "uppercase", "labelTracking": "0.03em",
+    "numeral": ff("numbers"), "numeralWeight": "900", "numeralLeading": "0.8", "numeralTracking": "-0.02em",
+    "wordmark": ff("display"), "wordmarkWeight": "1000", "wordmarkCase": "uppercase", "wordmarkTracking": "-0.01em", "wordmarkLeading": "0.8", "wordmarkAdvance": "0.5",
+    "dropCap": "6.4em", "dropCapLeading": "0.68",
 }
 
 TYPE = {
-    "program": {
-        "title": "Program",
+    "poster": {
+        "title": "Poster",
         "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.005em", "displayLeading": "0.9",
-        "hoop": "82%", "hoopLeading": "1.12",
+        "displayScale": "1", "highlightLeading": "1.02",
         "head": ff("display"), "headWeight": "850", "headCase": "none", "headTracking": "0", "headLeading": "1", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
-    "numbers": {
-        "title": "Shirt Numbers",
+    "marquee": {
+        "title": "Marquee",
         "display": ff("numbers"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "0", "displayLeading": "0.92",
-        "hoop": "84%", "hoopLeading": "1.14",
+        "displayScale": "1", "highlightLeading": "1.04",
         "head": ff("numbers"), "headWeight": "800", "headCase": "uppercase", "headTracking": "0", "headLeading": "1", "headScale": "0.92",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "broadsheet": {
         "title": "Broadsheet",
         "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
-        "hoop": "98%", "hoopLeading": "1.36",
+        "displayScale": "0.8", "highlightLeading": "1.2",
         "head": ff("text"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.84",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "plain": {
-        "title": "Plain Speaking",
+        "title": "Plain",
         "display": ff("display"), "displayWeight": "900", "displayCase": "none", "displayTracking": "-0.01em", "displayLeading": "0.92",
-        "hoop": "90%", "hoopLeading": "1.12",
+        "displayScale": "1", "highlightLeading": "1.06",
         "head": ff("display"), "headWeight": "850", "headCase": "none", "headTracking": "0", "headLeading": "1", "headScale": "1",
         "text": ff("sans"), "textSize": "1.1875rem", "textLeading": "1.55",
     },
@@ -189,8 +202,8 @@ def type_settings(name):
     return {k: v for k, v in TYPE[name].items() if k != "title"}
 
 
-def cut(kit):
-    k = dict(CUT[kit])
+def shape(style):
+    k = dict(SHAPE[style])
     k.pop("type")
     k["texture"] = TEXTURES[k["texture"]]
     return k
@@ -207,6 +220,22 @@ def faces(family, slug, weight, italic=False):
             for subset, rng in (("latin", LATIN), ("latin-ext", LATIN_EXT))]
 
 
+FACES = [
+    {"name": "Sofia Sans Extra Condensed", "slug": "display",
+     "fontFamily": "\"Sofia Sans Extra Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
+     "fontFace": faces("Sofia Sans Extra Condensed", "sofia-sans-extra-condensed", "1 1000")},
+    {"name": "Sofia Sans Semi Condensed", "slug": "sans",
+     "fontFamily": "\"Sofia Sans Semi Condensed\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+     "fontFace": faces("Sofia Sans Semi Condensed", "sofia-sans-semi-condensed", "1 1000")},
+    {"name": "Faustina", "slug": "text",
+     "fontFamily": "Faustina, \"Iowan Old Style\", Charter, Georgia, serif",
+     "fontFace": faces("Faustina", "faustina", "300 800", italic=True)},
+    {"name": "Big Shoulders", "slug": "numbers",
+     "fontFamily": "\"Big Shoulders\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
+     "fontFace": faces("Big Shoulders", "big-shoulders", "100 900")},
+]
+
+
 def size(name, slug, low, high=None):
     s = {"name": name, "slug": slug, "size": high or low}
     s["fluid"] = {"min": low, "max": high} if high else False
@@ -218,13 +247,19 @@ QUIET_LINK = {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration":
 T = lambda k: custom("typography", k)
 DISPLAY = {"fontFamily": T("display"), "fontWeight": T("display-weight"), "textTransform": T("display-case"),
            "letterSpacing": T("display-tracking"), "lineHeight": T("display-leading")}
+
+
+def display(size, **more):
+    return {**DISPLAY, "fontSize": f"calc({fs(size)} * {T('display-scale')})", **more}
+
+
 HEAD = {"fontFamily": T("head"), "fontWeight": T("head-weight"), "textTransform": T("head-case"),
         "letterSpacing": T("head-tracking"), "lineHeight": T("head-leading")}
 SMALL = {"fontFamily": ff("sans"), "fontSize": fs("sm"), "fontWeight": "500", "lineHeight": "1.35"}
-LABEL = {"fontFamily": ff("display"), "fontSize": fs("base"), "fontWeight": "800", "textTransform": "uppercase", "letterSpacing": "0.03em", "lineHeight": "1.2"}
+LABEL = {"fontFamily": ff("display"), "fontSize": fs("base"), "fontWeight": T("label-weight"), "textTransform": T("label-case"), "letterSpacing": T("label-tracking"), "lineHeight": "1.2"}
 META = {"color": {"text": c("muted")}, "typography": SMALL, "elements": QUIET_LINK}
 FIELD = {
-    "border": {"radius": custom("cut", "field"), "width": "1px", "style": "solid", "color": custom("color", "field")},
+    "border": {"radius": custom("shape", "field"), "width": "1px", "style": "solid", "color": custom("color", "field")},
     "color": {"background": c("base"), "text": c("ink")},
     "spacing": {"padding": {"top": "0.625rem", "bottom": "0.625rem", "left": "0.75rem", "right": "0.75rem"}},
     "typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.35"},
@@ -248,16 +283,16 @@ theme = {
         "useRootPaddingAwareAlignments": True,
         "viewport": {"mobile": "600px", "tablet": "960px"},
         "border": {"radiusSizes": [
-            {"name": "Card", "slug": "card", "size": custom("cut", "radius")},
-            {"name": "Control", "slug": "control", "size": custom("cut", "control")},
+            {"name": "Card", "slug": "card", "size": custom("shape", "radius")},
+            {"name": "Control", "slug": "control", "size": custom("shape", "control")},
             {"name": "Round", "slug": "round", "size": "9999px"},
         ]},
-        "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "duotone": duotone("home", "light"), "palette": palette("home")},
+        "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "duotone": duotone("signal", "light"), "palette": palette("signal")},
         "custom": {
             "colorScheme": "light", "colorSchemeInverse": "dark",
-            "color": custom_color("home"),
-            "cut": cut("home"),
-            "typography": type_settings("program"),
+            "color": custom_color("signal"),
+            "shape": shape("signal"),
+            "typography": {**FACE_SETTINGS, **type_settings("poster")},
         },
         "layout": {"contentSize": "42rem", "wideSize": "80rem"},
         "shadow": {"defaultPresets": False},
@@ -278,20 +313,7 @@ theme = {
         "typography": {
             "defaultFontSizes": False,
             "fluid": False,
-            "fontFamilies": [
-                {"name": "Sofia Sans Extra Condensed", "slug": "display",
-                 "fontFamily": "\"Sofia Sans Extra Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
-                 "fontFace": faces("Sofia Sans Extra Condensed", "sofia-sans-extra-condensed", "1 1000")},
-                {"name": "Sofia Sans Semi Condensed", "slug": "sans",
-                 "fontFamily": "\"Sofia Sans Semi Condensed\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-                 "fontFace": faces("Sofia Sans Semi Condensed", "sofia-sans-semi-condensed", "1 1000")},
-                {"name": "Faustina", "slug": "text",
-                 "fontFamily": "Faustina, \"Iowan Old Style\", Charter, Georgia, serif",
-                 "fontFace": faces("Faustina", "faustina", "300 800", italic=True)},
-                {"name": "Big Shoulders", "slug": "numbers",
-                 "fontFamily": "\"Big Shoulders\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
-                 "fontFace": faces("Big Shoulders", "big-shoulders", "100 900")},
-            ],
+            "fontFamilies": FACES,
             "fontSizes": [
                 size("X-Small", "xs", "0.875rem"),
                 size("Small", "sm", "0.9375rem"),
@@ -319,17 +341,17 @@ theme = {
                 ":focus-visible": {"outline": {"color": "currentColor", "style": "solid", "width": "3px", "offset": "3px"}},
             },
             "heading": {"typography": HEAD},
-            "h1": {"typography": {"fontSize": fs("headline")}},
+            "h1": {"typography": {"fontSize": f"calc({fs('headline')} * {T('display-scale')})"}},
             "h2": {"typography": {"fontSize": fs("xxl")}},
             "h3": {"typography": {"fontSize": fs("xl")}},
             "h4": {"typography": {"fontSize": fs("lg")}},
             "h5": {"typography": {"fontSize": fs("md")}},
             "h6": {"typography": {"fontSize": fs("base")}},
             "button": {
-                "border": {"radius": custom("cut", "control"), "width": "2px", "style": "solid", "color": c("accent")},
+                "border": {"radius": custom("shape", "control"), "width": "2px", "style": "solid", "color": c("accent")},
                 "color": {"background": c("accent"), "text": c("accent-ink")},
                 "spacing": {"padding": BUTTON_PAD},
-                "typography": {"fontFamily": ff("display"), "fontSize": fs("md"), "fontWeight": "800", "letterSpacing": "0.02em", "lineHeight": "1.1", "textDecoration": "none"},
+                "typography": {"fontFamily": ff("display"), "fontSize": fs("md"), "fontWeight": T("label-weight"), "letterSpacing": "0.02em", "lineHeight": "1.1", "textDecoration": "none"},
                 ":hover": {"color": {"background": c("ink"), "text": c("base")}, "border": {"color": c("ink")}},
                 ":active": {"color": {"background": c("ink"), "text": c("base")}},
                 ":focus-visible": {"outline": {"color": c("ink"), "style": "solid", "width": "3px", "offset": "3px"}},
@@ -341,7 +363,7 @@ theme = {
             "select": {**FIELD, ":focus-visible": {"outline": {"color": c("ink"), "style": "solid", "width": "3px", "offset": "1px"}}},
         },
         "blocks": {
-            "core/avatar": {"border": {"radius": custom("cut", "radius")}},
+            "core/avatar": {"border": {"radius": custom("shape", "radius")}},
             "core/breadcrumbs": META,
             "core/button": {"variations": {"outline": {
                 "border": {"color": "currentColor", "width": "2px", "style": "solid"},
@@ -361,7 +383,7 @@ theme = {
             "core/details": {"typography": {"fontSize": "1.125rem"}},
             "core/latest-posts": {"typography": SMALL},
             "core/navigation": {
-                "typography": {"fontFamily": ff("display"), "fontSize": "1.3125rem", "fontWeight": "750", "lineHeight": "1.2", "letterSpacing": "0.01em"},
+                "typography": {"fontFamily": ff("display"), "fontSize": "1.3125rem", "fontWeight": T("label-weight"), "lineHeight": "1.2", "letterSpacing": "0.01em"},
                 "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}},
             },
             "core/post-author-biography": {"typography": {"fontSize": "1.125rem", "lineHeight": "1.45"}},
@@ -369,19 +391,19 @@ theme = {
             "core/post-comments-form": {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.4"}},
             "core/post-date": META,
             "core/post-excerpt": {"typography": {"fontSize": "1.125rem", "lineHeight": "1.42"}},
-            "core/post-featured-image": {"border": {"radius": custom("cut", "radius")}},
+            "core/post-featured-image": {"border": {"radius": custom("shape", "radius")}},
             "core/post-navigation-link": {"typography": {**HEAD, "fontSize": fs("lg")}, "elements": QUIET_LINK},
             "core/post-terms": {"typography": SMALL, "elements": QUIET_LINK},
             "core/post-time-to-read": {"color": {"text": c("muted")}, "typography": SMALL},
             "core/post-title": {"elements": QUIET_LINK},
-            "core/image": {"border": {"radius": custom("cut", "radius")}},
+            "core/image": {"border": {"radius": custom("shape", "radius")}},
             "core/pullquote": {"border": {"width": "0"}, "spacing": {"padding": {"top": "0", "bottom": "0", "left": "0", "right": "0"}}, "typography": {**HEAD, "fontSize": fs("xxl")}},
             "core/query-pagination": {"typography": {**LABEL, "fontSize": fs("md"), "textTransform": "none"}, "elements": QUIET_LINK},
-            "core/query-title": {"typography": {**DISPLAY, "fontSize": fs("poster")}},
+            "core/query-title": {"typography": display("poster")},
             "core/quote": {"typography": {"fontSize": fs("lg"), "fontStyle": "italic", "lineHeight": "1.35"}},
             "core/separator": {"color": {"text": c("line")}},
             "core/site-tagline": {"color": {"text": c("muted")}, "typography": SMALL},
-            "core/site-title": {"typography": {**DISPLAY, "fontFamily": ff("display"), "fontWeight": "1000", "textTransform": "uppercase", "letterSpacing": "-0.01em", "fontSize": "2.5rem", "lineHeight": "0.8"}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "none"}}}}},
+            "core/site-title": {"typography": {"fontFamily": T("wordmark"), "fontWeight": T("wordmark-weight"), "textTransform": T("wordmark-case"), "letterSpacing": T("wordmark-tracking"), "fontSize": "2.5rem", "lineHeight": T("wordmark-leading")}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "none"}}}}},
             "core/table": {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.3"}},
             "core/term-count": META,
             "core/term-description": {"typography": {"fontSize": fs("lg"), "lineHeight": "1.35"}},
@@ -416,12 +438,12 @@ def write(path, data):
 write("theme.json", theme)
 
 # The Styles panel draws its cards on the light admin page, where light-dark()
-# gives the light side, so a dark kit names its dark colors there.
+# gives the light side, so a dark style names its dark colors there.
 order = 0
-for kit, k in KITS.items():
+for style, k in STYLES.items():
     for scheme in ((k["scheme"], "dark" if k["scheme"] == "light" else "light")):
         natural = scheme == k["scheme"]
-        if kit == "home" and natural:
+        if style == "signal" and natural:
             continue
         order += 1
         suffix = "" if natural else (", Night" if scheme == "dark" else ", Day")
@@ -429,20 +451,20 @@ for kit, k in KITS.items():
         data = {
             "$schema": SCHEMA, "version": 3, "title": k["title"] + suffix,
             "settings": {
-                "color": {"duotone": duotone(kit, scheme), "palette": palette(kit)},
-                "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(kit), "cut": cut(kit), "typography": type_settings(CUT[kit]["type"])},
+                "color": {"duotone": duotone(style, scheme), "palette": palette(style)},
+                "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(style), "shape": shape(style), "typography": type_settings(SHAPE[style]["type"])},
             },
         }
         if scheme == "dark":
-            dark = sides(kit)[1]
+            dark = sides(style)[1]
             data["styles"] = {"color": {"background": ld(dark["base"], "var(--wp--preset--color--base, transparent)"), "text": ld(dark["ink"], "var(--wp--preset--color--ink, currentColor)")}}
-        if kit != "home":
-            data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--kit)"}}}
-        write(f"styles/{order:02d}-{kit}{'' if natural else '-' + ('night' if scheme == 'dark' else 'day')}.json", data)
+        if style != "signal":
+            data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--print)"}}}
+        write(f"styles/{order:02d}-{style}{'' if natural else '-' + ('night' if scheme == 'dark' else 'day')}.json", data)
 
-for i, (kit, k) in enumerate(KITS.items(), 1):
-    write(f"styles/colors/{i:02d}-{kit}.json", {"$schema": SCHEMA, "version": 3, "title": k["title"],
-          "settings": {"color": {"duotone": duotone(kit, k["scheme"]), "palette": palette(kit)}, "custom": {"color": custom_color(kit)}}})
+for i, (style, k) in enumerate(STYLES.items(), 1):
+    write(f"styles/colors/{i:02d}-{style}.json", {"$schema": SCHEMA, "version": 3, "title": k["title"],
+          "settings": {"color": {"duotone": duotone(style, k["scheme"]), "palette": palette(style)}, "custom": {"color": custom_color(style)}}})
 
 for i, (name, t) in enumerate(TYPE.items(), 1):
     write(f"styles/typography/{i:02d}-{name}.json", {"$schema": SCHEMA, "version": 3, "title": t["title"],
@@ -460,41 +482,38 @@ def mix(a, pct, b):
 def repaint(ground, text, muted=86):
     """Points the whole palette at one ground and one text color, so blocks inside need no rules of their own."""
     values = {"base": ground, "ink": text, "surface": mix(text, 10, ground), "muted": mix(text, muted, ground) if muted < 100 else text, "line": mix(text, 35, ground),
-              "accent": text, "accent-ink": ground, "link": text, "trim": text, "trim-ink": ground}
+              "accent": text, "accent-ink": ground, "link": text, "spot": text, "spot-ink": ground}
     return "&{" + "".join(f"--wp--preset--color--{k}:{v};" for k, v in values.items()) + f"--wp--custom--color--field:{mix(text, 70, ground)};" + "}"
 
 
 SECTION_PAD = {"padding": {"top": sp("70"), "bottom": sp("70"), "left": "var(--wp--style--root--padding-left)", "right": "var(--wp--style--root--padding-right)"}}
 GROUP = ["core/group", "core/column"]
-KIT, KIT_INK = custom("color", "kit"), custom("color", "kit-ink")
-PITCH, PITCH_INK = custom("color", "pitch"), custom("color", "pitch-ink")
+BRAND, BRAND_INK = custom("color", "brand"), custom("color", "brand-ink")
+DEEP, DEEP_INK = custom("color", "deep"), custom("color", "deep-ink")
 
-variation("section-kit", "Kit Color", "section-kit", GROUP, {"color": {"background": KIT, "text": KIT_INK}, "spacing": SECTION_PAD, "css": repaint(KIT, KIT_INK, 100)})
-variation("section-pitch", "Pitch", "section-pitch", GROUP, {"color": {"background": PITCH, "text": PITCH_INK}, "spacing": SECTION_PAD, "css": repaint(PITCH, PITCH_INK)})
+variation("section-color", "Color", "section-color", GROUP, {"color": {"background": BRAND, "text": BRAND_INK}, "spacing": SECTION_PAD, "css": repaint(BRAND, BRAND_INK, 100)})
+variation("section-deep", "Deep", "section-deep", GROUP, {"color": {"background": DEEP, "text": DEEP_INK}, "spacing": SECTION_PAD, "css": repaint(DEEP, DEEP_INK)})
 variation("section-ink", "Ink", "section-ink", GROUP, {"color": {"background": c("base"), "text": c("ink")}, "spacing": SECTION_PAD, "css": "&{color-scheme:var(--wp--custom--color-scheme-inverse);}"})
 variation("section-paper", "Paper", "section-paper", GROUP, {"color": {"background": c("surface"), "text": c("ink")}, "spacing": SECTION_PAD})
-variation("group-chalk", "Chalk Box", "chalk", GROUP, {"border": {"color": "currentColor", "width": "2px", "style": "solid", "radius": custom("cut", "radius")}, "spacing": {"padding": {k: sp("40") for k in ("top", "bottom", "left", "right")}}})
+variation("group-box", "Box", "box", GROUP, {"border": {"color": "currentColor", "width": "2px", "style": "solid", "radius": custom("shape", "radius")}, "spacing": {"padding": {k: sp("40") for k in ("top", "bottom", "left", "right")}}})
 
 TEXT = ["core/paragraph", "core/post-terms", "core/heading"]
 variation("text-label", "Label", "label", TEXT, {"color": {"background": c("accent"), "text": c("accent-ink")}, "typography": {**LABEL}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}}})
 variation("text-kicker", "Kicker", "kicker", TEXT, {"color": {"text": c("link")}, "typography": {**LABEL}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}}})
 variation("text-lead", "Lead", "lead", ["core/paragraph", "core/post-excerpt"], {"typography": {"fontSize": fs("lg"), "lineHeight": "1.35"}, "@mobile": {"typography": {"fontSize": fs("md")}}})
 variation("text-small", "Small Print", "small", ["core/paragraph", "core/list"], {"color": {"text": c("muted")}, "typography": SMALL})
-variation("text-number", "Big Number", "number", ["core/paragraph", "core/heading"], {"typography": {"fontFamily": ff("display"), "fontSize": fs("number"), "fontWeight": "900", "lineHeight": "0.78", "letterSpacing": "-0.02em"}})
-variation("text-chip-win", "Result, Win", "result-win", ["core/paragraph"], {"color": {"background": c("ink"), "text": c("base")}, "typography": {**LABEL}})
-variation("text-chip-draw", "Result, Draw", "result-draw", ["core/paragraph"], {"color": {"text": c("ink")}, "typography": {**LABEL}})
-variation("text-chip-loss", "Result, Loss", "result-loss", ["core/paragraph"], {"color": {"text": c("ink")}, "typography": {**LABEL}})
-variation("heading-poster", "Poster", "poster", ["core/heading", "core/post-title", "core/query-title"], {"typography": {**DISPLAY, "fontSize": fs("poster")}})
-variation("heading-hoops", "Hoops", "hoops", ["core/heading", "core/post-title"], {"typography": {**DISPLAY, "fontSize": fs("headline"), "lineHeight": T("hoop-leading")}})
-variation("heading-section", "Section", "section", ["core/heading", "core/term-name"], {"typography": {**DISPLAY, "fontSize": fs("xxxl")}})
+variation("text-number", "Big Number", "number", ["core/paragraph", "core/heading"], {"typography": {"fontFamily": T("numeral"), "fontSize": fs("number"), "fontWeight": T("numeral-weight"), "lineHeight": T("numeral-leading"), "letterSpacing": T("numeral-tracking")}})
+variation("heading-poster", "Poster", "poster", ["core/heading", "core/post-title", "core/query-title"], {"typography": display("poster")})
+variation("heading-highlight", "Highlight", "highlight", ["core/heading", "core/post-title"], {"typography": display("headline", lineHeight=T("highlight-leading"))})
+variation("heading-section", "Section", "section", ["core/heading", "core/term-name"], {"typography": display("xxxl")})
 variation("list-ruled", "Ruled", "ruled", ["core/list"], {"typography": {"fontFamily": ff("sans"), "fontSize": fs("base"), "lineHeight": "1.35"}})
-variation("list-numbers", "Shirt Numbers", "shirt-numbers", ["core/list"], {"typography": {**HEAD, "fontSize": fs("lg")}})
-variation("table-league", "League Table", "league", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.2"}})
-variation("table-fixtures", "Fixtures", "fixtures", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
+variation("list-numerals", "Numerals", "numerals", ["core/list"], {"typography": {**HEAD, "fontSize": fs("lg")}})
+variation("table-facts", "Facts", "facts", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
+variation("table-listings", "Listings", "listings", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
 variation("table-timeline", "Timeline", "timeline", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.4"}})
-variation("quote-loud", "Loud", "loud", ["core/quote", "core/pullquote"], {"typography": {**DISPLAY, "fontStyle": "normal", "fontSize": fs("xxxl")}})
-variation("separator-halfway", "Halfway Line", "halfway", ["core/separator"], {"color": {"text": c("ink")}})
-variation("image-ticket", "Ticket", "ticket", ["core/image", "core/post-featured-image"], {"border": {"radius": "0"}})
+variation("quote-loud", "Loud", "loud", ["core/quote", "core/pullquote"], {"typography": display("xxxl", fontStyle="normal")})
+variation("separator-short", "Short Bar", "short", ["core/separator"], {"color": {"text": c("accent")}})
+variation("image-offset", "Offset Color", "offset", ["core/image", "core/post-featured-image"], {"border": {"radius": "0"}})
 
 for root, _, files in os.walk(os.path.join(out, "styles")):
     for f in files:

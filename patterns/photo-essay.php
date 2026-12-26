@@ -19,18 +19,18 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"className":"is-style-poster"} -->
-<h2 class="wp-block-heading is-style-poster"><?php esc_html_e( 'Ninety minutes from the far end', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading is-style-poster"><?php esc_html_e( 'A morning at the harbor', 'gunnr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
 <!-- wp:image {"aspectRatio":"21/9","scale":"cover","sizeSlug":"full","linkDestination":"none","align":"wide"} -->
-<figure class="wp-block-image alignwide size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/floodlights.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of a stadium at night under its floodlights', 'gunnr' ); ?>" style="aspect-ratio:21/9;object-fit:cover"/></figure>
+<figure class="wp-block-image alignwide size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/harbor.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of a ferry crossing a harbor at night', 'gunnr' ); ?>" style="aspect-ratio:21/9;object-fit:cover"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( 'The gates open two hours before kickoff. By then the first drummers have been on the steps for one.', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'The first boat leaves at six. By then the fish has been sold and the coffee has been made twice.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-small"} -->
@@ -40,13 +40,13 @@
 
 <!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/scarves.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of striped scarves held up side by side', 'gunnr' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/market.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of the roof trusses of a market hall over striped stalls', 'gunnr' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/corner.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of a corner arc and flag seen from above', 'gunnr' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/street.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of a red bus on a winding road between numbered stops', 'gunnr' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

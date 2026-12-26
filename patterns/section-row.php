@@ -35,9 +35,7 @@ $gunnr_row_tax   = $gunnr_row['tax'];
 <div class="wp-block-group gunnr-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
 
 <!-- wp:group {"className":"gunnr-card-text","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-card-text"><!-- wp:post-terms {"term":"category","className":"is-style-kicker"} /-->
-
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"xxl"} /-->
+<div class="wp-block-group gunnr-card-text"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"xxl"} /-->
 
 <!-- wp:post-excerpt {"excerptLength":40,"showMoreOnNewLine":false} /-->
 
@@ -65,14 +63,14 @@ $gunnr_row_tax   = $gunnr_row['tax'];
 <div class="wp-block-query"><!-- wp:post-template {"className":"gunnr-ruled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <!-- wp:group {"className":"gunnr-strip","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group gunnr-strip"><!-- wp:group {"className":"gunnr-card-text","style":{"spacing":{"blockGap":"0.375rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-card-text"><!-- wp:post-terms {"term":"category","className":"is-style-kicker"} /-->
+<div class="wp-block-group gunnr-card-text"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->
 
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->
+<!-- wp:post-excerpt {"excerptLength":28,"showMoreOnNewLine":false} /-->
 
 <!-- wp:post-date /--></div>
 <!-- /wp:group -->
 
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1"} /--></div>
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /--></div>
 <!-- /wp:group -->
 <!-- /wp:post-template --></div>
 <!-- /wp:query --></div>

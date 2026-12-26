@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Highlight",
+	"slug": "highlight",
+	"blockTypes": [
+		"core/heading",
+		"core/post-title"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--custom--typography--display)",
+			"fontWeight": "var(--wp--custom--typography--display-weight)",
+			"textTransform": "var(--wp--custom--typography--display-case)",
+			"letterSpacing": "var(--wp--custom--typography--display-tracking)",
+			"lineHeight": "var(--wp--custom--typography--highlight-leading)",
+			"fontSize": "calc(var(--wp--preset--font-size--headline) * var(--wp--custom--typography--display-scale))"
+		}
+	}
+}

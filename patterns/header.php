@@ -5,7 +5,7 @@
  * Categories: header
  * Block Types: core/template-part/header
  * Viewport width: 1280
- * Description: The site title on a pennant, the sections and a search button that opens a field.
+ * Description: The site title on a block of color, the sections and a search button that opens a field.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

@@ -15,5 +15,5 @@
 <!-- wp:quote {"align":"wide","className":"is-style-loud"} -->
 <blockquote class="wp-block-quote alignwide is-style-loud"><!-- wp:paragraph -->
 <p><?php esc_html_e( 'We stopped asking who was missing and started asking who was here.', 'gunnr' ); ?></p>
-<!-- /wp:paragraph --><cite><?php esc_html_e( 'Club captain, after the final', 'gunnr' ); ?></cite></blockquote>
+<!-- /wp:paragraph --><cite><?php esc_html_e( 'The director, after opening night', 'gunnr' ); ?></cite></blockquote>
 <!-- /wp:quote -->

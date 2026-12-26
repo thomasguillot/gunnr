@@ -18,7 +18,7 @@
 <!-- wp:group {"align":"wide","className":"gunnr-article-head","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide gunnr-article-head" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:post-terms {"term":"category","className":"is-style-label"} /-->
 
-<!-- wp:post-title {"level":1,"fontSize":"title"} /-->
+<!-- wp:post-title {"level":1} /-->
 
 <!-- wp:group {"className":"gunnr-standfirst","layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-standfirst"><!-- wp:post-excerpt {"excerptLength":100,"className":"is-style-lead"} /-->

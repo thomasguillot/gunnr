@@ -5,7 +5,7 @@
  * Categories: gunnr, query, posts
  * Keywords: ranked, list, numbers, most read, popular
  * Viewport width: 480
- * Description: Five stories ranked with shirt numbers.
+ * Description: Five stories ranked with large numerals.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

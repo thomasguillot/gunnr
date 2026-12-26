@@ -160,7 +160,7 @@ def ul(items, c=""):
 
 def table(head, rows, c="", caption=None):
     a = {"hasFixedLayout": False, **({"className": c} if c else {})}
-    t = lambda x: x if re.fullmatch(r"[\d\s:+−–’]*", x) else T(x)
+    t = lambda x: x if re.fullmatch(r"[\d\s]*", x) else T(x)
     th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % t(x) for x in head) if head else ""
     tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % t(x) for x in r) for r in rows)
     cap = '<figcaption class="wp-element-caption">%s</figcaption>' % T(caption) if caption else ""
@@ -220,17 +220,17 @@ def byline(avatar=False, read=False):
     return group(parts + [group(text, "gunnr-meta", layout=WRAP, gap="0 0.75rem")], "gunnr-byline", layout=ROW, gap="0.75rem")
 
 
-def card(size="xl", ratio="3/2", words=20, level=3):
-    return group([picture(ratio), group([kicker(), title(level, size)] + ([excerpt(40)] if words else []) + [byline()], "gunnr-card-text", gap=sp("20"))], "gunnr-card", gap="0.875rem")
+def card(size="xl", ratio="3/2", words=20, level=3, section=True):
+    return group([picture(ratio), group(([kicker()] if section else []) + [title(level, size)] + ([excerpt(40)] if words else []) + [byline()], "gunnr-card-text", gap=sp("20"))], "gunnr-card", gap="0.875rem")
 
 
 def strip_story(size="lg", level=3):
-    """A small story: text first, a square picture at the end of the line."""
-    return group([group([kicker(), title(level, size), d("post-date")], "gunnr-card-text", gap="0.375rem"), picture("1")], "gunnr-strip", layout=ROW, gap=sp("30"))
+    """A small story: text first, a picture at the end of the line. The stylesheet hides the excerpt while there is little room."""
+    return group([group([title(level, size), excerpt(28), d("post-date")], "gunnr-card-text", gap="0.375rem"), picture("3/2")], "gunnr-strip", layout=ROW, gap=sp("30"))
 
 
 def head(text, link=None):
-    """A section heading hanging from a rule, with a corner arc where the rule ends."""
+    """A section heading under a rule, with a link at the other end."""
     inner = [h(2, text, "is-style-section", raw=text.startswith("<"))]
     if link:
         inner.append(p(link, "gunnr-more", raw=True))
@@ -278,44 +278,44 @@ def pattern(slug, name, description, categories, keywords, body, setup="", width
 
 
 MAG = ["gunnr"]
-MATCH = ["gunnr-match-day"]
+PARTS_OF = ["gunnr-story-parts"]
 
 top_five = query([group([picture("3/2", c="gunnr-ranked-picture"), title(3, "xl"), d("post-date")], "gunnr-ranked", gap="0.375rem")], 5, key="top", exclude="gunnr_exclude", gap="0", order_c="gunnr-numbered")
 lead = columns([
     column([query([group([
         picture("16/10", c="gunnr-lead-picture"),
-        group([d("post-title", level=2, isLink=True, c="is-style-hoops")], "gunnr-hoops"),
+        group([d("post-title", level=2, isLink=True, c="is-style-highlight")], "gunnr-highlight"),
         group([excerpt(34, c="is-style-lead"), byline(avatar=True, read=True)], "gunnr-lead-text", gap=sp("30")),
     ], "gunnr-lead", gap="0")], 1, key="lead", sticky="gunnr_sticky")], width="66.66%"),
     column([group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40"))], width="33.33%"),
 ], "gunnr-lead-row", align="wide", gap=sp("50"))
 
-pattern("lead-story", "Lead Story with Top Five", "The lead story with its headline in hoops across the picture, beside a ranked list of five stories.",
-        MAG + ["query", "posts"], "hero, lead, front page, top stories, ranked, magazine", group([lead], "gunnr-kickoff gunnr-filled", align="full", layout=PAGE, margin=ZERO, pad={"bottom": sp("30")}), setup=LEAD)
+pattern("lead-story", "Lead Story with Top Five", "The lead story with its headline on a block of color across the picture, beside a ranked list of five stories.",
+        MAG + ["query", "posts"], "hero, lead, front page, top stories, ranked, magazine", group([lead], "gunnr-lead-band gunnr-filled", align="full", layout=PAGE, margin=ZERO, pad={"bottom": sp("30")}), setup=LEAD)
 
-pattern("lead-split", "Lead Story in Kit Color", "One story on the kit color: a poster headline beside a tall picture.",
+pattern("lead-split", "Lead Story in Color", "One story on the main color of the style: a poster headline beside a tall picture.",
         MAG + ["query", "posts", "banner"], "hero, lead, feature, poster, magazine",
         section([query([columns([
             column([d("post-terms", term="category", c="is-style-label"), d("post-title", level=2, isLink=True, c="is-style-poster"), excerpt(30, c="is-style-lead"), byline(read=True)], width="55%", gap=sp("30")),
             column([picture("4/5")], width="45%"),
-        ], "gunnr-split", gap=sp("60"))], 1, key="lead", sticky="gunnr_sticky", align="wide")], "is-style-section-kit gunnr-textured"), setup=LEAD)
+        ], "gunnr-split", gap=sp("60"))], 1, key="lead", sticky="gunnr_sticky", align="wide")], "is-style-section-color gunnr-textured"), setup=LEAD)
 
 pattern("section-row", "Section Row", "A section of the magazine, chosen from its most used categories: one large story and four small ones.",
         MAG + ["query", "posts"], "section, category, stories, news, row",
         section([section_head("row"), columns([
-            column([query([card("xxl", "3/2", 28)], 1, place="gunnr_row_place", tax="gunnr_row_tax")], width="58%"),
+            column([query([card("xxl", "3/2", 28, section=False)], 1, place="gunnr_row_place", tax="gunnr_row_tax")], width="58%"),
             column([query([strip_story()], 4, place="gunnr_row_place", tax="gunnr_row_tax", gap="0", order_c="gunnr-ruled")], width="42%"),
         ], "gunnr-row-columns", align="wide", gap=sp("50"))], "gunnr-filled"), setup=pick("row", (), 0))
 
 pattern("section-cards", "Section Cards", "A section of the magazine as four cards in a row, on the paper color.",
         MAG + ["query", "posts"], "section, category, stories, grid, cards",
-        section([section_head("cards"), query([card("lg", "4/5", 0)], 4, layout=grid(4, "8rem"), place="gunnr_cards_place", tax="gunnr_cards_tax", gap="1.25rem", align="wide", order_c="gunnr-fit")], "is-style-section-paper gunnr-filled"), setup=pick("cards", (), 1))
+        section([section_head("cards"), query([card("lg", "4/5", 0, section=False)], 4, layout=grid(4, "8rem"), place="gunnr_cards_place", tax="gunnr_cards_tax", gap="1.25rem", align="wide", order_c="gunnr-fit")], "is-style-section-paper gunnr-filled"), setup=pick("cards", (), 1))
 
 pattern("section-columns", "Section Columns", "A section of the magazine as three columns of text and pictures, divided by hairlines.",
         MAG + ["query", "posts"], "section, category, stories, columns, dense",
-        section([section_head("columns"), query([card("xl", "3/2", 22)], 3, layout=grid(3, "17rem"), place="gunnr_columns_place", tax="gunnr_columns_tax", gap=sp("50"), align="wide", order_c="gunnr-divided gunnr-fit")], "gunnr-filled"), setup=pick("columns", (), 2))
+        section([section_head("columns"), query([card("xl", "3/2", 22, section=False)], 3, layout=grid(3, "17rem"), place="gunnr_columns_place", tax="gunnr_columns_tax", gap=sp("50"), align="wide", order_c="gunnr-divided gunnr-fit")], "gunnr-filled"), setup=pick("columns", (), 2))
 
-pattern("long-read", "Long Read Band", "A long read across the whole page in the kit color, with a poster headline under a wide picture.",
+pattern("long-read", "Long Read Band", "A long read across the whole page in the main color of the style, with a poster headline under a wide picture.",
         MAG + ["query", "posts", "banner"], "feature, long read, essay, band, full width",
         section([query([group([
             picture("21/9", c="gunnr-band-picture"),
@@ -323,7 +323,7 @@ pattern("long-read", "Long Read Band", "A long read across the whole page in the
                 column([d("post-terms", term="category", c="is-style-label"), title(2, None, c="is-style-poster")], width="62%", gap=sp("30")),
                 column([excerpt(40, c="is-style-lead"), byline(avatar=True, read=True)], width="38%", gap=sp("30"), c="gunnr-end"),
             ], gap=sp("60")),
-        ], "gunnr-band", gap=sp("40"))], 1, place="gunnr_feature_place", tax="gunnr_feature_tax", align="wide")], "is-style-section-kit gunnr-textured gunnr-filled"), setup=pick("feature", FEATURES, 0))
+        ], "gunnr-band", gap=sp("40"))], 1, place="gunnr_feature_place", tax="gunnr_feature_tax", align="wide")], "is-style-section-color gunnr-textured gunnr-filled"), setup=pick("feature", FEATURES, 0))
 
 pattern("opinion", "Opinion Row", "Four columns with the portraits of their writers.",
         MAG + ["query", "posts"], "opinion, columns, columnists, authors, portraits",
@@ -338,10 +338,10 @@ pattern("latest-and-picks", "Latest and Editor’s Picks", "The latest stories a
         section([columns([
             column([head("Latest"), latest], width="64%", gap=sp("30")),
             column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail", gap=sp("40")),
-                    group([h(2, "One email, every Friday", size="xxl"), p("The week’s best stories and the ones we argued about. No daily noise."), buttons([button("Get the newsletter")])], "is-style-section-kit gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30"))], width="36%", gap=sp("60")),
+                    group([h(2, "One email, every Friday", size="xxl"), p("The week’s best stories and the ones we argued about. No daily noise."), buttons([button("Get the newsletter")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30"))], width="36%", gap=sp("60")),
         ], align="wide", gap=sp("60"))], "gunnr-filled"), setup=LEAD)
 
-pattern("top-five", "Top Five", "Five stories ranked with shirt numbers.",
+pattern("top-five", "Top Five", "Five stories ranked with large numerals.",
         MAG + ["query", "posts"], "ranked, list, numbers, most read, popular",
         group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40")), setup=LEAD, width=480)
 
@@ -355,131 +355,86 @@ pattern("story-list", "Story List, Compact", "Nine headlines in three ruled colu
 
 pattern("related", "Related Stories", "Three stories from the same section as the one being read. In other places, the latest three.",
         MAG + ["query", "posts"], "related, more, next, read next",
-        section([head("More from this section"), query([card("lg", "3/2", 0)], 3, layout=grid(3, "15rem"), key="related", gap=sp("40"), align="wide", order_c="gunnr-fit", excludeCurrent=True)], "is-style-section-paper gunnr-filled"))
+        section([head("More from this section"), query([card("lg", "3/2", 0, section=False)], 3, layout=grid(3, "15rem"), key="related", gap=sp("40"), align="wide", order_c="gunnr-fit", excludeCurrent=True)], "is-style-section-paper gunnr-filled"))
 
-pattern("section-heading", "Section Heading", "A heading that hangs from a rule with a corner arc, and a link at the other end.",
-        MAG + ["text"], "heading, title, section, rule, label", head("From the terrace", '<a href="#">%s</a>' % T("All stories")))
+pattern("section-heading", "Section Heading", "A heading under a rule, and a link at the other end.",
+        MAG + ["text"], "heading, title, section, rule, label", head("Around town", '<a href="#">%s</a>' % T("All stories")))
 
-pattern("newsletter", "Newsletter Band", "A sign-up band in the kit color. The button is a link: put the sign-up form of your newsletter plugin in its place.",
+pattern("newsletter", "Newsletter Band", "A sign-up band in the main color of the style. The button is a link: put the sign-up form of your newsletter plugin in its place.",
         MAG + ["call-to-action", "banner"], "newsletter, email, subscribe, sign up, band",
         section([columns([
             column([h(2, "One email, every Friday", "is-style-poster")], width="58%"),
-            column([p("The week’s best stories, the ones we argued about and what to watch next. Leave whenever you like.", "is-style-lead"), buttons([button("Get the newsletter"), button("Read the last one", "is-style-outline")]), p("Replace these buttons with the form of your newsletter plugin.", "is-style-small")], width="42%", c="gunnr-end", gap=sp("30")),
-        ], align="wide", gap=sp("60"))], "is-style-section-kit gunnr-textured"))
+            column([p("The week’s best stories, the ones we argued about and what to do this weekend. Leave whenever you like.", "is-style-lead"), buttons([button("Get the newsletter"), button("Read the last one", "is-style-outline")]), p("Replace these buttons with the form of your newsletter plugin.", "is-style-small")], width="42%", c="gunnr-end", gap=sp("30")),
+        ], align="wide", gap=sp("60"))], "is-style-section-color gunnr-textured"))
 
 pattern("pull-quote", "Pull Quote", "A loud quote between two rules, with its speaker.",
         MAG + ["testimonials", "text"], "quote, pull quote, citation, interview",
-        quote("We stopped asking who was missing and started asking who was here.", "Club captain, after the final", align="wide"))
+        quote("We stopped asking who was missing and started asking who was here.", "The director, after opening night", align="wide"))
 
 pattern("photo-essay", "Photo Essay", "A wide picture and two smaller ones, with a caption column that reads as a story.",
         MAG + ["gallery"], "photos, gallery, essay, pictures, captions",
         section([
-            group([p("Photo essay", "is-style-label"), h(2, "Ninety minutes from the far end", "is-style-poster")], align="wide", gap=sp("30")),
-            art("floodlights.jpg", "Drawing of a stadium at night under its floodlights", "21/9", align="wide"),
+            group([p("Photo essay", "is-style-label"), h(2, "A morning at the harbor", "is-style-poster")], align="wide", gap=sp("30")),
+            art("harbor.jpg", "Drawing of a ferry crossing a harbor at night", "21/9", align="wide"),
             columns([
-                column([p("The gates open two hours before kickoff. By then the first drummers have been on the steps for one.", "is-style-lead"), p("Replace the pictures with your own and keep the captions short: where, when, who.", "is-style-small")], width="33.33%", gap=sp("30")),
-                column([art("scarves.jpg", "Drawing of striped scarves held up side by side", "4/3")], width="33.33%"),
-                column([art("corner.jpg", "Drawing of a corner arc and flag seen from above", "4/3")], width="33.33%"),
+                column([p("The first boat leaves at six. By then the fish has been sold and the coffee has been made twice.", "is-style-lead"), p("Replace the pictures with your own and keep the captions short: where, when, who.", "is-style-small")], width="33.33%", gap=sp("30")),
+                column([art("market.jpg", "Drawing of the roof trusses of a market hall over striped stalls", "4/3")], width="33.33%"),
+                column([art("street.jpg", "Drawing of a red bus on a winding road between numbered stops", "4/3")], width="33.33%"),
             ], align="wide", gap=sp("40")),
         ], "is-style-section-ink"))
 
 pattern("author-card", "Author Card", "A writer: initials, name, a short biography and a link to their stories.",
         MAG + ["team", "about"], "author, writer, biography, profile, staff",
-        group([p('<span aria-hidden="true">%s</span>' % T("NW"), "gunnr-initials", raw=True), group([h(3, "Name of the writer", size="xl"), p("Covers the league, the money behind it and the people who sweep the stands after. Has missed two home matches since 2009."), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
+        group([p('<span aria-hidden="true">%s</span>' % T("NW"), "gunnr-initials", raw=True), group([h(3, "Name of the writer", size="xl"), p("Covers the city, the money behind it and the people who sweep up after. Has lived on the same street since 2009."), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
               "gunnr-author", layout=ROW, gap=sp("40")), width=720)
 
-# Match day
+# Parts of a story
 
-pattern("scoreline", "Scoreline", "Two sides, a big score and the status, on the pitch color. Works for any contest with two sides, a vote or a debate included.",
-        MATCH + ["banner", "header"], "score, result, match, versus, final, header",
-        section([
-            group([p("Final score", "is-style-label"), p("Seaboard League, matchday 17", "is-style-small")], layout=WRAP, gap="0.5rem 1rem", align="wide"),
-            group([
-                group([h(2, "Port Ellery", size="xxxl"), p("Brandvold 12, 88. Venn 54.", "gunnr-scorers")], "gunnr-side", gap=sp("20")),
-                p("3<span aria-hidden=\"true\">–</span>2", "is-style-number gunnr-score", raw=True),
-                group([h(2, "Fort Adeline", size="xxxl"), p("Ruiz-Hale 31. Okonski 76.", "gunnr-scorers")], "gunnr-side", gap=sp("20")),
-            ], "gunnr-scoreline", align="wide"),
-            p("Lantern Yard, Port Ellery. Attendance 18,204.", "is-style-small", align="wide"),
-        ], "is-style-section-pitch gunnr-marked", gap="40"))
+pattern("timeline", "Timeline", "Moments in order, each with its time. Any unit works: years, hours, chapters.",
+        PARTS_OF + ["text"], "timeline, events, history, dates, chronology",
+        group([head("How it happened"), table(None, [["1931", "The first ferry crosses the harbor, with eleven passengers and a goat."], ["1968", "The bridge opens. The night boat keeps running for the people who live by it."], ["2009", "The last night boat ties up in October."], ["2026", "The city finds the money, and the captain finds her old keys."]], "is-style-timeline")], gap=sp("40")), width=720)
 
-STANDINGS = [("Port Ellery", 17, 11, 4, 2, 18, 37), ("Lakemont Athletic", 17, 10, 4, 3, 15, 34), ("Fort Adeline", 17, 10, 2, 5, 11, 32), ("Bell River", 17, 7, 5, 5, 6, 26),
-             ("Quarry Town", 17, 6, 5, 6, 2, 23), ("Three Pines", 17, 4, 6, 7, -3, 18), ("Saltmarsh", 17, 3, 4, 10, -14, 13), ("Ashgrove", 17, 1, 2, 14, -35, 5)]
+pattern("fact-box", "Fact Box", "What a reader needs in a few lines: where, when, how much.",
+        PARTS_OF + ["text"], "facts, info, details, practical, address, recipe, sidebar",
+        group([h(2, "Good to know", "is-style-label"), table(None, [["Where", "Lantern Yard, east gate"], ["Open", "Thursday to Sunday, 8 AM to 2 PM"], ["Price", "Free, and $4 for a bag of pears"], ["Getting there", "Bus 9, or ten minutes on foot from the harbor"]], "is-style-facts")],
+              "gunnr-panel", gap=sp("30")), width=720)
 
-
-def standings(rows):
-    return [[str(i), r[0]] + [str(x) for x in r[1:5]] + [("+" if r[5] > 0 else "−") + str(abs(r[5])), str(r[6])] for i, r in enumerate(rows, 1)]
-
-
-pattern("league-table", "League Table", "Standings with rank, results, goal difference and points. The first row is the leader.",
-        MATCH + ["text"], "table, standings, league, ranking, points",
-        group([head("League table"), table(["Rank", "Club", "P", "W", "D", "L", "GD", "Pts"], standings(STANDINGS), "is-style-league", "P played, W won, D drawn, L lost, GD goal difference, Pts points. After matchday 17.")], align="wide", gap=sp("30")))
-
-pattern("fixtures", "Fixtures and Results", "What was played and what is next, as two lists with dates.",
-        MATCH + ["text"], "fixtures, results, schedule, calendar, events",
-        columns([
-            column([head("Results"), table(["Date", "Match", "Score"], [["Dec 20", "Port Ellery v Fort Adeline", "3–2"], ["Dec 19", "Bell River v Saltmarsh", "2–0"], ["Dec 19", "Quarry Town v Three Pines", "1–1"], ["Dec 18", "Ashgrove v Lakemont Athletic", "0–4"]], "is-style-fixtures")], gap=sp("20")),
-            column([head("Coming up"), table(["Date", "Match", "Time"], [["Dec 27", "Lakemont Athletic v Port Ellery", "3:00 PM"], ["Dec 27", "Fort Adeline v Bell River", "5:30 PM"], ["Dec 28", "Saltmarsh v Quarry Town", "2:00 PM"], ["Dec 28", "Three Pines v Ashgrove", "4:00 PM"]], "is-style-fixtures")], gap=sp("20")),
-        ], align="wide", gap=sp("60")))
-
-
-def squad(names):
-    return ul(["<strong>%s</strong> %s" % (n, T(x)) for n, x in names], "is-style-ruled gunnr-squad")
-
-
-HOME_SIDE = [(1, "Wexley"), (2, "Osterman"), (5, "Sandoval"), (6, "Dembinski"), (3, "Lowe"), (8, "Ahlgren"), (4, "Castellan"), (10, "Venn"), (7, "Marsh"), (11, "Ito-Reyes"), (9, "Brandvold")]
-AWAY_SIDE = [(13, "Pell"), (22, "Sorley"), (4, "Haddad"), (15, "Nkemelu"), (3, "Farrow"), (6, "Vance"), (8, "Ruiz-Hale"), (20, "Tibbets"), (11, "Lindgren"), (9, "Okonski"), (17, "Bray")]
-pattern("lineup", "Line-up", "Two teams as numbered lists, with the shape they played and the substitutes.",
-        MATCH + ["text", "team"], "lineup, team, squad, players, cast, speakers",
-        columns([
-            column([h(3, "Port Ellery", size="xxl"), p("4-2-3-1", "is-style-kicker"), squad(HOME_SIDE), p("Substitutes: Hartigan 19 for Marsh, 71. Obi-Lund 14 for Ahlgren, 80.", "is-style-small")], gap=sp("20")),
-            column([h(3, "Fort Adeline", size="xxl"), p("4-3-3", "is-style-kicker"), squad(AWAY_SIDE), p("Substitutes: Crewe 7 for Lindgren, 63.", "is-style-small")], gap=sp("20")),
-        ], align="wide", gap=sp("60")))
-
-pattern("timeline", "Timeline", "Moments in order, each with its minute. Any unit works: years, hours, chapters.",
-        MATCH + ["text"], "timeline, events, minutes, history, live",
-        group([head("How it happened"), table(None, [["12’", "Brandvold heads in at the near post. 1–0."], ["31’", "Ruiz-Hale levels from a corner that should not have been given. 1–1."], ["54’", "Venn, from 25 yards, off the bar and in. 2–1."], ["76’", "Okonski rolls the penalty down the middle. 2–2."], ["88’", "Brandvold again, with his back to goal. 3–2."]], "is-style-timeline")], gap=sp("20")), width=720)
-
-
-def bar(label, a, b, unit=""):
-    share = round(100 * a / (a + b))
-    fill = lambda w, c: column(['<!-- wp:spacer {"height":"0.75rem"} -->\n<div style="height:0.75rem" aria-hidden="true" class="wp-block-spacer"></div>\n<!-- /wp:spacer -->'], width="%d%%" % w, bg=c)
-    return group([
-        group([p("%d%s" % (a, unit), "gunnr-figure", raw=True), p(label, "gunnr-bar-label"), p("%d%s" % (b, unit), "gunnr-figure", raw=True)], layout=APART),
-        columns([fill(share, "accent"), fill(100 - share, "ink")], "gunnr-bar", stacked=False, gap="0.25rem"),
-    ], gap="0.25rem")
-
-
-pattern("stats", "Stats Comparison", "Two sides compared with paired bars. Change a bar by changing the width of its two columns.",
-        MATCH + ["text"], "stats, comparison, bars, numbers, chart, poll",
+pattern("review", "Review", "A verdict with a score, the case for and against, and the details of the thing reviewed.",
+        PARTS_OF + ["text"], "review, rating, score, stars, verdict, film, book, restaurant, album",
         group([
-            group([h(3, "Port Ellery", size="lg"), h(3, "Fort Adeline", size="lg")], layout=APART),
-            bar("Possession", 58, 42, "%"), bar("Shots", 17, 9), bar("Shots on target", 8, 5), bar("Corners", 7, 4), bar("Fouls", 9, 14),
-        ], "gunnr-stats", gap=sp("30")), width=720)
-
-RESULT = {"W": ("win", "Won"), "D": ("draw", "Drew"), "L": ("loss", "Lost")}
-
-
-def form(results):
-    chip = lambda r: p('<span aria-hidden="true">%s</span><span class="screen-reader-text">%s</span>' % (r, T(RESULT[r][1])), "is-style-result-" + RESULT[r][0], raw=True)
-    return group([chip(r) for r in results], "gunnr-form", layout=ROW, gap="0.25rem")
+            group([p('4 <span class="gunnr-out-of">%s</span>' % T("out of 5"), "is-style-number", raw=True), group([h(2, "The verdict", "is-style-label"), p("A quiet film that trusts you to keep up. It is at its best when nobody is talking.", "is-style-lead")], gap=sp("30"))], "gunnr-verdict", gap=sp("40")),
+            columns([
+                column([h(3, "For", size="lg"), ul([T("The light, in every scene"), T("Two leads who listen to each other"), T("An ending that does not explain itself")], "is-style-ruled")], gap=sp("20")),
+                column([h(3, "Against", size="lg"), ul([T("A slow first half hour"), T("One storm too many")], "is-style-ruled")], gap=sp("20")),
+            ], gap=sp("40")),
+            table(None, [["Director", "Name of the director"], ["Length", "104 minutes"], ["In theaters", "Friday"]], "is-style-facts"),
+        ], "gunnr-panel gunnr-review", gap=sp("40")), width=720)
 
 
-pattern("form-guide", "Form Guide", "The last five results of a few teams as chips: filled for a win, underlined for a draw, open for a loss.",
-        MATCH + ["text"], "form, results, streak, record, win, draw, loss",
-        group([group([p(n, "gunnr-form-name"), form(r)], layout=APART) for n, r in (("Port Ellery", "DWDWW"), ("Lakemont Athletic", "WLWWW"), ("Fort Adeline", "WDWLL"), ("Bell River", "DDWWL"))], "gunnr-form-table", gap="0"), width=480)
+def figure(number, text):
+    return group([p(number, "gunnr-figure", raw=not re.search("[a-z]", number)), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
 
 
-def person(number, name, role, facts):
-    return group([p(number, "is-style-number", raw=True), group([h(3, name, size="xxl"), p(role, "is-style-kicker")], gap="0"), table(None, facts, "is-style-fixtures")], "is-style-chalk gunnr-person", gap=sp("30"))
+pattern("key-figures", "Key Figures", "Three large numbers, each with a line that says what it counts.",
+        PARTS_OF + ["text"], "numbers, figures, statistics, data, facts",
+        group([figure("17", "years since the last night boat"), figure("$2.50", "for a crossing, the same as the bus"), figure("240", "passengers, and room for 30 bicycles")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("40")))
 
 
-pattern("player-card", "People with Numbers", "Three people, each with a big number, a role and a few facts. For players, candidates, chefs or records.",
-        MATCH + ["team", "about"], "player, person, profile, stats, card, number",
+def answer(question, reply):
+    return group([h(3, question, size="lg"), p(reply)], "gunnr-answer", gap=sp("20"))
+
+
+pattern("question-and-answer", "Questions and Answers", "An interview as questions and answers, with the questions in bold type.",
+        PARTS_OF + ["text"], "interview, questions, answers, conversation, faq",
         group([
-            person("9", "Tomas Brandvold", "Forward", [["Matches", "17"], ["Goals", "14"], ["Assists", "3"]]),
-            person("10", "Dario Venn", "Midfielder", [["Matches", "16"], ["Goals", "6"], ["Assists", "9"]]),
-            person("1", "Jonah Wexley", "Goalkeeper", [["Matches", "17"], ["Clean sheets", "8"], ["Saves", "51"]]),
-        ], align="wide", layout=grid(3, "16rem"), gap=sp("40")))
+            answer("What did you miss most?", "The quiet after the engine stops. You hear the ropes, then the gulls, then somebody asking whether this is the right pier."),
+            answer("And least?", "February."),
+            answer("What should a first-time passenger know?", "Stand on the left going out and on the right coming back. The city looks better than it does from anywhere else, and it is out of the wind."),
+        ], "gunnr-answers", gap="0"), width=720)
+
+pattern("listings", "Listings", "What is on and when, as a table with dates, events and places.",
+        PARTS_OF + ["text"], "listings, events, calendar, schedule, what is on, agenda, program",
+        group([head("What’s on"), table(["Date", "Event", "Where"], [["Fri, Jan 8", "Late opening at the print museum", "Tallow Street"], ["Sat, Jan 9", "Winter market, with soup", "Lantern Yard"], ["Sat, Jan 9", "A concert for two pianos and a kettle", "Old Customs House"], ["Sun, Jan 10", "Harbor walk, three miles, dogs welcome", "Pier 4"]], "is-style-listings")], align="wide", gap=sp("30")))
 
 # Headers and footers
 
@@ -492,24 +447,24 @@ def nav(label, **o):
     return d("navigation", overlay="navigation-overlay", icon="menu", ariaLabel=A(label), **o)
 
 
-pattern("header", "Header", "The site title on a pennant, the sections and a search button that opens a field.",
+pattern("header", "Header", "The site title on a block of color, the sections and a search button that opens a field.",
         ["header"], "", group([group([WORDMARK, nav("Sections", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
         extra="Block Types: core/template-part/header")
 
 pattern("header-masthead", "Header, Masthead", "The site title across the page like a front cover, with the tagline above and the sections on a line below.",
         ["header"], "", group([
             group([d("site-tagline"), SEARCH], "gunnr-masthead-top", align="wide", layout=APART),
-            group([d("site-title", level=0, c="gunnr-masthead-title")], "is-style-section-kit gunnr-textured gunnr-masthead", align="full", pad={"top": "0", "bottom": "0"}),
+            group([d("site-title", level=0, c="gunnr-masthead-title")], "is-style-section-color gunnr-textured gunnr-masthead", align="full", pad={"top": "0", "bottom": "0"}),
             group([nav("Sections", layout={"type": "flex", "justifyContent": "center"}, style={"spacing": {"blockGap": "2rem"}})], "gunnr-masthead-nav", align="wide"),
         ], "gunnr-header-masthead", align="full", layout=PAGE, gap="0"),
         extra="Block Types: core/template-part/header")
 
-pattern("navigation-overlay", "Navigation Overlay", "The small-screen menu in the kit color: the site title and a close button, the sections in poster type and a search field.",
+pattern("navigation-overlay", "Navigation Overlay", "The small-screen menu in the main color of the style: the site title and a close button, the sections in poster type and a search field.",
         ["navigation"], "", group([
             group([d("site-title", level=0), d("navigation-overlay-close")], layout=APART),
             d("navigation", overlayMenu="never", showSubmenuIcon=False, submenuVisibility="always", layout={"type": "flex", "orientation": "vertical"}, style={"spacing": {"blockGap": "0"}}, ariaLabel=A("Menu")),
             d("search", label=A("Site search"), showLabel=False, placeholder=A("Search"), buttonText=A("Search")),
-        ], "is-style-section-kit gunnr-textured gunnr-sheet", gap=sp("50")),
+        ], "is-style-section-color gunnr-textured gunnr-sheet", gap=sp("50")),
         extra="Block Types: core/template-part/navigation-overlay")
 
 CREDIT = p("""
@@ -577,8 +532,8 @@ pattern("hidden-story-lines", "Story Lines", "The stories of the current query a
 template("index", "Blog Home", "index, home", "All stories as a dated list.", [
     group([h(1, "Latest", "is-style-poster", align="wide"), ref("hidden-story-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("50"), **BAND)])
 
-template("archive", "Section Front", "archive", "A section: its name at poster size on the kit color, its description, then its stories.", [
-    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description")], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-kit gunnr-textured gunnr-section-front", pad="60"),
+template("archive", "Section Front", "archive", "A section: its name at poster size on the main color of the style, its description, then its stories.", [
+    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description")], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-textured gunnr-section-front", pad="60"),
     ref("hidden-story-front")])
 
 template("author", "Author", "author", "A writer: portrait, name and biography, then their stories.", [
@@ -588,10 +543,10 @@ template("author", "Author", "author", "A writer: portrait, name and biography, 
 template("search", "Search", "search", "A large search field, the words searched for and the stories found.", [
     group([group([d("query-title", type="search", level=1), d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", gap=sp("40")), ref("hidden-story-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("60"), **BAND)])
 
-template("404", "Not Found", "404", "The not-found page: a scoreline, a search field and the latest headlines.", [
-    section([group([p("4<span aria-hidden=\"true\">–</span>0<span aria-hidden=\"true\">–</span>4", "is-style-number", raw=True), h(1, "Offside. This page is not here.", "is-style-section"), p("It moved, or it was never on the team sheet. Search for it, or pick up one of the stories below.", "is-style-lead"),
-                    d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", layout=narrow("44rem", "left"), gap=sp("40"))], "is-style-section-pitch gunnr-marked"),
-    section([head("Still playing"), ref("story-list")])])
+template("404", "Not Found", "404", "The not-found page: a large number, a search field and the latest headlines.", [
+    section([group([p('<span aria-hidden="true">404</span>', "is-style-number", raw=True), h(1, "This page is not here", "is-style-section"), p("It has moved, or the address has a typo. Search for it, or read one of the stories below.", "is-style-lead"),
+                    d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", layout=narrow("44rem", "left"), gap=sp("40"))], "is-style-section-deep gunnr-textured"),
+    section([head("Latest stories"), ref("story-list")])])
 
 AUTHOR = group([d("avatar", size=96), group([d("post-author-name", isLink=True), d("post-author-biography")], gap="0.25rem")], "gunnr-author", layout=ROW, gap=sp("40"))
 COMMENTS = """<!-- wp:comments {"className":"gunnr-comments"} -->
@@ -619,17 +574,17 @@ pattern("hidden-story-end", "End of a Story", "Tags, the author, related stories
 template("single", "Article", "single", "A news article: section, headline, standfirst and byline over a wide picture, then the story, its author, related stories and comments.", [
     group([
         d("post-terms", term="category", c="is-style-label"),
-        d("post-title", level=1, fontSize="title"),
+        d("post-title", level=1),
         group([d("post-excerpt", excerptLength=100, c="is-style-lead"), group([d("avatar", size=56), group([group([p("By", "gunnr-by"), d("post-author-name", isLink=True)], layout=WRAP, gap="0 0.3rem"), d("post-date"), READ], gap="0")], "gunnr-credits", layout=ROW, gap="0.875rem")], "gunnr-standfirst"),
     ], "gunnr-article-head", align="wide", pad={"top": sp("50"), "bottom": sp("40")}, gap=sp("40")),
     d("post-featured-image", align="wide", c="gunnr-article-picture", **FULL_COLOR),
     d("post-content", align="full", layout=PAGE, c="gunnr-story"),
     ref("hidden-story-end")])
 
-template("single-long-read", "Long Read", "", "A long read: the picture fills the screen with the headline in hoops across it, and the text opens with a drop cap.", [
+template("single-long-read", "Long Read", "", "A long read: the picture fills the screen with the headline on a block of color across it, and the text opens with a drop cap.", [
     group([
         d("post-featured-image", align="full", c="gunnr-opener-picture", **FULL_COLOR),
-        group([d("post-terms", term="category", c="is-style-label"), group([d("post-title", level=1, c="is-style-hoops")], "gunnr-hoops")], "gunnr-opener-title", align="wide", gap=sp("20")),
+        group([d("post-terms", term="category", c="is-style-label"), group([d("post-title", level=1, c="is-style-highlight")], "gunnr-highlight")], "gunnr-opener-title", align="wide", gap=sp("20")),
     ], "gunnr-opener", gap="0", **BAND),
     group([d("post-excerpt", excerptLength=100, c="is-style-lead"), byline(avatar=True, read=True)], "gunnr-long-intro", pad={"top": sp("60"), "bottom": sp("50")}, gap=sp("40")),
     d("post-content", align="full", layout=PAGE, c="gunnr-story gunnr-long-story"),

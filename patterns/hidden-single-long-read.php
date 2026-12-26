@@ -3,7 +3,7 @@
  * Title: Long Read
  * Slug: gunnr/hidden-single-long-read
  * Inserter: no
- * Description: A long read: the picture fills the screen with the headline in hoops across it, and the text opens with a drop cap.
+ * Description: A long read: the picture fills the screen with the headline on a block of color across it, and the text opens with a drop cap.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -20,8 +20,8 @@
 <!-- wp:group {"align":"wide","className":"gunnr-opener-title","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide gunnr-opener-title"><!-- wp:post-terms {"term":"category","className":"is-style-label"} /-->
 
-<!-- wp:group {"className":"gunnr-hoops","layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-hoops"><!-- wp:post-title {"level":1,"className":"is-style-hoops"} /--></div>
+<!-- wp:group {"className":"gunnr-highlight","layout":{"type":"default"}} -->
+<div class="wp-block-group gunnr-highlight"><!-- wp:post-title {"level":1,"className":"is-style-highlight"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -19,8 +19,8 @@
 <!-- wp:search {"label":"<?php echo esc_attr__( 'Site search', 'gunnr' ); ?>","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search', 'gunnr' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'gunnr' ); ?>","buttonPosition":"button-only","buttonUseIcon":true,"className":"gunnr-header-search"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","className":"is-style-section-kit gunnr-textured gunnr-masthead","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull is-style-section-kit gunnr-textured gunnr-masthead" style="padding-top:0;padding-bottom:0"><!-- wp:site-title {"level":0,"className":"gunnr-masthead-title"} /--></div>
+<!-- wp:group {"align":"full","className":"is-style-section-color gunnr-textured gunnr-masthead","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull is-style-section-color gunnr-textured gunnr-masthead" style="padding-top:0;padding-bottom:0"><!-- wp:site-title {"level":0,"className":"gunnr-masthead-title"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"wide","className":"gunnr-masthead-nav","layout":{"type":"default"}} -->

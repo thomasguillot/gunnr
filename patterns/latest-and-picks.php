@@ -71,8 +71,8 @@ $gunnr_exclude = $gunnr_lead['exclude'];
 <!-- /wp:query --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"is-style-section-kit gunnr-textured","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-section-kit gunnr-textured" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"fontSize":"xxl"} -->
+<!-- wp:group {"className":"is-style-section-color gunnr-textured","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-section-color gunnr-textured" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"fontSize":"xxl"} -->
 <h2 class="wp-block-heading has-xxl-font-size"><?php esc_html_e( 'One email, every Friday', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 

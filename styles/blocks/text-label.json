@@ -16,9 +16,9 @@
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--display)",
 			"fontSize": "var(--wp--preset--font-size--base)",
-			"fontWeight": "800",
-			"textTransform": "uppercase",
-			"letterSpacing": "0.03em",
+			"fontWeight": "var(--wp--custom--typography--label-weight)",
+			"textTransform": "var(--wp--custom--typography--label-case)",
+			"letterSpacing": "var(--wp--custom--typography--label-tracking)",
 			"lineHeight": "1.2"
 		},
 		"elements": {

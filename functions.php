@@ -116,7 +116,7 @@ add_action( 'wp_enqueue_scripts', 'gunnr_enqueue_styles' );
 
 if ( ! function_exists( 'gunnr_enqueue_gaffr_styles' ) ) :
 	/**
-	 * Dresses the Gaffr plugin's blocks in the kit, on the site and in the editor.
+	 * Dresses the Gaffr plugin's blocks in the theme's style, on the site and in the editor.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -154,10 +154,10 @@ if ( ! function_exists( 'gunnr_register_pattern_categories' ) ) :
 			)
 		);
 		register_block_pattern_category(
-			'gunnr-match-day',
+			'gunnr-story-parts',
 			array(
-				'label'       => _x( 'Gunnr Match Day', 'Block pattern category', 'gunnr' ),
-				'description' => __( 'Scores, tables, line-ups and timelines.', 'gunnr' ),
+				'label'       => _x( 'Gunnr Story Parts', 'Block pattern category', 'gunnr' ),
+				'description' => __( 'Reviews, fact boxes, timelines and other panels for use in a story.', 'gunnr' ),
 			)
 		);
 	}

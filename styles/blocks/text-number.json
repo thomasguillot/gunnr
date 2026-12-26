@@ -9,11 +9,11 @@
 	],
 	"styles": {
 		"typography": {
-			"fontFamily": "var(--wp--preset--font-family--display)",
+			"fontFamily": "var(--wp--custom--typography--numeral)",
 			"fontSize": "var(--wp--preset--font-size--number)",
-			"fontWeight": "900",
-			"lineHeight": "0.78",
-			"letterSpacing": "-0.02em"
+			"fontWeight": "var(--wp--custom--typography--numeral-weight)",
+			"lineHeight": "var(--wp--custom--typography--numeral-leading)",
+			"letterSpacing": "var(--wp--custom--typography--numeral-tracking)"
 		}
 	}
 }

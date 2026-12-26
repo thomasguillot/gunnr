@@ -1,0 +1,130 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Citrus",
+	"settings": {
+		"color": {
+			"duotone": [
+				{
+					"name": "Print",
+					"slug": "print",
+					"colors": [
+						"#0c1c4a",
+						"#2747a3",
+						"#ffe978"
+					]
+				}
+			],
+			"palette": [
+				{
+					"color": "light-dark(#0c1c4a, #ffdd33)",
+					"name": "Accent",
+					"slug": "accent"
+				},
+				{
+					"color": "light-dark(#ffdd33, #0c1c4a)",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "light-dark(#0c1c4a, #fff8d6)",
+					"name": "Ink",
+					"slug": "ink"
+				},
+				{
+					"color": "light-dark(#c4161c, #ff8a80)",
+					"name": "Spot",
+					"slug": "spot"
+				},
+				{
+					"color": "light-dark(#ffe978, #162962)",
+					"name": "Surface",
+					"slug": "surface"
+				},
+				{
+					"color": "light-dark(#3a4260, #b7bfdc)",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "light-dark(#d6b10f, #33457f)",
+					"name": "Line",
+					"slug": "line"
+				},
+				{
+					"color": "light-dark(#ffdd33, #0c1c4a)",
+					"name": "Accent Ink",
+					"slug": "accent-ink"
+				},
+				{
+					"color": "light-dark(#0c1c4a, #ffe566)",
+					"name": "Link",
+					"slug": "link"
+				},
+				{
+					"color": "light-dark(#ffffff, #0c1c4a)",
+					"name": "Spot Ink",
+					"slug": "spot-ink"
+				},
+				{
+					"color": "light-dark(#0c1c4a, #162962)",
+					"name": "Deep",
+					"slug": "deep"
+				},
+				{
+					"color": "#ffdd33",
+					"name": "Deep Ink",
+					"slug": "deep-ink"
+				}
+			]
+		},
+		"custom": {
+			"colorScheme": "light",
+			"colorSchemeInverse": "dark",
+			"color": {
+				"brand": "light-dark(#0c1c4a, #ffdd33)",
+				"brandInk": "light-dark(#ffdd33, #0c1c4a)",
+				"deep": "light-dark(#0c1c4a, #162962)",
+				"deepInk": "#ffdd33",
+				"band": "light-dark(#ffef9f, #1d3579)",
+				"field": "light-dark(color-mix(in oklab, #0c1c4a 62%, #ffdd33), color-mix(in oklab, #fff8d6 62%, #0c1c4a))"
+			},
+			"shape": {
+				"texture": "linear-gradient(to right, transparent 0 62%, color-mix(in oklab, currentColor 9%, transparent) 62%)",
+				"radius": "0px",
+				"control": "0px",
+				"field": "0px",
+				"labelRadius": "0px",
+				"rule": "5px",
+				"bar": "12px"
+			},
+			"typography": {
+				"display": "var(--wp--preset--font-family--numbers)",
+				"displayWeight": "900",
+				"displayCase": "uppercase",
+				"displayTracking": "0",
+				"displayLeading": "0.92",
+				"displayScale": "1",
+				"highlightLeading": "1.04",
+				"head": "var(--wp--preset--font-family--numbers)",
+				"headWeight": "800",
+				"headCase": "uppercase",
+				"headTracking": "0",
+				"headLeading": "1",
+				"headScale": "0.92",
+				"text": "var(--wp--preset--font-family--text)",
+				"textSize": "1.25rem",
+				"textLeading": "1.58"
+			}
+		}
+	},
+	"styles": {
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--print)"
+				}
+			}
+		}
+	}
+}

@@ -14,8 +14,8 @@
 	--gaffr-base: var(--wp--preset--color--base);
 	--gaffr-yellow-card: #f5c400;
 	--gaffr-red-card: #c8102e;
-	--gaffr-pitch: var(--wp--custom--color--pitch);
-	--gaffr-pitch-line: color-mix(in oklab, var(--wp--custom--color--pitch-ink) 45%, transparent);
+	--gaffr-pitch: #1d6a3b;
+	--gaffr-pitch-line: color-mix(in oklab, #fff 45%, transparent);
 	--gaffr-player-background: var(--wp--preset--color--base);
 	--gaffr-player-color: var(--wp--preset--color--ink);
 	--gaffr-button-background: var(--wp--preset--color--accent);
@@ -28,7 +28,7 @@
 	--gaffr-bar-radius: var(--wp--custom--cut--label-radius);
 	--gaffr-radius: var(--wp--custom--cut--radius);
 	--gaffr-font-display: var(--wp--custom--typography--head);
-	--gaffr-font-numeric: var(--wp--preset--font-family--numbers);
+	--gaffr-font-numeric: var(--wp--custom--typography--numeral);
 	--gaffr-font-size-small: var(--wp--preset--font-size--sm);
 	--gaffr-zone-1: var(--wp--preset--color--ink);
 	--gaffr-zone-2: var(--wp--preset--color--accent);
@@ -47,7 +47,7 @@
 .wp-block-gaffr-timeline .gaffr-timeline__minute {
 	color: var(--wp--preset--color--link);
 	font-size: 1.375em;
-	font-weight: 900;
+	font-weight: var(--wp--custom--typography--numeral-weight);
 	line-height: 1;
 	white-space: nowrap;
 }
@@ -75,7 +75,7 @@
 
 .wp-block-gaffr-scoreboard .gaffr-scoreboard__score {
 	font-size: clamp(3.5rem, 18cqi, 8rem);
-	font-weight: 900;
+	font-weight: var(--wp--custom--typography--numeral-weight);
 	line-height: 0.85;
 }
 
@@ -85,7 +85,7 @@
 
 @container (width >= 420px) {
 	.wp-block-gaffr-lineup:not(.has-pitch-none) .gaffr-lineup__pitch {
-		color: var(--wp--custom--color--pitch-ink);
+		color: #fff;
 	}
 
 	.wp-block-gaffr-lineup:not(.has-pitch-none) .gaffr-lineup__pitch .gaffr-lineup__note {

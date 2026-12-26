@@ -23,7 +23,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Covers the league, the money behind it and the people who sweep the stands after. Has missed two home matches since 2009.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'Covers the city, the money behind it and the people who sweep up after. Has lived on the same street since 2009.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-small"} -->

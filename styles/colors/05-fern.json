@@ -1,0 +1,92 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Fern",
+	"settings": {
+		"color": {
+			"duotone": [
+				{
+					"name": "Print",
+					"slug": "print",
+					"colors": [
+						"#062414",
+						"#2f7d46",
+						"#dcefc4"
+					]
+				}
+			],
+			"palette": [
+				{
+					"color": "light-dark(#12683a, #f6fbf3)",
+					"name": "Accent",
+					"slug": "accent"
+				},
+				{
+					"color": "light-dark(#f2f8ee, #0f4a2a)",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "light-dark(#0c2817, #f6fbf3)",
+					"name": "Ink",
+					"slug": "ink"
+				},
+				{
+					"color": "light-dark(#f4cf3a, #f4d64a)",
+					"name": "Spot",
+					"slug": "spot"
+				},
+				{
+					"color": "light-dark(#e0ecd9, #0b3b21)",
+					"name": "Surface",
+					"slug": "surface"
+				},
+				{
+					"color": "light-dark(#47604f, #c3dcc8)",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "light-dark(#c1d5bb, #3f7b56)",
+					"name": "Line",
+					"slug": "line"
+				},
+				{
+					"color": "light-dark(#ffffff, #0f4a2a)",
+					"name": "Accent Ink",
+					"slug": "accent-ink"
+				},
+				{
+					"color": "light-dark(#0f5a31, #eaf7a8)",
+					"name": "Link",
+					"slug": "link"
+				},
+				{
+					"color": "#0c2817",
+					"name": "Spot Ink",
+					"slug": "spot-ink"
+				},
+				{
+					"color": "light-dark(#12683a, #0b3b21)",
+					"name": "Deep",
+					"slug": "deep"
+				},
+				{
+					"color": "light-dark(#ffffff, #f6fbf3)",
+					"name": "Deep Ink",
+					"slug": "deep-ink"
+				}
+			]
+		},
+		"custom": {
+			"color": {
+				"brand": "light-dark(#12683a, #f6fbf3)",
+				"brandInk": "light-dark(#ffffff, #0f4a2a)",
+				"deep": "light-dark(#12683a, #0b3b21)",
+				"deepInk": "light-dark(#ffffff, #f6fbf3)",
+				"band": "light-dark(#cfe3c6, #0b3b21)",
+				"field": "light-dark(color-mix(in oklab, #0c2817 62%, #f2f8ee), color-mix(in oklab, #f6fbf3 62%, #0f4a2a))"
+			}
+		}
+	}
+}

@@ -33,9 +33,7 @@ $gunnr_columns_tax   = $gunnr_columns['tax'];
 <div class="wp-block-group gunnr-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
 
 <!-- wp:group {"className":"gunnr-card-text","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-card-text"><!-- wp:post-terms {"term":"category","className":"is-style-kicker"} /-->
-
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"xl"} /-->
+<div class="wp-block-group gunnr-card-text"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"xl"} /-->
 
 <!-- wp:post-excerpt {"excerptLength":40,"showMoreOnNewLine":false} /-->
 
