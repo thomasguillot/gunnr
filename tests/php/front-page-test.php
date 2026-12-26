@@ -319,6 +319,25 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The rows above can use up every story, which leaves a heading with nothing under it.
+	 */
+	public function test_editors_picks_without_stories_leave_no_heading() {
+		$this->create_stories( array_fill( 0, 2, 'Analysis' ), self::factory()->category->create( array( 'name' => 'Analysis' ) ) );
+		$this->create_stories( array_fill( 0, 6, 'News' ), self::factory()->category->create( array( 'name' => 'News' ) ) );
+		self::factory()->post->create(
+			array(
+				'post_type' => 'page',
+				'post_name' => 'newsletter',
+			)
+		);
+
+		$html = $this->homepage();
+		$this->assertStringNotContainsString( 'Editor’s picks', $html );
+		$this->assertStringContainsString( '>More stories</h2>', $html );
+		$this->assertStringContainsString( 'Get the newsletter', $html );
+	}
+
+	/**
 	 * A template saved in the Site Editor holds a copy of the pattern.
 	 */
 	public function test_a_saved_lead_follows_the_sticky_story() {

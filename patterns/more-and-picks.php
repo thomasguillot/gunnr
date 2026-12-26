@@ -42,8 +42,8 @@ $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_s
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"36%","style":{"spacing":{"blockGap":"var:preset|spacing|60"}}} -->
-<div class="wp-block-column" style="flex-basis:36%"><!-- wp:group {"className":"gunnr-rail","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-rail"><!-- wp:heading {"className":"is-style-label"} -->
+<div class="wp-block-column" style="flex-basis:36%"><!-- wp:group {"className":"gunnr-rail gunnr-filled","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group gunnr-rail gunnr-filled"><!-- wp:heading {"className":"is-style-label"} -->
 <h2 class="wp-block-heading is-style-label"><?php esc_html_e( 'Editor’s picks', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 

@@ -333,7 +333,7 @@ textarea {
 }
 
 .gunnr-numbered-picture,
-.gunnr-lead-row > .wp-block-column:not(:has(*)) {
+.gunnr-filled > .wp-block-columns > .wp-block-column:not(:has(*)) {
 	display: none;
 }
 

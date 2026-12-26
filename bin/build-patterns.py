@@ -341,7 +341,7 @@ pattern("more-and-picks", "More Stories and Editor’s Picks", "The newest stori
         MAG + ["query", "posts"], "latest, newest, list, sidebar, rail, picks, newsletter",
         section([columns([
             column([head("More stories"), more], width="64%", gap=sp("30")),
-            column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail", gap=sp("40")),
+            column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail gunnr-filled", gap=sp("40")),
                     when("$gunnr_newsletter", group([h(2, "Get the newsletter", size="xxl"), p("Our best stories, in your inbox."), buttons([button("Sign up", href="<?php echo esc_url( $gunnr_newsletter ); ?>")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30")))], width="36%", gap=sp("60")),
         ], align="wide", gap=sp("60"))], "gunnr-filled"), setup="$gunnr_newsletter = get_page_by_path( 'newsletter' );\n$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';")
 

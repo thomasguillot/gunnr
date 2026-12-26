@@ -69,7 +69,9 @@ Gunnr leaves out rows that would only repeat what is above.
 | 1 | The lead, across the whole page |
 | 2 to 4 | The lead, and the others beside it |
 | 5 or 6 | The section rows as well |
-| 7 or more | Everything, with More stories and the picks |
+| 7 or more | Everything, with More stories, and the picks when there are stories left for them |
+
+The picks leave out every story that the page has shown with a picture. On a small site that can be all of them, and then their heading is left out too.
 
 ## Add your own content
 
