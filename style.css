@@ -215,7 +215,7 @@ textarea {
 	margin-block-start: 0.375rem;
 }
 
-.wp-block-post-template .wp-block-post-title:not(.is-style-highlight, .is-style-poster) {
+.wp-block-post-template .wp-block-post-title:is(.has-lg-font-size, .has-xl-font-size, .has-xxl-font-size):not(.is-style-highlight, .is-style-poster) {
 	font-size: calc(var(--gunnr-size, var(--wp--preset--font-size--xl)) * var(--wp--custom--typography--head-scale)) !important;
 }
 
