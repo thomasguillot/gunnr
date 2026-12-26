@@ -88,7 +88,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `patterns/hidden-*.php` | The content of the templates |
 | `demo/` | The demo site |
 
-Both scripts need Python 3 and nothing else. Run them from the theme folder, and do not edit their output by hand: the next run overwrites it and deletes files it did not write.
+Both scripts need Python 3.10 or later and nothing else. Run them from the theme folder, and do not edit their output by hand: the next run overwrites it and deletes files it did not write.
 
 ```sh
 python3 bin/build-theme-json.py
@@ -103,7 +103,7 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 ## Development
 
-The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3.10 or later, ShellCheck, WP-CLI and rsync.
 
 ```sh
 npm install
