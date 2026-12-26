@@ -11,7 +11,7 @@ A magazine and blog theme with strong headlines, confident color and six styles,
 
 == Description ==
 
-Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the top five stories carry large numerals, and every section opens under a rule. It suits any subject, from city news to food, travel, music or sport.
+Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the top five stories carry large numerals, and every section opens under a rule. It suits any subject, from city news to food, travel, music or sport, for example soccer or football.
 
 The front page fills itself from your stories and categories. Make a story sticky to lead with it.
 

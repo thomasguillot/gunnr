@@ -39,7 +39,7 @@ Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again 
 - The default "Hello world!" post, "Sample Page" and any other published navigation menu are set to draft.
 - Posts and pages of an earlier version of the demo go to the trash. Its former writers are deleted, with their portraits, and anything they still own goes to Marisol Quint.
 
-The voice is US English, calm and a little dry: soccer and field, with match, club and league where the game uses them.
+The voice is US English, calm and a little dry: soccer and field, with match, club and league where the game uses them. Only the tagline and the About page also say football, so that a search for either word finds the site.
 
 ## Facts to keep straight
 

@@ -1,6 +1,6 @@
 # Gunnr
 
-A WordPress block theme for magazines and blogs, with strong headlines and confident color. The lead headline sits on a block of color across its picture, ranked lists carry large numerals, and each section opens under a rule. It suits any subject: city news, culture, food, travel, music, sport. No build step: the folder is the theme.
+A WordPress block theme for magazines and blogs, with strong headlines and confident color. The lead headline sits on a block of color across its picture, ranked lists carry large numerals, and each section opens under a rule. It suits any subject: city news, culture, food, travel, music or sport, for example soccer or football. No build step: the folder is the theme.
 
 ## Install
 

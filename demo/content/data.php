@@ -8,7 +8,7 @@
 return array(
 	'site'       => array(
 		'blogname'        => 'Gunnr',
-		'blogdescription' => 'Soccer from Port Ellery, home of the champions',
+		'blogdescription' => 'Soccer from Port Ellery, home of the football champions',
 	),
 	'images'     => array(
 		'champions' => 'Drawing of two hands lifting a gold trophy above a cheering crowd',
