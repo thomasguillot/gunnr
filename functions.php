@@ -53,16 +53,18 @@ if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	 */
 	function gunnr_name_styles() {
 		$name  = trim( wp_strip_all_tags( html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) ) );
-		$count = max( 1, mb_strwidth( $name ) );
+		$width = function_exists( 'mb_strwidth' ) ? 'mb_strwidth' : 'mb_strlen';
+		$count = max( 1, $width( $name ) );
 		$words = preg_split( '/\s+/u', $name );
+		$words = false === $words ? array( $name ) : $words;
 
 		if ( $count > 12 && count( $words ) > 1 ) {
 			for ( $i = 1, $total = count( $words ); $i < $total; $i++ ) {
 				$count = min(
 					$count,
 					max(
-						mb_strwidth( implode( ' ', array_slice( $words, 0, $i ) ) ),
-						mb_strwidth( implode( ' ', array_slice( $words, $i ) ) )
+						$width( implode( ' ', array_slice( $words, 0, $i ) ) ),
+						$width( implode( ' ', array_slice( $words, $i ) ) )
 					)
 				);
 			}
