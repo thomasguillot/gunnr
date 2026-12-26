@@ -11,7 +11,7 @@ The front page fills itself:
 - The lead is the newest sticky story, or the newest story when none is sticky.
 - **Editor's picks** are the other sticky stories. Without any, the list is left out.
 - **More stories** goes on after the lead and the latest five. Without picks and newsletter box, it takes the whole width.
-- Section rows take your most used categories in turn, in alphabetical order when two are used as often. They count every story ever published. The default category is left out, and a site without others has no section rows.
+- Section rows take your most used categories in turn, in alphabetical order when two are used as often. They count every story ever published. The default category is left out while it still has the name and slug that WordPress gave it, Uncategorized in the language of the site. Rename it, or choose another default, and it is a section like the others. A site without sections has no such rows.
 - The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`. Each takes the first it finds, and any other joins the section rows.
 - A story shown with its picture, or in the opinion row, does not come again in a row further down, nor as a pick.
 - Rows without stories are left out. One story takes the whole width; two or three more sit beside it with their pictures. Without any stories, the page says so.
@@ -21,7 +21,7 @@ The front page fills itself:
 - The sign-up box shows when the site has a published page with the slug `newsletter`.
 - With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
 
-The footer lists the eight most used top-level categories. The default category is left out there, and off the stories in lists; the page of a story still names it.
+The footer lists the eight most used top-level categories. A default category that nobody has renamed is left out there, and off the stories in lists; the page of a story still names it.
 
 Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading.
 
@@ -98,7 +98,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 - Loads the stylesheets and the font, and tells the stylesheet how long the site title is.
 - Registers the pattern categories.
 - Picks the category of each front page row, and the stories in each list. The slugs that make a category an opinion or a long read section are in `gunnr_front_section()` and nowhere else.
-- Takes the default category off the stories in lists, and out of the footer.
+- Takes a default category that nobody has renamed off the stories in lists, and out of the footer. `gunnr_unnamed_category()` tells which one that is.
 - Notes the stories that a list has shown, and drops rows without stories.
 - Asks for a larger file when a picture is cropped taller than wide, the opening of a long read on a phone included. Its height is in `style.css` too: change both.
 - Names search landmarks, and keeps the header's search field open in Safari.
@@ -112,7 +112,7 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | --- | --- | --- |
 | `gunnr-filled` | A Group block | Leaves the group out, heading included, when no list in it found a story |
 | `gunnr-no-stories` | A Group block with a No Results block | Leaves the group out once there is a story |
-| `gunnr-sections` | A Term Template block | Leaves out the default category |
+| `gunnr-sections` | A Term Template block | Leaves out a default category that nobody has renamed |
 | `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
 
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.

@@ -31,7 +31,7 @@ To take a story off the front page again, clear the box. Sticky stories also com
 
 ## Choose the sections
 
-The category rows take your most used categories in turn. When two are used as often, the alphabet decides. The default category, usually Uncategorized, is left out. A site without other categories has no rows, and goes from the latest stories to More stories. Lists do not print the name of the default category either, and the footer leaves it out.
+The category rows take your most used categories in turn. When two are used as often, the alphabet decides. WordPress puts stories without a category in Uncategorized. That one is left out here and in the footer, and lists do not print its name. If you rename it, or choose another default category under **Settings**, **Writing**, it counts like any other. A site without other categories has no rows, and goes from the latest stories to More stories.
 
 Opinion and long reads look at the category’s slug, which is the short name in its address. You can see it under **Posts**, **Categories**.
 

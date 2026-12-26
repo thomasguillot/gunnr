@@ -45,7 +45,7 @@ Go to Appearance, Editor, Navigation and add your categories. Until you do, the 
 
 = Which sections show on the front page? =
 
-Your most used categories, in turn, and in alphabetical order when two are used as often. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. The rows count every story you ever published. A new section shows once it is among your three most used, and one story can change which sections show. To fix the rows, edit the front page template and set the category of each Query Loop block.
+Your most used categories, in turn, and in alphabetical order when two are used as often. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. Uncategorized, where WordPress puts stories without a category, is left out, also in the footer and on the stories in lists. Rename it, or choose another default category, and it shows like the others. The rows count every story you ever published. A new section shows once it is among your three most used, and one story can change which sections show. To fix the rows, edit the front page template and set the category of each Query Loop block.
 
 The sign-up box shows when the site has a published page with the slug newsletter. With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
 

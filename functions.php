@@ -275,6 +275,31 @@ if ( ! function_exists( 'gunnr_register_pattern_categories' ) ) :
 endif;
 add_action( 'init', 'gunnr_register_pattern_categories' );
 
+if ( ! function_exists( 'gunnr_unnamed_category' ) ) :
+	/**
+	 * Finds the category that holds stories without one, while it is as WordPress made it.
+	 *
+	 * It is called Uncategorized, in the language the site was installed in. Once
+	 * it has another name or slug, or the site has another default category, that
+	 * is a section like any other.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return int Term ID, or 0 when somebody has named the default category.
+	 */
+	function gunnr_unnamed_category() {
+		$term = get_term( (int) get_option( 'default_category' ), 'category' );
+		if ( ! $term instanceof WP_Term ) {
+			return 0;
+		}
+
+		$names = array( 'Uncategorized', get_translations_for_domain( 'default' )->translate( 'Uncategorized' ) );
+		$slugs = array( 'uncategorized', sanitize_title( $term->name ) );
+
+		return in_array( $term->name, $names, true ) && in_array( $term->slug, $slugs, true ) ? $term->term_id : 0;
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_front_section' ) ) :
 	/**
 	 * Finds the category that a row of the front page shows.
@@ -306,7 +331,7 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 				'taxonomy'     => 'category',
 				'hide_empty'   => true,
 				'hierarchical' => false,
-				'exclude'      => array( (int) get_option( 'default_category' ) ),
+				'exclude'      => array( gunnr_unnamed_category() ),
 			)
 		);
 		$terms = is_wp_error( $terms ) ? array() : $terms;
@@ -440,7 +465,7 @@ add_filter( 'render_block_core/post-title', 'gunnr_watch_stories', 10, 3 );
 
 if ( ! function_exists( 'gunnr_hide_default_category' ) ) :
 	/**
-	 * Takes the default category off the stories in a list.
+	 * Takes the default category off the stories in a list, while nobody has named it.
 	 *
 	 * It is where WordPress puts a story without one, so it says nothing about
 	 * the story. The page of the story itself keeps it.
@@ -455,7 +480,7 @@ if ( ! function_exists( 'gunnr_hide_default_category' ) ) :
 	function gunnr_hide_default_category( $block_content, $block, $instance ) {
 		$term    = isset( $block['attrs']['term'] ) ? $block['attrs']['term'] : '';
 		$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : 0;
-		$url     = get_term_link( (int) get_option( 'default_category' ), 'category' );
+		$url     = get_term_link( gunnr_unnamed_category(), 'category' );
 		if ( 'category' !== $term || is_wp_error( $url ) || ( is_singular() && get_queried_object_id() === $post_id ) ) {
 			return $block_content;
 		}
@@ -471,7 +496,7 @@ add_filter( 'render_block_core/post-terms', 'gunnr_hide_default_category', 10, 3
 
 if ( ! function_exists( 'gunnr_leave_out_default_category' ) ) :
 	/**
-	 * Leaves the default category out of a list of terms.
+	 * Leaves the default category out of a list of terms, while nobody has named it.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -479,7 +504,7 @@ if ( ! function_exists( 'gunnr_leave_out_default_category' ) ) :
 	 * @return array Arguments of get_terms().
 	 */
 	function gunnr_leave_out_default_category( $args ) {
-		$args['exclude'] = array( (int) get_option( 'default_category' ) );
+		$args['exclude'] = array( gunnr_unnamed_category() );
 
 		return $args;
 	}

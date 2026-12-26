@@ -158,6 +158,48 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Only the category as WordPress made it says nothing about a story.
+	 */
+	public function test_a_default_category_with_a_name_is_a_section() {
+		$default = (int) get_option( 'default_category' );
+		$this->assertSame( $default, gunnr_unnamed_category() );
+
+		wp_update_term( $default, 'category', array( 'name' => 'City' ) );
+		self::factory()->post->create();
+		$this->go_to( home_url( '/' ) );
+		$this->assertSame( 0, gunnr_unnamed_category() );
+		$this->assertStringContainsString( 'City', do_blocks( '<!-- wp:pattern {"slug":"gunnr/footer"} /-->' ) );
+		$this->assertSame( 'City', gunnr_front_section( 0 )['name'] );
+
+		update_option( 'default_category', self::factory()->category->create( array( 'name' => 'News' ) ) );
+		$this->assertSame( 0, gunnr_unnamed_category() );
+	}
+
+	/**
+	 * WordPress names it in the language of the site.
+	 */
+	public function test_the_untouched_default_category_is_known_in_another_language() {
+		$default = (int) get_option( 'default_category' );
+		wp_update_term(
+			$default,
+			'category',
+			array(
+				'name' => 'Nicht einsortiert',
+				'slug' => 'nicht-einsortiert',
+			)
+		);
+		$this->assertSame( 0, gunnr_unnamed_category() );
+		$file = get_temp_dir() . 'gunnr-test-de.l10n.php';
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A file for this test only.
+		file_put_contents( $file, "<?php return array( 'messages' => array( 'Uncategorized' => 'Nicht einsortiert' ) );" );
+		load_textdomain( 'default', substr( $file, 0, -strlen( '.l10n.php' ) ) . '.mo' );
+		$found = gunnr_unnamed_category();
+		unload_textdomain( 'default' );
+		wp_delete_file( $file );
+		$this->assertSame( $default, $found );
+	}
+
+	/**
 	 * A site can have a hundred categories, and the footer is on every page.
 	 */
 	public function test_footer_lists_the_eight_most_used_categories() {
