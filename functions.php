@@ -495,22 +495,29 @@ add_filter( 'render_block_core/group', 'gunnr_drop_empty_rows', 10, 2 );
 
 if ( ! function_exists( 'gunnr_name_search_landmark' ) ) :
 	/**
-	 * Names each search form after its own label.
+	 * Names each search landmark after its own label.
 	 *
-	 * A page often has more than one search form. Each is a landmark, and
-	 * landmarks of one kind need names to be told apart.
+	 * A page often has more than one search landmark, and landmarks of one kind
+	 * need names to be told apart. It is the search element where the block has
+	 * one, and the form otherwise.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @param string $block_content Markup of the Search block.
 	 * @param array  $block         The parsed block.
-	 * @return string Markup with the form named.
+	 * @return string Markup with the landmark named.
 	 */
 	function gunnr_name_search_landmark( $block_content, $block ) {
 		$label = isset( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
 		$tags  = new WP_HTML_Tag_Processor( $block_content );
-		if ( $tags->next_tag( 'form' ) && null === $tags->get_attribute( 'aria-label' ) ) {
-			$tags->set_attribute( 'aria-label', '' === $label ? __( 'Search', 'gunnr' ) : $label );
+		while ( $tags->next_tag() ) {
+			if ( ! in_array( $tags->get_tag(), array( 'SEARCH', 'FORM' ), true ) ) {
+				continue;
+			}
+			if ( null === $tags->get_attribute( 'aria-label' ) ) {
+				$tags->set_attribute( 'aria-label', '' === $label ? __( 'Search', 'gunnr' ) : $label );
+			}
+			break;
 		}
 
 		return $tags->get_updated_html();
