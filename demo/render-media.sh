@@ -37,8 +37,9 @@ run_chrome() {
 }
 
 if [ "$#" -eq 0 ]; then
-	for source in "$here"/media-src/*.html; do
-		set -- "$@" "$(basename "$source" .html)"
+	for source in "$here"/media-src/*.html "$here"/media-src/avatars/*.html; do
+		name="${source#"$here"/media-src/}"
+		set -- "$@" "${name%.html}"
 	done
 fi
 

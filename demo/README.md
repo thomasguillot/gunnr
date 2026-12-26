@@ -13,7 +13,7 @@ docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/theme
 
 To seed again, run only the second line. It restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
 
-The authors' photos need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). The seed activates it. Without it, the seed warns and carries on without photos.
+The authors' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). The seed activates it. Without it, the seed warns and carries on without portraits.
 
 ## Add a live match
 
@@ -33,7 +33,7 @@ Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again 
 ## What the site contains
 
 - 33 stories in eight sections, dated November 6 to December 23, 2026, three of them sticky and four with the Long Read template. All but a few are about soccer; Off the Field holds food, film and travel.
-- Five writers with photos and biographies, and seven comments on four stories.
+- Five writers with portraits and biographies, and seven comments on four stories.
 - Pages: Home (front page), Latest (posts page), About, Contact, Newsletter, League Table and Fixtures.
 - One navigation menu with the eight sections.
 - The default "Hello world!" post, "Sample Page" and any other published navigation menu are set to draft.
@@ -60,8 +60,8 @@ The voice is US English, calm and a little dry: soccer and field, with match, cl
 | `content/pages/`, `content/posts/` | Block markup, one file per page or story, named by slug |
 | `content/gaffr/` | The live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
 | `media/` | The pictures |
-| `media/avatars/` | Author photos. These are photographs, not rendered from `media-src/` |
-| `media-src/` | One HTML source per picture, and the stylesheet and the drawing helpers they share |
+| `media/avatars/` | The writers' portraits |
+| `media-src/` | One HTML source per picture, the portraits in `avatars/`, and the stylesheet and the drawing helpers they share |
 | `render-media.sh` | Renders the sources to `media/` |
 | `static-export-switch.php` | A must-use plugin that shows the site in another style on request |
 | `export-static.py` | Saves the site as plain files |
@@ -70,11 +70,11 @@ In the block markup, `{{url:slug}}` is replaced by a page's address, and `{{imag
 
 ## Pictures
 
-The pictures are drawn in SVG by a few lines of script and rendered at 1800 x 1200. `gunnr-parts.js` holds what they share: players in a few poses, a ball, crowds, a cup, lamp towers, water and dot screens. Keep to the palette in `gunnr-parts.css`, and to people, places and things that belong to no real club or brand. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
+The pictures are drawn in SVG by a few lines of script and rendered at 1800 x 1200, the portraits at 1024 x 1024. `gunnr-parts.js` holds what they share: players in a few poses, the writers' faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. Keep to the palette in `gunnr-parts.css`, and to people, places and things that belong to no real club or brand. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
 
 ```sh
 demo/render-media.sh
-demo/render-media.sh champions fog
+demo/render-media.sh champions fog avatars/theo-varley
 ```
 
 The first line renders every picture, the second only the ones named. Rendering needs Google Chrome or Chromium; set `CHROME` if the script does not find it. Then run the seed, which replaces a picture in the media library when its file has changed. The alternative texts are in `content/data.php`.
@@ -102,15 +102,3 @@ npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mou
 ```
 
 [`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. A change to the steps in one needs the same change in the other.
-
-## Credits
-
-The author photos in `media/avatars/` are from Pexels and are used under the [Pexels License](https://www.pexels.com/license/). They are part of the demo only, not of the shipped theme. They show real people who have no connection with the fictional ones named here.
-
-| Used for | Photographer | Photo |
-| --- | --- | --- |
-| June Halloran | Andrea Piacquadio | https://www.pexels.com/photo/woman-in-black-crew-neck-shirt-wearing-silver-framed-eyeglasses-3765151/ |
-| Marisol Quint | Daniel & Hannah Snipes | https://www.pexels.com/photo/professional-headshot-of-smiling-woman-in-black-top-30004320/ |
-| Theo Varley | Daniel & Hannah Snipes | https://www.pexels.com/photo/professional-headshot-of-smiling-businessman-30004315/ |
-| Wes Calloway | Christoph Sixt | https://www.pexels.com/photo/professional-portrait-of-a-smiling-man-in-business-attire-29856511/ |
-| Anika Dessai | Jeff Denlea | https://www.pexels.com/photo/close-up-shot-of-a-woman-smiling-8095706/ |

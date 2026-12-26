@@ -150,7 +150,7 @@ function gunnr_demo_avatar_plugin() {
 }
 
 /**
- * Gives a user the photo in media/avatars/.
+ * Gives a user the portrait in media/avatars/.
  *
  * @param Simple_Local_Avatars $plugin  Plugin instance.
  * @param int                  $user_id User ID.
