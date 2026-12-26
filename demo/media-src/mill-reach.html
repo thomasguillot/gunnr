@@ -20,8 +20,10 @@ for ( let r = 0; r < 4; r++ ) {
 	}
 }
 add( rect( 0, 412, W, 200, 'tide' ) + waves( 426, 'sky', 8 ) );
-[ 170, 730 ].forEach( ( x ) => add( path( 'M' + ( x - 34 ) + ' 416L' + ( x - 74 ) + ' 600H' + ( x + 74 ) + 'L' + ( x + 34 ) + ' 416Z', 'gold', 'opacity=".4"' ) ) );
+add( path( 'M450 470L360 620M450 470L540 620', 'line', 'style="stroke:var(--slate);stroke-width:18"' ) );
 add( at( 450, 470, 1.1, 0, Array.from( { length: 8 }, ( _, i ) => at( 0, 0, 1, i * 45, rect( -6, -112, 12, 112, 'ink' ) + rect( -34, -124, 68, 20, 'red' ) ) ).join( '' ) + circle( 0, 0, 96, '', 'fill="none" stroke="#17110f" stroke-width="12"' ) + circle( 0, 0, 18, 'gold' ) ) );
+add( rect( 286, 554, 328, 60, 'tide' ) + path( 'M286 554q20 -12 41 0t41 0t41 0t41 0t41 0t41 0t41 0t41 0', 'line' ) + path( 'M318 580q14 -10 28 0t28 0M424 588q14 -10 28 0t28 0M530 578q14 -10 28 0t28 0', 'line thin', 'style="stroke:var(--sky)"' ) );
+[ 170, 730 ].forEach( ( x ) => add( path( 'M' + ( x - 34 ) + ' 416L' + ( x - 74 ) + ' 600H' + ( x + 74 ) + 'L' + ( x + 34 ) + ' 416Z', 'gold', 'opacity=".4"' ) ) );
 </script>
 </body>
 </html>
