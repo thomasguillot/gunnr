@@ -560,34 +560,35 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Data for test_the_site_title_is_measured_by_its_longest_line().
+	 * Data for test_the_site_title_is_measured_by_its_longest_line_and_word().
 	 *
 	 * @return array[]
 	 */
 	public function data_site_titles() {
 		return array(
-			'one line'                           => array( 'Gunnr', 5 ),
-			'twelve letters stay on one line'    => array( 'Harbor Notes', 12 ),
-			'a longer name breaks in the middle' => array( 'The Harbor Side Review', 11 ),
-			'one long word cannot break'         => array( 'Neighborhoodly', 14 ),
-			'two wide letters count as three'    => array( 'Mow', 4 ),
-			'an entity is one letter'            => array( 'Salt &amp; Ink', 10 ),
-			'a less-than sign starts no tag'     => array( 'I &lt;3 Music', 10 ),
+			'one line'                           => array( 'Gunnr', 5, 5 ),
+			'twelve letters stay on one line'    => array( 'Harbor Notes', 12, 6 ),
+			'a longer name breaks in the middle' => array( 'The Harbor Side Review', 11, 6 ),
+			'one long word cannot break'         => array( 'Neighborhoodly', 14, 14 ),
+			'two wide letters count as three'    => array( 'Mow', 4, 4 ),
+			'an entity is one letter'            => array( 'Salt &amp; Ink', 10, 4 ),
+			'a less-than sign starts no tag'     => array( 'I &lt;3 Music', 10, 5 ),
 		);
 	}
 
 	/**
-	 * The stylesheet divides the width of the page by this number.
+	 * The stylesheet divides the width of the page by these numbers.
 	 *
 	 * @dataProvider data_site_titles
 	 *
 	 * @param string $name    Site title.
 	 * @param int    $letters Letters in the longest line.
+	 * @param int    $word    Letters in the longest word.
 	 */
-	public function test_the_site_title_is_measured_by_its_longest_line( $name, $letters ) {
+	public function test_the_site_title_is_measured_by_its_longest_line_and_word( $name, $letters, $word ) {
 		update_option( 'blogname', $name );
 
-		$this->assertSame( ":root{--gunnr-letters:$letters}", gunnr_name_styles() );
+		$this->assertSame( ":root{--gunnr-letters:$letters;--gunnr-word:$word}", gunnr_name_styles() );
 	}
 
 	/**

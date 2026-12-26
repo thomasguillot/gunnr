@@ -448,7 +448,7 @@ def nav(label, **o):
 
 
 pattern("header", "Header", "The site title on a block of color, the menu and a search button that opens a field.",
-        ["header"], "", group([group([WORDMARK, nav("Menu", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
+        ["header"], "", group([group([WORDMARK, group([nav("Menu", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH], "gunnr-tools", layout=APART, gap=sp("40"))], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
         extra="Block Types: core/template-part/header")
 
 pattern("header-masthead", "Header, Masthead", "The site title across the page like a front cover, with the tagline above and the menu on a line below.",

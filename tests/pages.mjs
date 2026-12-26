@@ -100,6 +100,34 @@ function spareColor() {
 	}
 }
 
+// Runs in the browser. The words of the site title that are on more than one line, how far the header is too wide, and how many icons the store has in it.
+function crampedHeader() {
+	const row = document.querySelector( '.gunnr-bar-row' );
+	const walker = document.createTreeWalker(
+		row.querySelector( '.wp-block-site-title' ),
+		4
+	);
+	const broken = [];
+	while ( walker.nextNode() ) {
+		const text = walker.currentNode;
+		for ( const { 0: word, index } of text.data.matchAll( /\S+/g ) ) {
+			const letters = document.createRange();
+			letters.setStart( text, index );
+			letters.setEnd( text, index + word.length );
+			if ( letters.getClientRects().length > 1 ) {
+				broken.push( word );
+			}
+		}
+	}
+	return {
+		broken,
+		overflow: row.scrollWidth - row.clientWidth,
+		icons: row.querySelectorAll(
+			'.wc-block-mini-cart, .wp-block-woocommerce-customer-account'
+		).length,
+	};
+}
+
 // Runs in the browser. How far the first title in the numbered list starts below its numeral, in one type option.
 async function belowNumeral( typography ) {
 	for ( const [ key, value ] of Object.entries( typography ) ) {
@@ -294,26 +322,24 @@ try {
 			);
 		}
 	}
-	// The store puts an account and a cart in the header.
-	wp( 'plugin', 'deactivate', 'woocommerce' );
 	await front.setViewportSize( { width: 320, height: 900 } );
-	await front.goto( SITE );
-	await front.addStyleTag( { content: 'html { font-size: 200% }' } );
-	const enlarged = await front.evaluate( () => {
-		const row = document.querySelector( '.gunnr-bar-row' );
-		const title = row.querySelector( '.wp-block-site-title' );
-		const { lineHeight } = window.getComputedStyle( title );
-		return {
-			overflow: row.scrollWidth - row.clientWidth,
-			lines: Math.round( title.offsetHeight / parseFloat( lineHeight ) ),
-		};
-	} );
-	wp( 'plugin', 'activate', 'woocommerce' );
-	check(
-		'With text of twice the size, the header fits a phone and breaks the title between words',
-		enlarged.overflow <= 0 && enlarged.lines <= 3,
-		JSON.stringify( enlarged )
-	);
+	for ( const name of [ 'The Ellery Post', 'Neighborhoodly' ] ) {
+		wp( 'option', 'update', 'blogname', name );
+		await front.goto( SITE );
+		for ( const size of [ '100%', '200%' ] ) {
+			await front.addStyleTag( {
+				content: `html { font-size: ${ size } }`,
+			} );
+			const header = await front.evaluate( crampedHeader );
+			check(
+				`With a store, "${ name }" keeps its words whole on a phone, text at ${ size }`,
+				header.icons === 2 &&
+					! header.broken.length &&
+					header.overflow <= 0,
+				JSON.stringify( header )
+			);
+		}
+	}
 	await front.close();
 
 	await page.goto( urls.product );

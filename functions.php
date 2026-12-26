@@ -96,7 +96,7 @@ if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	 * Tells the stylesheet how long the site title is.
 	 *
 	 * Where the title is set large, its size follows from the number of letters
-	 * in its longest line.
+	 * in its longest line. Where there is little room, from those in its longest word.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -104,8 +104,9 @@ if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	 */
 	function gunnr_name_styles() {
 		$lines = gunnr_name_lines( html_entity_decode( wp_strip_all_tags( get_bloginfo( 'name' ) ), ENT_QUOTES, 'UTF-8' ) );
+		$words = explode( ' ', implode( ' ', $lines ) );
 
-		return ':root{--gunnr-letters:' . max( 1, ...array_map( 'gunnr_text_width', $lines ) ) . '}';
+		return ':root{--gunnr-letters:' . max( 1, ...array_map( 'gunnr_text_width', $lines ) ) . ';--gunnr-word:' . max( 1, ...array_map( 'gunnr_text_width', $words ) ) . '}';
 	}
 endif;
 

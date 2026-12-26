@@ -20,8 +20,10 @@
 <!-- wp:site-title {"level":0} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( __( 'Menu', 'gunnr' ) ); ?>,"layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"1.5rem"}}} /-->
+<!-- wp:group {"className":"gunnr-tools","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group gunnr-tools"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( __( 'Menu', 'gunnr' ) ); ?>,"layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"1.5rem"}}} /-->
 
 <!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'gunnr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonPosition":"button-only","buttonUseIcon":true,"className":"gunnr-header-search"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
