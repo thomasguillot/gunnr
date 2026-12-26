@@ -8,6 +8,7 @@
  */
 
 /* eslint-disable no-console -- command-line script. */
+import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { serve, SITE, wp } from './site.mjs';
@@ -73,6 +74,66 @@ function chosenFile() {
 				.filter( ( other ) => other < width )
 		),
 	};
+}
+
+// Runs in the browser. The empty color beside the site title in the header, without the padding.
+function spareColor() {
+	const box = document.querySelector( '.gunnr-wordmark' );
+	const text = document.createRange();
+	text.selectNodeContents( box );
+	const { paddingLeft, paddingRight } = window.getComputedStyle( box );
+	return (
+		box.getBoundingClientRect().width -
+		parseFloat( paddingLeft ) -
+		parseFloat( paddingRight ) -
+		Math.max( ...linesOf( box ).map( ( { width } ) => width ) )
+	);
+
+	function linesOf( element ) {
+		const walker = document.createTreeWalker( element, 4 );
+		const lines = [];
+		while ( walker.nextNode() ) {
+			text.selectNodeContents( walker.currentNode );
+			lines.push( ...text.getClientRects() );
+		}
+		return lines;
+	}
+}
+
+// Runs in the browser. How far the first title in the numbered list starts below its numeral, in one type option.
+async function belowNumeral( typography ) {
+	for ( const [ key, value ] of Object.entries( typography ) ) {
+		const name = key.replace( /([a-z])([A-Z])/g, '$1-$2' ).toLowerCase();
+		document.documentElement.style.setProperty(
+			`--wp--custom--typography--${ name }`,
+			value
+		);
+	}
+	const item = document.querySelector( '.gunnr-numbered > li' );
+	const title = item.querySelector( '.wp-block-post-title' );
+	const context = document.createElement( 'canvas' ).getContext( '2d' );
+	const top = async ( style, text ) => {
+		context.font = `${ style.fontWeight } 1000px ${ style.fontFamily }`;
+		await document.fonts.load( context.font );
+		const metrics = context.measureText( text );
+		const middle =
+			( metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent ) /
+			2;
+		return (
+			parseFloat( style.lineHeight ) / 2 +
+			( ( middle - metrics.actualBoundingBoxAscent ) / 1000 ) *
+				parseFloat( style.fontSize )
+		);
+	};
+	const start =
+		item.getBoundingClientRect().top +
+		parseFloat( window.getComputedStyle( item ).paddingTop );
+	return (
+		title.getBoundingClientRect().top -
+		start +
+		( await top( window.getComputedStyle( title ), 'H' ) ) -
+		( await top( window.getComputedStyle( item, '::before' ), '1' ) )
+	);
 }
 
 const stop = await serve();
@@ -183,6 +244,36 @@ try {
 		layout.footer === 'Latest',
 		layout.footer
 	);
+	const types = path.join( import.meta.dirname, '../styles/typography' );
+	for ( const file of fs.readdirSync( types ) ) {
+		const { title, settings } = JSON.parse(
+			fs.readFileSync( path.join( types, file ), 'utf8' )
+		);
+		const offset = await front.evaluate(
+			belowNumeral,
+			settings.custom.typography
+		);
+		check(
+			`Titles start at the height of their numeral, type of ${ title }`,
+			Math.abs( offset ) < 1,
+			offset
+		);
+	}
+	for ( const direction of [ 'ltr', 'rtl' ] ) {
+		for ( const width of [ 320, 1280 ] ) {
+			await front.setViewportSize( { width, height: 900 } );
+			await front.goto( SITE );
+			await front.evaluate( ( dir ) => {
+				document.documentElement.dir = dir;
+			}, direction );
+			const spare = await front.evaluate( spareColor );
+			check(
+				`The color behind a title of two lines fits it, ${ width } wide, ${ direction }`,
+				spare < 1,
+				spare
+			);
+		}
+	}
 	await front.close();
 
 	await page.goto( urls.product );

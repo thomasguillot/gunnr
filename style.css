@@ -423,6 +423,14 @@ textarea {
 	line-height: var(--wp--custom--typography--numeral-leading);
 }
 
+.gunnr-numbered .gunnr-headline > .wp-block-post-title {
+	margin-block-start: calc((var(--wp--custom--typography--numeral-leading) / 2 - var(--wp--custom--typography--numeral-rise)) * var(--wp--custom--typography--rank-size) - (var(--wp--custom--typography--head-leading) / 2 - var(--wp--custom--typography--head-rise)) * 1em);
+}
+
+.gunnr-lead-row .gunnr-numbered:not(:has(> :nth-child(4))) .gunnr-headline > .wp-block-post-title {
+	margin-block-start: 0.375rem;
+}
+
 .gunnr-strip {
 	align-items: flex-start;
 	justify-content: space-between;

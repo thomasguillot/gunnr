@@ -166,7 +166,7 @@ SHAPE = {
 # the width of an average letter of the site title, as a share of its size.
 FACE_SETTINGS = {
     "labelWeight": "800", "labelCase": "uppercase", "labelTracking": "0.02em",
-    "numeral": ff("display"), "numeralWeight": "850", "numeralLeading": "0.86", "numeralTracking": "-0.03em", "rankSize": "3.75rem",
+    "numeral": ff("display"), "numeralWeight": "850", "numeralLeading": "0.86", "numeralRise": "0.336", "numeralTracking": "-0.03em", "rankSize": "3.75rem",
     "wordmark": ff("display"), "wordmarkWeight": "900", "wordmarkCase": "uppercase", "wordmarkTracking": "-0.02em", "wordmarkLeading": "0.86", "wordmarkAdvance": "0.5",
     "titleLeading": "0.98", "dropCap": "5.6em", "dropCapLeading": "0.76",
 }
@@ -175,37 +175,37 @@ TYPE = {
     "poster": {
         "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
         "displayScale": "1", "highlightLeading": "1.12",
-        "head": ff("display"), "headWeight": "800", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
+        "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "broadsheet": {
         "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
         "displayScale": "0.86", "highlightLeading": "1.2",
-        "head": ff("text"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
+        "head": ff("text"), "headWeight": "650", "headRise": "0.235", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "marquee": {
         "display": ff("display"), "displayWeight": "600", "displayCase": "uppercase", "displayTracking": "0.005em", "displayLeading": "0.96",
         "displayScale": "0.96", "highlightLeading": "1.14",
-        "head": ff("display"), "headWeight": "600", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
+        "head": ff("display"), "headWeight": "600", "headRise": "0.344", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "banner": {
         "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.025em", "displayLeading": "0.88",
         "displayScale": "1.04", "highlightLeading": "1.08",
-        "head": ff("display"), "headWeight": "900", "headCase": "uppercase", "headTracking": "-0.02em", "headLeading": "1", "headScale": "0.88",
+        "head": ff("display"), "headWeight": "900", "headRise": "0.344", "headCase": "uppercase", "headTracking": "-0.02em", "headLeading": "1", "headScale": "0.88",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "essay": {
         "display": ff("display"), "displayWeight": "650", "displayCase": "none", "displayTracking": "-0.025em", "displayLeading": "0.96",
         "displayScale": "1", "highlightLeading": "1.16",
-        "head": ff("display"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.06", "headScale": "1",
+        "head": ff("display"), "headWeight": "650", "headRise": "0.344", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.06", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "plain": {
         "display": ff("display"), "displayWeight": "900", "displayCase": "none", "displayTracking": "-0.028em", "displayLeading": "0.94",
         "displayScale": "1", "highlightLeading": "1.14",
-        "head": ff("display"), "headWeight": "800", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.02", "headScale": "1",
+        "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.02", "headScale": "1",
         "text": ff("sans"), "textSize": "1.125rem", "textLeading": "1.6",
     },
 }

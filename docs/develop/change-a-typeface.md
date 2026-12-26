@@ -51,6 +51,7 @@ Fonts differ in width and height, so look at the site before you call it done. A
 | Lines of a headline touch, or stand too far apart | `displayLeading` and `headLeading` in `TYPE` |
 | The blocks of color behind the lead headline overlap or leave a gap | `highlightLeading` in `TYPE` |
 | The site title takes too many lines, or does not fill its place | `wordmarkAdvance` in `FACE_SETTINGS`: the width of an average letter, as a share of its size |
+| Titles start above or below the numeral beside them | `headRise` in `TYPE`, and `numeralRise` in `FACE_SETTINGS`. How far the capitals or the figures reach above the middle of their line, as a share of their size |
 | Labels and numerals are too light or too heavy | `labelWeight` and `numeralWeight` in `FACE_SETTINGS` |
 
 `TYPE` has an entry for each type option. Change the ones that use the family.

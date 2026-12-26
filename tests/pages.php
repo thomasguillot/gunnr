@@ -14,6 +14,7 @@ if ( array( 'remove' ) === $args ) {
 		wp_delete_post( $created, true );
 	}
 	delete_option( 'gunnr_test_pages' );
+	update_option( 'blogname', 'Gunnr' );
 	$writer = get_user_by( 'login', 'gunnr-test-writer' );
 	if ( $writer ) {
 		wp_delete_user( $writer->ID );
@@ -82,6 +83,7 @@ $product->save();
 
 update_option( 'gunnr_test_pages', array_merge( $older, array( $story, $opener, $picture, $checkout, $product->get_id() ) ) );
 update_option( 'woocommerce_coming_soon', 'no' );
+update_option( 'blogname', 'The Ellery Post' );
 
 echo wp_json_encode(
 	array(

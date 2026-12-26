@@ -108,6 +108,7 @@
 				"highlightLeading": "1.16",
 				"head": "var(--wp--preset--font-family--display)",
 				"headWeight": "650",
+				"headRise": "0.344",
 				"headCase": "none",
 				"headTracking": "-0.015em",
 				"headLeading": "1.06",
