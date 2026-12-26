@@ -139,7 +139,7 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 `bin/`, `demo/`, `tests/`, `blueprint.json`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is a capture of the front page of Two Blocks Over, one of the demo magazines, in the default style, signed out. Retake it when the design changes.
+`screenshot.png` (1200×900) is a capture of the front page of Two Blocks Over, one of the demo magazines, in Citrus, the style its blueprint sets, signed out. Retake it when the design changes.
 
 ## Development
 
