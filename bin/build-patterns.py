@@ -225,8 +225,8 @@ def byline(avatar=False, read=False):
     return group(parts + [group(text, "gunnr-meta", layout=WRAP, gap="0 0.75rem")], "gunnr-byline", layout=ROW, gap="0.75rem")
 
 
-def card(size="xl", ratio="3/2", words=20, level=3, section=True):
-    return group([picture(ratio), group(([kicker()] if section else []) + [title(level, size)] + ([excerpt(40)] if words else []) + [byline()], "gunnr-card-text", gap=sp("20"))], "gunnr-card", gap="0.875rem")
+def card(size="xl", ratio="3/2", level=3, section=True, with_excerpt=True):
+    return group([picture(ratio), group(([kicker()] if section else []) + [title(level, size)] + ([excerpt(40)] if with_excerpt else []) + [byline()], "gunnr-card-text", gap=sp("20"))], "gunnr-card", gap="0.875rem")
 
 
 def strip_story(size="lg", level=3):
@@ -307,17 +307,17 @@ pattern("lead-split", "Lead Story in Color", "One story on the main color of the
 pattern("section-row", "Section Row", "A section of the magazine, chosen from its most used categories: one large story and four small ones.",
         MAG + ["query", "posts"], "section, category, stories, news, row",
         section([section_head("row"), columns([
-            column([query([card("xxl", "3/2", 28, section=False)], 1, place="gunnr_row_place", tax="gunnr_row_tax")], width="58%"),
+            column([query([card("xxl", section=False)], 1, place="gunnr_row_place", tax="gunnr_row_tax")], width="58%"),
             column([query([strip_story()], 4, place="gunnr_row_place", tax="gunnr_row_tax", gap="0", order_c="gunnr-ruled")], width="42%"),
         ], "gunnr-row-columns", align="wide", gap=sp("50"))], "gunnr-filled"), setup=pick("row", 0))
 
 pattern("section-cards", "Section Cards", "A section of the magazine as four cards in a row, on the paper color.",
         MAG + ["query", "posts"], "section, category, stories, grid, cards",
-        section([section_head("cards"), query([card("lg", "4/5", 0, section=False)], 4, layout=grid(4, "8rem"), place="gunnr_cards_place", tax="gunnr_cards_tax", gap="1.25rem", align="wide", order_c="gunnr-fit")], "is-style-section-paper gunnr-filled"), setup=pick("cards", 1))
+        section([section_head("cards"), query([card("lg", "4/5", section=False, with_excerpt=False)], 4, layout=grid(4, "8rem"), place="gunnr_cards_place", tax="gunnr_cards_tax", gap="1.25rem", align="wide", order_c="gunnr-fit")], "is-style-section-paper gunnr-filled"), setup=pick("cards", 1))
 
 pattern("section-columns", "Section Columns", "A section of the magazine as three columns of text and pictures, divided by hairlines.",
         MAG + ["query", "posts"], "section, category, stories, columns, dense",
-        section([section_head("columns"), query([card("xl", "3/2", 22, section=False)], 3, layout=grid(3, "17rem"), place="gunnr_columns_place", tax="gunnr_columns_tax", gap=sp("50"), align="wide", order_c="gunnr-divided gunnr-fit")], "gunnr-filled"), setup=pick("columns", 2))
+        section([section_head("columns"), query([card(section=False)], 3, layout=grid(3, "17rem"), place="gunnr_columns_place", tax="gunnr_columns_tax", gap=sp("50"), align="wide", order_c="gunnr-divided gunnr-fit")], "gunnr-filled"), setup=pick("columns", 2))
 
 pattern("long-read", "Long Read Band", "A long read across the whole page in the main color of the style, with a poster headline under a wide picture.",
         MAG + ["query", "posts", "banner"], "feature, long read, essay, band, full width",
@@ -351,7 +351,7 @@ pattern("top-five", "Top Five", "Five stories ranked with large numerals.",
 
 pattern("story-grid", "Story Grid", "Six stories as a grid of cards with excerpts.",
         MAG + ["query", "posts"], "grid, cards, stories, posts",
-        query([card("xl", "3/2", 20)], 6, layout=grid(3, "17rem"), gap=sp("60"), align="wide"))
+        query([card()], 6, layout=grid(3, "17rem"), gap=sp("60"), align="wide"))
 
 pattern("story-list", "Story List, Compact", "Nine headlines in three ruled columns, without pictures.",
         MAG + ["query", "posts"], "list, headlines, compact, dense, text",
@@ -359,7 +359,7 @@ pattern("story-list", "Story List, Compact", "Nine headlines in three ruled colu
 
 pattern("related", "Related Stories", "Three stories from the same section as the one being read. In other places, the latest three.",
         MAG + ["query", "posts"], "related, more, next, read next",
-        section([head("More from this section"), query([card("lg", "3/2", 0, section=False)], 3, layout=grid(3, "15rem"), key="related", gap=sp("40"), align="wide", order_c="gunnr-fit", excludeCurrent=True)], "is-style-section-paper gunnr-filled"))
+        section([head("More from this section"), query([card("lg", section=False, with_excerpt=False)], 3, layout=grid(3, "15rem"), key="related", gap=sp("40"), align="wide", order_c="gunnr-fit", excludeCurrent=True)], "is-style-section-paper gunnr-filled"))
 
 pattern("section-heading", "Section Heading", "A heading under a rule, and a link at the other end.",
         MAG + ["text"], "heading, title, section, rule, label", head("Around town", '<a href="#">%s</a>' % T("All stories")))
@@ -529,7 +529,7 @@ PAGING = '<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"sp
 NOTHING = wrap("query-no-results", [p("Nothing here yet. Try another section, or search for a word from the story.", "is-style-lead")])
 
 pattern("hidden-story-front", "Section Front Stories", "The stories of the current query: the first two large, the rest as a grid of cards.", [], "", group([
-    query([card("xl", "3/2", 24, 2)], 10, layout=grid(3, "17rem"), inherit=True, gap=sp("60"), align="wide", order_c="gunnr-front", after=[PAGING, NOTHING]),
+    query([card(level=2)], 10, layout=grid(3, "17rem"), inherit=True, gap=sp("60"), align="wide", order_c="gunnr-front", after=[PAGING, NOTHING]),
 ], pad={"top": sp("60"), "bottom": sp("80")}, **BAND), inserter=False)
 
 pattern("hidden-story-lines", "Story Lines", "The stories of the current query as a ruled list with dates and small pictures.", [], "",
