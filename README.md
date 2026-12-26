@@ -60,7 +60,7 @@ In `bin/build-theme-json.py`:
 2. Add the strip behind the lead story to `BANDS`. It must differ from `accent`, or the site title's block in the header gets lost.
 3. Add the tones of its pictures to `TONES`, by day and by night. Two are enough when they blend cleanly; add a middle one when they meet in gray.
 4. Add its texture, type, corners and rules to `SHAPE`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
-5. Run the script, then check contrast: 4.5:1 for `ink`, `muted` and `link` on `base` and `surface`, and for `accent-ink` on `accent` with the texture on top.
+5. Run the script, then `npm run test:contrast`. Text needs 4.5:1 on every surface, and field edges 3:1.
 6. To use it with `demo/export-static.py --style`, add its name to `STYLES` there.
 
 ### Change a typeface
@@ -96,9 +96,77 @@ python3 bin/build-patterns.py
 
 While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`, or WordPress keeps the old ones in its cache.
 
-`bin/`, `demo/`, `blueprint.json` and this file are for development; `.distignore` lists what to leave out of a release zip.
+`bin/`, `demo/`, `tests/`, `blueprint.json`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
 `screenshot.png` (1200×900) is a capture of the demo's front page in the default style, signed out. Retake it when the design changes.
+
+## Development
+
+The tools below only check it, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+
+```sh
+npm install
+composer install
+pip install -r requirements-dev.txt   # Ruff
+npx playwright install chromium
+
+npm run build                         # write the generated files again
+npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
+npm run test:js                       # the release scripts
+npm run test:generated                # generated files match the scripts in bin/
+npm run test:schemas                  # theme.json, styles and blueprints are valid
+npm run test:contrast                 # text and focus colors of every style, by day and by night
+npm run release:archive               # release/gunnr.zip, with a list of its files
+```
+
+The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/gunnr-tests`. The site there runs the theme from `release/`, so build the archive again after a change.
+
+```sh
+docker run -d --name gunnr-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
+npm run release:archive && bin/install-wordpress.sh
+
+npm run test:php                      # PHPUnit, without and with WooCommerce
+npm run test:theme-check              # the checks of the WordPress.org theme directory
+npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
+```
+
+`DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
+
+CI runs the same commands on every pull request and on `main`. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
+
+Rules that differ from the standards, and why:
+
+- Stylelint: `no-descending-specificity` is off, because the stylesheets are ordered by component and the rule compares selectors that never meet. `selector-id-pattern` is off and `selector-class-pattern` looks at classes of the theme only, because the others belong to WordPress and WooCommerce. Line heights may be in `rem`, like the text sizes they belong to. `comment-pattern` allows no comment but the theme header.
+- PHPCS: the checks for global variables, slow queries and file functions skip `demo/`, whose scripts run once on a throwaway site.
+
+## Releasing
+
+Work lands on `main`. Merging `main` into `release` runs the CI checks and, when they pass, publishes a version:
+
+```sh
+git switch release && git pull
+git merge origin/main
+git push
+```
+
+1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` or a `BREAKING CHANGE:` footer a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
+3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
+
+Pushing to `alpha` publishes a pre-release on GitHub only. It works once the `release` branch exists.
+
+For the first release, create the branch: `git push origin origin/main:refs/heads/release`. Without an earlier tag it is always 1.0.0, whatever the commits say. Its notes are the `= 1.0.0 =` entry in `readme.txt`, so edit that entry first.
+
+If a release fails, re-run the workflow: the deploy and the merge into `main` run after every successful run on `release`. If the tag was pushed but the GitHub release is missing, the re-run does not create it, so create it by hand and attach the zip.
+
+### WordPress.org
+
+Upload the first version by hand: run `npm run release:archive` and send `release/gunnr.zip` at <https://wordpress.org/themes/upload/>. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
+
+- add the secrets `WP_ORG_USERNAME` and `WP_ORG_PASSWORD`;
+- add the variable `WP_ORG_DEPLOY` with the value `true`.
+
+A version on WordPress.org can never be changed, only followed by a higher one. The workflow can also be run by hand, as a dry run by default, to preview what would be committed.
 
 ## Patterns
 
