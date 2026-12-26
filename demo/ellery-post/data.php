@@ -52,10 +52,6 @@ return array(
 		'wes'     => array( 'Wes', 'Calloway', 'News editor. Reads the league’s minutes so that you do not have to.' ),
 		'nadir'   => array( 'Nadir', 'Sabet', 'Covers the women’s team and the academy. Knows most of the league’s bus drivers by name, and two of their dogs.' ),
 	),
-	'former'     => array(
-		'june'  => 'June Halloran',
-		'anika' => 'Anika Dessai',
-	),
 	'categories' => array(
 		'Match Reports' => array( 'match-reports', 'The champions’ season, one afternoon at a time, from the press row.' ),
 		'News'          => array( 'news', 'The title race, signings, stadiums and rules in the Seaboard League.' ),
