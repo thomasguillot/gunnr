@@ -507,7 +507,7 @@ if ( ! function_exists( 'gunnr_name_search_landmark' ) ) :
 	 * @return string Markup with the form named.
 	 */
 	function gunnr_name_search_landmark( $block_content, $block ) {
-		$label = isset( $block['attrs']['label'] ) ? wp_strip_all_tags( $block['attrs']['label'] ) : '';
+		$label = isset( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
 		$tags  = new WP_HTML_Tag_Processor( $block_content );
 		if ( $tags->next_tag( 'form' ) && null === $tags->get_attribute( 'aria-label' ) ) {
 			$tags->set_attribute( 'aria-label', '' === $label ? __( 'Search', 'gunnr' ) : $label );

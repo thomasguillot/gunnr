@@ -17,13 +17,13 @@ def T(s):
 
 
 def A(s):
-    """A translated string inside a block attribute. finish() turns it into PHP."""
+    """A translated string as the whole value of a block attribute. finish() turns it into PHP that prints JSON."""
     return "@@%s@@" % s
 
 
 def finish(markup):
     markup = re.sub(r'"@!(\w+)!@"', lambda m: "<?php echo $%s; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>" % m.group(1), markup)
-    return re.sub(r"@@(.+?)@@", lambda m: "<?php echo esc_attr__( '%s', 'gunnr' ); ?>" % esc(m.group(1)), markup)
+    return re.sub(r'"@@(.+?)@@"', lambda m: "<?php echo serialize_block_attributes( __( '%s', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>" % esc(m.group(1)), markup)
 
 
 def comment(name, attrs):

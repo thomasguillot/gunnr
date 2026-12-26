@@ -19,7 +19,7 @@
 <!-- wp:navigation-overlay-close /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0"}},"ariaLabel":"<?php echo esc_attr__( 'Menu', 'gunnr' ); ?>"} /-->
+<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0"}},"ariaLabel":<?php echo serialize_block_attributes( __( 'Menu', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>} /-->
 
-<!-- wp:search {"label":"<?php echo esc_attr__( 'Site search', 'gunnr' ); ?>","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search', 'gunnr' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'gunnr' ); ?>"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>} /--></div>
 <!-- /wp:group -->
