@@ -120,7 +120,7 @@ npm run test:contrast                 # text and focus colors of every style, by
 npm run release:archive               # release/gunnr.zip, with a list of its files
 ```
 
-The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/gunnr-tests`. The site there runs the theme from `release/`, so build the archive again after a change.
+The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/gunnr-tests`; set `GUNNR_TESTS_DIR` to use another folder, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
 
 ```sh
 docker run -d --name gunnr-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8

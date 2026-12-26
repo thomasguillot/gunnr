@@ -1,7 +1,6 @@
 /**
  * The WordPress site that bin/install-wordpress.sh sets up, for the tests that
- * need a browser. They take its folder as their
- * first argument.
+ * need a browser. GUNNR_TESTS_DIR is the folder it is in.
  */
 
 import net from 'node:net';
@@ -13,7 +12,7 @@ export const PORT = 8889;
 export const SITE = `http://127.0.0.1:${ PORT }`;
 
 const wordpress = path.join(
-	process.argv[ 2 ] ?? `/tmp/${ SLUG }-tests`,
+	process.env.GUNNR_TESTS_DIR ?? `/tmp/${ SLUG }-tests`,
 	'wordpress'
 );
 

@@ -27,7 +27,7 @@
 		"test:schemas": "node tests/schemas.mjs",
 		"test:contrast": "node tests/contrast.mjs",
 		"test:php": "composer test && WITH_WOOCOMMERCE=1 composer test",
-		"test:theme-check": "wp --path=/tmp/gunnr-tests/wordpress theme-check run gunnr",
+		"test:theme-check": "wp --path=\"${GUNNR_TESTS_DIR:-/tmp/gunnr-tests}/wordpress\" theme-check run gunnr",
 		"test:blocks": "node tests/blocks.mjs",
 		"release:archive": "node bin/build-archive.js",
 		"semantic-release": "semantic-release"

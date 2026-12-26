@@ -3,9 +3,9 @@
  * part of the theme is made of blocks the editor knows, in the markup those
  * blocks save today. Runs with and without WooCommerce.
  *
- * Run bin/install-wordpress.sh first, and pass the same folder.
+ * Run bin/install-wordpress.sh first.
  *
- * Usage: node tests/blocks.mjs [folder]
+ * Usage: node tests/blocks.mjs
  */
 
 /* eslint-disable no-console -- command-line script. */

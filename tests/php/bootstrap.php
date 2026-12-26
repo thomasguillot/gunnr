@@ -5,12 +5,10 @@
  * @package Gunnr
  */
 
-$gunnr_tests_dir = getenv( 'WP_TESTS_DIR' );
-if ( ! $gunnr_tests_dir ) {
-	$gunnr_tests_dir = '/tmp/gunnr-tests/wordpress-develop/tests/phpunit';
-}
+$gunnr_tests_dir  = getenv( 'GUNNR_TESTS_DIR' ) ? getenv( 'GUNNR_TESTS_DIR' ) : '/tmp/gunnr-tests';
+$gunnr_tests_dir .= '/wordpress-develop/tests/phpunit';
 if ( ! file_exists( $gunnr_tests_dir . '/includes/functions.php' ) ) {
-	echo 'WordPress test library not found. Run bin/install-wordpress.sh, or set WP_TESTS_DIR.' . PHP_EOL;
+	echo 'WordPress test library not found. Run bin/install-wordpress.sh.' . PHP_EOL;
 	exit( 1 );
 }
 
