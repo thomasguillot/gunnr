@@ -11,7 +11,7 @@ The front page fills itself:
 - The lead is the newest sticky story, or the newest story when none is sticky.
 - **Editor's picks** are the other sticky stories, topped up with the newest.
 - Section rows take your most used categories in turn, in alphabetical order when two are used as often. The default category is left out.
-- The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`.
+- The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`. Each takes the first it finds, and any other joins the section rows.
 - A story shown with its picture is not shown with a picture again further down.
 - Rows without stories are left out, and with fewer than seven stories so is the latest list, which would only repeat them. One story takes the whole width; two or three more sit beside it with their pictures. Without any stories, the page says so.
 - The settings of each Query Loop block still count: an offset, an order, stories to leave out, or a choice for sticky posts. In the lead and the picks, **Include** puts sticky stories first.
@@ -19,6 +19,8 @@ The front page fills itself:
 - When a static page is set as the front page, that page's content appears after the first section row.
 - The sign-up box shows when the site has a published page with the slug `newsletter`.
 - With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
+
+The footer lists the eight most used top-level categories.
 
 Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading.
 
@@ -83,10 +85,44 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
 | `style.css` | What `theme.json` cannot express |
 | `assets/css/gaffr.css` | Dresses the Gaffr plugin's blocks. Loaded only with the plugin |
-| `functions.php` | Styles, pattern categories, and which stories the front page shows |
+| `assets/css/woocommerce.css` | Keeps the labels of WooCommerce's cart and checkout readable in the night styles. Loaded only with those blocks |
+| `functions.php` | See below |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
+| `tests/` | See Development |
 | `demo/` | The demo site |
+
+`functions.php`, from top to bottom:
+
+- Loads the stylesheets and the font, and tells the stylesheet how long the site title is.
+- Registers the pattern categories.
+- Picks the category of each front page row, and the stories in each list. The slugs that make a category an opinion or a long read section are in `gunnr_front_section()` and nowhere else.
+- Notes the stories shown with a picture, and drops rows without stories.
+- Asks for a larger file when a picture is cropped taller than wide.
+- Names search landmarks, and keeps the header's search field open in Safari.
+- Lets the keyboard reach tables that scroll sideways.
+- Marks no page as the current one in menus while something else is shown.
+- Shows the product catalog in place of the front page when WooCommerce's shop is the home page.
+
+Most classes that start with `gunnr-` are for the stylesheet. These are read by `functions.php`, so renaming one loses what it does:
+
+| Class | On | What it does |
+| --- | --- | --- |
+| `gunnr-filled` | A Group block | Leaves the group out, heading included, when no list in it found a story |
+| `gunnr-no-stories` | A Group block with a No Results block | Leaves the group out once there is a story |
+| `gunnr-ranked-picture` | A Featured Image block | The story does not count as shown, so a row further down can still have it |
+
+The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.
+
+| Value | Stories |
+| --- | --- |
+| `lead`, `picks` | Sticky stories first, then the newest, with sticky posts set to **Include**. No more than the number asked for, where WordPress adds sticky stories on top |
+| `top`, `fresh` | The newest |
+| `spare` | A row that found no category. Empty on the front page until you choose one for it |
+| `latest` | The newest, shown above or not |
+| `related` | Stories from the categories of the story being read |
+
+All but `latest` and `related` leave out what the page has shown with a picture. On the front page, `fresh` needs at least five stories on the site, and `picks` and `latest` seven.
 
 Both scripts need Python 3.10 or later and nothing else. Run them from the theme folder, and do not edit their output by hand: the next run overwrites it and deletes files it did not write.
 
