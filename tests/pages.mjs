@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { serve, SITE, wp } from './site.mjs';
+import { serve, signIn, SITE, wp } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'pages.php' );
 const results = [];
@@ -125,6 +125,22 @@ function crampedHeader() {
 		icons: row.querySelectorAll(
 			'.wc-block-mini-cart, .wp-block-woocommerce-customer-account'
 		).length,
+	};
+}
+
+// Runs in the browser. How far the header is too wide with the search open, and whether a click on its button reaches it.
+function openSearch() {
+	const row = document.querySelector( '.gunnr-bar-row' );
+	const button = row.querySelector( '.gunnr-header-search button' );
+	const { left, top, width, height } = button.getBoundingClientRect();
+	return {
+		overflow: row.scrollWidth - row.clientWidth,
+		within: button.contains(
+			document.elementFromPoint( left + width / 2, top + height / 2 )
+		),
+		menuButton: document
+			.querySelector( '.wp-block-navigation__responsive-container-open' )
+			.checkVisibility(),
 	};
 }
 
@@ -340,7 +356,56 @@ try {
 			);
 		}
 	}
+	await front.setViewportSize( { width: 1100, height: 900 } );
+	await front.goto( SITE );
+	await front.addStyleTag( { content: 'html { font-size: 200% }' } );
+	await front.click( '.gunnr-header-search button' );
+	await front.locator( '.gunnr-header-search input' ).waitFor();
+	const stretched = await front.evaluate( openSearch );
+	check(
+		'The open search stays on the page beside the menu, with text of twice the size',
+		stretched.within && stretched.overflow <= 0,
+		JSON.stringify( stretched )
+	);
 	await front.close();
+
+	// Readers set a larger text in the browser, and breakpoints in em follow it.
+	const largeText = await chromium.launch( {
+		args: [ '--blink-settings=defaultFontSize=32' ],
+	} );
+	try {
+		const enlarged = await largeText.newPage( {
+			viewport: { width: 1280, height: 900 },
+		} );
+		await enlarged.goto( SITE );
+		await enlarged.click( '.gunnr-header-search button' );
+		await enlarged.locator( '.gunnr-header-search input' ).waitFor();
+		const compact = await enlarged.evaluate( openSearch );
+		check(
+			'Readers with text of twice the size get the compact header sooner',
+			compact.menuButton && compact.within && compact.overflow <= 0,
+			JSON.stringify( compact )
+		);
+	} finally {
+		await largeText.close();
+	}
+
+	const admin = await signIn( browser );
+	await admin.setViewportSize( { width: 390, height: 844 } );
+	await admin.goto( SITE );
+	await admin.click( '.wp-block-navigation__responsive-container-open' );
+	const closed = await admin
+		.click( '.wp-block-navigation-overlay-close', { timeout: 3000 } )
+		.then(
+			() => true,
+			() => false
+		);
+	check(
+		'The menu closes with its button on a phone, below the toolbar of WordPress too',
+		closed && ( await admin.locator( '#wpadminbar' ).isVisible() ),
+		closed
+	);
+	await admin.close();
 
 	await page.goto( urls.product );
 	const storeSpace = await page.evaluate( spaceUnderHeader );
