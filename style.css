@@ -1184,8 +1184,8 @@ textarea {
 }
 
 .is-style-facts :is(th, td):last-child {
+	overflow-wrap: anywhere;
 	text-align: end;
-	white-space: nowrap;
 }
 
 .is-style-facts td:last-child {
