@@ -156,6 +156,11 @@ textarea {
 	padding: 0 0.16em;
 }
 
+.is-style-highlight a {
+	text-decoration-thickness: 0.05em;
+	text-underline-offset: 0.06em;
+}
+
 .is-style-highlight a:focus-visible {
 	outline-offset: 0;
 }
