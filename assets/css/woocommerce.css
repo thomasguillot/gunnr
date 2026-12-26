@@ -1,0 +1,9 @@
+.wc-block-components-text-input.wc-block-components-text-input:not(.has-error, .has-dark-controls *) label,
+:not(.has-error) > .wc-blocks-components-select:not(.has-dark-controls *) .wc-blocks-components-select__label {
+	color: var(--wp--preset--color--ink);
+	color-scheme: light;
+}
+
+.wc-block-components-validation-error {
+	color: light-dark(#b01010, #f7a8a8);
+}

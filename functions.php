@@ -160,6 +160,35 @@ if ( ! function_exists( 'gunnr_enqueue_gaffr_styles' ) ) :
 endif;
 add_action( 'enqueue_block_assets', 'gunnr_enqueue_gaffr_styles' );
 
+if ( ! function_exists( 'gunnr_register_store_styles' ) ) :
+	/**
+	 * Keeps the labels of WooCommerce's cart and checkout fields readable in dark styles.
+	 *
+	 * The fields are always white, and a label inside one takes the color of the
+	 * text on the page.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return void
+	 */
+	function gunnr_register_store_styles() {
+		foreach ( array( 'woocommerce/cart', 'woocommerce/checkout' ) as $block ) {
+			if ( WP_Block_Type_Registry::get_instance()->is_registered( $block ) ) {
+				wp_enqueue_block_style(
+					$block,
+					array(
+						'handle' => 'gunnr-woocommerce',
+						'src'    => get_parent_theme_file_uri( 'assets/css/woocommerce.css' ),
+						'path'   => get_parent_theme_file_path( 'assets/css/woocommerce.css' ),
+						'ver'    => gunnr_asset_version( 'assets/css/woocommerce.css' ),
+					)
+				);
+			}
+		}
+	}
+endif;
+add_action( 'init', 'gunnr_register_store_styles', 20 );
+
 if ( ! function_exists( 'gunnr_register_pattern_categories' ) ) :
 	/**
 	 * Registers the pattern categories of the theme.
