@@ -301,7 +301,7 @@ endif;
 
 if ( ! function_exists( 'gunnr_note_shown_story' ) ) :
 	/**
-	 * Keeps the IDs of the stories a front page has shown so far.
+	 * Keeps the IDs of the stories a page has shown so far.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -334,7 +334,7 @@ if ( ! function_exists( 'gunnr_watch_pictures' ) ) :
 	 */
 	function gunnr_watch_pictures( $block_content, $block, $instance ) {
 		$in_list = isset( $block['attrs']['className'] ) && 'gunnr-ranked-picture' === $block['attrs']['className'];
-		if ( ! $in_list && ! empty( $instance->context['postId'] ) && is_front_page() ) {
+		if ( ! $in_list && ! empty( $instance->context['postId'] ) ) {
 			gunnr_note_shown_story( (int) $instance->context['postId'] );
 		}
 
@@ -377,7 +377,7 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	 *
 	 * - lead: the newest sticky story, or the newest story.
 	 * - top: the newest, without the lead.
-	 * - fresh: nothing the front page has shown with a picture above.
+	 * - fresh: nothing the page has shown with a picture above.
 	 * - spare: a row without a category of its own. Empty on the front page.
 	 * - picks: the other sticky stories, then the newest.
 	 * - latest: the newest.
