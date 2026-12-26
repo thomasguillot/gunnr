@@ -1,11 +1,11 @@
 <?php
 /**
- * Title: Latest and Editor’s Picks
- * Slug: gunnr/latest-and-picks
+ * Title: More Stories and Editor’s Picks
+ * Slug: gunnr/more-and-picks
  * Categories: gunnr, query, posts
- * Keywords: latest, list, sidebar, rail, picks, newsletter
+ * Keywords: latest, newest, list, sidebar, rail, picks, newsletter
  * Viewport width: 1280
- * Description: The latest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.
+ * Description: The newest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -20,14 +20,14 @@ $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_s
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"64%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column" style="flex-basis:64%"><!-- wp:group {"align":"wide","className":"gunnr-head","style":{"spacing":{"blockGap":"0.5rem 1.5rem"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide gunnr-head"><!-- wp:heading {"className":"is-style-section"} -->
-<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Latest', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'More stories', 'gunnr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"query":{"perPage":8,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":false,"gunnr":"latest"},"layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":8,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":false,"gunnr":"more"},"layout":{"type":"default"}} -->
 <div class="wp-block-query"><!-- wp:post-template {"className":"gunnr-ruled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
-<!-- wp:group {"className":"gunnr-latest","layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-latest"><!-- wp:post-date /-->
+<!-- wp:group {"className":"gunnr-dated","layout":{"type":"default"}} -->
+<div class="wp-block-group gunnr-dated"><!-- wp:post-date /-->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:post-terms {"term":"category","className":"is-style-kicker"} /-->
@@ -49,8 +49,8 @@ $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_s
 
 <!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"gunnr":"picks"},"layout":{"type":"default"}} -->
 <div class="wp-block-query"><!-- wp:post-template {"className":"gunnr-ruled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
-<!-- wp:group {"className":"gunnr-ranked","style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-ranked"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->
+<!-- wp:group {"className":"gunnr-headline","style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group gunnr-headline"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->
 
 <!-- wp:group {"className":"gunnr-byline","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group gunnr-byline"><!-- wp:group {"className":"gunnr-meta","style":{"spacing":{"blockGap":"0 0.75rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->

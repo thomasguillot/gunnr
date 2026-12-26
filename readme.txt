@@ -11,7 +11,7 @@ A magazine and blog theme with strong headlines, confident color and six styles,
 
 == Description ==
 
-Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the top five stories carry large numerals, and every section opens under a rule. It suits any subject, from city news to food, travel, music or sport, for example soccer or football.
+Gunnr is a block theme for magazines and blogs. The lead headline sits on a block of color across its picture, the five newest stories carry large numerals, and every section opens under a rule. It suits any subject, from city news to food, travel, music or sport, for example soccer or football.
 
 The front page fills itself from your stories and categories. Make a story sticky to lead with it.
 
@@ -27,7 +27,7 @@ Every style but Signal prints the pictures in story lists in its own tones, with
 
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
-Patterns: two lead stories, three section rows, a long read band, opinion columns, the latest stories with editor's picks, a top five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. There are two headers and two footers.
+Patterns: two lead stories, three section rows, a long read band, opinion columns, more stories with editor's picks, a latest five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. There are two headers and two footers.
 
 Section styles for the Group block: Color, Deep, Ink and Paper.
 
@@ -69,7 +69,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.0.0 =
 * First version.
-* A front page that fills itself: the lead story, a top five, rows for your sections, a long read, opinion, the latest stories and editor's picks.
+* A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
 * Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete, with palettes and type options to mix.
 * Story pictures in the tones of the style, through the duotone filter of WordPress.
 * Section styles for the Group block: Color, Deep, Ink and Paper.

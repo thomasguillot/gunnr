@@ -43,7 +43,7 @@ Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, 
 * A skip link to the main content.
 * A visible outline on every focused element.
 * Links in text are underlined.
-* Numerals in lists of ranked stories are decoration and are hidden from screen readers.
+* Numerals in numbered lists of stories are decoration and are hidden from screen readers.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 * Transitions only run when the visitor has not asked for reduced motion.
 * Search forms are named, so two on a page can be told apart.

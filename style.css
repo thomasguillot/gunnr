@@ -2,7 +2,7 @@
 Theme Name: Gunnr
 Author: Thomas Guillot
 Author URI: https://profiles.wordpress.org/thomasguillot/
-Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and ranked lists that fill themselves, with patterns for reviews, interviews, timelines and listings. It suits any subject, from food and music to sport, for example soccer or football. Six styles, by day or by night, set the colors, type, texture and corners.
+Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings. It suits any subject, from food and music to sport, for example soccer or football. Six styles, by day or by night, set the colors, type, texture and corners.
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
@@ -332,12 +332,12 @@ textarea {
 	flex: 1 1 auto;
 }
 
-.gunnr-ranked-picture,
+.gunnr-numbered-picture,
 .gunnr-lead-row > .wp-block-column:not(:has(*)) {
 	display: none;
 }
 
-.gunnr-lead-row .gunnr-numbered:not(:has(> :nth-child(4))) .gunnr-ranked-picture {
+.gunnr-lead-row .gunnr-numbered:not(:has(> :nth-child(4))) .gunnr-numbered-picture {
 	display: block;
 	margin-block-end: 0.75rem;
 }
@@ -531,13 +531,13 @@ textarea {
 	}
 }
 
-.gunnr-latest {
+.gunnr-dated {
 	display: grid;
 	gap: 0.25rem 1.25rem;
 	grid-template-columns: 8.5rem minmax(0, 1fr) 9rem;
 }
 
-.gunnr-latest > .wp-block-post-author-name {
+.gunnr-dated > .wp-block-post-author-name {
 	text-align: end;
 }
 
@@ -557,7 +557,7 @@ textarea {
 }
 
 .gunnr-line > *,
-.gunnr-latest > * {
+.gunnr-dated > * {
 	margin-block: 0;
 }
 
@@ -1536,7 +1536,7 @@ textarea {
 		padding-block-start: 0;
 	}
 
-	.gunnr-latest {
+	.gunnr-dated {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -1568,7 +1568,7 @@ textarea {
 		width: 100%;
 	}
 
-	.gunnr-latest > .wp-block-post-author-name {
+	.gunnr-dated > .wp-block-post-author-name {
 		text-align: start;
 	}
 

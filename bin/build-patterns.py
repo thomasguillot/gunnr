@@ -284,18 +284,18 @@ def pattern(slug, name, description, categories, keywords, body, setup="", width
 MAG = ["gunnr"]
 PARTS_OF = ["gunnr-story-parts"]
 
-top_five = query([group([picture("3/2", c="gunnr-ranked-picture"), title(3, "xl"), d("post-date")], "gunnr-ranked", gap="0.375rem")], 5, key="top", gap="0", order_c="gunnr-numbered")
+latest_five = query([group([picture("3/2", c="gunnr-numbered-picture"), title(3, "xl"), d("post-date")], "gunnr-headline", gap="0.375rem")], 5, key="latest", gap="0", order_c="gunnr-numbered")
 lead = columns([
     column([query([group([
         picture("16/10", c="gunnr-lead-picture"),
         group([d("post-title", level=2, isLink=True, c="is-style-highlight")], "gunnr-highlight"),
         group([excerpt(34, c="is-style-lead"), byline(avatar=True, read=True)], "gunnr-lead-text", gap=sp("30")),
     ], "gunnr-lead", gap="0")], 1, key="lead", sticky="")], width="66.66%"),
-    column([group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40"))], width="33.33%"),
+    column([group([h(2, "Latest stories", "is-style-label"), latest_five], "gunnr-rail gunnr-filled", gap=sp("40"))], width="33.33%"),
 ], "gunnr-lead-row", align="wide", gap=sp("50"))
 
-pattern("lead-story", "Lead Story with Top Five", "The lead story with its headline on a block of color across the picture, beside a ranked list of five stories.",
-        MAG + ["query", "posts"], "hero, lead, front page, top stories, ranked, magazine", group([lead], "gunnr-lead-band gunnr-filled", align="full", layout=PAGE, margin=ZERO, pad={"bottom": sp("30")}))
+pattern("lead-story", "Lead Story with Latest Five", "The lead story with its headline on a block of color across the picture, beside a numbered list of the five newest stories.",
+        MAG + ["query", "posts"], "hero, lead, front page, latest stories, newest, numbered, magazine", group([lead], "gunnr-lead-band gunnr-filled", align="full", layout=PAGE, margin=ZERO, pad={"bottom": sp("30")}))
 
 pattern("lead-split", "Lead Story in Color", "One story on the main color of the style: a poster headline beside a tall picture.",
         MAG + ["query", "posts", "banner"], "hero, lead, feature, poster, magazine",
@@ -335,19 +335,19 @@ pattern("opinion", "Opinion Row", "Four columns with the portraits of their writ
             d("avatar", size=96), group([d("post-author-name", isLink=True), title(3, "xl")], gap="0.25rem"), excerpt(40),
         ], "gunnr-opinion", gap=sp("30"))], 4, layout=grid(4, "15rem"), place="gunnr_opinion_place", tax="gunnr_opinion_tax", gap=sp("50"), align="wide", order_c="gunnr-divided")], "is-style-section-paper gunnr-filled"), setup=pick("opinion", "'opinion'"))
 
-latest = query([group([d("post-date"), group([kicker(), title(3, "lg")], gap="0.25rem"), d("post-author-name", isLink=True)], "gunnr-latest")], 8, key="latest", gap="0", order_c="gunnr-ruled")
-picks = query([group([title(3, "lg"), byline()], "gunnr-ranked", gap="0.25rem")], 4, key="picks", sticky="", gap="0", order_c="gunnr-ruled")
-pattern("latest-and-picks", "Latest and Editor’s Picks", "The latest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.",
-        MAG + ["query", "posts"], "latest, list, sidebar, rail, picks, newsletter",
+more = query([group([d("post-date"), group([kicker(), title(3, "lg")], gap="0.25rem"), d("post-author-name", isLink=True)], "gunnr-dated")], 8, key="more", gap="0", order_c="gunnr-ruled")
+picks = query([group([title(3, "lg"), byline()], "gunnr-headline", gap="0.25rem")], 4, key="picks", sticky="", gap="0", order_c="gunnr-ruled")
+pattern("more-and-picks", "More Stories and Editor’s Picks", "The newest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.",
+        MAG + ["query", "posts"], "latest, newest, list, sidebar, rail, picks, newsletter",
         section([columns([
-            column([head("Latest"), latest], width="64%", gap=sp("30")),
+            column([head("More stories"), more], width="64%", gap=sp("30")),
             column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail", gap=sp("40")),
                     when("$gunnr_newsletter", group([h(2, "Get the newsletter", size="xxl"), p("Our best stories, in your inbox."), buttons([button("Sign up", href="<?php echo esc_url( $gunnr_newsletter ); ?>")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30")))], width="36%", gap=sp("60")),
         ], align="wide", gap=sp("60"))], "gunnr-filled"), setup="$gunnr_newsletter = get_page_by_path( 'newsletter' );\n$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';")
 
-pattern("top-five", "Top Five", "Five stories ranked with large numerals.",
-        MAG + ["query", "posts"], "ranked, list, numbers, most read, popular",
-        group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40")), width=480)
+pattern("latest-five", "Latest Five", "The five newest stories, numbered with large numerals.",
+        MAG + ["query", "posts"], "latest, newest, list, numbers, numbered",
+        group([h(2, "Latest stories", "is-style-label"), latest_five], "gunnr-rail gunnr-filled", gap=sp("40")), width=480)
 
 pattern("story-grid", "Story Grid", "Six stories as a grid of cards with excerpts.",
         MAG + ["query", "posts"], "grid, cards, stories, posts",
@@ -521,8 +521,8 @@ def template(slug, name, types, description, inner, setup=""):
     templates[slug] = '<!-- wp:pattern {"slug":"gunnr/hidden-%s"} /-->\n' % slug
 
 
-template("front-page", "Front Page", "front-page, home", "The lead story and the top five, then rows for the sections, a long read, the opinion columns, the latest stories and the editor’s picks.",
-         [d("site-title", level=1, isLink=False, c="screen-reader-text"), when("$gunnr_empty", EMPTY), ref("lead-story"), ref("section-row"), SLOT, ref("long-read"), ref("section-cards"), ref("section-columns"), ref("opinion"), ref("latest-and-picks")],
+template("front-page", "Front Page", "front-page, home", "The lead story and the five newest, then rows for the sections, a long read, the opinion columns, more stories and the editor’s picks.",
+         [d("site-title", level=1, isLink=False, c="screen-reader-text"), when("$gunnr_empty", EMPTY), ref("lead-story"), ref("section-row"), SLOT, ref("long-read"), ref("section-cards"), ref("section-columns"), ref("opinion"), ref("more-and-picks")],
          setup="$gunnr_page  = 'page' === get_option( 'show_on_front' ) ? get_post( get_option( 'page_on_front' ) ) : null;\n$gunnr_empty = ! wp_count_posts()->publish && ( ! $gunnr_page || '' === trim( $gunnr_page->post_content ) );")
 
 PAGING = '<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->\n<!-- wp:query-pagination-previous /-->\n\n<!-- wp:query-pagination-numbers /-->\n\n<!-- wp:query-pagination-next /-->\n<!-- /wp:query-pagination -->'

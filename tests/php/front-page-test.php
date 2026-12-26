@@ -73,6 +73,17 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Two lists hold the newest stories, and a site without categories gets a row
+	 * that belongs to no section. A reader has to be able to tell them apart.
+	 */
+	public function test_every_heading_on_the_front_page_is_different() {
+		$this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight' ) );
+
+		preg_match_all( '#<h2[^>]*>([^<]+)</h2>#', $this->homepage(), $headings );
+		$this->assertSame( array( 'Latest stories', 'Keep reading', 'More stories', 'Editor’s picks', 'Sections', 'Latest' ), $headings[1] );
+	}
+
+	/**
 	 * The list beside the lead starts with the newest story, which must not be the lead again.
 	 */
 	public function test_the_newest_sticky_story_leads_and_is_not_repeated_beside_it() {
@@ -101,13 +112,13 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	/**
 	 * A picture in a list of headlines does not count as shown, whatever style it has.
 	 */
-	public function test_a_styled_picture_in_the_top_five_leaves_the_rows_below_alone() {
+	public function test_a_styled_picture_in_the_latest_five_leaves_the_rows_below_alone() {
 		$this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six' ) );
-		$top_five = str_replace( '"className":"gunnr-ranked-picture"', '"className":"gunnr-ranked-picture is-style-offset"', $this->pattern( 'top-five' ), $styled );
+		$latest_five = str_replace( '"className":"gunnr-numbered-picture"', '"className":"gunnr-numbered-picture is-style-offset"', $this->pattern( 'latest-five' ), $styled );
 		$this->assertSame( 1, $styled );
 
 		$this->go_to( home_url( '/' ) );
-		do_blocks( $top_five );
+		do_blocks( $latest_five );
 		$this->assertSame( array( 'Six', 'Five' ), $this->headlines( $this->render_query( array( 'gunnr' => 'fresh' ) ) ) );
 	}
 
@@ -137,7 +148,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 		for ( $position = 0; $position < 4; $position++ ) {
 			$rows[] = gunnr_front_section( $position )['name'];
 		}
-		$this->assertSame( array( 'City', 'Culture', 'Food', 'More stories' ), $rows );
+		$this->assertSame( array( 'City', 'Culture', 'Food', 'Keep reading' ), $rows );
 	}
 
 	/**
@@ -171,7 +182,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 
 		$html = $this->homepage();
 		$this->assertSame( array( 'Three', 'Two', 'One' ), $this->headlines( $html ) );
-		$this->assertStringNotContainsString( 'is-style-section">Latest</h2>', $html );
+		$this->assertStringNotContainsString( 'is-style-section">More stories</h2>', $html );
 	}
 
 	/**
@@ -192,7 +203,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	 */
 	public function test_the_newsletter_box_needs_a_published_page() {
 		$this->create_stories( array_fill( 0, 8, 'Story' ) );
-		$this->assertStringNotContainsString( 'Get the newsletter', $this->homepage( 'latest-and-picks' ) );
+		$this->assertStringNotContainsString( 'Get the newsletter', $this->homepage( 'more-and-picks' ) );
 
 		$page = self::factory()->post->create(
 			array(
@@ -201,7 +212,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 				'post_status' => 'draft',
 			)
 		);
-		$this->assertStringNotContainsString( 'Get the newsletter', $this->homepage( 'latest-and-picks' ) );
+		$this->assertStringNotContainsString( 'Get the newsletter', $this->homepage( 'more-and-picks' ) );
 
 		wp_update_post(
 			array(
@@ -209,7 +220,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 				'post_status' => 'publish',
 			)
 		);
-		$html = $this->homepage( 'latest-and-picks' );
+		$html = $this->homepage( 'more-and-picks' );
 		$this->assertStringContainsString( 'Get the newsletter', $html );
 		$this->assertStringContainsString( 'href="' . esc_url( get_permalink( $page ) ) . '"', $html );
 	}
@@ -267,7 +278,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 		stick_post( $stories['Four'] );
 		stick_post( $stories['Six'] );
 
-		$html = $this->homepage( 'lead-story' ) . do_blocks( $this->pattern( 'latest-and-picks' ) );
+		$html = $this->homepage( 'lead-story' ) . do_blocks( $this->pattern( 'more-and-picks' ) );
 		$this->assertSame( 'Six', $this->headlines( $html )[0] );
 		$rail = substr( $html, strpos( $html, 'Editor’s picks' ) );
 		$this->assertSame( array( 'Four', 'Two', 'Eight', 'Seven' ), $this->headlines( $rail ) );
@@ -302,7 +313,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 				),
 				array( 'Six', 'Five' ),
 			),
-			'an order'                                => array( 'top', array( 'order' => 'asc' ), array( 'Zero', 'One' ) ),
+			'an order'                                => array( 'latest', array( 'order' => 'asc' ), array( 'Zero', 'One' ) ),
 			'an excluded story'                       => array( 'fresh', array( 'exclude' => array( 'Six' ) ), array( 'Five', 'Four' ) ),
 			'sticky stories left out'                 => array(
 				'fresh',
@@ -418,9 +429,9 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	 */
 	public function data_previews() {
 		return array(
-			'lead'  => array( 'lead', false, array( 'Three', 'Two' ) ),
-			'top'   => array( 'top', true, array( 'Four', 'Two' ) ),
-			'picks' => array( 'picks', false, array( 'Two', 'Four' ) ),
+			'lead'   => array( 'lead', false, array( 'Three', 'Two' ) ),
+			'latest' => array( 'latest', true, array( 'Four', 'Two' ) ),
+			'picks'  => array( 'picks', false, array( 'Two', 'Four' ) ),
 		);
 	}
 

@@ -276,7 +276,7 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 		if ( ! $found ) {
 			$archive = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_for_posts' ) : 0;
 			return array(
-				'name'  => __( 'More stories', 'gunnr' ),
+				'name'  => __( 'Keep reading', 'gunnr' ),
 				'url'   => $archive ? (string) get_permalink( $archive ) : '',
 				'more'  => __( 'All stories', 'gunnr' ),
 				'tax'   => 'null',
@@ -343,7 +343,7 @@ if ( ! function_exists( 'gunnr_watch_pictures' ) ) :
 	 * @return string The markup, unchanged.
 	 */
 	function gunnr_watch_pictures( $block_content, $block, $instance ) {
-		$in_list = in_array( 'gunnr-ranked-picture', gunnr_block_classes( $block ), true );
+		$in_list = in_array( 'gunnr-numbered-picture', gunnr_block_classes( $block ), true );
 		if ( ! $in_list && ! empty( $instance->context['postId'] ) ) {
 			gunnr_note_shown_story( (int) $instance->context['postId'] );
 		}
@@ -449,9 +449,9 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	 * Gives the theme's Query blocks the stories their place on the page asks for.
 	 *
 	 * - lead, picks: sticky stories first, then the newest.
-	 * - top, fresh: the newest.
+	 * - latest, fresh: the newest.
 	 * - spare: a row that found no category. Empty on the front page, until it is given one.
-	 * - latest: the newest, shown above or not.
+	 * - more: the newest, shown above or not.
 	 * - related: stories from the same category.
 	 *
 	 * All but the last two leave out what the page has shown with a picture above.
@@ -459,7 +459,7 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	 *
 	 * On a front page with few stories, rows that would only repeat them stay
 	 * empty: up to four stories fit the lead and the list beside it, and up to
-	 * six are all on the page before the latest ones.
+	 * six are all on the page before the second list of new ones.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -488,9 +488,9 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 		}
 		if ( is_front_page() && 'post' === $query['post_type'] ) {
 			$least = array(
-				'fresh'  => 5,
-				'picks'  => 7,
-				'latest' => 7,
+				'fresh' => 5,
+				'picks' => 7,
+				'more'  => 7,
 			);
 			$total = (int) wp_count_posts()->publish;
 			if ( 'spare' === $place || ( isset( $least[ $place ] ) && $total < $least[ $place ] ) ) {
@@ -498,7 +498,7 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 				return $query;
 			}
 		}
-		if ( 'latest' === $place || 'spare' === $place ) {
+		if ( 'more' === $place || 'spare' === $place ) {
 			return $query;
 		}
 
@@ -516,7 +516,7 @@ add_filter( 'query_loop_block_query_vars', 'gunnr_query_vars', 10, 2 );
 
 if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 	/**
-	 * Shows the same lead, top five and editor's picks in the editor as on the site.
+	 * Shows the same lead, latest five and editor's picks in the editor as on the site.
 	 *
 	 * The editor asks the REST API for the stories of a Query block, and sends the
 	 * settings it does not know along. It asks for one block at a time, so the
@@ -530,7 +530,7 @@ if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 	 */
 	function gunnr_preview_stories( $query, $request ) {
 		$place = $request['gunnr'];
-		if ( ! in_array( $place, array( 'lead', 'top', 'picks' ), true ) ) {
+		if ( ! in_array( $place, array( 'lead', 'latest', 'picks' ), true ) ) {
 			return $query;
 		}
 
@@ -540,7 +540,7 @@ if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 		);
 		$lead   = 'lead' === $place ? array() : get_posts( gunnr_arrange_stories( $newest, array(), true ) );
 
-		return gunnr_arrange_stories( $query, $lead, 'top' !== $place );
+		return gunnr_arrange_stories( $query, $lead, 'latest' !== $place );
 	}
 endif;
 add_filter( 'rest_post_query', 'gunnr_preview_stories', 10, 2 );

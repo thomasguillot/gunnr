@@ -4,7 +4,7 @@
  * Slug: gunnr/hidden-front-page
  * Template Types: front-page, home
  * Inserter: no
- * Description: The lead story and the top five, then rows for the sections, a long read, the opinion columns, the latest stories and the editor’s picks.
+ * Description: The lead story and the five newest, then rows for the sections, a long read, the opinion columns, more stories and the editor’s picks.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -48,7 +48,7 @@ $gunnr_empty = ! wp_count_posts()->publish && ( ! $gunnr_page || '' === trim( $g
 
 <!-- wp:pattern {"slug":"gunnr/opinion"} /-->
 
-<!-- wp:pattern {"slug":"gunnr/latest-and-picks"} /-->
+<!-- wp:pattern {"slug":"gunnr/more-and-picks"} /-->
 </main>
 <!-- /wp:group -->
 
