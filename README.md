@@ -4,7 +4,7 @@ A WordPress block theme for magazines and blogs, with strong headlines and confi
 
 ## Install
 
-Copy or symlink this folder into `wp-content/themes/gunnr` and activate **Gunnr**. Needs WordPress 7.2 or later.
+Copy or symlink this folder into `wp-content/themes/gunnr` and activate **Gunnr**. Needs WordPress 7.2 and PHP 8.3, or later.
 
 The front page fills itself:
 
@@ -170,7 +170,7 @@ npm run test:pages                    # pages with a long name, no picture, join
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
 
-CI runs the same commands on every pull request and on `main`. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
+CI runs the same commands on every pull request and on `main`, those that need WordPress on PHP 8.3 and 8.6. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
 
 Rules that differ from the standards, and why:
 
