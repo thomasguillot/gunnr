@@ -10,9 +10,12 @@
 <svg></svg>
 <script src="gunnr-parts.js"></script>
 <script>
-ground( 'clay' );
-add( dots( 'gold', ( x, y ) => 0.95 - y / 460, 12 ) + circle( 450, 250, 150, 'chalk' ) + grass( 420 ) );
-add( player( 340, 420, 1.5, 'sit', { shirt: 'gold', shorts: 'ink', socks: 'gold', flip: true } ) + player( 560, 420, 1.5, 'sit', { shirt: 'sea', shorts: 'chalk', socks: 'sea', skin: 'umber' } ) + ball( 450, 494, 34 ) );
+ground( 'sand' );
+add( dots( 'gold', ( x, y ) => 0.95 - y / 460, 12 ) + circle( 450, 270, 170, 'chalk' ) + grass( 420 ) );
+const gloves = ( x, flip ) => [ [ -46, 6 ], [ 52, -34 ] ].map( ( [ a, b ] ) => circle( x + ( flip ? -a : a ) * 1.7, 470 + b * 1.7, 20, 'chalk' ) ).join( '' );
+const shadow = ( x, y, r ) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="12" class="ink" opacity=".3"/>';
+add( shadow( 250, 502, 170 ) + shadow( 650, 502, 170 ) + shadow( 450, 516, 40 ) );
+add( player( 218, 470, 1.7, 'rest', { shirt: 'gold', shorts: 'ink', socks: 'gold' } ) + gloves( 218 ) + player( 682, 470, 1.7, 'rest', { shirt: 'sea', shorts: 'chalk', socks: 'sea', skin: 'umber', flip: true } ) + gloves( 682, true ) + ball( 450, 482, 34 ) );
 </script>
 </body>
 </html>
