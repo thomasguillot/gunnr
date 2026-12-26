@@ -81,13 +81,17 @@ const ball = ( cx, cy, r, turn = [ 0.5, 0.4, 0.2 ], shade = 'ink' ) => {
 /* Heads and shoulders in rows. Some raise their arms. */
 const crowd = ( top, rows, size, colors, arms = 0.25 ) => {
 	let out = '';
+	let near = [];
 	for ( let row = 0; row < rows; row++ ) {
+		near = near.slice( -Math.ceil( W / size ) );
 		const s = size * ( 1 + row * 0.18 );
 		const y = top + row * size * 0.95;
 		for ( let x = -s + ( row % 2 ) * s * 0.6; x < W + s; x += s * 1.15 ) {
-			const c = colors[ Math.floor( random() * colors.length ) ];
+			const free = colors.filter( ( color ) => ! near.some( ( [ nx, ncolor ] ) => color === ncolor && Math.abs( nx - x ) < s * 1.3 ) );
+			const c = ( free.length ? free : colors )[ Math.floor( random() * ( free.length || colors.length ) ) ];
+			near.push( [ x, c ] );
 			const dy = ( random() - 0.5 ) * s * 0.35;
-			out += circle( x.toFixed( 0 ), ( y + dy ).toFixed( 0 ), ( s * 0.27 ).toFixed( 1 ), c ) + path( 'M' + ( x - s * 0.52 ).toFixed( 0 ) + ' ' + ( y + dy + s * 1.7 ).toFixed( 0 ) + 'v' + ( -s * 0.95 ).toFixed( 0 ) + 'q0 ' + ( -s * 0.38 ).toFixed( 0 ) + ' ' + ( s * 0.52 ).toFixed( 0 ) + ' ' + ( -s * 0.38 ).toFixed( 0 ) + 't' + ( s * 0.52 ).toFixed( 0 ) + ' ' + ( s * 0.38 ).toFixed( 0 ) + 'v' + ( s * 0.95 ).toFixed( 0 ) + 'z', c );
+			out += circle( x.toFixed( 0 ), ( y + dy ).toFixed( 0 ), ( s * 0.27 ).toFixed( 1 ), c ) + rect( ( x - s * 0.1 ).toFixed( 0 ), ( y + dy + s * 0.18 ).toFixed( 0 ), ( s * 0.2 ).toFixed( 0 ), ( s * 0.3 ).toFixed( 0 ), c ) + path( 'M' + ( x - s * 0.52 ).toFixed( 0 ) + ' ' + ( y + dy + s * 1.7 ).toFixed( 0 ) + 'v' + ( -s * 0.95 ).toFixed( 0 ) + 'q0 ' + ( -s * 0.38 ).toFixed( 0 ) + ' ' + ( s * 0.52 ).toFixed( 0 ) + ' ' + ( -s * 0.38 ).toFixed( 0 ) + 't' + ( s * 0.52 ).toFixed( 0 ) + ' ' + ( s * 0.38 ).toFixed( 0 ) + 'v' + ( s * 0.95 ).toFixed( 0 ) + 'z', c );
 			if ( random() < arms ) {
 				out += path( 'M' + ( x - s * 0.42 ).toFixed( 0 ) + ' ' + ( y + dy + s * 0.75 ).toFixed( 0 ) + 'l' + ( -s * 0.22 ).toFixed( 0 ) + ' ' + ( -s * 1.15 ).toFixed( 0 ) + 'M' + ( x + s * 0.42 ).toFixed( 0 ) + ' ' + ( y + dy + s * 0.75 ).toFixed( 0 ) + 'l' + ( s * 0.24 ).toFixed( 0 ) + ' ' + ( -s * 1.2 ).toFixed( 0 ), '', 'style="fill:none;stroke-linecap:round;stroke:var(--' + c + ');stroke-width:' + ( s * 0.2 ).toFixed( 1 ) + '"' );
 			}
@@ -112,7 +116,7 @@ const waves = ( top, c, rows = 7, low = H ) => {
 
 /* A round tree with a trunk, standing on y. */
 const tree = ( x, y, r, c, shade ) => rect( x - r * 0.09, y - r * 1.2, r * 0.18, r * 1.2, 'ink' ) + circle( x, y - r * 1.6, r, c ) +
-	dots( shade, ( a, b ) => Math.hypot( a - x, b - y + r * 1.6 ) < r * 0.94 ? ( a - x + b - y + r * 1.6 ) / r * 0.7 : 0, 11, [ x - r, y - r * 2.6, 2 * r, 2 * r ] );
+	dots( shade, ( a, b ) => Math.hypot( a - x, b - y + r * 1.6 ) < r * 0.88 ? ( a - x + b - y + r * 1.6 ) / r * 0.7 : 0, Math.min( 11, r / 5 ), [ x - r, y - r * 2.6, 2 * r, 2 * r ] );
 
 /* A player around the hips, about 230 high, facing right. A pose lists the joints: head, shoulders, elbows, hands, knees and feet. */
 const poses = {
@@ -121,8 +125,10 @@ const poses = {
 	run: [ 16, -124, 9, -88, -32, -66, -12, -34, 44, -62, 58, -94, -22, 46, -68, 62, 42, 32, 36, 90 ],
 	cheer: [ 0, -130, 0, -92, -42, -122, -48, -172, 42, -122, 48, -172, -22, 48, -34, 100, 22, 48, 34, 100 ],
 	jump: [ 14, -130, 4, -92, -42, -86, -76, -108, 46, -84, 76, -66, -28, 38, -54, 80, 20, 44, 2, 94 ],
-	reach: [ 0, -128, 0, -92, -20, -138, -26, -188, 22, -138, 20, -190, -20, 46, -46, 92, 16, 50, 20, 104 ],
+	reach: [ 0, -128, 0, -92, -41, -132, -32, -188, 41, -132, 30, -190, -20, 46, -46, 92, 16, 50, 20, 104 ],
 	sit: [ 4, -128, 0, -92, -30, -56, -44, -8, 26, -56, 50, -28, 46, -10, 50, 46, 60, -6, 74, 50 ],
+	rest: [ 4, -124, -4, -88, -34, -52, -46, 2, 30, -56, 52, -34, 40, -38, 66, 6, 58, -34, 88, 8 ],
+	dive: [ 5, -110, 0, -90, -40, -126, -24, -184, 41, -122, 18, -186, -12, 50, -20, 102, 26, 42, 20, 92 ],
 };
 const player = ( x, y, scale, pose, { shirt = 'red', shorts = 'chalk', socks = shirt, skin = 'clay', hair = 'ink', turn = 0, flip = false } = {} ) => {
 	const p = Array.isArray( pose ) ? pose : poses[ pose ];
@@ -131,12 +137,12 @@ const player = ( x, y, scale, pose, { shirt = 'red', shorts = 'chalk', socks = s
 	const arm = ( a, b, side ) => limb( j( a ), j( b ), skin, 15 ) + limb( ( p[ 2 ] + side * 21 ) + ' ' + ( p[ 3 ] + 6 ), j( a ), shirt, 20 );
 	const leg = ( a, b, side ) => {
 		const [ kx, ky, fx, fy ] = [ p[ a * 2 ], p[ a * 2 + 1 ], p[ b * 2 ], p[ b * 2 + 1 ] ];
-		return limb( side * 11 + ' 4', j( a ), skin, 21 ) + limb( j( a ), j( b ), socks, 17 ) + limb( side * 11 + ' 2', ( side * 11 + ( kx - side * 11 ) * 0.62 ) + ' ' + ky * 0.62, shorts, 29 ) + limb( ( fx - 3 ) + ' ' + ( fy + 5 ), ( fx + 17 ) + ' ' + ( fy + 5 ), 'ink', 13 );
+		return limb( side * 11 + ' 4', j( a ), shorts === socks ? socks : skin, 21 ) + limb( j( a ), j( b ), socks, 17 ) + limb( side * 11 + ' 2', ( side * 11 + ( kx - side * 11 ) * 0.62 ) + ' ' + ky * 0.62, shorts, 29 ) + limb( ( fx - 3 ) + ' ' + ( fy + 5 ), ( fx + 17 ) + ' ' + ( fy + 5 ), 'ink', 13 );
 	};
 	const [ hx, hy, sx, sy ] = p;
 	return '<g transform="translate(' + x + ' ' + y + ') rotate(' + turn + ') scale(' + ( flip ? -scale : scale ) + ' ' + scale + ')">' + arm( 2, 3, -1 ) + leg( 6, 7, -1 ) + leg( 8, 9, 1 ) +
 		path( 'M' + ( sx - 30 ) + ' ' + ( sy + 2 ) + 'Q' + sx + ' ' + ( sy - 12 ) + ' ' + ( sx + 30 ) + ' ' + ( sy + 2 ) + 'L25 6H-25Z', shirt ) +
-		limb( sx + ' ' + ( sy - 4 ), ( hx + sx ) / 2 + ' ' + ( hy + 18 ), skin, 14 ) + circle( hx, hy, 21, skin ) + path( 'M' + ( hx - 22 ) + ' ' + ( hy + 2 ) + 'a22 22 0 0 1 43 -8q-20 -2 -26 -1q-6 2 -8 12z', hair ) + arm( 4, 5, 1 ) + '</g>';
+		limb( sx + ' ' + ( sy - 8 ), ( hx + sx ) / 2 + ' ' + ( hy + 18 ), skin, 14 ) + circle( hx, hy, 21, skin ) + path( 'M' + ( hx - 22 ) + ' ' + ( hy + 2 ) + 'a22 22 0 0 1 43 -8q-20 -2 -26 -1q-6 2 -8 12z', hair ) + arm( 4, 5, 1 ) + '</g>';
 };
 
 /* Grass with a soft shade toward the bottom. */
