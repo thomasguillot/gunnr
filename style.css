@@ -114,7 +114,7 @@ textarea {
 	z-index: -1;
 }
 
-[dir="rtl"] .gunnr-textured::before {
+[dir="rtl"] :is(.gunnr-textured, .gunnr-lead-band)::before {
 	transform: scaleX(-1);
 }
 
