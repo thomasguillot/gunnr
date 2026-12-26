@@ -76,6 +76,10 @@ body:not(.block-editor-iframe__body) .wp-site-blocks {
 	margin-block-start: 0;
 }
 
+:is(.wp-site-blocks, .wp-site-blocks > .product) > main {
+	margin-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--70);
+}
+
 .wp-element-button,
 .wp-block-button__link {
 	cursor: pointer;
