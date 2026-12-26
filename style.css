@@ -294,6 +294,7 @@ textarea {
 
 .gunnr-lead .gunnr-highlight {
 	margin-block-start: clamp(-7.5rem, -9vw, -3.5rem);
+	min-height: clamp(3.5rem, 9vw, 7.5rem);
 	padding-inline-end: 1rem;
 	position: relative;
 }
@@ -374,6 +375,7 @@ textarea {
 
 .gunnr-lead:not(:has(.gunnr-lead-picture)) .gunnr-highlight {
 	margin-block-start: var(--wp--preset--spacing--50);
+	min-height: 0;
 }
 
 .gunnr-lead:not(:has(.gunnr-lead-picture)) .is-style-highlight {
