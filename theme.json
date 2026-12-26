@@ -522,8 +522,8 @@
 				},
 				":hover": {
 					"color": {
-						"background": "var(--wp--preset--color--ink)",
-						"text": "var(--wp--preset--color--base)"
+						"background": "transparent",
+						"text": "var(--wp--preset--color--ink)"
 					},
 					"border": {
 						"color": "var(--wp--preset--color--ink)"
@@ -531,8 +531,11 @@
 				},
 				":active": {
 					"color": {
-						"background": "var(--wp--preset--color--ink)",
-						"text": "var(--wp--preset--color--base)"
+						"background": "transparent",
+						"text": "var(--wp--preset--color--ink)"
+					},
+					"border": {
+						"color": "var(--wp--preset--color--ink)"
 					}
 				},
 				":focus-visible": {

@@ -285,6 +285,7 @@ FIELD = {
     "typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.35"},
 }
 BUTTON_PAD = {"top": "0.625rem", "bottom": "0.625rem", "left": "1.125rem", "right": "1.125rem"}
+BUTTON_OVER = {"color": {"background": "transparent", "text": c("ink")}, "border": {"color": c("ink")}}
 LOUD = {
     "border": {**{s: {"color": c("ink"), "style": "solid", "width": custom("shape", "rule")} for s in ("top", "bottom")},
                **{s: {"width": "0"} for s in ("left", "right")}},
@@ -377,8 +378,8 @@ theme = {
                 "color": {"background": c("accent"), "text": c("accent-ink")},
                 "spacing": {"padding": BUTTON_PAD},
                 "typography": {"fontFamily": ff("display"), "fontSize": fs("md"), "fontWeight": T("label-weight"), "letterSpacing": "0.02em", "lineHeight": "1.1", "textDecoration": "none"},
-                ":hover": {"color": {"background": c("ink"), "text": c("base")}, "border": {"color": c("ink")}},
-                ":active": {"color": {"background": c("ink"), "text": c("base")}},
+                ":hover": BUTTON_OVER,
+                ":active": BUTTON_OVER,
                 ":focus-visible": {"outline": {"color": c("ink"), "style": "solid", "width": "3px", "offset": "3px"}},
             },
             "caption": {"color": {"text": c("muted")}, "typography": SMALL},
