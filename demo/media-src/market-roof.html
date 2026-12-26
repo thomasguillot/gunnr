@@ -14,7 +14,7 @@ ground( 'sky' );
 add( dots( 'chalk', ( x, y ) => 0.8 - y / 420, 12 ) );
 add( poly( [ [ 0, 210 ], [ 450, 40 ], [ 900, 210 ], [ 900, 262 ], [ 450, 96 ], [ 0, 262 ] ], 'ink' ) );
 add( path( 'M0 262H900M90 262V226L190 262V188L290 262V150L390 262V112L450 262V90M450 262L510 112V262L610 150V262L710 188V262L810 226V262', 'line dark', 'style="stroke-width:9"' ) );
-add( [ 60, 840 ].map( ( x ) => rect( x - 13, 262, 26, 338, 'ink' ) ).join( '' ) );
+add( [ 28, 872 ].map( ( x ) => rect( x - 13, 262, 26, 338, 'ink' ) ).join( '' ) );
 const stall = ( x, a, b ) => {
 	let out = rect( x, 400, 236, 200, 'ink' ) + rect( x + 14, 470, 208, 130, 'paper' );
 	for ( let i = 0; i < 6; i++ ) {
@@ -22,8 +22,8 @@ const stall = ( x, a, b ) => {
 	}
 	return out;
 };
-add( stall( 98, 'red', 'chalk' ) + stall( 366, 'gold', 'chalk' ) + stall( 634, 'leaf', 'chalk' ) );
-[ [ 126, 'red' ], [ 394, 'clay' ], [ 662, 'gold' ] ].forEach( ( [ x, c ] ) => {
+add( stall( 64, 'red', 'chalk' ) + stall( 332, 'gold', 'chalk' ) + stall( 600, 'leaf', 'chalk' ) );
+[ [ 92, 'red' ], [ 360, 'clay' ], [ 628, 'gold' ] ].forEach( ( [ x, c ] ) => {
 	for ( let r = 0; r < 3; r++ ) {
 		for ( let i = 0; i < 5 - r; i++ ) {
 			add( circle( x + 16 + r * 19 + i * 38, 560 - r * 32, 19, c ) + circle( x + 10 + r * 19 + i * 38, 554 - r * 32, 5, 'chalk' ) );
