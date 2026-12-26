@@ -43,6 +43,8 @@ Make it sticky. The newest sticky story leads the front page, and the other stic
 
 Your most used categories, in turn, and in alphabetical order when two are used as often. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. To choose for yourself, edit the front page template and set the category of each Query Loop block.
 
+The sign-up box shows when the site has a published page with the slug newsletter. With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
+
 = My pictures are not in full color. Why? =
 
 The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block and clear Filters, Duotone. The Signal style does not do this.

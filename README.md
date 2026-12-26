@@ -16,6 +16,8 @@ The front page fills itself:
 - Rows without stories are left out, and with fewer than seven stories so is the latest list, which would only repeat them. One story takes the whole width; two or three more sit beside it with their pictures.
 - The editor's preview shows the same lead, top five and first editor's pick. The rest of the rules run on the site only, so a row in the editor can repeat a story, and editor's picks can come up short. A front page template saved in the Site Editor keeps the lead it was saved with in the preview; the site still follows your sticky stories.
 - When a static page is set as the front page, that page's content appears after the first section row.
+- The sign-up box shows when the site has a published page with the slug `newsletter`.
+- With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
 
 Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading.
 
