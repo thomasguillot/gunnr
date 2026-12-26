@@ -386,7 +386,7 @@ pattern("photo-essay", "Photo Essay", "A wide picture and two smaller ones, with
             columns([
                 column([p("The first boat leaves at six. By then the fish has been sold and the coffee has been made twice.", "is-style-lead"), p("Replace the pictures with your own and keep the captions short: where, when, who.", "is-style-small")], width="33.33%", gap=sp("30")),
                 column([art("market.jpg", "Drawing of the roof trusses of a market hall over striped stalls", "4/3")], width="33.33%"),
-                column([art("street.jpg", "Drawing of a red bus on a winding road between numbered stops", "4/3")], width="33.33%"),
+                column([art("street.jpg", "Drawing of a red bus on a winding road between colored map pins", "4/3")], width="33.33%"),
             ], align="wide", gap=sp("40")),
         ], "is-style-section-ink"))
 
