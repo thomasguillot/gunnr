@@ -4,9 +4,15 @@ Put the theme on your site and see your own stories in it.
 
 This page is for site owners. It takes a few minutes, and you do not need to know any code.
 
-## Try it with the demo first
+## Try it with a demo first
 
-Gunnr comes with a demo site: a made-up soccer magazine, with 33 stories. You can [open it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/blueprint.json) without installing anything. Nothing you do there is kept.
+Gunnr comes with three made-up magazines. You can open each one in your browser without installing anything:
+
+- [Two Blocks Over](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/two-blocks-over/blueprint.json), about food and the city
+- [Doors at Eight](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/doors-at-eight/blueprint.json), about music and film
+- [The Ellery Post](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/ellery-post/blueprint.json), about soccer
+
+Each uses another style. Nothing you do there is kept.
 
 ## What you need
 

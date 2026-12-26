@@ -1,8 +1,8 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Gunnr demo: The Ellery Post",
-		"description": "The Gunnr magazine theme with The Ellery Post, a fictional soccer magazine from a city whose football team won the league.",
+		"title": "Gunnr demo: Two Blocks Over",
+		"description": "The Gunnr magazine theme with Two Blocks Over, a fictional magazine about eating and walking in a city.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
@@ -27,7 +27,7 @@
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php ellery-post"
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php two-blocks-over"
 		},
 		{
 			"step": "login",
