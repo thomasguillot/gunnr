@@ -231,8 +231,12 @@ textarea {
 	margin: 0;
 }
 
-:is(.gunnr-card, .gunnr-strip, .gunnr-line) .wp-block-post-featured-image {
+:is(.gunnr-card, .gunnr-strip, .gunnr-line) .wp-block-post-featured-image a {
 	overflow: hidden;
+}
+
+:is(.gunnr-card, .gunnr-strip, .gunnr-line) .wp-block-post-featured-image a:focus-visible {
+	border-radius: var(--wp--custom--shape--radius);
 }
 
 .gunnr-lead-band {
