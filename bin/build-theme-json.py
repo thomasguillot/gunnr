@@ -285,7 +285,7 @@ FIELD = {
     "typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.35"},
 }
 BUTTON_PAD = {"top": "0.625rem", "bottom": "0.625rem", "left": "1.125rem", "right": "1.125rem"}
-BUTTON_OVER = {"color": {"background": "transparent", "text": c("ink")}, "border": {"color": c("ink")}}
+BUTTON_OVER = {"color": {"background": c("base"), "text": c("ink")}, "border": {"color": c("ink")}}
 LOUD = {
     "border": {**{s: {"color": c("ink"), "style": "solid", "width": custom("shape", "rule")} for s in ("top", "bottom")},
                **{s: {"width": "0"} for s in ("left", "right")}},

@@ -522,7 +522,7 @@
 				},
 				":hover": {
 					"color": {
-						"background": "transparent",
+						"background": "var(--wp--preset--color--base)",
 						"text": "var(--wp--preset--color--ink)"
 					},
 					"border": {
@@ -531,7 +531,7 @@
 				},
 				":active": {
 					"color": {
-						"background": "transparent",
+						"background": "var(--wp--preset--color--base)",
 						"text": "var(--wp--preset--color--ink)"
 					},
 					"border": {
