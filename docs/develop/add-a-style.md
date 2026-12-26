@@ -46,6 +46,8 @@ A new texture is a CSS background drawn in `currentColor`. Keep it faint, becaus
 
 ## 5. Build and check
 
+The checks need the tools from [Change the theme](../CONTRIBUTING.md#change-the-theme), step 4.
+
 ```sh
 python3 bin/build-theme-json.py
 npm run test:contrast

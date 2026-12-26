@@ -35,6 +35,7 @@ Before a larger change, open an issue. It saves you work that may not fit.
    ```sh
    npm install && composer install
    pip install -r requirements-dev.txt
+   npx playwright install chromium
    npm run build
    npm run lint
    npm run test:generated
