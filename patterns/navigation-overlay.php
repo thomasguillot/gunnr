@@ -5,7 +5,7 @@
  * Categories: navigation
  * Block Types: core/template-part/navigation-overlay
  * Viewport width: 1280
- * Description: The small-screen menu in the main color of the style: the site title and a close button, the sections in poster type and a search field.
+ * Description: The small-screen menu in the main color of the style: the site title and a close button, the menu in poster type and a search field.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

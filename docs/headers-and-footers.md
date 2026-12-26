@@ -43,6 +43,8 @@ Both list all your pages. To choose which ones, delete the Page List block and a
 
 ## Edit the menu
 
+Until you make a menu, the header lists your pages. The footer finds your categories by itself, but the header does not, so add them here.
+
 1. Go to **Appearance**, **Editor**, **Navigation**.
 2. Use the plus button under the list to add a link. Search for a category or a page by name.
 3. Drag links to change their order, or open the menu beside one to remove it.

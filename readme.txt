@@ -39,6 +39,10 @@ The newsletter patterns hold buttons, not a form. Put the block of your newslett
 
 Make it sticky. The sticky story with the newest date leads the front page, and the other sticky stories become the editor's picks. Without other sticky stories, there are no picks.
 
+= Where are my sections in the header? =
+
+Go to Appearance, Editor, Navigation and add your categories. Until you do, the header lists your pages.
+
 = Which sections show on the front page? =
 
 Your most used categories, in turn, and in alphabetical order when two are used as often. The opinion row shows a category with the slug opinion, columns, comment, op-ed or editorials, and the long read band one called long-reads, features, essays, stories or interviews. To choose for yourself, edit the front page template and set the category of each Query Loop block.

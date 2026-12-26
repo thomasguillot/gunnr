@@ -5,7 +5,7 @@
  * Categories: header
  * Block Types: core/template-part/header
  * Viewport width: 1280
- * Description: The site title on a block of color, the sections and a search button that opens a field.
+ * Description: The site title on a block of color, the menu and a search button that opens a field.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -20,7 +20,7 @@
 <!-- wp:site-title {"level":0} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( __( 'Sections', 'gunnr' ) ); ?>,"layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"1.5rem"}}} /-->
+<!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( __( 'Menu', 'gunnr' ) ); ?>,"layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"1.5rem"}}} /-->
 
 <!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'gunnr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonPosition":"button-only","buttonUseIcon":true,"className":"gunnr-header-search"} /--></div>
 <!-- /wp:group --></div>

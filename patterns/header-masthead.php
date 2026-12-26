@@ -5,7 +5,7 @@
  * Categories: header
  * Block Types: core/template-part/header
  * Viewport width: 1280
- * Description: The site title across the page like a front cover, with the tagline above and the sections on a line below.
+ * Description: The site title across the page like a front cover, with the tagline above and the menu on a line below.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -24,6 +24,6 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"wide","className":"gunnr-masthead-nav","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide gunnr-masthead-nav"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( __( 'Sections', 'gunnr' ) ); ?>,"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"2rem"}}} /--></div>
+<div class="wp-block-group alignwide gunnr-masthead-nav"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( __( 'Menu', 'gunnr' ) ); ?>,"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"2rem"}}} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

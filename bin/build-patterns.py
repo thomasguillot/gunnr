@@ -447,19 +447,19 @@ def nav(label, **o):
     return d("navigation", overlay="navigation-overlay", icon="menu", ariaLabel=A(label), **o)
 
 
-pattern("header", "Header", "The site title on a block of color, the sections and a search button that opens a field.",
-        ["header"], "", group([group([WORDMARK, nav("Sections", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
+pattern("header", "Header", "The site title on a block of color, the menu and a search button that opens a field.",
+        ["header"], "", group([group([WORDMARK, nav("Menu", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
         extra="Block Types: core/template-part/header")
 
-pattern("header-masthead", "Header, Masthead", "The site title across the page like a front cover, with the tagline above and the sections on a line below.",
+pattern("header-masthead", "Header, Masthead", "The site title across the page like a front cover, with the tagline above and the menu on a line below.",
         ["header"], "", group([
             group([d("site-tagline"), SEARCH], "gunnr-masthead-top", align="wide", layout=APART),
             group([d("site-title", level=0, c="gunnr-masthead-title")], "is-style-section-color gunnr-textured gunnr-masthead", align="full", pad={"top": "0", "bottom": "0"}),
-            group([nav("Sections", layout={"type": "flex", "justifyContent": "center"}, style={"spacing": {"blockGap": "2rem"}})], "gunnr-masthead-nav", align="wide"),
+            group([nav("Menu", layout={"type": "flex", "justifyContent": "center"}, style={"spacing": {"blockGap": "2rem"}})], "gunnr-masthead-nav", align="wide"),
         ], "gunnr-header-masthead", align="full", layout=PAGE, gap="0"),
         extra="Block Types: core/template-part/header")
 
-pattern("navigation-overlay", "Navigation Overlay", "The small-screen menu in the main color of the style: the site title and a close button, the sections in poster type and a search field.",
+pattern("navigation-overlay", "Navigation Overlay", "The small-screen menu in the main color of the style: the site title and a close button, the menu in poster type and a search field.",
         ["navigation"], "", group([
             group([d("site-title", level=0), d("navigation-overlay-close")], layout=APART),
             d("navigation", overlayMenu="never", showSubmenuIcon=False, submenuVisibility="always", layout={"type": "flex", "orientation": "vertical"}, style={"spacing": {"blockGap": "0"}}, ariaLabel=A("Menu")),
