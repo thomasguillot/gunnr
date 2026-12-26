@@ -45,7 +45,8 @@ if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	 * Tells the stylesheet how long the site title is.
 	 *
 	 * Where the title is set large, its size follows from the number of letters
-	 * in a line. Up to twelve stay on one line; a longer title takes two.
+	 * in a line. Up to twelve stay on one line; a longer title takes two. M and
+	 * W are much wider than the rest, so two of them count as three letters.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -53,7 +54,10 @@ if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	 */
 	function gunnr_name_styles() {
 		$name  = trim( wp_strip_all_tags( html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) ) );
-		$width = function_exists( 'mb_strwidth' ) ? 'mb_strwidth' : 'mb_strlen';
+		$width = static function ( $text ) {
+			$letters = function_exists( 'mb_strwidth' ) ? mb_strwidth( $text ) : mb_strlen( $text );
+			return $letters + (int) floor( preg_match_all( '/[mw]/i', $text ) / 2 );
+		};
 		$count = max( 1, $width( $name ) );
 		$words = preg_split( '/\s+/u', $name );
 		$words = false === $words ? array( $name ) : $words;

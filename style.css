@@ -621,13 +621,20 @@ textarea {
 	--gunnr-room: min(17rem, 100vw - var(--gunnr-edge) * 2 - 10rem);
 	font-size: clamp(1.125rem, var(--gunnr-room) / (var(--gunnr-letters, 6) * var(--gunnr-advance)), 3rem);
 	line-height: var(--wp--custom--typography--wordmark-leading);
-	max-width: calc(var(--gunnr-letters, 6) * var(--gunnr-advance) * 0.82em + 0.5em);
+	max-width: calc(var(--gunnr-letters, 6) * var(--gunnr-advance) * 1em);
 	text-wrap: balance;
 }
 
 .wp-block-site-title {
 	min-width: 0;
 	overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+	.gunnr-wordmark .wp-block-site-title {
+		min-width: min-content;
+		overflow-wrap: break-word;
+	}
 }
 
 .gunnr-wordmark:not(:has(img)) .wp-block-site-logo {
