@@ -74,8 +74,8 @@ Headlines, labels, numerals and the interface use Mona Sans at two widths, from 
 Everything that depends on a typeface is in `bin/build-theme-json.py`. The only other place that names a font is `gunnr_preload_font()` in `functions.php`.
 
 1. Put the files in `assets/fonts/` and change the entry in `FACES`. Keep its slug: `display`, `sans` or `text`.
-2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline.
-3. Set labels, numerals, the article headline, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size.
+2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline. `headRise` is how far capitals reach above the middle of their line, as a share of their size: it puts a headline at the height of the numeral beside it.
+3. Set labels, numerals, the article headline, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size. `numeralRise` is `headRise` for the figures.
 4. Run the script, and update the credits here and in `readme.txt`.
 
 ## Structure
@@ -222,9 +222,9 @@ All of them are core blocks.
 
 ## Gaffr
 
-[Gaffr](https://github.com/thomasguillot/gaffr) is a separate plugin with live blog and match blocks: scores, line-ups, standings and more. Gunnr does not need it; a sports title may want it. With it active:
+[Gaffr](https://github.com/thomasguillot/gaffr) is a separate plugin with live blog and match blocks: scores, lineups, standings and more. Gunnr does not need it; a sports title may want it. With it active:
 
-- `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the style, so its blocks follow every style and section style. Yellow and red cards keep their own colors, on a white chip, and the field in a line-up stays green.
+- `functions.php` loads `assets/css/gaffr.css` on the site and in the editor when the `gaffr/liveblog` block is registered. It sets the plugin's `--gaffr-*` properties from the style, so its blocks follow every style and section style. Yellow and red cards keep their own colors, on a white chip, and the field in a lineup stays green.
 - `theme.json` sets the type of `gaffr/liveblog`, `gaffr/scoreboard`, `gaffr/timeline`, `gaffr/match-stats`, `gaffr/lineup`, `gaffr/form-guide`, `gaffr/player-card` and `gaffr/standings`. WordPress skips these while the plugin is not active.
 
 ## Try it in Playground
