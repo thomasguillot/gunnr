@@ -46,7 +46,7 @@ A section or tag of the demo stays as long as a story or draft of yours uses it.
 
 These belong to the whole site, so the seed does change them:
 
-- the title and tagline, time zone, date format, stories per page, comments, permalinks, home page and posts page, and the style of Gunnr. What they were before the first seed is in the option `gunnr_demo_before`: `wp option get gunnr_demo_before`;
+- the title and tagline, time zone, date and time format, stories per page, comments, permalinks, home page and posts page, and the style of Gunnr. What they were before the first seed is in the option `gunnr_demo_before`: `wp option get gunnr_demo_before`;
 - “Hello world!” and “Sample Page”, which become drafts if nobody has edited them;
 - the plugin Simple Local Avatars, which it activates, and the file `gunnr-static-export-switch.php` in `wp-content/mu-plugins/`.
 
@@ -67,7 +67,7 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin activate gaffr --al
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-gaffr.php --allow-root"
 ```
 
-It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 21 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the line-ups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
+It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 21 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the lineups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
 
 Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. Seeding another magazine takes the live match away. To go back to The Ellery Post without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
 

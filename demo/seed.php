@@ -31,6 +31,7 @@ gunnr_demo_settings(
 	$data['site'] + array(
 		'timezone_string'        => 'America/New_York',
 		'date_format'            => 'F j, Y',
+		'time_format'            => 'g:i A',
 		'posts_per_page'         => 10,
 		'default_comment_status' => 'open',
 		'thread_comments'        => 1,
