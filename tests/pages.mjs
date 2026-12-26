@@ -244,6 +244,26 @@ try {
 		layout.footer === 'Latest',
 		layout.footer
 	);
+	for ( const [ width, expected ] of [
+		[ 1100, 1 ],
+		[ 1200, 2 ],
+	] ) {
+		await front.setViewportSize( { width, height: 900 } );
+		const columns = await front.evaluate(
+			() =>
+				new Set(
+					[ ...document.querySelectorAll( '.gunnr-dated' ) ].map(
+						( row ) => row.getBoundingClientRect().left
+					)
+				).size
+		);
+		check(
+			`More stories in ${ expected === 1 ? 'one column' : 'two columns' }, ${ width } wide`,
+			columns === expected,
+			columns
+		);
+	}
+	await front.setViewportSize( { width: 1280, height: 900 } );
 	const types = path.join( import.meta.dirname, '../styles/typography' );
 	for ( const file of fs.readdirSync( types ) ) {
 		const { title, settings } = JSON.parse(

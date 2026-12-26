@@ -342,7 +342,7 @@ textarea {
 	flex-basis: 100% !important;
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1200px) {
 
 	.wp-block-column:first-child:not(:has(+ .wp-block-column *)) > .wp-block-query > .gunnr-ruled:has(> .wp-block-post > .gunnr-dated):has(> :nth-child(2)) {
 		column-gap: var(--wp--preset--spacing--60);
