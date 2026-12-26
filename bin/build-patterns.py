@@ -182,8 +182,6 @@ def art(name, alt, ratio, **o):
         comment("image", a), k, src, esc(alt), ratio)
 
 
-# Stories
-
 def query(inner, per, layout=FLOW, c="", key=None, tax=None, place=None, sticky=None, exclude=None, offset=0, inherit=False, gap=None, align=None, after=None, order_c="", **extra):
     q = {"perPage": per, "pages": 0, "offset": offset, "postType": "post", "order": "desc", "orderBy": "date", "author": "", "search": "",
          "exclude": "@!%s!@" % exclude if exclude else [], "sticky": "@!%s!@" % sticky if sticky else "" if inherit else "ignore", "inherit": inherit,
@@ -395,8 +393,6 @@ pattern("author-card", "Author Card", "A writer: initials, name, a short biograp
         group([p('<span aria-hidden="true">%s</span>' % T("NW"), "gunnr-initials", raw=True), group([h(3, "Name of the writer", size="xl"), p("Covers the city, the money behind it and the people who sweep up after. Has lived on the same street since 2009."), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
               "gunnr-author", layout=ROW, gap=sp("40")), width=720)
 
-# Parts of a story
-
 pattern("timeline", "Timeline", "Moments in order, each with its time. Any unit works: years, hours, chapters.",
         PARTS_OF + ["text"], "timeline, events, history, dates, chronology",
         group([head("How it happened"), table(None, [["1931", "The first ferry crosses the harbor, with eleven passengers and a goat."], ["1968", "The bridge opens. The night boat keeps running for the people who live by it."], ["2009", "The last night boat ties up in October."], ["2026", "The city finds the money, and the captain finds her old keys."]], "is-style-timeline")], gap=sp("40")), width=720)
@@ -442,8 +438,6 @@ pattern("question-and-answer", "Questions and Answers", "An interview as questio
 pattern("listings", "Listings", "What is on and when, as a table with dates, events and places.",
         PARTS_OF + ["text"], "listings, events, calendar, schedule, what is on, agenda, program",
         group([head("What’s on"), table(["Date", "Event", "Where"], [["Fri, Jan 8", "Late opening at the print museum", "Tallow Street"], ["Sat, Jan 9", "Winter market, with soup", "Lantern Yard"], ["Sat, Jan 9", "A concert for two pianos and a kettle", "Old Customs House"], ["Sun, Jan 10", "Harbor walk, three miles, dogs welcome", "Pier 4"]], "is-style-listings")], align="wide", gap=sp("30")))
-
-# Headers and footers
 
 WORDMARK = group([d("site-logo", width=56, shouldSyncIcon=False), d("site-title", level=0)], "gunnr-wordmark", layout=ROW, gap="0.5rem")
 SEARCH = d("search", label=A("Site search"), showLabel=False, placeholder=A("Search"), buttonText=A("Search"), buttonPosition="button-only", buttonUseIcon=True, c="gunnr-header-search")
@@ -498,8 +492,6 @@ pattern("footer", "Footer", "The site title at poster size over three columns: a
 pattern("footer-simple", "Footer, Simple", "One line: the site title, the menu and the credit.",
         ["footer"], "footer, simple, small", group([group([d("site-title", level=0), PAGES, CREDIT], "gunnr-small-print", align="wide", layout=BETWEEN, gap=sp("30"))], "gunnr-footer-simple", align="full", layout=PAGE, pad={"top": sp("40"), "bottom": sp("40")}),
         extra="Block Types: core/template-part/footer")
-
-# Templates
 
 HEADER = d("template-part", slug="header", tagName="header")
 FOOTER = d("template-part", slug="footer", tagName="footer")
