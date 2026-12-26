@@ -188,9 +188,9 @@ def art(name, alt, ratio, **o):
         comment("image", a), k, src, esc(alt), ratio)
 
 
-def query(inner, per, layout=FLOW, c="", key=None, tax=None, place=None, sticky=None, exclude=None, offset=0, inherit=False, gap=None, align=None, after=None, order_c="", **extra):
-    q = {"perPage": per, "pages": 0, "offset": offset, "postType": "post", "order": "desc", "orderBy": "date", "author": "", "search": "",
-         "exclude": "@!%s!@" % exclude if exclude else [], "sticky": "@!%s!@" % sticky if sticky else "" if inherit else "ignore", "inherit": inherit,
+def query(inner, per, layout=FLOW, c="", key=None, tax=None, place=None, sticky="ignore", inherit=False, gap=None, align=None, after=None, order_c="", **extra):
+    q = {"perPage": per, "pages": 0, "offset": 0, "postType": "post", "order": "desc", "orderBy": "date", "author": "", "search": "",
+         "exclude": [], "sticky": "" if inherit else sticky, "inherit": inherit,
          **({"gunnr": "@!%s!@" % place if place else key} if place or key else {}),
          **({"taxQuery": "@!%s!@" % tax} if tax else {}), **extra}
     a = {"query": q, **({"align": align} if align else {}), **({"className": c} if c else {}), "layout": FLOW}
@@ -248,9 +248,6 @@ def head(text, link=None, condition=None):
     return group(inner, "gunnr-head", align="wide", layout=BETWEEN, gap="0.5rem 1.5rem")
 
 
-LEAD = "$gunnr_lead    = gunnr_front_lead();\n$gunnr_sticky  = $gunnr_lead['sticky'];\n$gunnr_exclude = $gunnr_lead['exclude'];"
-
-
 def section(inner, c="", pad="70", gap="50"):
     """A full-width band. Its margins are zero, so that bands with a background touch."""
     return group(inner, c, align="full", layout=PAGE, margin=ZERO, pad={"top": sp(pad), "bottom": sp(pad)}, gap=sp(gap))
@@ -287,25 +284,25 @@ def pattern(slug, name, description, categories, keywords, body, setup="", width
 MAG = ["gunnr"]
 PARTS_OF = ["gunnr-story-parts"]
 
-top_five = query([group([picture("3/2", c="gunnr-ranked-picture"), title(3, "xl"), d("post-date")], "gunnr-ranked", gap="0.375rem")], 5, key="top", exclude="gunnr_exclude", gap="0", order_c="gunnr-numbered")
+top_five = query([group([picture("3/2", c="gunnr-ranked-picture"), title(3, "xl"), d("post-date")], "gunnr-ranked", gap="0.375rem")], 5, key="top", gap="0", order_c="gunnr-numbered")
 lead = columns([
     column([query([group([
         picture("16/10", c="gunnr-lead-picture"),
         group([d("post-title", level=2, isLink=True, c="is-style-highlight")], "gunnr-highlight"),
         group([excerpt(34, c="is-style-lead"), byline(avatar=True, read=True)], "gunnr-lead-text", gap=sp("30")),
-    ], "gunnr-lead", gap="0")], 1, key="lead", sticky="gunnr_sticky")], width="66.66%"),
+    ], "gunnr-lead", gap="0")], 1, key="lead", sticky="")], width="66.66%"),
     column([group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40"))], width="33.33%"),
 ], "gunnr-lead-row", align="wide", gap=sp("50"))
 
 pattern("lead-story", "Lead Story with Top Five", "The lead story with its headline on a block of color across the picture, beside a ranked list of five stories.",
-        MAG + ["query", "posts"], "hero, lead, front page, top stories, ranked, magazine", group([lead], "gunnr-lead-band gunnr-filled", align="full", layout=PAGE, margin=ZERO, pad={"bottom": sp("30")}), setup=LEAD)
+        MAG + ["query", "posts"], "hero, lead, front page, top stories, ranked, magazine", group([lead], "gunnr-lead-band gunnr-filled", align="full", layout=PAGE, margin=ZERO, pad={"bottom": sp("30")}))
 
 pattern("lead-split", "Lead Story in Color", "One story on the main color of the style: a poster headline beside a tall picture.",
         MAG + ["query", "posts", "banner"], "hero, lead, feature, poster, magazine",
         section([query([columns([
             column([d("post-terms", term="category", c="is-style-label"), d("post-title", level=2, isLink=True, c="is-style-poster"), excerpt(30, c="is-style-lead"), byline(read=True)], width="55%", gap=sp("30")),
             column([picture("4/5")], width="45%"),
-        ], "gunnr-split", gap=sp("60"))], 1, key="lead", sticky="gunnr_sticky", align="wide")], "is-style-section-color gunnr-textured"), setup=LEAD)
+        ], "gunnr-split", gap=sp("60"))], 1, key="lead", sticky="", align="wide")], "is-style-section-color gunnr-textured"))
 
 pattern("section-row", "Section Row", "A section of the magazine, chosen from its most used categories: one large story and four small ones.",
         MAG + ["query", "posts"], "section, category, stories, news, row",
@@ -339,18 +336,18 @@ pattern("opinion", "Opinion Row", "Four columns with the portraits of their writ
         ], "gunnr-opinion", gap=sp("30"))], 4, layout=grid(4, "15rem"), place="gunnr_opinion_place", tax="gunnr_opinion_tax", gap=sp("50"), align="wide", order_c="gunnr-divided")], "is-style-section-paper gunnr-filled"), setup=pick("opinion", "'opinion'"))
 
 latest = query([group([d("post-date"), group([kicker(), title(3, "lg")], gap="0.25rem"), d("post-author-name", isLink=True)], "gunnr-latest")], 8, key="latest", gap="0", order_c="gunnr-ruled")
-picks = query([group([title(3, "lg"), byline()], "gunnr-ranked", gap="0.25rem")], 4, key="picks", sticky="gunnr_sticky", offset=1, gap="0", order_c="gunnr-ruled")
+picks = query([group([title(3, "lg"), byline()], "gunnr-ranked", gap="0.25rem")], 4, key="picks", sticky="", gap="0", order_c="gunnr-ruled")
 pattern("latest-and-picks", "Latest and Editor’s Picks", "The latest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.",
         MAG + ["query", "posts"], "latest, list, sidebar, rail, picks, newsletter",
         section([columns([
             column([head("Latest"), latest], width="64%", gap=sp("30")),
             column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail", gap=sp("40")),
                     when("$gunnr_newsletter", group([h(2, "Get the newsletter", size="xxl"), p("Our best stories, in your inbox."), buttons([button("Sign up", href="<?php echo esc_url( $gunnr_newsletter ); ?>")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30")))], width="36%", gap=sp("60")),
-        ], align="wide", gap=sp("60"))], "gunnr-filled"), setup=LEAD + "\n\n$gunnr_newsletter = get_page_by_path( 'newsletter' );\n$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';")
+        ], align="wide", gap=sp("60"))], "gunnr-filled"), setup="$gunnr_newsletter = get_page_by_path( 'newsletter' );\n$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';")
 
 pattern("top-five", "Top Five", "Five stories ranked with large numerals.",
         MAG + ["query", "posts"], "ranked, list, numbers, most read, popular",
-        group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40")), setup=LEAD, width=480)
+        group([h(2, "Top stories", "is-style-label"), top_five], "gunnr-rail gunnr-filled", gap=sp("40")), width=480)
 
 pattern("story-grid", "Story Grid", "Six stories as a grid of cards with excerpts.",
         MAG + ["query", "posts"], "grid, cards, stories, posts",

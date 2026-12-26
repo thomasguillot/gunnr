@@ -216,6 +216,230 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Print a list of headlines from a Query block with a place on the page.
+	 *
+	 * @param array  $settings Query settings that differ from a new block.
+	 * @param string $after    Blocks that follow the list, inside the Query block.
+	 * @return string HTML.
+	 */
+	private function render_query( $settings, $after = '' ) {
+		$query = array_merge(
+			array(
+				'perPage'  => 2,
+				'offset'   => 0,
+				'postType' => 'post',
+				'order'    => 'desc',
+				'orderBy'  => 'date',
+				'exclude'  => array(),
+				'sticky'   => 'ignore',
+				'inherit'  => false,
+			),
+			$settings
+		);
+		$block = wp_json_encode(
+			array(
+				'queryId' => 1,
+				'query'   => $query,
+			)
+		);
+		return do_blocks( '<!-- wp:query ' . $block . ' --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title /--><!-- wp:post-featured-image /--><!-- /wp:post-template -->' . $after . '</div><!-- /wp:query -->' );
+	}
+
+	/**
+	 * The rail holds the sticky stories but the lead, topped up with the newest.
+	 */
+	public function test_editors_picks_are_the_other_sticky_stories_then_the_newest() {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight' ) );
+		stick_post( $stories['Two'] );
+		stick_post( $stories['Four'] );
+		stick_post( $stories['Six'] );
+
+		$html = $this->homepage( 'lead-story' ) . do_blocks( $this->pattern( 'latest-and-picks' ) );
+		$this->assertSame( 'Six', $this->headlines( $html )[0] );
+		$rail = substr( $html, strpos( $html, 'Editor’s picks' ) );
+		$this->assertSame( array( 'Four', 'Two', 'Eight', 'Seven' ), $this->headlines( $rail ) );
+	}
+
+	/**
+	 * A template saved in the Site Editor holds a copy of the pattern.
+	 */
+	public function test_a_saved_lead_follows_the_sticky_story() {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three' ) );
+		$saved   = $this->pattern( 'lead-split' );
+		$this->go_to( home_url( '/' ) );
+		$this->assertSame( array( 'Three' ), $this->headlines( do_blocks( $saved ) ) );
+
+		stick_post( $stories['One'] );
+		$this->assertSame( array( 'One' ), $this->headlines( do_blocks( $saved ) ) );
+	}
+
+	/**
+	 * Data for test_settings_of_a_query_block_count().
+	 *
+	 * @return array[]
+	 */
+	public function data_query_settings() {
+		return array(
+			'an offset in a section row'              => array( 'fresh', array( 'offset' => 2 ), array( 'Four', 'Three' ) ),
+			'an offset in the lead'                   => array(
+				'lead',
+				array(
+					'offset' => 1,
+					'sticky' => '',
+				),
+				array( 'Six', 'Five' ),
+			),
+			'an order'                                => array( 'top', array( 'order' => 'asc' ), array( 'Zero', 'One' ) ),
+			'an excluded story'                       => array( 'fresh', array( 'exclude' => array( 'Six' ) ), array( 'Five', 'Four' ) ),
+			'sticky stories left out'                 => array(
+				'fresh',
+				array(
+					'sticky' => 'exclude',
+					'offset' => 3,
+				),
+				array( 'Two', 'One' ),
+			),
+			'sticky stories left out of the picks'    => array( 'picks', array( 'sticky' => 'exclude' ), array( 'Six', 'Five' ) ),
+			'sticky stories only'                     => array( 'fresh', array( 'sticky' => 'only' ), array( 'Three' ) ),
+			'sticky stories in no special place'      => array( 'lead', array( 'sticky' => 'ignore' ), array( 'Six', 'Five' ) ),
+			'a lead from a category with none sticky' => array(
+				'lead',
+				array(
+					'sticky'   => '',
+					'taxQuery' => array( 'include' => array( 'category' => 'Food' ) ),
+				),
+				array( 'Six', 'Five' ),
+			),
+			'a category for a row that had none'      => array( 'spare', array( 'taxQuery' => array( 'include' => array( 'category' => 'Food' ) ) ), array( 'Six', 'Five' ) ),
+		);
+	}
+
+	/**
+	 * What an editor sets in a block of the theme works as in any Query block.
+	 *
+	 * @dataProvider data_query_settings
+	 *
+	 * @param string   $place    Place on the page.
+	 * @param array    $settings Query settings, with names for IDs.
+	 * @param string[] $expected Headlines.
+	 */
+	public function test_settings_of_a_query_block_count( $place, $settings, $expected ) {
+		$food    = self::factory()->category->create( array( 'name' => 'Food' ) );
+		$stories = $this->create_stories( array( 'Zero', 'One', 'Two', 'Three', 'Four' ) ) + $this->create_stories( array( 'Five', 'Six' ), $food );
+		stick_post( $stories['Three'] );
+		if ( isset( $settings['exclude'] ) ) {
+			$settings['exclude'] = array( $stories['Six'] );
+		}
+		if ( isset( $settings['taxQuery'] ) ) {
+			$settings['taxQuery'] = array( 'include' => array( 'category' => array( $food ) ) );
+		}
+
+		$this->go_to( home_url( '/' ) );
+		$this->assertSame( $expected, $this->headlines( $this->render_query( array( 'gunnr' => $place ) + $settings ) ) );
+	}
+
+	/**
+	 * WordPress ignores the stories to leave out in a query for sticky stories only.
+	 */
+	public function test_a_row_of_sticky_stories_leaves_out_the_lead() {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five' ) );
+		stick_post( $stories['One'] );
+		stick_post( $stories['Three'] );
+		$sticky_only = array(
+			'gunnr'  => 'fresh',
+			'sticky' => 'only',
+		);
+
+		$this->homepage( 'lead-split' );
+		$this->assertSame( array( 'One' ), $this->headlines( $this->render_query( $sticky_only ) ) );
+	}
+
+	/**
+	 * Data for test_a_list_with_pages_goes_on_where_the_page_before_ended().
+	 *
+	 * @return array[]
+	 */
+	public function data_lists_with_pages() {
+		return array(
+			'a section row'  => array( 'fresh', 'ignore', array( 'Three', 'Two', 'One' ) ),
+			'editor’s picks' => array( 'picks', '', array( 'Four', 'Three', 'One' ) ),
+		);
+	}
+
+	/**
+	 * The page numbers come from a query of their own, which runs once the stories
+	 * of the list count as shown.
+	 *
+	 * @dataProvider data_lists_with_pages
+	 *
+	 * @param string   $place    Place on the page.
+	 * @param string   $sticky   Setting for sticky stories.
+	 * @param string[] $expected Headlines on the second page.
+	 */
+	public function test_a_list_with_pages_goes_on_where_the_page_before_ended( $place, $sticky, $expected ) {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven' ) );
+		stick_post( $stories['Two'] );
+		stick_post( $stories['Seven'] );
+
+		$this->homepage( 'lead-split' );
+		$_GET['query-1-page'] = 2;
+		$html                 = $this->render_query(
+			array(
+				'gunnr'   => $place,
+				'sticky'  => $sticky,
+				'perPage' => 3,
+			),
+			'<!-- wp:query-pagination --><div><!-- wp:query-pagination-numbers /--></div><!-- /wp:query-pagination -->'
+		);
+		unset( $_GET['query-1-page'] );
+
+		$this->assertSame( $expected, $this->headlines( $html ) );
+		preg_match_all( '#page-numbers[^>]*>(\d+)<#', $html, $numbers );
+		$this->assertSame( array( '1', '2' ), $numbers[1] );
+	}
+
+	/**
+	 * Data for test_the_editor_previews_the_stories_of_the_site().
+	 *
+	 * @return array[]
+	 */
+	public function data_previews() {
+		return array(
+			'lead'  => array( 'lead', false, array( 'Three', 'Two' ) ),
+			'top'   => array( 'top', true, array( 'Four', 'Two' ) ),
+			'picks' => array( 'picks', false, array( 'Two', 'Four' ) ),
+		);
+	}
+
+	/**
+	 * The editor gets the stories of a Query block from the REST API, and sends its
+	 * place on the page along.
+	 *
+	 * @dataProvider data_previews
+	 *
+	 * @param string   $place         Place on the page.
+	 * @param bool     $ignore_sticky What the editor sends for the sticky setting of the block.
+	 * @param string[] $expected      Headlines.
+	 */
+	public function test_the_editor_previews_the_stories_of_the_site( $place, $ignore_sticky, $expected ) {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Three', 'Four' ) );
+		stick_post( $stories['Two'] );
+		stick_post( $stories['Three'] );
+
+		$request = new WP_REST_Request( 'GET', '/wp/v2/posts' );
+		$request->set_query_params(
+			array(
+				'offset'        => 0,
+				'per_page'      => 2,
+				'ignore_sticky' => $ignore_sticky,
+				'gunnr'         => $place,
+			)
+		);
+		$titles = array_column( rest_do_request( $request )->get_data(), 'title' );
+		$this->assertSame( $expected, wp_list_pluck( $titles, 'rendered' ) );
+	}
+
+	/**
 	 * Data for test_the_site_title_is_measured_by_its_longest_line().
 	 *
 	 * @return array[]

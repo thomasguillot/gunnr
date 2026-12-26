@@ -14,7 +14,8 @@ The front page fills itself:
 - The opinion row looks for a category with the slug `opinion`, `columns`, `comment`, `op-ed` or `editorials`; the long read band for `long-reads`, `features`, `essays`, `stories` or `interviews`.
 - A story shown with its picture is not shown with a picture again further down.
 - Rows without stories are left out, and with fewer than seven stories so is the latest list, which would only repeat them. One story takes the whole width; two or three more sit beside it with their pictures. Without any stories, the page says so.
-- The editor's preview shows the same lead, top five and first editor's pick. The rest of the rules run on the site only, so a row in the editor can repeat a story, and editor's picks can come up short. A front page template saved in the Site Editor keeps the lead it was saved with in the preview; the site still follows your sticky stories.
+- The settings of each Query Loop block still count: an offset, an order, stories to leave out, or a choice for sticky posts. In the lead and the picks, **Include** puts sticky stories first.
+- The editor's preview shows the same lead, top five and editor's picks. It loads each list on its own, so a section row there can repeat a story, and a pick can too.
 - When a static page is set as the front page, that page's content appears after the first section row.
 - The sign-up box shows when the site has a published page with the slug `newsletter`.
 - With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.

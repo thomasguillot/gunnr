@@ -266,38 +266,6 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'gunnr_front_lead' ) ) :
-	/**
-	 * Finds the lead story, the newest sticky story or else the newest.
-	 *
-	 * The patterns write it into their Query blocks, so that the editor, which
-	 * does not run gunnr_query_vars(), opens on the same stories.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @return array {
-	 *     Query block attributes, as JSON.
-	 *
-	 *     @type string $sticky  Whether the lead query asks for sticky stories.
-	 *     @type string $exclude The lead story, for the lists beside it.
-	 * }
-	 */
-	function gunnr_front_lead() {
-		$args   = array(
-			'numberposts' => 1,
-			'fields'      => 'ids',
-		);
-		$sticky = get_option( 'sticky_posts' );
-		$lead   = $sticky ? get_posts( $args + array( 'post__in' => $sticky ) ) : array();
-		$found  = (bool) $lead;
-
-		return array(
-			'sticky'  => $found ? '"only"' : '"ignore"',
-			'exclude' => wp_json_encode( $found ? $lead : get_posts( $args ) ),
-		);
-	}
-endif;
-
 if ( ! function_exists( 'gunnr_note_shown_story' ) ) :
 	/**
 	 * Keeps the IDs of the stories a page has shown so far.
@@ -370,17 +338,80 @@ if ( ! function_exists( 'gunnr_size_tall_pictures' ) ) :
 endif;
 add_filter( 'render_block_core/post-featured-image', 'gunnr_size_tall_pictures', 10, 2 );
 
+if ( ! function_exists( 'gunnr_arrange_stories' ) ) :
+	/**
+	 * Leaves stories out of a query, and puts sticky stories first where it asks for them.
+	 *
+	 * Everything else in the query stays as it is. WordPress adds sticky stories on
+	 * top of the number asked for, so this picks the stories of the page itself.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $query        Query arguments.
+	 * @param int[] $hidden       Stories to leave out.
+	 * @param bool  $sticky_first Whether sticky stories lead, unless the query ignores them.
+	 * @return array Query arguments.
+	 */
+	function gunnr_arrange_stories( $query, $hidden, $sticky_first ) {
+		$query += array(
+			'post__in'       => array(),
+			'post__not_in'   => array(),
+			'offset'         => 0,
+			'posts_per_page' => (int) get_option( 'posts_per_page' ),
+		);
+
+		$query['post__not_in'] = array_merge( $query['post__not_in'], $hidden );
+		if ( $query['post__in'] ) {
+			// WP_Query reads only one of the two lists.
+			$left              = array_diff( $query['post__in'], $query['post__not_in'] );
+			$query['post__in'] = $left ? $left : array( 0 );
+			return $query;
+		}
+
+		$sticky = array_diff( array_map( 'intval', (array) get_option( 'sticky_posts' ) ), $query['post__not_in'] );
+		if ( ! $sticky_first || ! $sticky || ! empty( $query['ignore_sticky_posts'] ) ) {
+			return $query;
+		}
+
+		$ids   = array(
+			'fields' => 'ids',
+			'offset' => 0,
+		) + $query;
+		$first = get_posts(
+			array(
+				'post__in'       => $sticky,
+				'posts_per_page' => -1,
+			) + $ids
+		);
+		$rest  = get_posts(
+			array(
+				'post__not_in'   => array_merge( $query['post__not_in'], $sticky ),
+				'posts_per_page' => $query['offset'] + $query['posts_per_page'],
+			) + $ids
+		);
+		$page  = array_slice( array_merge( $first, $rest ), $query['offset'], $query['posts_per_page'] );
+
+		return array(
+			'post__in'            => $page ? $page : array( 0 ),
+			'orderby'             => 'post__in',
+			'offset'              => 0,
+			'ignore_sticky_posts' => 1,
+		) + $query;
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	/**
 	 * Gives the theme's Query blocks the stories their place on the page asks for.
 	 *
-	 * - lead: the newest sticky story, or the newest story.
-	 * - top: the newest, without the lead.
-	 * - fresh: nothing the page has shown with a picture above.
-	 * - spare: a row without a category of its own. Empty on the front page.
-	 * - picks: the other sticky stories, then the newest.
-	 * - latest: the newest.
+	 * - lead, picks: sticky stories first, then the newest.
+	 * - top, fresh: the newest.
+	 * - spare: a row that found no category. Empty on the front page, until it is given one.
+	 * - latest: the newest, shown above or not.
 	 * - related: stories from the same category.
+	 *
+	 * All but the last two leave out what the page has shown with a picture above.
+	 * What an editor sets in the block, such as an offset or an order, still counts.
 	 *
 	 * On a front page with few stories, rows that would only repeat them stay
 	 * empty: up to four stories fit the lead and the list beside it, and up to
@@ -393,8 +424,10 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	 * @return array Query arguments.
 	 */
 	function gunnr_query_vars( $query, $block ) {
+		static $hidden = array();
+
 		$place = isset( $block->context['query']['gunnr'] ) ? $block->context['query']['gunnr'] : '';
-		if ( ! $place || ! is_string( $place ) || 'core/post-template' !== $block->name ) {
+		if ( ! is_string( $place ) || '' === $place ) {
 			return $query;
 		}
 
@@ -406,7 +439,10 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 			return $query;
 		}
 
-		if ( is_front_page() ) {
+		if ( 'spare' === $place && $query['tax_query'] ) {
+			$place = 'fresh';
+		}
+		if ( is_front_page() && 'post' === $query['post_type'] ) {
 			$least = array(
 				'fresh'  => 5,
 				'picks'  => 7,
@@ -422,47 +458,48 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 			return $query;
 		}
 
-		// What the patterns wrote for the editor may have gone out of date since.
-		unset( $query['post__in'] );
-		$query['offset']              = 0;
-		$query['ignore_sticky_posts'] = 1;
-		$query['post__not_in']        = gunnr_note_shown_story();
-
-		$sticky = array_diff( array_map( 'intval', get_option( 'sticky_posts', array() ) ), $query['post__not_in'] );
-		if ( ! $sticky || ! in_array( $place, array( 'lead', 'picks' ), true ) ) {
-			return $query;
+		// The blocks that count the pages of a list run its query again, after its stories were shown.
+		$is_list = 'core/post-template' === $block->name;
+		$id      = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : '';
+		if ( $is_list || ! isset( $hidden[ $id ] ) ) {
+			$hidden[ $id ] = gunnr_note_shown_story();
 		}
 
-		$count = 'lead' === $place ? 1 : $query['posts_per_page'];
-		$ids   = get_posts(
-			array(
-				'post__in'    => $sticky,
-				'numberposts' => $count,
-				'fields'      => 'ids',
-			)
-		);
-		if ( 'picks' === $place && count( $ids ) < $count ) {
-			$ids = array_merge(
-				$ids,
-				get_posts(
-					array(
-						'exclude'     => array_merge( $query['post__not_in'], $ids ),
-						'numberposts' => $count - count( $ids ),
-						'fields'      => 'ids',
-					)
-				)
-			);
-		}
-		if ( $ids ) {
-			unset( $query['post__not_in'] );
-			$query['post__in'] = $ids;
-			$query['orderby']  = 'post__in';
-		}
-
-		return $query;
+		return gunnr_arrange_stories( $query, $hidden[ $id ], $is_list && in_array( $place, array( 'lead', 'picks' ), true ) );
 	}
 endif;
 add_filter( 'query_loop_block_query_vars', 'gunnr_query_vars', 10, 2 );
+
+if ( ! function_exists( 'gunnr_preview_stories' ) ) :
+	/**
+	 * Shows the same lead, top five and editor's picks in the editor as on the site.
+	 *
+	 * The editor asks the REST API for the stories of a Query block, and sends the
+	 * settings it does not know along. It asks for one block at a time, so the
+	 * lists cannot tell what is above them, and leave out the lead alone.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array           $query   Query arguments.
+	 * @param WP_REST_Request $request The request.
+	 * @return array Query arguments.
+	 */
+	function gunnr_preview_stories( $query, $request ) {
+		$place = $request['gunnr'];
+		if ( ! in_array( $place, array( 'lead', 'top', 'picks' ), true ) ) {
+			return $query;
+		}
+
+		$newest = array(
+			'fields'         => 'ids',
+			'posts_per_page' => 1,
+		);
+		$lead   = 'lead' === $place ? array() : get_posts( gunnr_arrange_stories( $newest, array(), true ) );
+
+		return gunnr_arrange_stories( $query, $lead, 'top' !== $place );
+	}
+endif;
+add_filter( 'rest_post_query', 'gunnr_preview_stories', 10, 2 );
 
 if ( ! function_exists( 'gunnr_drop_empty_rows' ) ) :
 	/**

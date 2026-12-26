@@ -11,10 +11,6 @@
  * @since Gunnr 1.0.0
  */
 
-$gunnr_lead    = gunnr_front_lead();
-$gunnr_sticky  = $gunnr_lead['sticky'];
-$gunnr_exclude = $gunnr_lead['exclude'];
-
 $gunnr_newsletter = get_page_by_path( 'newsletter' );
 $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';
 
@@ -51,7 +47,7 @@ $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_s
 <h2 class="wp-block-heading is-style-label"><?php esc_html_e( 'Editor’s picks', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"query":{"perPage":4,"pages":0,"offset":1,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":<?php echo $gunnr_sticky; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"inherit":false,"gunnr":"picks"},"layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"gunnr":"picks"},"layout":{"type":"default"}} -->
 <div class="wp-block-query"><!-- wp:post-template {"className":"gunnr-ruled","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <!-- wp:group {"className":"gunnr-ranked","style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-ranked"><!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->
