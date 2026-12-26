@@ -477,11 +477,15 @@ printf(
 ?>
 """, "is-style-small", raw=True)
 
-pattern("footer", "Footer", "The site title at poster size over three columns: about, the sections and the latest stories. Small print below.",
+SECTIONS = '%s\n<div class="wp-block-terms-query">%s</div>\n<!-- /wp:terms-query -->' % (
+    comment("terms-query", {"termQuery": {"perPage": 8, "taxonomy": "category", "order": "desc", "orderBy": "count", "include": [], "hideEmpty": True, "showNested": False, "inherit": False}}),
+    wrap("term-template", [d("term-name", isLink=True)]))
+
+pattern("footer", "Footer", "The site title at poster size over three columns: about, the most used sections and the latest stories. Small print below.",
         ["footer"], "footer, sections, about, small print", section([
             columns([
                 column([d("site-title", level=0, c="gunnr-footer-title"), d("site-tagline", c="gunnr-footer-line")], width="46%", gap=sp("30")),
-                column([h(2, "Sections", "gunnr-footer-head"), d("categories", showOnlyTopLevel=True)], width="20%", gap=sp("30")),
+                column([h(2, "Sections", "gunnr-footer-head"), SECTIONS], width="20%", gap=sp("30")),
                 column([h(2, "Latest", "gunnr-footer-head"), d("latest-posts", postsToShow=4)], width="34%", gap=sp("30")),
             ], align="wide", gap=sp("60")),
             group([PAGES, CREDIT], "gunnr-small-print", align="wide", layout=BETWEEN, gap=sp("30")),

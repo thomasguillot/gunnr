@@ -1160,6 +1160,14 @@
 					}
 				}
 			},
+			"core/term-template": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontSize": "var(--wp--preset--font-size--sm)",
+					"fontWeight": "500",
+					"lineHeight": "1.35"
+				}
+			},
 			"core/term-description": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--lg)",

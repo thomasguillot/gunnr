@@ -6,7 +6,7 @@
  * Keywords: footer, sections, about, small print
  * Block Types: core/template-part/footer
  * Viewport width: 1280
- * Description: The site title at poster size over three columns: about, the sections and the latest stories. Small print below.
+ * Description: The site title at poster size over three columns: about, the most used sections and the latest stories. Small print below.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -26,7 +26,11 @@
 <h2 class="wp-block-heading gunnr-footer-head"><?php esc_html_e( 'Sections', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:categories {"showOnlyTopLevel":true} /--></div>
+<!-- wp:terms-query {"termQuery":{"perPage":8,"taxonomy":"category","order":"desc","orderBy":"count","include":[],"hideEmpty":true,"showNested":false,"inherit":false}} -->
+<div class="wp-block-terms-query"><!-- wp:term-template -->
+<!-- wp:term-name {"isLink":true} /-->
+<!-- /wp:term-template --></div>
+<!-- /wp:terms-query --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"34%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->

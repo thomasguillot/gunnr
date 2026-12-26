@@ -126,6 +126,20 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A site can have a hundred categories, and the footer is on every page.
+	 */
+	public function test_footer_lists_the_eight_most_used_categories() {
+		for ( $count = 1; $count <= 9; $count++ ) {
+			$category = self::factory()->category->create( array( 'name' => "Used $count times" ) );
+			self::factory()->post->create_many( $count, array( 'post_category' => array( $category ) ) );
+		}
+
+		$html = do_blocks( '<!-- wp:pattern {"slug":"gunnr/footer"} /-->' );
+		preg_match_all( '#Used (\d) times#', $html, $listed );
+		$this->assertSame( array( '9', '8', '7', '6', '5', '4', '3', '2' ), $listed[1] );
+	}
+
+	/**
 	 * A quote or a backslash in a translation, such as the one in many date formats,
 	 * ends the JSON of a block early when the pattern does not encode it.
 	 */
