@@ -4,7 +4,7 @@ What was tested, how, and what was not. The target is WCAG 2.2, level AA.
 
 == Tested ==
 
-With axe-core (all its rules, best practices included), in Chrome: the front page, four articles, a long read among them, two section fronts, the blog home, an author, search with and without results, the not-found page, three pages and a page with every pattern. Signal at 1280 pixels, Signal, Night at 1280 and 390, Gazette, Velvet, Fern and Concrete at 1280, and Citrus at 390. No violations on the pages. The page of patterns has no title and no level 1 heading of its own, and holds both headers, so two search forms there share a name.
+With axe-core (all its rules, best practices included), in Chrome: the front page, six articles, a long read and a review among them, three section fronts, the blog home, an author, search with and without results, the not-found page, five pages and a page with every pattern. Signal at 1280 pixels, Signal, Night at 1280 and 390, Gazette, Velvet, Fern and Concrete at 1280, and Citrus at 390. No violations on the pages. The page of patterns has no title and no level 1 heading of its own, and holds both headers, so two search forms there share a name.
 
 Contrast was measured from the rendered colors of all text on the same pages and patterns, in all twelve styles at 1280 and 390 pixels, with the style's texture counted as if it covered the whole surface. Text on pictures was not counted, and there is none but the lead headline, which brings its own background. The lowest value in each style:
 
@@ -12,14 +12,14 @@ Contrast was measured from the rendered colors of all text on the same pages and
 * Gazette: 7.02:1. Gazette, Day: 6.21:1.
 * Velvet: 5.22:1. Velvet, Day: 5.92:1.
 * Citrus: 7.35:1. Citrus, Night: 7.35:1.
-* Fern: 6.36:1. Fern, Day: 5.21:1.
+* Fern: 6.21:1. Fern, Day: 5.21:1.
 * Concrete: 5.5:1. Concrete, Night: 6.31:1.
 
 In the Gaffr plugin's blocks, on a live match, a report and a league table, the lowest value for text is 5.18:1 (Signal, Night). The star on a pinned entry of a live blog is an icon and has 3.19:1 (Signal, Night).
 
 By keyboard, in Chrome, in Signal, Night at 1280 pixels: the first 70 stops on the front page and every stop on an article. Each was visible and had an outline of at least 2 pixels. At 390 pixels, the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button.
 
-Reflow: 15 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in the natural side of all six styles, and in Signal from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box.
+Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in the natural side of all six styles, and in Signal from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box. The same held with a site title of 30 letters, in two words or more and in one, and with headlines made of two very long words, at 320 to 1440 pixels.
 
 == Not tested ==
 

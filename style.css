@@ -114,6 +114,8 @@ textarea {
 }
 
 .is-style-label {
+	box-sizing: border-box;
+	max-width: 100%;
 	border-radius: var(--wp--custom--shape--label-radius);
 	padding: 0.34em 0.62em 0.28em;
 	width: fit-content;
@@ -159,6 +161,7 @@ textarea {
 }
 
 .gunnr-head > :first-child {
+	min-width: 0;
 	flex: 1 1 auto;
 }
 
@@ -360,7 +363,7 @@ textarea {
 	color: var(--wp--preset--color--link);
 	content: counter(rank) / "";
 	font-family: var(--wp--custom--typography--numeral);
-	font-size: 4.25rem;
+	font-size: var(--wp--custom--typography--rank-size);
 	font-weight: var(--wp--custom--typography--numeral-weight);
 	line-height: var(--wp--custom--typography--numeral-leading);
 }
@@ -602,9 +605,14 @@ textarea {
 .gunnr-wordmark .wp-block-site-title {
 	--gunnr-room: min(17rem, 100vw - var(--gunnr-edge) * 2 - 10rem);
 	font-size: clamp(1.125rem, var(--gunnr-room) / (var(--gunnr-letters, 6) * var(--gunnr-advance)), 3rem);
-	line-height: 0.86;
+	line-height: var(--wp--custom--typography--wordmark-leading);
 	max-width: calc(var(--gunnr-letters, 6) * var(--gunnr-advance) * 0.82em + 0.5em);
 	text-wrap: balance;
+}
+
+.wp-block-site-title {
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .gunnr-wordmark:not(:has(img)) .wp-block-site-logo {
@@ -757,6 +765,8 @@ textarea {
 	}
 
 	.gunnr-bar-row > .gunnr-wordmark {
+		flex: 0 1 auto;
+		min-width: 0;
 		margin-inline-end: auto;
 	}
 }
@@ -842,6 +852,7 @@ textarea {
 }
 
 .gunnr-article-head h1 {
+	line-height: var(--wp--custom--typography--title-leading);
 	font-size: calc(var(--wp--preset--font-size--title) * var(--wp--custom--typography--display-scale));
 	max-width: 24ch;
 }
@@ -1083,7 +1094,7 @@ textarea {
 	content: counter(rank);
 	flex: none;
 	font-family: var(--wp--custom--typography--numeral);
-	font-size: 3.5rem;
+	font-size: var(--wp--custom--typography--rank-size);
 	font-weight: var(--wp--custom--typography--numeral-weight);
 	line-height: var(--wp--custom--typography--numeral-leading);
 	min-width: 2.75rem;
@@ -1139,7 +1150,7 @@ textarea {
 
 .wp-block-table table {
 	border-collapse: collapse;
-	font-variant-numeric: tabular-nums lining-nums;
+	font-variant-numeric: lining-nums;
 	width: 100%;
 }
 

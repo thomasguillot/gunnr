@@ -12,8 +12,8 @@ How the choices split, so that they can be combined in the Site Editor:
   reason.
 
 To change a typeface, edit FACES (the files), TYPE (weight, spacing and line
-height of headlines) and FACE_SETTINGS (labels, numerals and the site title). No
-other file names a font or holds a value that depends on one.
+height of headlines) and FACE_SETTINGS (labels, numerals and the site title). Only
+gunnr_preload_font() in functions.php names a font file as well.
 
 Every color holds its light and its dark side in light-dark(). The Ink section
 style works by switching to the other side.
@@ -152,48 +152,62 @@ SHAPE = {
     "signal": {"texture": "none", "type": "poster", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
     "gazette": {"texture": "columns", "type": "broadsheet", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
     "velvet": {"texture": "halftone", "type": "marquee", "radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
-    "citrus": {"texture": "block", "type": "marquee", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
-    "fern": {"texture": "ruled", "type": "poster", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
+    "citrus": {"texture": "block", "type": "banner", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
+    "fern": {"texture": "ruled", "type": "essay", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
     "concrete": {"texture": "grid", "type": "plain", "radius": "2px", "control": "2px", "field": "2px", "labelRadius": "2px", "rule": "2px", "bar": "2px"},
 }
 
 # Values that depend on the typefaces, for everything but headlines. "wordmarkAdvance" is
 # the width of an average letter of the site title, as a share of its size.
 FACE_SETTINGS = {
-    "labelWeight": "800", "labelCase": "uppercase", "labelTracking": "0.03em",
-    "numeral": ff("numbers"), "numeralWeight": "900", "numeralLeading": "0.8", "numeralTracking": "-0.02em",
-    "wordmark": ff("display"), "wordmarkWeight": "1000", "wordmarkCase": "uppercase", "wordmarkTracking": "-0.01em", "wordmarkLeading": "0.8", "wordmarkAdvance": "0.5",
-    "dropCap": "6.4em", "dropCapLeading": "0.68",
+    "labelWeight": "800", "labelCase": "uppercase", "labelTracking": "0.02em",
+    "numeral": ff("display"), "numeralWeight": "850", "numeralLeading": "0.86", "numeralTracking": "-0.03em", "rankSize": "3.75rem",
+    "wordmark": ff("display"), "wordmarkWeight": "900", "wordmarkCase": "uppercase", "wordmarkTracking": "-0.02em", "wordmarkLeading": "0.86", "wordmarkAdvance": "0.5",
+    "titleLeading": "0.98", "dropCap": "5.6em", "dropCapLeading": "0.76",
 }
 
 TYPE = {
     "poster": {
         "title": "Poster",
-        "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.005em", "displayLeading": "0.9",
-        "displayScale": "1", "highlightLeading": "1.02",
-        "head": ff("display"), "headWeight": "850", "headCase": "none", "headTracking": "0", "headLeading": "1", "headScale": "1",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "marquee": {
-        "title": "Marquee",
-        "display": ff("numbers"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "0", "displayLeading": "0.92",
-        "displayScale": "1", "highlightLeading": "1.04",
-        "head": ff("numbers"), "headWeight": "800", "headCase": "uppercase", "headTracking": "0", "headLeading": "1", "headScale": "0.92",
+        "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
+        "displayScale": "1", "highlightLeading": "1.12",
+        "head": ff("display"), "headWeight": "800", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "broadsheet": {
         "title": "Broadsheet",
         "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
-        "displayScale": "0.8", "highlightLeading": "1.2",
-        "head": ff("text"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.84",
+        "displayScale": "0.86", "highlightLeading": "1.2",
+        "head": ff("text"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+    },
+    "marquee": {
+        "title": "Marquee",
+        "display": ff("display"), "displayWeight": "600", "displayCase": "uppercase", "displayTracking": "0.005em", "displayLeading": "0.96",
+        "displayScale": "0.96", "highlightLeading": "1.14",
+        "head": ff("display"), "headWeight": "600", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+    },
+    "banner": {
+        "title": "Banner",
+        "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.025em", "displayLeading": "0.88",
+        "displayScale": "1.04", "highlightLeading": "1.08",
+        "head": ff("display"), "headWeight": "900", "headCase": "uppercase", "headTracking": "-0.02em", "headLeading": "1", "headScale": "0.88",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+    },
+    "essay": {
+        "title": "Essay",
+        "display": ff("display"), "displayWeight": "650", "displayCase": "none", "displayTracking": "-0.025em", "displayLeading": "0.96",
+        "displayScale": "1", "highlightLeading": "1.16",
+        "head": ff("display"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.06", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "plain": {
         "title": "Plain",
-        "display": ff("display"), "displayWeight": "900", "displayCase": "none", "displayTracking": "-0.01em", "displayLeading": "0.92",
-        "displayScale": "1", "highlightLeading": "1.06",
-        "head": ff("display"), "headWeight": "850", "headCase": "none", "headTracking": "0", "headLeading": "1", "headScale": "1",
-        "text": ff("sans"), "textSize": "1.1875rem", "textLeading": "1.55",
+        "display": ff("display"), "displayWeight": "900", "displayCase": "none", "displayTracking": "-0.028em", "displayLeading": "0.94",
+        "displayScale": "1", "highlightLeading": "1.14",
+        "head": ff("display"), "headWeight": "800", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.02", "headScale": "1",
+        "text": ff("sans"), "textSize": "1.125rem", "textLeading": "1.6",
     },
 }
 
@@ -213,26 +227,32 @@ LATIN = "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-3
 LATIN_EXT = "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113"
 
 
-def faces(family, slug, weight, italic=False):
-    return [{"fontFamily": family, "fontStyle": style, "fontWeight": weight, "fontDisplay": "swap", "unicodeRange": rng,
-             "src": [f"file:./assets/fonts/{slug}/{slug}-{subset}-wght-{style}.woff2"]}
+def faces(family, slug, weight, italic=False, axis="wght", ranges=(("latin", LATIN), ("latin-ext", LATIN_EXT)), **more):
+    return [{"fontFamily": family, "fontStyle": style, "fontWeight": weight, **more, "fontDisplay": "swap", "unicodeRange": rng,
+             "src": [f"file:./assets/fonts/{slug}/{slug}-{subset}-{axis}-{style}.woff2"]}
             for style in (("normal", "italic") if italic else ("normal",))
-            for subset, rng in (("latin", LATIN), ("latin-ext", LATIN_EXT))]
+            for subset, rng in ranges]
+
+
+MONA = (("latin", "U+20-7E,U+A0-AC,U+AE-B4,U+B6-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212"),
+        ("latin-ext", "U+20,U+A0,U+100-130,U+132-137,U+139-148,U+14A-14D,U+150-151,U+154-17E,U+192,U+1A0-1A1,U+1AF-1B0,U+1E6-1E7,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+20A9-20AA,U+20B8-20BA,U+20BF,U+2113"))
+
+
+def mona(family, width):
+    """One pair of files at a set width. The browser downloads them once for both families."""
+    return faces(family, "mona-sans", "200 900", axis="wdth", ranges=MONA, fontStretch=width)
 
 
 FACES = [
-    {"name": "Sofia Sans Extra Condensed", "slug": "display",
-     "fontFamily": "\"Sofia Sans Extra Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
-     "fontFace": faces("Sofia Sans Extra Condensed", "sofia-sans-extra-condensed", "1 1000")},
-    {"name": "Sofia Sans Semi Condensed", "slug": "sans",
-     "fontFamily": "\"Sofia Sans Semi Condensed\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-     "fontFace": faces("Sofia Sans Semi Condensed", "sofia-sans-semi-condensed", "1 1000")},
+    {"name": "Mona Sans Condensed", "slug": "display",
+     "fontFamily": "\"Mona Sans Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
+     "fontFace": mona("Mona Sans Condensed", "75%")},
+    {"name": "Mona Sans Narrow", "slug": "sans",
+     "fontFamily": "\"Mona Sans Narrow\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+     "fontFace": mona("Mona Sans Narrow", "90%")},
     {"name": "Faustina", "slug": "text",
      "fontFamily": "Faustina, \"Iowan Old Style\", Charter, Georgia, serif",
      "fontFace": faces("Faustina", "faustina", "300 800", italic=True)},
-    {"name": "Big Shoulders", "slug": "numbers",
-     "fontFamily": "\"Big Shoulders\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
-     "fontFace": faces("Big Shoulders", "big-shoulders", "100 900")},
 ]
 
 
@@ -256,7 +276,7 @@ def display(size, **more):
 HEAD = {"fontFamily": T("head"), "fontWeight": T("head-weight"), "textTransform": T("head-case"),
         "letterSpacing": T("head-tracking"), "lineHeight": T("head-leading")}
 SMALL = {"fontFamily": ff("sans"), "fontSize": fs("sm"), "fontWeight": "500", "lineHeight": "1.35"}
-LABEL = {"fontFamily": ff("display"), "fontSize": fs("base"), "fontWeight": T("label-weight"), "textTransform": T("label-case"), "letterSpacing": T("label-tracking"), "lineHeight": "1.2"}
+LABEL = {"fontFamily": ff("display"), "fontSize": fs("sm"), "fontWeight": T("label-weight"), "textTransform": T("label-case"), "letterSpacing": T("label-tracking"), "lineHeight": "1.2"}
 META = {"color": {"text": c("muted")}, "typography": SMALL, "elements": QUIET_LINK}
 FIELD = {
     "border": {"radius": custom("shape", "field"), "width": "1px", "style": "solid", "color": custom("color", "field")},
@@ -320,11 +340,11 @@ theme = {
                 size("Base", "base", "1.0625rem"),
                 size("Medium", "md", "1.25rem"),
                 size("Large", "lg", "1.5rem"),
-                size("X-Large", "xl", "1.625rem", "1.875rem"),
-                size("2X-Large", "xxl", "2rem", "2.625rem"),
-                size("3X-Large", "xxxl", "2.5rem", "3.75rem"),
-                size("Headline", "headline", "2.75rem", "5.25rem"),
-                size("Title", "title", "2.75rem", "6.75rem"),
+                size("X-Large", "xl", "clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem)"),
+                size("2X-Large", "xxl", "clamp(1.875rem, 1.7rem + 0.8vw, 2.375rem)"),
+                size("3X-Large", "xxxl", "clamp(2.25rem, 1.9rem + 1.4vw, 3.25rem)"),
+                size("Headline", "headline", "clamp(2.75rem, 1.9rem + 3.2vw, 4.75rem)"),
+                size("Title", "title", "clamp(2.75rem, 1.4rem + 5.4vw, 6.25rem)"),
                 size("Poster", "poster", "3.25rem", "8rem"),
                 size("Number", "number", "5rem", "13rem"),
             ],
@@ -383,7 +403,7 @@ theme = {
             "core/details": {"typography": {"fontSize": "1.125rem"}},
             "core/latest-posts": {"typography": SMALL},
             "core/navigation": {
-                "typography": {"fontFamily": ff("display"), "fontSize": "1.3125rem", "fontWeight": T("label-weight"), "lineHeight": "1.2", "letterSpacing": "0.01em"},
+                "typography": {"fontFamily": ff("display"), "fontSize": "1.1875rem", "fontWeight": "700", "lineHeight": "1.2", "letterSpacing": "0"},
                 "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}},
             },
             "core/post-author-biography": {"typography": {"fontSize": "1.125rem", "lineHeight": "1.45"}},
@@ -468,7 +488,9 @@ for i, (style, k) in enumerate(STYLES.items(), 1):
 
 for i, (name, t) in enumerate(TYPE.items(), 1):
     write(f"styles/typography/{i:02d}-{name}.json", {"$schema": SCHEMA, "version": 3, "title": t["title"],
-          "settings": {"custom": {"typography": type_settings(name)}}})
+          "settings": {"custom": {"typography": type_settings(name)}, "typography": {"fontFamilies": FACES}},
+          # The preview in the Styles panel reads the families from this file alone, by the names of their presets.
+          "styles": {"typography": {"fontFamily": t["text"]}, "elements": {"heading": {"typography": {"fontFamily": t["head"]}}}}})
 
 
 def variation(fname, title, slug, types, styles):

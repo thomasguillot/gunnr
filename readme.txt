@@ -19,7 +19,7 @@ Under Appearance, Editor, Styles:
 
 * Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete. A style sets colors, texture, type, corners and rules.
 * Palettes: the colors of each style on their own, to mix with another style.
-* Type: Poster, Marquee, Broadsheet and Plain.
+* Type: Poster, Broadsheet, Marquee, Banner, Essay and Plain.
 
 Pick the style first, then a palette or a type option.
 
@@ -85,20 +85,15 @@ GNU General Public License for more details.
 
 This theme bundles the following third-party resources:
 
-Sofia Sans Extra Condensed and Sofia Sans Semi Condensed fonts
-Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
-License: SIL Open Font License, Version 1.1 (see assets/fonts/sofia-sans-extra-condensed/OFL.txt and assets/fonts/sofia-sans-semi-condensed/OFL.txt)
-Source: https://www.npmjs.com/package/@fontsource-variable/sofia-sans-extra-condensed and https://www.npmjs.com/package/@fontsource-variable/sofia-sans-semi-condensed (version 6.0.0)
+Mona Sans font
+Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona"
+License: SIL Open Font License, Version 1.1 (see assets/fonts/mona-sans/OFL.txt)
+Source: https://www.npmjs.com/package/@fontsource-variable/mona-sans (version 6.0.0). The files are unchanged.
 
 Faustina font
 Copyright 2016 The Faustina Project Authors (https://github.com/Omnibus-Type/Faustina)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/faustina/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/faustina (version 6.0.0)
-
-Big Shoulders font
-Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
-License: SIL Open Font License, Version 1.1 (see assets/fonts/big-shoulders/OFL.txt)
-Source: https://www.npmjs.com/package/@fontsource-variable/big-shoulders (version 6.0.0)
 
 The file structure follows Ipsum, the WordPress 7.2 default theme
 Copyright 2026 WordPress.org and contributors

@@ -114,6 +114,28 @@ if ( ! function_exists( 'gunnr_enqueue_styles' ) ) :
 endif;
 add_action( 'wp_enqueue_scripts', 'gunnr_enqueue_styles' );
 
+if ( ! function_exists( 'gunnr_preload_font' ) ) :
+	/**
+	 * Preloads the font of the site title, the menu and most headlines.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $resources Resources to preload.
+	 * @return array Resources to preload.
+	 */
+	function gunnr_preload_font( $resources ) {
+		$resources[] = array(
+			'href'        => get_theme_file_uri( 'assets/fonts/mona-sans/mona-sans-latin-wdth-normal.woff2' ),
+			'as'          => 'font',
+			'type'        => 'font/woff2',
+			'crossorigin' => 'anonymous',
+		);
+
+		return $resources;
+	}
+endif;
+add_filter( 'wp_preload_resources', 'gunnr_preload_font' );
+
 if ( ! function_exists( 'gunnr_enqueue_gaffr_styles' ) ) :
 	/**
 	 * Dresses the Gaffr plugin's blocks in the theme's style, on the site and in the editor.

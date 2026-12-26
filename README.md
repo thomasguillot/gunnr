@@ -25,12 +25,12 @@ Everything is under Appearance, Editor, Styles.
 
 | Style | Natural side | Colors | Type | Texture | Corners and rules |
 | --- | --- | --- | --- | --- | --- |
-| Signal (the default) | Day | White, red, near-black | Poster | None | Square |
-| Gazette | Night | Navy and pale gold | Broadsheet | Column lines | Square, thin rules |
-| Velvet | Night | Black and pink | Marquee | Halftone dots | Round, pill labels |
-| Citrus | Day | Yellow and navy | Marquee | One block of tone | Square, thick rules |
-| Fern | Night | Green and off-white | Poster | Ruled paper | Slightly round |
-| Concrete | Day | Gray and orange | Plain | Grid paper | Nearly square, thin rules |
+| Signal (the default) | Day | White, red, near-black | Poster: bold capitals over sentence-case headlines | None | Square |
+| Gazette | Night | Navy and pale gold | Broadsheet: serif headlines | Column lines | Square, thin rules |
+| Velvet | Night | Black and pink | Marquee: lighter capitals | Halftone dots | Round, pill labels |
+| Citrus | Day | Yellow and navy | Banner: heavy capitals, set tight | One block of tone | Square, thick rules |
+| Fern | Night | Green and off-white | Essay: medium weight, sentence case | Ruled paper | Slightly round |
+| Concrete | Day | Gray and orange | Plain: heavy, sentence case, sans-serif text | Grid paper | Nearly square, thin rules |
 
 Each style also comes in its other side: Signal, Night; Gazette, Day; Velvet, Day; Citrus, Night; Fern, Day; Concrete, Night.
 
@@ -46,7 +46,7 @@ Every style but Signal prints story pictures in its own tones, so any photo sits
 
 This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Clear it to get the picture's own colors back. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
 
-A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a type option (Poster, Marquee, Broadsheet, Plain). A palette and a type option leave the rest of the style alone.
+A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a type option (Poster, Broadsheet, Marquee, Banner, Essay, Plain). A palette and a type option leave the rest of the style alone.
 
 Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the other side of the style) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the style's texture to a section.
 
@@ -63,11 +63,13 @@ In `bin/build-theme-json.py`:
 
 ### Change a typeface
 
-Everything that depends on a typeface is in `bin/build-theme-json.py`. No other file of the theme names a font.
+Headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text and the headlines of Gazette use Faustina.
 
-1. Put the files in `assets/fonts/` and change the entry in `FACES`. Keep its slug: `display`, `sans`, `text` or `numbers`.
+Everything that depends on a typeface is in `bin/build-theme-json.py`. The only other place that names a font is `gunnr_preload_font()` in `functions.php`.
+
+1. Put the files in `assets/fonts/` and change the entry in `FACES`. Keep its slug: `display`, `sans` or `text`.
 2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline.
-3. Set labels, numerals, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size.
+3. Set labels, numerals, the article headline, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size.
 4. Run the script, and update the credits here and in `readme.txt`.
 
 ## Structure
@@ -125,7 +127,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Credits
 
-Sofia Sans, Faustina and Big Shoulders are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme. The demo's author photos are from Pexels; see [demo/README.md](demo/README.md#credits).
+Mona Sans and Faustina are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme. The demo's author photos are from Pexels; see [demo/README.md](demo/README.md#credits).
 
 ## License
 
