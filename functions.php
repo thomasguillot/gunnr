@@ -473,7 +473,8 @@ add_filter( 'query_loop_block_query_vars', 'gunnr_query_vars', 10, 2 );
 
 if ( ! function_exists( 'gunnr_drop_empty_rows' ) ) :
 	/**
-	 * Leaves out a row of stories that found none, its heading included.
+	 * Leaves out a row of stories that found none, its heading included, and the
+	 * notice that there are no stories once there are some.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -483,6 +484,9 @@ if ( ! function_exists( 'gunnr_drop_empty_rows' ) ) :
 	 */
 	function gunnr_drop_empty_rows( $block_content, $block ) {
 		$classes = isset( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		if ( in_array( 'gunnr-no-stories', $classes, true ) ) {
+			return str_contains( $block_content, 'wp-block-query-no-results' ) ? $block_content : '';
+		}
 		if ( ! in_array( 'gunnr-filled', $classes, true ) ) {
 			return $block_content;
 		}

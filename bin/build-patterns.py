@@ -508,7 +508,7 @@ FULL_COLOR = {"style": {"color": {"duotone": "unset"}}}
 templates = {}
 EMPTY = section(['%s\n<div class="wp-block-query alignwide">%s</div>\n<!-- /wp:query -->' % (
     comment("query", {"query": {"perPage": 1, "pages": 0, "offset": 0, "postType": "post", "order": "desc", "orderBy": "date", "author": "", "search": "", "exclude": [], "sticky": "ignore", "inherit": False}, "align": "wide", "layout": FLOW}),
-    wrap("query-no-results", [p("No stories yet.", "is-style-lead")]))])
+    wrap("query-no-results", [p("No stories yet.", "is-style-lead")]))], "gunnr-no-stories")
 SLOT = "<?php if ( 'page' === get_option( 'show_on_front' ) ) : ?>\n%s\n<?php endif; ?>" % d("post-content", align="full", layout=PAGE, c="gunnr-front-content")
 
 
