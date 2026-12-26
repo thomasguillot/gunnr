@@ -522,6 +522,35 @@ if ( ! function_exists( 'gunnr_name_search_landmark' ) ) :
 endif;
 add_filter( 'render_block_core/search', 'gunnr_name_search_landmark', 10, 2 );
 
+if ( ! function_exists( 'gunnr_keep_search_open' ) ) :
+	/**
+	 * Keeps a search field that opens from its button open while the button is pressed.
+	 *
+	 * Safari does not focus a button that is clicked or tapped. The focus leaves
+	 * the field, which closes, and the search is never sent. When the block itself
+	 * can take the focus, Safari moves it there and the field stays open.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Search block.
+	 * @param array  $block         The parsed block.
+	 * @return string Markup of a block that can take the focus.
+	 */
+	function gunnr_keep_search_open( $block_content, $block ) {
+		if ( ! isset( $block['attrs']['buttonPosition'] ) || 'button-only' !== $block['attrs']['buttonPosition'] ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( array( 'class_name' => 'wp-block-search' ) ) ) {
+			$tags->set_attribute( 'tabindex', '-1' );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_core/search', 'gunnr_keep_search_open', 10, 2 );
+
 if ( ! function_exists( 'gunnr_make_table_scrollable_by_keyboard' ) ) :
 	/**
 	 * Lets the keyboard reach a table that scrolls sideways.
