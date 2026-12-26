@@ -676,6 +676,10 @@ textarea {
 	text-wrap: balance;
 }
 
+.gunnr-wordmark:has(img) .wp-block-site-title {
+	--gunnr-room: min(17rem, 100vw - var(--gunnr-edge) * 2 - 14rem);
+}
+
 .gunnr-wordmark .wp-block-site-title:not(:has(.gunnr-name-line)) {
 	max-width: calc(var(--gunnr-letters, 6) * var(--gunnr-advance) * 1em);
 }
