@@ -1,0 +1,64 @@
+<?php
+/**
+ * Creates what tests/pages.mjs looks at, or with "remove" deletes it again. Prints the addresses as JSON.
+ *
+ * Usage: wp eval-file tests/pages.php [remove]
+ *
+ * @package Gunnr
+ */
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- wp eval-file runs this inside a function.
+
+if ( array( 'remove' ) === $args ) {
+	foreach ( get_option( 'gunnr_test_pages', array() ) as $created ) {
+		wp_delete_post( $created, true );
+	}
+	delete_option( 'gunnr_test_pages' );
+	$writer = get_user_by( 'login', 'gunnr-test-writer' );
+	if ( $writer ) {
+		wp_delete_user( $writer->ID );
+	}
+	return;
+}
+
+$writer   = wp_insert_user(
+	array(
+		'user_login'   => 'gunnr-test-writer',
+		'user_pass'    => wp_generate_password(),
+		'display_name' => 'Nikoletta Papadimitropoulos',
+		'role'         => 'author',
+	)
+);
+$story    = wp_insert_post(
+	array(
+		'post_title'    => 'A story without a picture',
+		'post_content'  => '<!-- wp:paragraph --><p>The first paragraph of a long read.</p><!-- /wp:paragraph -->',
+		'post_status'   => 'publish',
+		'post_author'   => $writer,
+		'page_template' => 'single-long-read',
+	)
+);
+$checkout = wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_title'   => 'Test checkout',
+		'post_content' => '<!-- wp:woocommerce/checkout --><div class="wp-block-woocommerce-checkout alignwide wc-block-checkout is-loading"></div><!-- /wp:woocommerce/checkout -->',
+		'post_status'  => 'publish',
+	)
+);
+$product  = new WC_Product_Simple();
+$product->set_name( 'Mug' );
+$product->set_regular_price( '12' );
+$product->save();
+
+update_option( 'gunnr_test_pages', array( $story, $checkout, $product->get_id() ) );
+update_option( 'woocommerce_coming_soon', 'no' );
+
+echo wp_json_encode(
+	array(
+		'writer'   => get_author_posts_url( $writer ),
+		'story'    => get_permalink( $story ),
+		'product'  => $product->get_permalink(),
+		'checkout' => add_query_arg( 'add-to-cart', $product->get_id(), get_permalink( $checkout ) ),
+	)
+);

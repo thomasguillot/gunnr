@@ -129,6 +129,7 @@ npm run release:archive && bin/install-wordpress.sh
 npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
+npm run test:pages                    # pages with a long name, no picture, joined letters or a checkout
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
