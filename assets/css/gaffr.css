@@ -20,13 +20,13 @@
 	--gaffr-player-color: var(--wp--preset--color--ink);
 	--gaffr-button-background: var(--wp--preset--color--accent);
 	--gaffr-button-color: var(--wp--preset--color--accent-ink);
-	--gaffr-button-radius: var(--wp--custom--cut--control);
+	--gaffr-button-radius: var(--wp--custom--shape--control);
 	--gaffr-chip-background: var(--wp--preset--color--accent);
 	--gaffr-chip-border: var(--wp--preset--color--accent);
 	--gaffr-chip-color: var(--wp--preset--color--accent-ink);
-	--gaffr-chip-radius: var(--wp--custom--cut--label-radius);
-	--gaffr-bar-radius: var(--wp--custom--cut--label-radius);
-	--gaffr-radius: var(--wp--custom--cut--radius);
+	--gaffr-chip-radius: var(--wp--custom--shape--label-radius);
+	--gaffr-bar-radius: var(--wp--custom--shape--label-radius);
+	--gaffr-radius: var(--wp--custom--shape--radius);
 	--gaffr-font-display: var(--wp--custom--typography--head);
 	--gaffr-font-numeric: var(--wp--custom--typography--numeral);
 	--gaffr-font-size-small: var(--wp--preset--font-size--sm);
