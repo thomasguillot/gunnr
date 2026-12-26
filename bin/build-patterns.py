@@ -229,11 +229,17 @@ def strip_story(size="lg", level=3):
     return group([group([title(level, size), excerpt(28), d("post-date")], "gunnr-card-text", gap="0.375rem"), picture("3/2")], "gunnr-strip", layout=ROW, gap=sp("30"))
 
 
-def head(text, link=None):
+def when(condition, inner):
+    """Blocks that a pattern only holds if a PHP condition is true."""
+    return "<?php if ( %s ) : ?>\n%s\n<?php endif; ?>" % (condition, inner)
+
+
+def head(text, link=None, condition=None):
     """A section heading under a rule, with a link at the other end."""
     inner = [h(2, text, "is-style-section", raw=text.startswith("<"))]
     if link:
-        inner.append(p(link, "gunnr-more", raw=True))
+        more = p(link, "gunnr-more", raw=True)
+        inner.append(when(condition, more) if condition else more)
     return group(inner, "gunnr-head", align="wide", layout=BETWEEN, gap="0.5rem 1.5rem")
 
 
@@ -254,7 +260,7 @@ def pick(var, slugs, position):
 
 def section_head(var):
     return head("<?php echo esc_html( $gunnr_%s['name'] ); ?>" % var,
-                '<a href="<?php echo esc_url( $gunnr_%s[\'url\'] ); ?>"><?php echo esc_html( $gunnr_%s[\'more\'] ); ?></a>' % (var, var))
+                '<a href="<?php echo esc_url( $gunnr_%s[\'url\'] ); ?>"><?php echo esc_html( $gunnr_%s[\'more\'] ); ?></a>' % (var, var), "$gunnr_%s['url']" % var)
 
 
 OPINION = ("opinion", "columns", "comment", "op-ed", "editorials")

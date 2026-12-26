@@ -22,9 +22,11 @@ $gunnr_row_tax   = $gunnr_row['tax'];
 <h2 class="wp-block-heading is-style-section"><?php echo esc_html( $gunnr_row['name'] ); ?></h2>
 <!-- /wp:heading -->
 
+<?php if ( $gunnr_row['url'] ) : ?>
 <!-- wp:paragraph {"className":"gunnr-more"} -->
 <p class="gunnr-more"><a href="<?php echo esc_url( $gunnr_row['url'] ); ?>"><?php echo esc_html( $gunnr_row['more'] ); ?></a></p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:paragraph -->
+<?php endif; ?></div>
 <!-- /wp:group -->
 
 <!-- wp:columns {"align":"wide","className":"gunnr-row-columns","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->

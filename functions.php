@@ -199,7 +199,7 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	 *     What the row needs.
 	 *
 	 *     @type string $name  Heading.
-	 *     @type string $url   Address of all the section's stories.
+	 *     @type string $url   Address of all the section's stories. Empty when they have no page of their own.
 	 *     @type string $more  Text of the link to them.
 	 *     @type string $tax   Query block taxonomy query, as JSON.
 	 *     @type string $place Place on the page for gunnr_query_vars(), as JSON.
@@ -246,10 +246,10 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 		}
 
 		if ( ! $found ) {
-			$archive = get_post_type_archive_link( 'post' );
+			$archive = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_for_posts' ) : 0;
 			return array(
 				'name'  => __( 'More stories', 'gunnr' ),
-				'url'   => $archive ? $archive : home_url( '/' ),
+				'url'   => $archive ? (string) get_permalink( $archive ) : '',
 				'more'  => __( 'All stories', 'gunnr' ),
 				'tax'   => 'null',
 				'place' => ! $slugs && 0 === $position ? '"fresh"' : '"spare"',

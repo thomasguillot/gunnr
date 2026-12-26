@@ -22,9 +22,11 @@ $gunnr_cards_tax   = $gunnr_cards['tax'];
 <h2 class="wp-block-heading is-style-section"><?php echo esc_html( $gunnr_cards['name'] ); ?></h2>
 <!-- /wp:heading -->
 
+<?php if ( $gunnr_cards['url'] ) : ?>
 <!-- wp:paragraph {"className":"gunnr-more"} -->
 <p class="gunnr-more"><a href="<?php echo esc_url( $gunnr_cards['url'] ); ?>"><?php echo esc_html( $gunnr_cards['more'] ); ?></a></p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:paragraph -->
+<?php endif; ?></div>
 <!-- /wp:group -->
 
 <!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":false,"gunnr":<?php echo $gunnr_cards_place; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"taxQuery":<?php echo $gunnr_cards_tax; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>},"align":"wide","layout":{"type":"default"}} -->
