@@ -100,18 +100,13 @@ if ( ! function_exists( 'gunnr_enqueue_styles' ) ) :
 	 * @return void
 	 */
 	function gunnr_enqueue_styles() {
-		wp_register_style(
+		wp_enqueue_style(
 			'gunnr-style',
 			get_parent_theme_file_uri( 'style.css' ),
 			array(),
 			gunnr_asset_version( 'style.css' )
 		);
-
-		// Let WordPress inline the stylesheet, so it is not a render-blocking request.
-		wp_style_add_data( 'gunnr-style', 'path', get_parent_theme_file_path( 'style.css' ) );
-
 		wp_add_inline_style( 'gunnr-style', gunnr_name_styles() );
-		wp_enqueue_style( 'gunnr-style' );
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'gunnr_enqueue_styles' );
