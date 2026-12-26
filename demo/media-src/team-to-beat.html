@@ -13,8 +13,8 @@
 ground( 'gold' );
 add( dots( 'paper', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 600 - 0.2, 12 ) );
 add( circle( 450, 300, 214, 'tide' ) + circle( 450, 300, 164, 'chalk' ) + circle( 450, 300, 114, 'tide' ) );
-[ [ 126, 156, 'sea', 'clay' ], [ 206, 322, 'ink', 'umber' ], [ 96, 484, 'leaf', 'clay' ] ].forEach( ( [ x, y, shirt, skin ] ) => add( player( x, y, 0.95, 'run', { shirt, skin } ) ) );
-[ [ 672, 150, 'leaf', 'umber' ], [ 812, 224, 'ink', 'clay' ], [ 690, 434, 'sea', 'bark' ], [ 816, 486, 'leaf', 'clay' ] ].forEach( ( [ x, y, shirt, skin ] ) => add( player( x, y, 0.95, 'run', { shirt, skin, flip: true } ) ) );
+[ [ 106, 206, 'sea', 'clay' ], [ 196, 344, 'ink', 'umber' ], [ 86, 442, 'leaf', 'clay' ] ].forEach( ( [ x, y, shirt, skin ] ) => add( player( x, y, 0.78, 'run', { shirt, skin } ) ) );
+[ [ 702, 206, 'leaf', 'umber' ], [ 826, 232, 'ink', 'clay' ], [ 706, 402, 'sea', 'bark' ], [ 826, 442, 'leaf', 'clay' ] ].forEach( ( [ x, y, shirt, skin ] ) => add( player( x, y, 0.78, 'run', { shirt, skin, flip: true } ) ) );
 add( player( 450, 310, 1.35, 'stand' ) + ball( 486, 456, 24 ) );
 </script>
 </body>
