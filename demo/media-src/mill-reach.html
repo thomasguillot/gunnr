@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>mill-reach</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => 0.95 - y / 380, 12 ) );
+add( lights( 170, 120, 0.9, 420 ) + lights( 730, 120, 0.9, 420 ) );
+add( path( 'M90 420V300L450 246L810 300V420Z', 'ink' ) + path( 'M90 300L450 246L810 300', 'line', 'style="stroke:var(--red);stroke-width:12"' ) );
+for ( let r = 0; r < 4; r++ ) {
+	for ( let x = 120; x < 790; x += 22 ) {
+		add( circle( x + ( r % 2 ) * 11, 326 + r * 22, 7, [ 'red', 'chalk', 'tide', 'gold' ][ Math.floor( random() * 4 ) ] ) );
+	}
+}
+add( rect( 0, 412, W, 200, 'tide' ) + waves( 426, 'sky', 8 ) );
+[ 170, 730 ].forEach( ( x ) => add( path( 'M' + ( x - 34 ) + ' 416L' + ( x - 74 ) + ' 600H' + ( x + 74 ) + 'L' + ( x + 34 ) + ' 416Z', 'gold', 'opacity=".4"' ) ) );
+add( at( 450, 470, 1.1, 0, Array.from( { length: 8 }, ( _, i ) => at( 0, 0, 1, i * 45, rect( -6, -112, 12, 112, 'ink' ) + rect( -34, -124, 68, 20, 'red' ) ) ).join( '' ) + circle( 0, 0, 96, '', 'fill="none" stroke="#17110f" stroke-width="12"' ) + circle( 0, 0, 18, 'gold' ) ) );
+</script>
+</body>
+</html>

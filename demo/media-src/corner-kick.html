@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>corner-kick</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+add( grass( 330 ) + rect( 0, 0, W, 332, 'sea' ) + dots( 'ink', ( x, y ) => 0.9 - y / 330, 12, [ 0, 0, W, 330 ] ) );
+let net = '';
+for ( let i = 0; i <= 20; i++ ) {
+	net += 'M' + ( 170 + i * 28 ) + ' 120V388';
+}
+for ( let i = 0; i <= 9; i++ ) {
+	net += 'M170 ' + ( 120 + i * 29 ) + 'H730';
+}
+add( path( net, 'line thin', 'style="stroke-width:2;opacity:.6"' ) + path( 'M164 400V114H736V400', 'line', 'style="stroke-width:16"' ) );
+add( player( 610, 330, 0.95, 'reach', { shirt: 'gold', shorts: 'ink' } ) );
+add( player( 250, 356, 1.05, 'jump' ) + player( 372, 346, 1.1, 'jump', { shirt: 'chalk', shorts: 'sea', socks: 'chalk', skin: 'umber' } ) + player( 474, 356, 1.05, 'jump', { skin: 'umber' } ) + player( 760, 440, 1.1, 'run', { flip: true } ) );
+add( ball( 446, 128, 30 ) + path( 'M880 60Q650 -10 490 112', 'line dash' ) );
+</script>
+</body>
+</html>

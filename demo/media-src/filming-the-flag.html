@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>filming-the-flag</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+add( grass( 360 ) + rect( 0, 0, W, 364, 'sea' ) + dots( 'ink', ( x, y ) => 0.95 - y / 400, 12, [ 0, 0, W, 360 ] ) );
+add( crowd( 250, 1, 90, [ 'tide', 'deep', 'red' ], 0.4 ) + grass( 380 ) );
+add( player( 210, 400, 1.15, 'cheer' ) + player( 100, 420, 1, 'run', { skin: 'umber' } ) );
+add( path( 'M740 560V300', 'line', 'style="stroke-width:9"' ) + path( 'M740 300L820 326L740 354Z', 'red' ) );
+add( at( 540, 350, 1.05, 6, path( 'M-150 300Q-164 140 -112 70L-96 300Z', 'clay' ) + rect( -112, -230, 224, 440, 'chalk', 'rx="26"' ) + rect( -98, -196, 196, 366, 'sky', 'rx="6"' ) + rect( -98, 60, 196, 110, 'leaf' ) + path( 'M-10 110V-150', 'line', 'style="stroke-width:12"' ) + path( 'M-10 -150L84 -112L-10 -70Z', 'red' ) + circle( 0, 190, 9, 'red' ) + path( 'M112 40q40 0 40 40v240h-40z', 'clay' ) ) );
+</script>
+</body>
+</html>

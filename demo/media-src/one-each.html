@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>one-each</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'clay' );
+add( dots( 'gold', ( x, y ) => 0.95 - y / 460, 12 ) + circle( 450, 250, 150, 'chalk' ) + grass( 420 ) );
+add( player( 340, 420, 1.5, 'sit', { shirt: 'gold', shorts: 'ink', socks: 'gold', flip: true } ) + player( 560, 420, 1.5, 'sit', { shirt: 'sea', shorts: 'chalk', socks: 'sea', skin: 'umber' } ) + ball( 450, 494, 34 ) );
+</script>
+</body>
+</html>

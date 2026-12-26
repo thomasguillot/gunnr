@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>scoreboard</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.7 - y / 700, 12 ) );
+add( rect( 150, 70, 26, 540, 'ink' ) + rect( 640, 70, 26, 540, 'ink' ) + rect( 90, 60, 640, 340, 'ink' ) + rect( 108, 78, 604, 304, 'leaf' ) );
+const plate = ( x, inner ) => rect( x, 130, 170, 210, 'paper' ) + circle( x + 85, 118, 9, 'gold' ) + inner;
+add( plate( 150, path( 'M192 190Q200 158 236 160T270 204Q264 236 196 302H278', 'line hot', 'style="stroke-width:24;stroke-linecap:butt"' ) ) + rect( 376, 224, 68, 22, 'chalk' ) + plate( 500, path( 'M560 190L592 166V306M556 304H628', 'line', 'style="stroke:var(--ink);stroke-width:24;stroke-linecap:butt"' ) ) );
+add( path( 'M200 620L250 330M330 620L300 330M242 380H306M234 430H312M226 480H318M216 530H326M208 580H332', 'line', 'style="stroke:var(--gold);stroke-width:14"' ) );
+add( player( 272, 430, 1, [ 0, -128, 0, -92, -34, -124, -40, -170, 40, -120, 56, -166, -16, 48, -18, 96, 18, 40, 16, 84 ], { shirt: 'red', shorts: 'sea', socks: 'sea', hair: 'chalk' } ) );
+add( crowd( 520, 1, 110, [ 'sea', 'red', 'deep' ], 0.2 ) );
+</script>
+</body>
+</html>

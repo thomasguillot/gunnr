@@ -10,6 +10,7 @@
 	--sky: #bcd6e6;
 	--gold: #f2b632;
 	--clay: #dd8a5e;
+	--umber: #7a4632;
 }
 
 html,
@@ -36,6 +37,7 @@ svg {
 .sky { fill: var(--sky); }
 .gold { fill: var(--gold); }
 .clay { fill: var(--clay); }
+.umber { fill: var(--umber); }
 
 .line {
 	fill: none;

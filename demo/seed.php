@@ -1,6 +1,6 @@
 <?php
 /**
- * Seeds the Gunnr demo site, a fictional city magazine.
+ * Seeds the Gunnr demo site, a fictional soccer magazine.
  *
  * Run with `wp eval-file` on a site that has Gunnr active. Running it again
  * puts the demo content back as written here, without creating duplicates.
@@ -244,17 +244,16 @@ foreach ( $others as $other ) {
 	);
 }
 
-// The live match and the league table are all Gaffr blocks, so without the plugin there is nothing to show.
-$gaffr_items = get_posts(
+// The live match is all Gaffr blocks, so without the plugin there is nothing to show.
+$live = get_posts(
 	array(
-		'post_type'   => array( 'post', 'page' ),
 		'post_status' => 'any',
 		'meta_key'    => GUNNR_DEMO_META,
-		'meta_value'  => array( 'post-live-match', 'page-league-table' ),
-		'numberposts' => -1,
+		'meta_value'  => 'post-live-match',
+		'numberposts' => 1,
 	)
 );
-foreach ( $gaffr_items as $item ) {
+foreach ( $live as $item ) {
 	wp_update_post(
 		array(
 			'ID'          => $item->ID,
@@ -264,7 +263,7 @@ foreach ( $gaffr_items as $item ) {
 }
 
 // Items of an earlier version of the demo go to the trash.
-$keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), wp_list_pluck( $gaffr_items, 'ID' ) );
+$keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), wp_list_pluck( $live, 'ID' ) );
 foreach ( get_posts(
 	array(
 		'post_type'   => array( 'post', 'page' ),

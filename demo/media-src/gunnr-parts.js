@@ -113,3 +113,40 @@ const waves = ( top, c, rows = 7, low = H ) => {
 /* A round tree with a trunk, standing on y. */
 const tree = ( x, y, r, c, shade ) => rect( x - r * 0.09, y - r * 1.2, r * 0.18, r * 1.2, 'ink' ) + circle( x, y - r * 1.6, r, c ) +
 	dots( shade, ( a, b ) => Math.hypot( a - x, b - y + r * 1.6 ) < r * 0.94 ? ( a - x + b - y + r * 1.6 ) / r * 0.7 : 0, 11, [ x - r, y - r * 2.6, 2 * r, 2 * r ] );
+
+/* A player around the hips, about 230 high, facing right. A pose lists the joints: head, shoulders, elbows, hands, knees and feet. */
+const poses = {
+	stand: [ 0, -128, 0, -92, -34, -56, -36, -12, 34, -56, 36, -12, -14, 48, -18, 100, 14, 48, 18, 100 ],
+	kick: [ -16, -122, -10, -88, -52, -96, -90, -76, 32, -72, 62, -98, -10, 50, -28, 102, 44, 22, 94, 6 ],
+	run: [ 16, -124, 9, -88, -32, -66, -12, -34, 44, -62, 58, -94, -22, 46, -68, 62, 42, 32, 36, 90 ],
+	cheer: [ 0, -130, 0, -92, -42, -122, -48, -172, 42, -122, 48, -172, -22, 48, -34, 100, 22, 48, 34, 100 ],
+	jump: [ 14, -130, 4, -92, -42, -86, -76, -108, 46, -84, 76, -66, -28, 38, -54, 80, 20, 44, 2, 94 ],
+	reach: [ 0, -128, 0, -92, -20, -138, -26, -188, 22, -138, 20, -190, -20, 46, -46, 92, 16, 50, 20, 104 ],
+	sit: [ 4, -128, 0, -92, -30, -56, -44, -8, 26, -56, 50, -28, 46, -10, 50, 46, 60, -6, 74, 50 ],
+};
+const player = ( x, y, scale, pose, { shirt = 'red', shorts = 'chalk', socks = shirt, skin = 'clay', hair = 'ink', turn = 0, flip = false } = {} ) => {
+	const p = Array.isArray( pose ) ? pose : poses[ pose ];
+	const j = ( i ) => p[ i * 2 ] + ' ' + p[ i * 2 + 1 ];
+	const limb = ( from, to, c, w ) => path( 'M' + from + 'L' + to, 'line', 'style="stroke:var(--' + c + ');stroke-width:' + w + '"' );
+	const arm = ( a, b, side ) => limb( j( a ), j( b ), skin, 15 ) + limb( ( p[ 2 ] + side * 21 ) + ' ' + ( p[ 3 ] + 6 ), j( a ), shirt, 20 );
+	const leg = ( a, b, side ) => {
+		const [ kx, ky, fx, fy ] = [ p[ a * 2 ], p[ a * 2 + 1 ], p[ b * 2 ], p[ b * 2 + 1 ] ];
+		return limb( side * 11 + ' 4', j( a ), skin, 21 ) + limb( j( a ), j( b ), socks, 17 ) + limb( side * 11 + ' 2', ( side * 11 + ( kx - side * 11 ) * 0.62 ) + ' ' + ky * 0.62, shorts, 29 ) + limb( ( fx - 3 ) + ' ' + ( fy + 5 ), ( fx + 17 ) + ' ' + ( fy + 5 ), 'ink', 13 );
+	};
+	const [ hx, hy, sx, sy ] = p;
+	return '<g transform="translate(' + x + ' ' + y + ') rotate(' + turn + ') scale(' + ( flip ? -scale : scale ) + ' ' + scale + ')">' + arm( 2, 3, -1 ) + leg( 6, 7, -1 ) + leg( 8, 9, 1 ) +
+		path( 'M' + ( sx - 30 ) + ' ' + ( sy + 2 ) + 'Q' + sx + ' ' + ( sy - 12 ) + ' ' + ( sx + 30 ) + ' ' + ( sy + 2 ) + 'L25 6H-25Z', shirt ) +
+		limb( sx + ' ' + ( sy - 4 ), ( hx + sx ) / 2 + ' ' + ( hy + 18 ), skin, 14 ) + circle( hx, hy, 21, skin ) + path( 'M' + ( hx - 22 ) + ' ' + ( hy + 2 ) + 'a22 22 0 0 1 43 -8q-20 -2 -26 -1q-6 2 -8 12z', hair ) + arm( 4, 5, 1 ) + '</g>';
+};
+
+/* Grass with a soft shade toward the bottom. */
+const grass = ( top = 0, c = 'leaf', shade = 'sea' ) => rect( 0, top, W, H - top, c ) + dots( shade, ( x, y ) => ( y - top ) / ( H - top ) * 0.75 - 0.1 + x / 6000, 12, [ 0, top, W, H - top ] );
+
+/* A lamp tower: a mast with a frame of lights, and its glow. */
+const lights = ( x, y, s = 1, foot = H ) => dots( 'gold', ( a, b ) => 0.75 - Math.hypot( a - x, b - y ) / ( 190 * s ), 12, [ x - 200 * s, y - 200 * s, 400 * s, 400 * s ] ) + rect( x - 6 * s, y, 12 * s, foot - y, 'ink' ) + at( x, y, s, 0, rect( -62, -36, 124, 72, 'ink', 'rx="6"' ) + [ -40, 0, 40 ].map( ( a ) => circle( a, -15, 13, 'chalk' ) + circle( a, 17, 13, 'chalk' ) ).join( '' ) );
+
+/* A cup with two handles, standing on y. */
+const cup = ( x, y, s, c = 'gold', shade = 'clay' ) => at( x, y, s, 0, path( 'M-62 -186C-122 -190 -112 -98 -44 -96M62 -186C122 -190 112 -98 44 -96', 'line', 'style="stroke:var(--' + c + ');stroke-width:15"' ) + path( 'M-72 -210H72C72 -116 48 -76 16 -66V-40H-16V-66C-48 -76 -72 -116 -72 -210Z', c ) + path( 'M20 -210H72C72 -116 48 -76 16 -66V-40H4V-66C24 -90 26 -150 20 -210Z', shade ) + rect( -78, -220, 156, 16, c, 'rx="6"' ) + rect( -44, -42, 88, 18, c ) + rect( -58, -26, 116, 28, 'ink' ) );
+
+/* Paper scraps in the air above y. */
+const confetti = ( n, low, colors ) => Array.from( { length: n }, () => at( ( random() * W ).toFixed( 0 ), ( random() * low ).toFixed( 0 ), 1, ( random() * 180 ).toFixed( 0 ), rect( -7, -4, 14, 8, colors[ Math.floor( random() * colors.length ) ] ) ) ).join( '' );

@@ -11,11 +11,11 @@ return array(
 		'slug'     => 'lakemont-athletic-port-ellery-live',
 		'title'    => 'Live: Lakemont Athletic v Port Ellery',
 		'author'   => 'marisol',
-		'category' => 'sport',
+		'category' => 'match-reports',
 		'tags'     => array( 'port ellery', 'lakemont athletic', 'live' ),
 		'image'    => 'radio',
 		'alt'      => 'Drawing of a red radio, with sound waves drawn as white and gold circles',
-		'excerpt'  => 'First against second at Mill Reach. Follow it as it happens.',
+		'excerpt'  => 'First against second at Mill Reach. The champions can go six points clear. Follow it as it happens.',
 	),
 	'score'    => array(
 		'homeScore'   => '1',
@@ -26,7 +26,7 @@ return array(
 	),
 	// Minute, kind, text, whether it is pinned, and how many minutes ago it was written.
 	'entries'  => array(
-		array( '', 'update', 'Good afternoon from Mill Reach, where the river is higher than the visitors’ bench. Port Ellery are three points clear. Lakemont Athletic would like that to stop.', false, 97 ),
+		array( '', 'update', 'Good afternoon from Mill Reach, where the river is higher than the visitors’ bench. The champions are three points clear. Lakemont Athletic would like that to stop.', false, 97 ),
 		array( '', 'update', 'Team news: Mateus Quill is back from suspension and goes straight in for Sandoval. <strong>Lakemont are unchanged.</strong>', false, 90 ),
 		array( "1'", 'kick-off', 'We are off. Lakemont are playing toward the mill in the first half.', false, 82 ),
 		array( "6'", '', 'Garrity shoots from so far out that Wexley has time to change his mind about how to catch it.', false, 77 ),

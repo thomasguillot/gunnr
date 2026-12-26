@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>tickets</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => ( x * 0.4 + y ) / 900 - 0.12, 12 ) );
+const ticket = ( x, y, turn, c, mark ) => at( x, y, 1.1, turn, path( 'M-236 -92H236V-26A26 26 0 0 0 236 26V92H-236V26A26 26 0 0 0 -236 -26Z', 'ink', 'opacity=".3" transform="translate(10 12)"' ) + path( 'M-236 -92H236V-26A26 26 0 0 0 236 26V92H-236V26A26 26 0 0 0 -236 -26Z', c ) + path( 'M116 -78V78', 'line dark dash', 'style="stroke-dasharray:4 14"' ) + circle( -140, 0, 52, mark ) + rect( -62, -44, 140, 18, 'ink' ) + rect( -62, -8, 140, 10, 'ink' ) + rect( -62, 20, 92, 10, 'ink' ) + [ 0, 1, 2, 3, 4, 5 ].map( ( i ) => rect( 142 + i * 12, -46, i % 2 ? 4 : 7, 92, 'ink' ) ).join( '' ) );
+add( ticket( 520, 150, 9, 'gold', 'red' ) + ticket( 400, 300, -5, 'sky', 'sea' ) + ticket( 490, 462, 4, 'paper', 'leaf' ) );
+</script>
+</body>
+</html>

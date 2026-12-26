@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>chasing-pack</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'paper' );
+add( dots( 'gold', ( x, y ) => 0.95 - Math.hypot( x - 740, y - 140 ) / 340, 12 ) );
+[ 'sky', 'tide', 'clay', 'sea', 'gold', 'red' ].forEach( ( c, i ) => add( rect( i * 150, 520 - i * 62, 152, 400, c ) ) );
+add( dots( 'deep', ( x, y ) => ( y - 230 ) / 420, 12, [ 756, 220, 150, 380 ] ) );
+add( player( 832, 128, 0.78, 'cheer' ) + cup( 790, 214, 0.36 ) );
+add( player( 652, 192, 0.76, 'run', { shirt: 'sea', shorts: 'chalk', skin: 'umber' } ) + player( 496, 256, 0.74, 'run', { shirt: 'gold', shorts: 'ink' } ) + player( 344, 318, 0.72, 'run', { shirt: 'leaf', shorts: 'chalk', skin: 'umber' } ) + player( 192, 382, 0.7, 'stand', { shirt: 'chalk', shorts: 'red', socks: 'chalk' } ) );
+add( player( 52, 462, 0.68, 'sit', { shirt: 'tide', shorts: 'ink' } ) );
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>first-start</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'paper' );
+add( rect( 0, 0, W, 430, 'tide' ) + dots( 'sea', ( x, y ) => ( x - 100 ) / 1000, 12, [ 0, 0, W, 430 ] ) + rect( 0, 430, W, 40, 'clay' ) + rect( 0, 470, W, 130, 'ink' ) );
+[ 0, 280, 560, 840 ].forEach( ( x ) => add( rect( x, 0, 16, 430, 'ink' ) ) );
+add( [ 90, 210, 650, 770 ].map( ( x ) => circle( x, 74, 11, 'gold' ) ).join( '' ) + rect( 330, 66, 180, 10, 'ink' ) + circle( 420, 60, 10, 'gold' ) );
+add( at( 420, 206, 1.25, 0, path( 'M-60 -100L-118 -58L-88 -8L-62 -28V108H62V-28L88 -8L118 -58L60 -100Z', 'deep' ) + path( 'M-60 -100L-62 -28V108H62V-28L60 -100H34Q0 -66 -34 -100Z', 'red' ) + path( 'M-34 -100Q0 -66 34 -100', 'line', 'style="stroke-width:9"' ) ) );
+const boot = ( x ) => path( 'M' + x + ' 428V376h34l12 22q40 4 44 30z', 'gold' ) + rect( x, 422, 92, 9, 'chalk' );
+add( boot( 344 ) + boot( 452 ) );
+add( at( 680, 402, 1, 0, rect( -62, -2, 130, 28, 'red' ) + rect( -52, -30, 116, 28, 'gold' ) + rect( -58, -56, 120, 26, 'chalk' ) ) + rect( 142, 100, 74, 130, 'chalk', 'rx="6"' ) + path( 'M160 128H198M160 152H198M160 176H186', 'line dark thin' ) );
+</script>
+</body>
+</html>

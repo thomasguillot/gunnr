@@ -121,7 +121,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Demo site
 
-`demo/` seeds a fictional city magazine. A second seed adds a live match for sites with Gaffr. See [demo/README.md](demo/README.md).
+`demo/` seeds a fictional soccer magazine, whose home team is the reigning champion. It shows the general layouts at work on one subject. A second seed adds a live match for sites with Gaffr. See [demo/README.md](demo/README.md).
 
 ## Credits
 

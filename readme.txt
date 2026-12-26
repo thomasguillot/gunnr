@@ -105,5 +105,5 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The people and places named in the patterns and in the screenshot are made up. The writer's photo in screenshot.png is from Pexels, by Daniel & Hannah Snipes, used under the Pexels License:
+The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The clubs, people and places named in the patterns and in the screenshot are made up. The writer's photo in screenshot.png is from Pexels, by Daniel & Hannah Snipes, used under the Pexels License:
 https://www.pexels.com/photo/professional-headshot-of-smiling-woman-in-black-top-30004320/

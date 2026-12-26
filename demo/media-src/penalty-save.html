@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>penalty-save</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+add( rect( 0, 0, W, 420, 'tide' ) + dots( 'sea', ( x, y ) => 0.95 - y / 460, 12, [ 0, 0, W, 420 ] ) + grass( 416 ) );
+let net = '';
+for ( let i = 0; i <= 27; i++ ) {
+	net += 'M' + ( 40 + i * 31 ) + ' 60V430';
+}
+for ( let i = 0; i <= 12; i++ ) {
+	net += 'M40 ' + ( 60 + i * 31 ) + 'H870';
+}
+add( path( net, 'line thin', 'style="stroke-width:2;opacity:.55"' ) + path( 'M34 440V54H866V440', 'line', 'style="stroke-width:20"' ) );
+add( player( 390, 270, 1.5, 'reach', { shirt: 'gold', shorts: 'ink', socks: 'gold', turn: 66 } ) + ball( 728, 172, 38 ) + path( 'M640 560Q700 420 720 240', 'line dash' ) );
+</script>
+</body>
+</html>

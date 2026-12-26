@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>big-drum</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'ink' );
+add( dots( 'deep', ( x, y ) => 1.05 - Math.hypot( x - 450, y - 260 ) / 520, 13 ) );
+add( circle( 462, 318, 214, 'deep' ) + circle( 450, 306, 214, 'red' ) + circle( 450, 306, 178, 'paper' ) + dots( 'clay', ( x, y ) => Math.hypot( x - 450, y - 306 ) < 172 ? ( x - 450 + y - 306 ) / 330 : 0, 12, [ 270, 126, 360, 360 ] ) );
+for ( let i = 0; i < 12; i++ ) {
+	add( at( 450, 306, 1, i * 30, rect( -8, -218, 16, 44, 'gold' ) ) );
+}
+add( path( 'M190 70L398 262M710 70L502 262', 'line', 'style="stroke:var(--gold);stroke-width:18"' ) + circle( 404, 268, 30, 'chalk' ) + circle( 496, 268, 30, 'chalk' ) );
+add( path( 'M120 60L190 70M780 60L710 70', 'line', 'style="stroke:var(--clay);stroke-width:40"' ) + path( 'M-20 130L112 62M920 130L788 62', 'line', 'style="stroke:var(--red);stroke-width:62"' ) );
+add( crowd( 480, 2, 112, [ 'red', 'chalk', 'tide', 'sea' ], 0.5 ) );
+</script>
+</body>
+</html>

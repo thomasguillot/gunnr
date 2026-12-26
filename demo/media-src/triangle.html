@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>triangle</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+add( grass( 0, 'tide', 'sea' ) );
+add( poly( [ [ 450, 60 ], [ 800, 500 ], [ 100, 500 ] ], 'gold', 'opacity=".55"' ) + path( 'M450 60L800 500H100Z', 'line dash' ) );
+add( player( 450, 338, 1.05, 'stand', { shirt: 'chalk', shorts: 'sea', socks: 'chalk', skin: 'umber' } ) + ball( 494, 452, 24 ) );
+add( player( 450, 142, 0.85, 'run', { skin: 'umber' } ) + player( 178, 420, 1.3, 'run' ) + player( 722, 420, 1.3, 'run', { flip: true } ) );
+</script>
+</body>
+</html>

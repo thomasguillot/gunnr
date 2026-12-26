@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>captain</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'clay', ( x, y ) => Math.hypot( x - 450, y - 260 ) / 560 - 0.18, 12 ) + circle( 450, 236, 206, 'sea' ) );
+add( path( 'M180 640Q190 432 330 404L450 440L570 404Q710 432 720 640Z', 'red' ) + path( 'M612 418Q700 446 720 640H640Q640 520 612 418Z', 'deep' ) );
+add( path( 'M372 392Q450 470 528 392L510 330H390Z', 'clay' ) + path( 'M330 404Q450 520 570 404', 'line', 'style="stroke-width:16"' ) );
+add( rect( 356, 136, 188, 224, 'clay', 'rx="92"' ) + path( 'M348 226Q330 100 452 96Q574 98 552 226Q532 170 470 172Q392 172 348 226Z', 'ink' ) );
+add( circle( 414, 242, 8, 'ink' ) + circle( 486, 242, 8, 'ink' ) + path( 'M450 250L442 284H458M424 312Q450 328 478 310', 'line dark' ) + path( 'M396 220H430M470 220H504', 'line dark' ) );
+add( poly( [ [ 182, 536 ], [ 292, 516 ], [ 296, 580 ], [ 180, 600 ] ], 'chalk' ) + poly( [ [ 182, 550 ], [ 293, 530 ], [ 294, 544 ], [ 181, 564 ] ], 'ink' ) );
+</script>
+</body>
+</html>

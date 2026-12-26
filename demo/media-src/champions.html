@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>champions</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'deep' );
+add( dots( 'red', ( x, y ) => 1.05 - Math.hypot( x - 450, y - 230 ) / 420, 13 ) );
+add( circle( 450, 214, 176, 'red' ) + confetti( 90, 430, [ 'chalk', 'gold', 'sky' ] ) );
+add( path( 'M330 640L372 330M570 640L528 330', 'line', 'style="stroke:var(--red);stroke-width:64"' ) + path( 'M364 372L374 306M536 372L526 306', 'line', 'style="stroke:var(--clay);stroke-width:40"' ) );
+add( cup( 450, 322, 1.25 ) + rect( 352, 292, 42, 38, 'clay', 'rx="16"' ) + rect( 506, 292, 42, 38, 'clay', 'rx="16"' ) );
+add( crowd( 470, 2, 112, [ 'chalk', 'sea', 'tide', 'ink' ], 0.6 ) );
+</script>
+</body>
+</html>

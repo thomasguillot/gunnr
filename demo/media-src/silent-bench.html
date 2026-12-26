@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>silent-bench</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+add( grass( 0 ) );
+add( rect( 90, 150, 720, 320, 'ink', 'rx="20"' ) + rect( 108, 168, 684, 270, 'sky' ) + dots( 'chalk', ( x, y ) => ( x - 200 ) / 700, 12, [ 114, 174, 672, 258 ] ) + rect( 90, 400, 720, 30, 'red' ) );
+[ [ 200, 'red', 'clay' ], [ 330, 'tide', 'umber' ], [ 460, 'red', 'clay' ], [ 590, 'tide', 'clay' ], [ 710, 'red', 'umber' ] ].forEach( ( [ x, c, skin ], i ) => add( player( x, 402, 1, i === 2 ? [ 4, -128, 0, -92, -30, -56, -44, -8, 42, -66, 18, -106, 46, -10, 50, 46, 60, -6, 74, 50 ] : 'sit', { shirt: c, shorts: 'ink', socks: 'ink', skin } ) ) );
+add( path( 'M500 132q-18 -96 92 -96h120q82 0 82 58t-82 58h-120q-30 0 -44 -8l-46 34z', 'chalk' ) + circle( 602, 94, 11, 'ink' ) + circle( 648, 94, 11, 'ink' ) + circle( 694, 94, 11, 'ink' ) );
+</script>
+</body>
+</html>

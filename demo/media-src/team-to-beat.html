@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>team-to-beat</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'clay', ( x, y ) => Math.hypot( x - 450, y - 300 ) / 560 - 0.1, 12 ) );
+add( circle( 450, 300, 190, 'chalk' ) + circle( 450, 300, 142, 'red' ) + circle( 450, 300, 94, 'chalk' ) );
+[ [ 130, 170, 'sea', 'clay' ], [ 200, 420, 'tide', 'umber' ], [ 70, 480, 'leaf', 'clay' ] ].forEach( ( [ x, y, shirt, skin ] ) => add( player( x, y, 1.05, 'run', { shirt, skin } ) ) );
+[ [ 800, 190, 'leaf', 'umber' ], [ 700, 420, 'sea', 'clay' ], [ 840, 480, 'tide', 'clay' ], [ 640, 150, 'ink', 'umber' ] ].forEach( ( [ x, y, shirt, skin ] ) => add( player( x, y, 1.05, 'run', { shirt, skin, flip: true } ) ) );
+add( player( 450, 310, 1.35, 'stand' ) + ball( 486, 456, 24 ) );
+</script>
+</body>
+</html>

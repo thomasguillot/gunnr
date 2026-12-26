@@ -10,12 +10,11 @@
 <svg></svg>
 <script src="gunnr-parts.js"></script>
 <script>
-ground( 'sea' );
-add( dots( 'ink', ( x, y ) => 0.7 - y / 500, 12 ) );
-add( rect( 60, 90, 780, 270, 'gold' ) + path( 'M60 90H230Q190 230 60 330ZM840 90H670Q710 230 840 330Z', 'red' ) + rect( 60, 350, 780, 22, 'ink' ) );
-[ 330, 560 ].forEach( ( x, i ) => add( circle( x, 236, 20, 'ink' ) + path( 'M' + ( x - 30 ) + ' 352v-60q0 -30 30 -30t30 30v60z', i ? 'sea' : 'red' ) ) );
-add( crowd( 450, 2, 120, [ 'tide', 'sky', 'paper' ], 0 ) );
-add( rect( 374, 0, 176, H, 'ink', 'opacity=".35"' ) + rect( 356, 0, 176, H, 'red' ) + rect( 492, 0, 40, H, 'deep' ) );
+add( rect( 0, 0, W, 240, 'sea' ) + dots( 'ink', ( x, y ) => 0.8 - y / 280, 12, [ 0, 0, W, 240 ] ) + grass( 236 ) );
+add( path( 'M0 262H900M300 262L240 600M640 262L720 600', 'line', 'opacity=".7"' ) );
+add( player( 150, 330, 0.8, 'run' ) + player( 360, 340, 0.85, 'kick', { skin: 'umber' } ) + player( 640, 330, 0.8, 'run', { shirt: 'chalk', shorts: 'sea', socks: 'chalk', skin: 'umber' } ) + player( 780, 350, 0.85, 'jump', { shirt: 'gold', shorts: 'ink' } ) );
+add( crowd( 450, 2, 124, [ 'tide', 'sky', 'paper', 'sea' ], 0 ) );
+add( rect( 388, 0, 190, H, 'ink', 'opacity=".3"' ) + rect( 366, 0, 190, H, 'red' ) + rect( 516, 0, 40, H, 'deep' ) );
 </script>
 </body>
 </html>

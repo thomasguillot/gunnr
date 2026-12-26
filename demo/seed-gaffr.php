@@ -67,18 +67,6 @@ foreach ( array(
 	}
 }
 
-gunnr_demo_post(
-	'page-league-table',
-	array(
-		'post_type'      => 'page',
-		'post_title'     => 'League Table',
-		'post_name'      => 'league-table',
-		'comment_status' => 'closed',
-		'post_author'    => $author->ID,
-		'post_content'   => gunnr_demo_content( 'pages/league-table.html' ),
-	)
-);
-
 $now     = time();
 $post_id = gunnr_demo_post(
 	'post-live-match',
