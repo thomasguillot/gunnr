@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>tap-in</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+add( rect( 0, 0, W, 330, 'red' ) + dots( 'deep', ( x, y ) => 0.9 - y / 400, 12, [ 0, 0, W, 330 ] ) + grass( 326 ) );
+let net = '';
+for ( let i = 0; i <= 12; i++ ) {
+	net += 'M' + ( 560 + i * 30 ) + ' 90V430';
+}
+for ( let i = 0; i <= 11; i++ ) {
+	net += 'M560 ' + ( 90 + i * 31 ) + 'H920';
+}
+add( path( net, 'line thin', 'style="opacity:.7"' ) + path( 'M550 450V80H920', 'line', 'style="stroke-width:20"' ) );
+add( player( 330, 322, 1.55, 'kick', { shirt: 'chalk', shorts: 'red', socks: 'chalk', skin: 'umber' } ) + path( 'M306 116Q272 128 262 190', 'line dark', 'style="stroke-width:16"' ) + ball( 730, 426, 36 ) + path( 'M586 398H664M600 426H678M586 454H664', 'line thin' ) );
+</script>
+</body>
+</html>

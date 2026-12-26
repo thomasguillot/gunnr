@@ -1,18 +1,27 @@
 #!/usr/bin/env bash
 #
-# Renders media-src/*.html to media/ with headless Chrome, at twice the size.
+# Renders the drawings of a magazine, media-src/*.html, to its media/ folder with
+# headless Chrome, at twice the size.
 # An image is 900 by 600 unless its viewport tag gives another width and height.
 #
-# Usage: demo/render-media.sh [name ...]
+# Usage: demo/render-media.sh magazine [name ...]
 #
-# Without a name, renders every image. Set CHROME to the browser binary when it
-# is not found, and QUALITY to change the JPEG quality (0 to 1).
+# The magazine is a folder next to this script, such as two-blocks-over. Without a
+# name, renders every image. Set CHROME to the browser binary when it
+# is not found, and QUALITY to change the WebP quality (0 to 1).
 
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 quality="${QUALITY:-0.8}"
+magazine="$here/${1:-}"
 chrome="${CHROME:-}"
+
+if [ "$#" -eq 0 ] || [ ! -d "$magazine/media-src" ]; then
+	echo "Usage: demo/render-media.sh magazine [name ...]" >&2
+	exit 1
+fi
+shift
 
 if [ -z "$chrome" ]; then
 	for candidate in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" google-chrome google-chrome-stable chromium chromium-browser; do
@@ -37,14 +46,14 @@ run_chrome() {
 }
 
 if [ "$#" -eq 0 ]; then
-	for source in "$here"/media-src/*.html "$here"/media-src/avatars/*.html; do
-		name="${source#"$here"/media-src/}"
+	for source in "$magazine"/media-src/*.html "$magazine"/media-src/avatars/*.html; do
+		name="${source#"$magazine"/media-src/}"
 		set -- "$@" "${name%.html}"
 	done
 fi
 
 for name in "$@"; do
-	source="$here/media-src/$name.html"
+	source="$magazine/media-src/$name.html"
 	if [ ! -f "$source" ]; then
 		echo "No such image: $name" >&2
 		exit 1
@@ -62,19 +71,20 @@ for name in "$@"; do
 			canvas.width = image.naturalWidth;
 			canvas.height = image.naturalHeight;
 			canvas.getContext( '2d' ).drawImage( image, 0, 0 );
-			document.querySelector( 'pre' ).textContent = canvas.toDataURL( 'image/jpeg', $quality );
+			document.querySelector( 'pre' ).textContent = canvas.toDataURL( 'image/webp', $quality );
 		};
 		</script>
 	HTML
 	run_chrome --dump-dom "file://$work/encode.html" \
-		| sed -n 's/.*<pre>data:image\/jpeg;base64,\([^<]*\)<\/pre>.*/\1/p' \
-		| base64 --decode > "$work/image.jpg"
+		| sed -n 's/.*<pre>data:image\/webp;base64,\([^<]*\)<\/pre>.*/\1/p' \
+		| base64 --decode > "$work/image.webp"
 
-	if [ ! -s "$work/image.jpg" ]; then
+	if [ ! -s "$work/image.webp" ]; then
 		echo "Could not render $name" >&2
 		exit 1
 	fi
-	mv "$work/image.jpg" "$here/media/$name.jpg"
+	mkdir -p "$(dirname "$magazine/media/$name")"
+	mv "$work/image.webp" "$magazine/media/$name.webp"
 	rm "$work/shot.png"
-	echo "media/$name.jpg"
+	echo "$(basename "$magazine")/media/$name.webp"
 done

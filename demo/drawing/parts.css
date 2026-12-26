@@ -1,0 +1,43 @@
+html,
+body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+svg {
+	display: block;
+	width: 100vw;
+	height: 100vh;
+}
+
+.red { fill: var(--red); }
+.deep { fill: var(--deep); }
+.ink { fill: var(--ink); }
+.paper { fill: var(--paper); }
+.chalk { fill: var(--chalk); }
+.sea { fill: var(--sea); }
+.tide { fill: var(--tide); }
+.leaf { fill: var(--leaf); }
+.sky { fill: var(--sky); }
+.gold { fill: var(--gold); }
+.clay { fill: var(--clay); }
+.umber { fill: var(--umber); }
+.bark { fill: var(--bark); }
+.sand { fill: var(--sand); }
+.rust { fill: var(--rust); }
+.slate { fill: var(--slate); }
+
+.line {
+	fill: none;
+	stroke: var(--chalk);
+	stroke-width: 6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.line.dark { stroke: var(--ink); }
+.line.hot { stroke: var(--red); }
+.line.thin { stroke-width: 3; }
+.line.bold { stroke-width: 11; }
+.line.dash { stroke-dasharray: 20 18; }

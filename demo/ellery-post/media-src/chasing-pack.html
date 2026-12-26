@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>chasing-pack</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'paper' );
+add( dots( 'sky', ( x, y ) => 0.95 - Math.hypot( x - 740, y - 140 ) / 360, 12 ) );
+const step = ( i ) => 540 - i * 44;
+[ 'sky', 'tide', 'clay', 'sea', 'gold', 'red' ].forEach( ( c, i ) => add( rect( i * 150, step( i ), 152, 400, c ) ) );
+add( dots( 'deep', ( x, y ) => ( y - 330 ) / 420, 12, [ 756, 286, 150, 330 ] ) );
+add( player( 846, step( 5 ) - 81, 0.72, 'cheer' ) + cup( 786, step( 5 ), 0.42 ) );
+[ [ 4, 'run', { shirt: 'sea', shorts: 'chalk', skin: 'umber' } ], [ 3, 'run', { shirt: 'gold', shorts: 'ink' } ], [ 2, 'run', { shirt: 'leaf', shorts: 'chalk', skin: 'umber' } ], [ 1, 'stand', { shirt: 'chalk', shorts: 'red', socks: 'chalk' } ] ].forEach( ( [ i, pose, kit ] ) => add( player( i * 150 + ( i === 1 ? 75 : 50 ), step( i ) - ( i === 1 ? 80 : 73 ), 0.72, pose, kit ) ) );
+add( player( 60, step( 0 ) - 11, 0.72, 'rest', { shirt: 'tide', shorts: 'ink' } ) );
+</script>
+</body>
+</html>

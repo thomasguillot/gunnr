@@ -1,6 +1,6 @@
 <?php
 /**
- * Adds the Gaffr plugin's blocks to the Gunnr demo site: a live match, a match
+ * Adds the Gaffr plugin's blocks to The Ellery Post: a live match, a match
  * report and the league table.
  *
  * Run with `wp eval-file` after seed.php, with Gaffr active. Without the plugin
@@ -21,13 +21,13 @@ if ( ! function_exists( 'gaffr_save_entry' ) ) {
 
 require_once __DIR__ . '/helpers.php';
 
-$data    = require __DIR__ . '/content/data.php';
-$gaffr   = require __DIR__ . '/content/gaffr/data.php';
+$data    = require gunnr_demo_folder( 'ellery-post' ) . '/data.php';
+$gaffr   = require gunnr_demo_folder() . '/gaffr/data.php';
 $live    = $gaffr['live'];
 $author  = get_user_by( 'login', $live['author'] );
 $section = get_term_by( 'slug', $live['category'], 'category' );
 if ( 'gunnr' !== get_stylesheet() || ! $author || ! $section ) {
-	WP_CLI::error( 'Activate the gunnr theme and run seed.php first.' );
+	WP_CLI::error( 'Activate the gunnr theme and seed ellery-post first.' );
 }
 
 $admins = get_users(
@@ -74,7 +74,7 @@ foreach ( array(
 	foreach ( $slugs as $slug ) {
 		$path  = $type . 's/' . $slug . '.html';
 		$found = get_page_by_path( $slug, OBJECT, $type );
-		if ( $found && ( 'page' === $type || is_readable( __DIR__ . '/content/gaffr/' . $path ) ) ) {
+		if ( $found && ( 'page' === $type || is_readable( gunnr_demo_folder() . '/gaffr/' . $path ) ) ) {
 			wp_update_post(
 				wp_slash(
 					array(

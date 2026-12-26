@@ -1,9 +1,11 @@
 <?php
 /**
- * Seeds the Gunnr demo site, a fictional soccer magazine.
+ * Seeds a Gunnr demo site with one of three fictional magazines.
  *
- * Run with `wp eval-file` on a site that has Gunnr active. Running it again
- * puts the demo content back as written here, without creating duplicates.
+ * Run with `wp eval-file` on a site that has Gunnr active, followed by the name
+ * of the magazine's folder, such as two-blocks-over. Without a name it is
+ * ellery-post. Running it again puts the demo content back as written here,
+ * without creating duplicates. Seeding another magazine replaces the one there.
  *
  * @package Gunnr
  */
@@ -18,7 +20,11 @@ if ( 'gunnr' !== get_stylesheet() ) {
 
 require_once __DIR__ . '/helpers.php';
 
-$data = require __DIR__ . '/content/data.php';
+$magazine = isset( $args[0] ) ? $args[0] : 'ellery-post';
+$data     = require gunnr_demo_folder( $magazine ) . '/data.php';
+if ( ! file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
+	delete_option( 'gunnr_demo_gaffr' );
+}
 
 $admins = get_users(
 	array(
@@ -89,15 +95,16 @@ foreach ( $data['authors'] as $login => list( $first, $last, $bio ) ) {
 	$authors[ $login ] = $id;
 }
 
+$portraits     = array();
 $avatar_plugin = gunnr_demo_avatar_plugin();
 if ( $avatar_plugin ) {
 	foreach ( $data['authors'] as $login => list( $first, $last ) ) {
-		gunnr_demo_avatar( $avatar_plugin, $authors[ $login ], sanitize_title( $first . ' ' . $last ) );
+		$portraits[] = gunnr_demo_avatar( $avatar_plugin, $authors[ $login ], sanitize_title( $first . ' ' . $last ) );
 	}
 }
 
 $pages = array();
-$urls  = gunnr_demo_urls( array_keys( $data['pages'] ) );
+$urls  = gunnr_demo_urls( array_keys( $data['pages'] + $data['posts'] ) );
 foreach ( $data['pages'] as $slug => $title ) {
 	$pages[ $slug ] = gunnr_demo_post(
 		'page-' . $slug,
@@ -106,7 +113,7 @@ foreach ( $data['pages'] as $slug => $title ) {
 			'post_title'     => $title,
 			'post_name'      => $slug,
 			'comment_status' => 'closed',
-			'post_author'    => $authors['marisol'],
+			'post_author'    => reset( $authors ),
 		)
 	);
 }
@@ -174,7 +181,7 @@ foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text
 		array(
 			'meta_key'   => GUNNR_DEMO_META,
 			'meta_value' => $key,
-			'status'     => 'all',
+			'status'     => array( 'all', 'trash', 'post-trashed' ),
 		)
 	);
 	$author = isset( $authors[ $name ] ) ? get_userdata( $authors[ $name ] ) : null;
@@ -254,41 +261,12 @@ foreach ( $live as $item ) {
 	);
 }
 
-// Items of an earlier version of the demo go to the trash.
-$keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), wp_list_pluck( $live, 'ID' ) );
-foreach ( get_posts(
-	array(
-		'post_type'   => array( 'post', 'page' ),
-		'post_status' => 'any',
-		'meta_key'    => GUNNR_DEMO_META,
-		'exclude'     => $keep,
-		'fields'      => 'ids',
-		'numberposts' => -1,
-	)
-) as $old ) {
-	wp_trash_post( $old );
+$keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), $portraits );
+if ( gunnr_demo_has_gaffr() || file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
+	$keep = array_merge( $keep, wp_list_pluck( $live, 'ID' ) );
 }
-
-// Writers of an earlier version are deleted, with their portraits. What they still own goes to the chief reporter.
-require_once ABSPATH . 'wp-admin/includes/user.php';
-foreach ( $data['former'] as $login => $name ) {
-	$user = get_user_by( 'login', $login );
-	if ( $user && $login . '@yourgroovydomain.com' === $user->user_email && $name === $user->display_name ) {
-		wp_delete_user( $user->ID, $authors['marisol'] );
-	}
-	foreach ( get_posts(
-		array(
-			'post_type'   => 'attachment',
-			'post_status' => 'inherit',
-			'meta_key'    => GUNNR_DEMO_META,
-			'meta_value'  => 'image-avatars/' . sanitize_title( $name ),
-			'fields'      => 'ids',
-			'numberposts' => -1,
-		)
-	) as $portrait ) {
-		wp_delete_attachment( $portrait, true );
-	}
-}
+gunnr_demo_clean( $data, $keep, $authors );
+gunnr_demo_style( $data['style'] );
 
 // export-static.py needs this to choose a style and to leave out the live match.
 if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/static-export-switch.php', WPMU_PLUGIN_DIR . '/gunnr-static-export-switch.php' ) ) {
@@ -300,7 +278,7 @@ wp_cache_flush();
 
 WP_CLI::success(
 	sprintf(
-		'Seeded %d pages, %d posts, %d comments, %d images and %d authors.',
+		'Seeded ' . $data['site']['blogname'] . ': %d pages, %d posts, %d comments, %d images and %d authors.',
 		count( $pages ),
 		count( $posts ),
 		count( $comments ),

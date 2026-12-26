@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>silent-bench</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+add( grass( 0 ) );
+add( '<g transform="translate(0 34)">' + rect( 108, 168, 684, 258, 'sky' ) + dots( 'chalk', ( x, y ) => ( x - 200 ) / 700, 12, [ 120, 176, 648, 216 ] ) + path( 'M100 480V178a20 20 0 0 1 20 -20H780a20 20 0 0 1 20 20V480', 'line', 'style="stroke:var(--ink);stroke-width:20;stroke-linecap:butt"' ) + rect( 110, 400, 680, 26, 'deep' ) + [ 140, 440, 740 ].map( ( x ) => rect( x, 426, 16, 44, 'ink' ) ).join( '' ) + '</g>' );
+[ [ 190, 'red', 'clay' ], [ 318, 'tide', 'umber' ], [ 446, 'red', 'clay' ], [ 574, 'tide', 'clay' ], [ 702, 'red', 'umber' ] ].forEach( ( [ x, c, skin ], i ) => add( player( x, 432, 1.06, i === 2 ? [ 4, -128, 0, -92, -30, -56, -44, -8, 42, -66, 18, -106, 46, -10, 50, 60, 60, -6, 74, 64 ] : [ 4, -128, 0, -92, -30, -56, -44, -8, 26, -56, 50, -28, 46, -10, 50, 60, 60, -6, 74, 64 ], { shirt: c, shorts: 'ink', socks: 'ink', skin } ) ) );
+add( path( 'M500 184q-18 -96 92 -96h120q82 0 82 58t-82 58h-120q-30 0 -44 -8l-46 72z', 'chalk' ) + circle( 602, 146, 11, 'ink' ) + circle( 648, 146, 11, 'ink' ) + circle( 694, 146, 11, 'ink' ) );
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>ten-players</title>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../drawing/parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'paper', ( x, y ) => 0.9 - y / 260, 12 ) + grass( 470 ) );
+add( [ 80, 200, 320, 440, 700, 820 ].map( ( x ) => '<ellipse cx="' + x + '" cy="486" rx="54" ry="9" class="ink" opacity=".35"/>' ).join( '' ) );
+[ [ 80, 'clay' ], [ 200, 'umber' ], [ 320, 'sand', 'rust' ], [ 440, 'bark' ], [ 700, 'clay' ], [ 820, 'umber' ] ].forEach( ( [ x, skin, hair ] ) => add( player( x, 334, 1.35, 'stand', { skin, hair } ) ) );
+add( '<ellipse cx="570" cy="486" rx="50" ry="9" class="ink" opacity=".35"/>' + at( 570, 300, 1.15, 10, rect( -36, -52, 72, 104, 'red', 'rx="8"' ) ) );
+</script>
+</body>
+</html>
