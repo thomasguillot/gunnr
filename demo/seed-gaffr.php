@@ -24,21 +24,13 @@ require_once __DIR__ . '/helpers.php';
 $data    = require gunnr_demo_folder( 'ellery-post' ) . '/data.php';
 $gaffr   = require gunnr_demo_folder() . '/gaffr/data.php';
 $live    = $gaffr['live'];
-$author  = get_user_by( 'login', $live['author'] );
+$author  = gunnr_demo_find_author( $live['author'] );
 $section = get_term_by( 'slug', $live['category'], 'category' );
 if ( 'gunnr' !== get_stylesheet() || ! $author || ! $section ) {
 	WP_CLI::error( 'Activate the gunnr theme and seed ellery-post first.' );
 }
 
-$admins = get_users(
-	array(
-		'role'    => 'administrator',
-		'orderby' => 'ID',
-		'number'  => 1,
-		'fields'  => 'ID',
-	)
-);
-wp_set_current_user( (int) $admins[0] );
+gunnr_demo_sign_in();
 update_option( 'gunnr_demo_gaffr', 1 );
 
 $images = array();
@@ -62,23 +54,29 @@ $post_id = gunnr_demo_post(
 		'post_category'  => array( $section->term_id ),
 	)
 );
-wp_set_post_terms( $post_id, $live['tags'], 'post_tag' );
+gunnr_demo_tags( $post_id, $live['tags'] );
 set_post_thumbnail( $post_id, $images[ $live['image'] ] );
 
 // The pages say that the match is on, so they come after it.
-$urls = gunnr_demo_urls( array_keys( $data['pages'] ) );
-foreach ( array(
-	'page' => array_keys( $data['pages'] ),
-	'post' => array_keys( $data['posts'] ),
-) as $type => $slugs ) {
-	foreach ( $slugs as $slug ) {
-		$path  = $type . 's/' . $slug . '.html';
-		$found = get_page_by_path( $slug, OBJECT, $type );
-		if ( $found && ( 'page' === $type || is_readable( gunnr_demo_folder() . '/gaffr/' . $path ) ) ) {
+$ids = array();
+foreach ( array( 'pages', 'posts' ) as $folder ) {
+	foreach ( array_keys( $data[ $folder ] ) as $slug ) {
+		$type = rtrim( $folder, 's' );
+		$id   = gunnr_demo_find( $type . '-' . $slug, $type );
+		if ( $id ) {
+			$ids[ $folder ][ $slug ] = $id;
+		}
+	}
+}
+$urls = gunnr_demo_urls( $ids['pages'] + $ids['posts'] );
+foreach ( $ids as $folder => $found ) {
+	foreach ( $found as $slug => $id ) {
+		$path = $folder . '/' . $slug . '.html';
+		if ( 'pages' === $folder || is_readable( gunnr_demo_folder() . '/gaffr/' . $path ) ) {
 			wp_update_post(
 				wp_slash(
 					array(
-						'ID'           => $found->ID,
+						'ID'           => $id,
 						'post_content' => gunnr_demo_content( $path, $urls, $images ),
 					)
 				)

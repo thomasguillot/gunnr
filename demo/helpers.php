@@ -9,6 +9,10 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit;
 }
 
+/**
+ * The mark on every post, page, picture, menu, comment, writer, section and tag
+ * that the seed creates. It changes and deletes nothing without one.
+ */
 const GUNNR_DEMO_META = '_gunnr_demo_key';
 
 /**
@@ -38,6 +42,50 @@ function gunnr_demo_folder( $name = '' ) {
 }
 
 /**
+ * Acts as the first administrator, who may save any markup.
+ */
+function gunnr_demo_sign_in() {
+	$admins = get_users(
+		array(
+			'role'    => 'administrator',
+			'orderby' => 'ID',
+			'number'  => 1,
+			'fields'  => 'ID',
+		)
+	);
+	if ( ! $admins ) {
+		WP_CLI::error( 'The site has no administrator.' );
+	}
+	wp_set_current_user( (int) $admins[0] );
+}
+
+/**
+ * Notes what a setting was before the first seed, in the option gunnr_demo_before.
+ *
+ * @param string $name  Name of the setting.
+ * @param mixed  $value Its value.
+ */
+function gunnr_demo_remember( $name, $value ) {
+	$before = get_option( 'gunnr_demo_before', array() );
+	if ( ! array_key_exists( $name, $before ) ) {
+		$before[ $name ] = $value;
+		update_option( 'gunnr_demo_before', $before, false );
+	}
+}
+
+/**
+ * Changes settings of the site.
+ *
+ * @param array $settings Values by option name.
+ */
+function gunnr_demo_settings( $settings ) {
+	foreach ( $settings as $name => $value ) {
+		gunnr_demo_remember( $name, get_option( $name ) );
+		update_option( $name, $value );
+	}
+}
+
+/**
  * Makes one of the theme's styles the style of the site.
  *
  * @param string $style File name in styles/ without its number. Signal has none: it is what theme.json says.
@@ -58,6 +106,7 @@ function gunnr_demo_style( $style ) {
 	}
 
 	$saved = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+	gunnr_demo_remember( 'style', $saved['post_content'] );
 	wp_update_post(
 		wp_slash(
 			array(
@@ -72,12 +121,12 @@ function gunnr_demo_style( $style ) {
 /**
  * Removes what another magazine, or an earlier version of this one, has left.
  *
- * It knows its own items by their key, writers by their name and address, and
- * sections and tags by their name and by holding no story. Nothing else is touched.
+ * It looks at the mark only, never at a name. A section or tag stays while a
+ * story of somebody else uses it, and an administrator always stays.
  *
  * @param array $data    What this magazine has.
  * @param int[] $keep    Posts, pages and pictures of this magazine.
- * @param int[] $authors User IDs of its writers, by login.
+ * @param int[] $authors User IDs of its writers.
  */
 function gunnr_demo_clean( $data, $keep, $authors ) {
 	foreach ( get_comments( array( 'meta_key' => GUNNR_DEMO_META ) ) as $comment ) {
@@ -86,72 +135,60 @@ function gunnr_demo_clean( $data, $keep, $authors ) {
 		}
 	}
 
-	foreach ( get_posts(
-		array(
-			'post_type'   => array( 'post', 'page' ),
-			'post_status' => 'any',
-			'meta_key'    => GUNNR_DEMO_META,
-			'exclude'     => $keep,
-			'fields'      => 'ids',
-			'numberposts' => -1,
-		)
-	) as $old ) {
-		wp_trash_post( $old );
+	$old = array(
+		'post_status' => 'any',
+		'meta_key'    => GUNNR_DEMO_META,
+		'exclude'     => $keep,
+		'fields'      => 'ids',
+		'numberposts' => -1,
+	);
+	foreach ( get_posts( array( 'post_type' => array( 'post', 'page' ) ) + $old ) as $id ) {
+		wp_trash_post( $id );
+	}
+	foreach ( get_posts( array( 'post_type' => 'attachment' ) + $old ) as $id ) {
+		wp_delete_attachment( $id, true );
 	}
 
 	require_once ABSPATH . 'wp-admin/includes/user.php';
-	$images   = array();
-	$sections = array();
-	$tags     = array();
-	foreach ( gunnr_demo_magazines() as $name ) {
-		$other     = require __DIR__ . '/' . $name . '/data.php';
-		$images    = array_merge( $images, array_keys( $other['images'] ) );
-		$sections += $other['categories'];
-		$tags      = array_merge( $tags, ...array_values( array_column( $other['posts'], 'tags' ) ) );
-		$writers   = isset( $other['former'] ) ? $other['former'] : array();
-		if ( basename( gunnr_demo_folder() ) !== $name && file_exists( __DIR__ . '/' . $name . '/gaffr/data.php' ) ) {
-			$gaffr    = require __DIR__ . '/' . $name . '/gaffr/data.php';
-			$images[] = $gaffr['live']['image'];
-		}
-		foreach ( $other['authors'] as $login => list( $first, $last ) ) {
-			$writers[ $login ] = $first . ' ' . $last;
-		}
-		foreach ( $writers as $login => $writer ) {
-			$images[] = 'avatars/' . sanitize_title( $writer );
-			$user     = isset( $authors[ $login ] ) ? null : get_user_by( 'login', $login );
-			if ( $user && $login . '@yourgroovydomain.com' === $user->user_email && $writer === $user->display_name ) {
-				wp_delete_user( $user->ID, reset( $authors ) );
-			}
-		}
-	}
-
-	foreach ( get_posts(
+	foreach ( get_users(
 		array(
-			'post_type'   => 'attachment',
-			'post_status' => 'inherit',
-			'meta_key'    => GUNNR_DEMO_META,
-			'exclude'     => $keep,
-			'fields'      => 'ids',
-			'numberposts' => -1,
+			'meta_key' => GUNNR_DEMO_META,
+			'exclude'  => $authors,
 		)
-	) as $old ) {
-		if ( in_array( substr( get_post_meta( $old, GUNNR_DEMO_META, true ), strlen( 'image-' ) ), $images, true ) ) {
-			wp_delete_attachment( $old, true );
+	) as $user ) {
+		if ( ! $user->has_cap( 'manage_options' ) && ! is_super_admin( $user->ID ) ) {
+			wp_delete_user( $user->ID, reset( $authors ) );
 		}
 	}
 
-	foreach ( array_diff_key( $sections, $data['categories'] ) as $name => list( $slug, $description ) ) {
-		$term = get_term_by( 'slug', $slug, 'category' );
-		if ( $term && $name === $term->name && $description === $term->description && ! $term->count ) {
-			wp_delete_term( $term->term_id, 'category' );
+	$sections = array_column( $data['categories'], 0 );
+	foreach ( get_terms(
+		array(
+			'taxonomy'   => array( 'category', 'post_tag' ),
+			'hide_empty' => false,
+			'meta_key'   => GUNNR_DEMO_META,
+		)
+	) as $term ) {
+		$current = 'category' === $term->taxonomy && in_array( $term->slug, $sections, true );
+		if ( ! $current && ! gunnr_demo_in_use( $term ) ) {
+			wp_delete_term( $term->term_id, $term->taxonomy );
 		}
 	}
-	foreach ( array_unique( $tags ) as $tag ) {
-		$term = get_term_by( 'name', $tag, 'post_tag' );
-		if ( $term && ! $term->count ) {
-			wp_delete_term( $term->term_id, 'post_tag' );
+}
+
+/**
+ * Tells whether a section or tag holds anything but stories that the seed put in the trash.
+ *
+ * @param WP_Term $term Section or tag.
+ * @return bool True when it has a story, a draft or a section below it.
+ */
+function gunnr_demo_in_use( $term ) {
+	foreach ( get_objects_in_term( $term->term_id, $term->taxonomy ) as $id ) {
+		if ( 'trash' !== get_post_status( $id ) || ! get_post_meta( $id, GUNNR_DEMO_META, true ) ) {
+			return true;
 		}
 	}
+	return (bool) get_term_children( $term->term_id, $term->taxonomy );
 }
 
 /**
@@ -180,17 +217,36 @@ function gunnr_demo_live_match() {
 }
 
 /**
- * Lists the addresses of the pages, for gunnr_demo_content().
+ * Lists the addresses of pages and stories, for gunnr_demo_content().
  *
- * @param string[] $slugs Page slugs.
- * @return string[] Page URLs by slug.
+ * WordPress adds a number to an address that is taken, so they are not made from the slugs.
+ *
+ * @param int[] $ids Post IDs by slug.
+ * @return string[] Addresses by slug.
  */
-function gunnr_demo_urls( $slugs ) {
-	$urls = array();
-	foreach ( $slugs as $slug ) {
-		$urls[ $slug ] = wp_make_link_relative( home_url( '/' . ( 'home' === $slug ? '' : $slug . '/' ) ) );
-	}
-	return $urls;
+function gunnr_demo_urls( $ids ) {
+	return array_map( 'wp_make_link_relative', array_map( 'get_permalink', $ids ) );
+}
+
+/**
+ * Finds something that the seed created by its demo key.
+ *
+ * @param string $key  Demo key.
+ * @param string $type Post type.
+ * @return int Post ID, or 0.
+ */
+function gunnr_demo_find( $key, $type ) {
+	$found = get_posts(
+		array(
+			'post_type'   => $type,
+			'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash', 'inherit' ),
+			'meta_key'    => GUNNR_DEMO_META,
+			'meta_value'  => $key,
+			'fields'      => 'ids',
+			'numberposts' => 1,
+		)
+	);
+	return $found ? $found[0] : 0;
 }
 
 /**
@@ -201,36 +257,140 @@ function gunnr_demo_urls( $slugs ) {
  * @return int Post ID.
  */
 function gunnr_demo_post( $key, $args ) {
-	$found = get_posts(
-		array(
-			'post_type'        => $args['post_type'],
-			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
-			'meta_key'         => GUNNR_DEMO_META,
-			'meta_value'       => $key,
-			'fields'           => 'ids',
-			'numberposts'      => 1,
-			'suppress_filters' => true,
-		)
-	);
-
-	if ( $found && 'trash' === get_post_status( $found[0] ) ) {
-		wp_untrash_post( $found[0] );
+	$found = gunnr_demo_find( $key, $args['post_type'] );
+	if ( $found && 'trash' === get_post_status( $found ) ) {
+		wp_untrash_post( $found );
 	}
-	$args['ID']          = $found ? $found[0] : 0;
-	$args['post_status'] = isset( $args['post_status'] ) ? $args['post_status'] : 'publish';
+	$args['post_status'] = 'publish';
 
 	if ( isset( $args['post_date'] ) ) {
 		$args['post_date_gmt'] = get_gmt_from_date( $args['post_date'] );
 		$args['edit_date']     = true;
 	}
 
-	$id = wp_insert_post( wp_slash( $args ), true );
+	$args = wp_slash( $args );
+	$id   = $found ? wp_update_post( array( 'ID' => $found ) + $args, true ) : wp_insert_post( $args, true );
 	if ( is_wp_error( $id ) ) {
 		WP_CLI::error( $key . ': ' . $id->get_error_message() );
 	}
 	update_post_meta( $id, GUNNR_DEMO_META, $key );
 
 	return $id;
+}
+
+/**
+ * Finds a writer that the seed created.
+ *
+ * @param string $name Name of the writer in data.php.
+ * @return WP_User|null The writer.
+ */
+function gunnr_demo_find_author( $name ) {
+	$found = get_users(
+		array(
+			'meta_key'   => GUNNR_DEMO_META,
+			'meta_value' => 'author-' . $name,
+			'number'     => 1,
+		)
+	);
+	return $found ? $found[0] : null;
+}
+
+/**
+ * Creates or updates a writer. An account that somebody else has made is left
+ * alone: when it has the login or the address, the writer gets another one.
+ *
+ * @param string   $name    Name of the writer in data.php.
+ * @param string[] $details First name, last name and biography.
+ * @return int User ID.
+ */
+function gunnr_demo_author( $name, $details ) {
+	list( $first, $last, $bio ) = $details;
+
+	$user = gunnr_demo_find_author( $name );
+	$args = array(
+		'user_nicename' => sanitize_title( $first . ' ' . $last ),
+		'first_name'    => $first,
+		'last_name'     => $last,
+		'display_name'  => $first . ' ' . $last,
+		'nickname'      => $first . ' ' . $last,
+		'description'   => $bio,
+	);
+	if ( $user ) {
+		$id = wp_update_user( array( 'ID' => $user->ID ) + $args );
+	} else {
+		$login  = 'gunnr-demo-' . $name;
+		$number = 1;
+		while ( username_exists( $login ) || email_exists( $login . '@yourgroovydomain.com' ) ) {
+			++$number;
+			$login = 'gunnr-demo-' . $name . '-' . $number;
+		}
+		$id = wp_insert_user(
+			$args + array(
+				'user_login' => $login,
+				'user_email' => $login . '@yourgroovydomain.com',
+				'user_pass'  => wp_generate_password( 32 ),
+				'role'       => 'author',
+			)
+		);
+	}
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::error( $name . ': ' . $id->get_error_message() );
+	}
+	update_user_meta( $id, GUNNR_DEMO_META, 'author-' . $name );
+
+	return $id;
+}
+
+/**
+ * Creates or updates a section. One that somebody else has made is used as it is.
+ *
+ * @param string $name        Name.
+ * @param string $slug        Slug.
+ * @param string $description Description.
+ * @return int Term ID.
+ */
+function gunnr_demo_section( $name, $slug, $description ) {
+	$term = get_term_by( 'slug', $slug, 'category' );
+	if ( $term && ! get_term_meta( $term->term_id, GUNNR_DEMO_META, true ) ) {
+		return $term->term_id;
+	}
+
+	$args   = array(
+		'name'        => $name,
+		'slug'        => $slug,
+		'description' => $description,
+	);
+	$result = $term ? wp_update_term( $term->term_id, 'category', $args ) : wp_insert_term( $name, 'category', $args );
+	if ( is_wp_error( $result ) ) {
+		WP_CLI::error( $name . ': ' . $result->get_error_message() );
+	}
+	update_term_meta( $result['term_id'], GUNNR_DEMO_META, 'section-' . $slug );
+
+	return (int) $result['term_id'];
+}
+
+/**
+ * Gives a story its tags, and creates those that the site does not have.
+ *
+ * @param int      $post_id Story.
+ * @param string[] $names   Names of the tags.
+ */
+function gunnr_demo_tags( $post_id, $names ) {
+	$ids = array();
+	foreach ( $names as $name ) {
+		$term = get_term_by( 'name', $name, 'post_tag' );
+		if ( $term ) {
+			$ids[] = $term->term_id;
+			continue;
+		}
+		$result = wp_insert_term( $name, 'post_tag' );
+		if ( is_wp_error( $result ) ) {
+			WP_CLI::error( $name . ': ' . $result->get_error_message() );
+		}
+		add_term_meta( $result['term_id'], GUNNR_DEMO_META, 'tag', true );
+		$ids[] = (int) $result['term_id'];
+	}
+	wp_set_post_terms( $post_id, $ids, 'post_tag' );
 }
 
 /**
@@ -248,26 +408,17 @@ function gunnr_demo_image( $name, $title ) {
 
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 
-	$found = get_posts(
-		array(
-			'post_type'   => 'attachment',
-			'post_status' => 'inherit',
-			'meta_key'    => GUNNR_DEMO_META,
-			'meta_value'  => 'image-' . $name,
-			'fields'      => 'ids',
-			'numberposts' => 1,
-		)
-	);
+	$found = gunnr_demo_find( 'image-' . $name, 'attachment' );
 	$hash  = md5_file( $source );
 
 	// An earlier version of the demo had JPEG files.
-	if ( $found && ! str_ends_with( (string) get_attached_file( $found[0] ), '.webp' ) ) {
-		wp_delete_attachment( $found[0], true );
-		$found = array();
+	if ( $found && ! str_ends_with( (string) get_attached_file( $found ), '.webp' ) ) {
+		wp_delete_attachment( $found, true );
+		$found = 0;
 	}
 
 	if ( $found ) {
-		$id   = $found[0];
+		$id   = $found;
 		$file = get_attached_file( $id );
 		wp_update_post(
 			array(

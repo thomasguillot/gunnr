@@ -26,38 +26,32 @@ if ( ! file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
 	delete_option( 'gunnr_demo_gaffr' );
 }
 
-$admins = get_users(
-	array(
-		'role'    => 'administrator',
-		'orderby' => 'ID',
-		'number'  => 1,
-		'fields'  => 'ID',
+gunnr_demo_sign_in();
+gunnr_demo_settings(
+	$data['site'] + array(
+		'timezone_string'        => 'America/New_York',
+		'date_format'            => 'F j, Y',
+		'posts_per_page'         => 10,
+		'default_comment_status' => 'open',
+		'thread_comments'        => 1,
+		'page_comments'          => 0,
+		'permalink_structure'    => '/%postname%/',
 	)
 );
-wp_set_current_user( (int) $admins[0] );
-
-foreach ( $data['site'] as $option => $value ) {
-	update_option( $option, $value );
-}
-update_option( 'timezone_string', 'America/New_York' );
-update_option( 'date_format', 'F j, Y' );
-update_option( 'posts_per_page', 10 );
-update_option( 'default_comment_status', 'open' );
-update_option( 'thread_comments', 1 );
-update_option( 'page_comments', 0 );
 
 global $wp_rewrite;
-$wp_rewrite->set_permalink_structure( '/%postname%/' );
+$wp_rewrite->init();
 
+// The two that WordPress comes with, as long as nobody has edited them.
 foreach ( array(
-	'post' => 'hello-world',
-	'page' => 'sample-page',
-) as $type => $slug ) {
-	$default = get_page_by_path( $slug, OBJECT, $type );
-	if ( $default && 'publish' === $default->post_status ) {
+	1 => 'hello-world',
+	2 => 'sample-page',
+) as $id => $slug ) {
+	$sample = get_post( $id );
+	if ( $sample && $slug === $sample->post_name && 'publish' === $sample->post_status && $sample->post_date === $sample->post_modified ) {
 		wp_update_post(
 			array(
-				'ID'          => $default->ID,
+				'ID'          => $id,
 				'post_status' => 'draft',
 			)
 		);
@@ -70,41 +64,24 @@ foreach ( $data['images'] as $name => $title ) {
 }
 
 $authors = array();
-foreach ( $data['authors'] as $login => list( $first, $last, $bio ) ) {
-	$user = get_user_by( 'login', $login );
-	$args = array(
-		'user_login'   => $login,
-		'user_email'   => $login . '@yourgroovydomain.com',
-		'first_name'   => $first,
-		'last_name'    => $last,
-		'display_name' => $first . ' ' . $last,
-		'nickname'     => $first . ' ' . $last,
-		'description'  => $bio,
-	);
-	if ( $user ) {
-		$args['ID'] = $user->ID;
-		$id         = wp_update_user( $args );
-	} else {
-		$args['user_pass'] = wp_generate_password( 32 );
-		$args['role']      = 'author';
-		$id                = wp_insert_user( $args );
-	}
-	if ( is_wp_error( $id ) ) {
-		WP_CLI::error( $login . ': ' . $id->get_error_message() );
-	}
-	$authors[ $login ] = $id;
+foreach ( $data['authors'] as $name => $details ) {
+	$authors[ $name ] = gunnr_demo_author( $name, $details );
 }
 
 $portraits     = array();
 $avatar_plugin = gunnr_demo_avatar_plugin();
 if ( $avatar_plugin ) {
-	foreach ( $data['authors'] as $login => list( $first, $last ) ) {
-		$portraits[] = gunnr_demo_avatar( $avatar_plugin, $authors[ $login ], sanitize_title( $first . ' ' . $last ) );
+	foreach ( $data['authors'] as $name => list( $first, $last ) ) {
+		$portraits[] = gunnr_demo_avatar( $avatar_plugin, $authors[ $name ], sanitize_title( $first . ' ' . $last ) );
 	}
 }
 
+$categories = array();
+foreach ( $data['categories'] as $name => list( $slug, $description ) ) {
+	$categories[ $name ] = gunnr_demo_section( $name, $slug, $description );
+}
+
 $pages = array();
-$urls  = gunnr_demo_urls( array_keys( $data['pages'] + $data['posts'] ) );
 foreach ( $data['pages'] as $slug => $title ) {
 	$pages[ $slug ] = gunnr_demo_post(
 		'page-' . $slug,
@@ -116,38 +93,15 @@ foreach ( $data['pages'] as $slug => $title ) {
 			'post_author'    => reset( $authors ),
 		)
 	);
+	update_post_meta( $pages[ $slug ], '_wp_page_template', in_array( $slug, $data['plain'], true ) ? 'page-no-title' : 'default' );
 }
-foreach ( $pages as $slug => $id ) {
-	wp_update_post(
-		wp_slash(
-			array(
-				'ID'           => $id,
-				'post_content' => gunnr_demo_content( 'pages/' . $slug . '.html', $urls, $images ),
-			)
-		)
-	);
-	if ( in_array( $slug, $data['plain'], true ) ) {
-		update_post_meta( $id, '_wp_page_template', 'page-no-title' );
-	}
-}
-
-update_option( 'show_on_front', 'page' );
-update_option( 'page_on_front', $pages['home'] );
-update_option( 'page_for_posts', $pages['latest'] );
-
-$categories = array();
-foreach ( $data['categories'] as $name => list( $slug, $description ) ) {
-	$term = get_term_by( 'slug', $slug, 'category' );
-	$args = array(
-		'slug'        => $slug,
-		'description' => $description,
-	);
-	$term = $term ? wp_update_term( $term->term_id, 'category', array_merge( $args, array( 'name' => $name ) ) ) : wp_insert_term( $name, 'category', $args );
-	if ( is_wp_error( $term ) ) {
-		WP_CLI::error( $name . ': ' . $term->get_error_message() );
-	}
-	$categories[ $name ] = (int) $term['term_id'];
-}
+gunnr_demo_settings(
+	array(
+		'show_on_front'  => 'page',
+		'page_on_front'  => $pages['home'],
+		'page_for_posts' => $pages['latest'],
+	)
+);
 
 $posts  = array();
 $sticky = array();
@@ -162,18 +116,42 @@ foreach ( $data['posts'] as $slug => $post ) {
 			'post_date'      => $post['date'],
 			'post_author'    => $authors[ $post['author'] ],
 			'post_excerpt'   => $post['excerpt'],
-			'post_content'   => gunnr_demo_content( 'posts/' . $slug . '.html', $urls, $images ),
 			'post_category'  => array( $categories[ $post['category'] ] ),
 		)
 	);
-	wp_set_post_terms( $posts[ $slug ], $post['tags'], 'post_tag' );
+	gunnr_demo_tags( $posts[ $slug ], $post['tags'] );
 	set_post_thumbnail( $posts[ $slug ], $images[ $post['image'] ] );
 	update_post_meta( $posts[ $slug ], '_wp_page_template', isset( $post['template'] ) ? $post['template'] : 'default' );
 	if ( ! empty( $post['sticky'] ) ) {
 		$sticky[] = $posts[ $slug ];
 	}
 }
+
+// Stories that somebody else made sticky stay so.
+foreach ( get_option( 'sticky_posts', array() ) as $id ) {
+	if ( ! get_post_meta( $id, GUNNR_DEMO_META, true ) ) {
+		$sticky[] = $id;
+	}
+}
 update_option( 'sticky_posts', $sticky );
+
+// They link to each other, so their text comes once all of them have an address.
+$urls = gunnr_demo_urls( $pages + $posts );
+foreach ( array(
+	'pages/' => $pages,
+	'posts/' => $posts,
+) as $folder => $ids ) {
+	foreach ( $ids as $slug => $id ) {
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $id,
+					'post_content' => gunnr_demo_content( $folder . $slug . '.html', $urls, $images ),
+				)
+			)
+		);
+	}
+}
 
 $comments = array();
 foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text ) ) {
@@ -221,33 +199,24 @@ foreach ( $data['menu'] as $slug ) {
 	) . ' /-->';
 }
 
-$menu = gunnr_demo_post(
+// The theme's Navigation blocks name no menu, and WordPress gives them the newest.
+$menu   = gunnr_demo_post(
 	'menu-primary',
 	array(
 		'post_type'    => 'wp_navigation',
 		'post_title'   => 'Primary',
 		'post_name'    => 'primary',
+		'post_date'    => current_time( 'mysql' ),
 		'post_content' => implode( "\n", $links ),
 	)
 );
-
-// The theme's Navigation blocks name no menu, so this has to be the only published one.
-$others = get_posts(
-	array(
-		'post_type'   => 'wp_navigation',
-		'post_status' => 'publish',
-		'exclude'     => array( $menu ),
-		'fields'      => 'ids',
-		'numberposts' => -1,
-	)
-);
-foreach ( $others as $other ) {
-	wp_update_post(
-		array(
-			'ID'          => $other,
-			'post_status' => 'draft',
-		)
-	);
+$newest = get_posts( array( 'post_type' => 'wp_navigation' ) )[0];
+if ( $newest->ID !== $menu ) {
+	// A menu made just before the time zone changed is ahead of the clock. wp_update_post() would schedule this one.
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- See above. The cache is cleared below.
+	$wpdb->update( $wpdb->posts, array( 'post_date' => gmdate( 'Y-m-d H:i:s', strtotime( $newest->post_date ) + 1 ) ), array( 'ID' => $menu ) );
+	clean_post_cache( $menu );
 }
 
 // The live match is all Gaffr blocks, so without the plugin there is nothing to show.
@@ -262,8 +231,8 @@ foreach ( $live as $item ) {
 }
 
 $keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), $portraits );
-if ( gunnr_demo_has_gaffr() || file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
-	$keep = array_merge( $keep, wp_list_pluck( $live, 'ID' ) );
+if ( $live && file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
+	array_push( $keep, $live[0]->ID, get_post_thumbnail_id( $live[0] ) );
 }
 gunnr_demo_clean( $data, $keep, $authors );
 gunnr_demo_style( $data['style'] );

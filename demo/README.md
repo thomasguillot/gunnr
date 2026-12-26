@@ -27,17 +27,34 @@ docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/theme
 
 The last word is the folder of the magazine. Without one, the seed takes `ellery-post`.
 
-To seed again, run only the second line. It restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, and the style of the site, so make lasting changes in the files here.
+To seed again, run only the second line. It restores the demo content and creates no duplicates.
 
-To change to another magazine, seed that one. It replaces the one that is there:
+To change to another magazine, seed that one. It replaces the one that is there: posts and pages go to the trash, and come back when it is seeded again. Writers, comments and pictures are deleted, and so are sections and tags that nothing else uses.
 
-- Its posts and pages go to the trash. They come back when it is seeded again.
-- Its writers, comments and pictures are deleted, and so are its sections and tags that no other story uses.
-- What the seed did not make stays. A story of your own that belongs to a deleted writer goes to the first writer of the new magazine.
+### What it changes, and what it leaves alone
 
-Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The default "Hello world!" post, "Sample Page" and any other published navigation menu are set to draft.
+The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, picture, menu, comment, writer, section and tag that it creates. It overwrites, moves to the trash and deletes only what carries the mark, so make lasting changes in the files here. What you made stays as it is, with these names too:
 
-The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). The seed activates it. Without it, the seed warns and carries on without portraits.
+- **Accounts.** The writers get logins such as `gunnr-demo-walt`, with a number after it when that login or its address is taken. An administrator is never deleted, not even a writer whom you made one. A story of yours that belongs to a deleted writer goes to the first writer of the new magazine.
+- **Sections.** When you already have a category with the slug, the stories go in yours, with your name and description. It stays when the magazine goes.
+- **Tags.** One of yours with the same name is used, and stays.
+- **Pages and stories.** When an address is taken, the one of the demo gets a number, such as `/about-2/`, and the links in the demo go there.
+- **Menus.** Yours stay published. The header shows the one of the demo, because it is the newest.
+- **Sticky stories.** Yours stay sticky, so one of them can lead the front page.
+
+A section or tag of the demo stays as long as a story or draft of yours uses it.
+
+These belong to the whole site, so the seed does change them:
+
+- the title and tagline, time zone, date format, stories per page, comments, permalinks, home page and posts page, and the style of Gunnr. What they were before the first seed is in the option `gunnr_demo_before`: `wp option get gunnr_demo_before`;
+- “Hello world!” and “Sample Page”, which become drafts if nobody has edited them;
+- the plugin Simple Local Avatars, which it activates, and the file `gunnr-static-export-switch.php` in `wp-content/mu-plugins/`.
+
+An earlier version of the seed put no mark on writers, sections and tags. On a site that had it, those count as yours: delete the old writers by hand.
+
+Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu.
+
+The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). Without it, the seed warns and carries on without portraits.
 
 ## Add a live match
 
@@ -148,7 +165,7 @@ The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request 
 [`export-static.py`](export-static.py) saves the running demo, as a signed-out visitor sees it, as plain files for a static host. It needs Python 3 only.
 
 ```sh
-demo/export-static.py https://gunnr.test https://gunnr.example.com --style gazette --search goal
+demo/export-static.py https://example.test https://gunnr.example.com --style gazette --search goal
 ```
 
 The search word fits The Ellery Post: choose one that is in the magazine you export. The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a style; without it the copy shows the one the site has saved. The live match is left out, because its page asks the server for news; the report and the league table keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
