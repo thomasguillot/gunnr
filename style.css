@@ -86,6 +86,12 @@ body:not(.block-editor-iframe__body) .wp-site-blocks {
 	color: var(--wp--preset--color--accent-ink);
 }
 
+.is-style-outline > .wp-element-button:is(.has-background, .has-text-color):is(:hover, :active) {
+	background-color: transparent;
+	box-shadow: 0 0 0 1px currentColor;
+	color: var(--wp--preset--color--ink);
+}
+
 textarea {
 	box-sizing: border-box;
 	min-height: 7rem;
