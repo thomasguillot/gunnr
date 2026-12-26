@@ -10,14 +10,14 @@
 <svg></svg>
 <script src="gunnr-parts.js"></script>
 <script>
-add( grass( 0 ) );
+add( grass( 0 ) + path( 'M40 500C160 420 220 560 330 470S480 330 560 380', 'line dash' ) );
 for ( let r = 0; r < 5; r++ ) {
 	for ( let i = 0; i < 8; i++ ) {
 		const [ x, y, s ] = [ 60 + i * 112 + ( r % 2 ) * 40, 130 + r * 104, 0.7 + r * 0.14 ];
 		add( at( x, y, s, 0, '<ellipse cx="0" cy="20" rx="34" ry="9" class="ink" opacity=".35"/>' + rect( -30, 12, 60, 10, 'red' ) + poly( [ [ -20, 14 ], [ 20, 14 ], [ 6, -44 ], [ -6, -44 ] ], 'red' ) + poly( [ [ -14, -6 ], [ 14, -6 ], [ 10, -22 ], [ -10, -22 ] ], 'chalk' ) ) );
 	}
 }
-add( path( 'M40 500C160 420 220 560 330 470S480 330 560 380', 'line dash' ) + player( 600, 300, 1.25, 'run', { shirt: 'gold', shorts: 'sea', socks: 'gold', skin: 'umber' } ) + ball( 690, 416, 27 ) );
+add( player( 600, 300, 1.25, 'run', { shirt: 'gold', shorts: 'sea', socks: 'gold', skin: 'umber' } ) + ball( 690, 416, 27 ) );
 </script>
 </body>
 </html>
