@@ -175,14 +175,48 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * With three stories, every row after the lead could only repeat them.
+	 * Data for test_a_few_stories_are_shown_once().
+	 *
+	 * @return array[]
 	 */
-	public function test_a_few_stories_are_shown_once() {
-		$this->create_stories( array( 'One', 'Two', 'Three' ) );
+	public function data_small_sites() {
+		return array(
+			'one story'                 => array( 1, 0, array( 'One' ) ),
+			'one story, sticky'         => array( 1, 1, array( 'One' ) ),
+			'two stories, one sticky'   => array( 2, 1, array( 'One', 'Two' ) ),
+			'two stories, both sticky'  => array( 2, 2, array( 'Two', 'One' ) ),
+			'three stories'             => array( 3, 0, array( 'Three', 'Two', 'One' ) ),
+			'three stories, one sticky' => array( 3, 1, array( 'One', 'Three', 'Two' ) ),
+			'three stories, two sticky' => array( 3, 2, array( 'Two', 'Three', 'One' ) ),
+			'three stories, all sticky' => array( 3, 3, array( 'Three', 'Two', 'One' ) ),
+			'six stories'               => array( 6, 0, array( 'Six', 'Five', 'Four', 'Three', 'Two', 'One' ) ),
+			'six stories, one sticky'   => array( 6, 1, array( 'One', 'Six', 'Five', 'Four', 'Three', 'Two' ) ),
+			'six stories, two sticky'   => array( 6, 2, array( 'Two', 'Six', 'Five', 'Four', 'Three', 'One' ) ),
+			'six stories, all sticky'   => array( 6, 6, array( 'Six', 'Five', 'Four', 'Three', 'Two', 'One' ) ),
+		);
+	}
+
+	/**
+	 * With so few stories, the rows below the lead could only repeat them.
+	 * WordPress adds sticky stories even to a query that is meant to find none.
+	 *
+	 * @dataProvider data_small_sites
+	 *
+	 * @param int      $count    Number of stories.
+	 * @param int      $sticky   How many of them are sticky, the oldest first.
+	 * @param string[] $expected Headlines of the lead and the list beside it.
+	 */
+	public function test_a_few_stories_are_shown_once( $count, $sticky, $expected ) {
+		$stories = $this->create_stories( array_slice( array( 'One', 'Two', 'Three', 'Four', 'Five', 'Six' ), 0, $count ) );
+		array_map( 'stick_post', array_slice( $stories, 0, $sticky ) );
 
 		$html = $this->homepage();
-		$this->assertSame( array( 'Three', 'Two', 'One' ), $this->headlines( $html ) );
-		$this->assertStringNotContainsString( 'is-style-section">More stories</h2>', $html );
+		$this->assertSame( $expected, array_slice( $this->headlines( $html ), 0, $count ) );
+		$this->assertStringNotContainsString( '>More stories</h2>', $html );
+		$this->assertStringNotContainsString( '>Editor’s picks</h2>', $html );
+		if ( $count < 5 ) {
+			$this->assertCount( $count, $this->headlines( $html ) );
+		}
 	}
 
 	/**

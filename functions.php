@@ -502,7 +502,8 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 			);
 			$total = (int) wp_count_posts()->publish;
 			if ( 'spare' === $place || ( isset( $least[ $place ] ) && $total < $least[ $place ] ) ) {
-				$query['post__in'] = array( 0 );
+				$query['post__in']            = array( 0 );
+				$query['ignore_sticky_posts'] = 1;
 				return $query;
 			}
 		}
