@@ -339,13 +339,13 @@ pattern("opinion", "Opinion Row", "Four columns with the portraits of their writ
 
 latest = query([group([d("post-date"), group([kicker(), title(3, "lg")], gap="0.25rem"), d("post-author-name", isLink=True)], "gunnr-latest")], 8, key="latest", gap="0", order_c="gunnr-ruled")
 picks = query([group([title(3, "lg"), byline()], "gunnr-ranked", gap="0.25rem")], 4, key="picks", sticky="gunnr_sticky", offset=1, gap="0", order_c="gunnr-ruled")
-pattern("latest-and-picks", "Latest and Editor’s Picks", "The latest stories as a dated list, beside a rail with the stories you have made sticky and a sign-up box.",
+pattern("latest-and-picks", "Latest and Editor’s Picks", "The latest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.",
         MAG + ["query", "posts"], "latest, list, sidebar, rail, picks, newsletter",
         section([columns([
             column([head("Latest"), latest], width="64%", gap=sp("30")),
             column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail", gap=sp("40")),
-                    group([h(2, "One email, every Friday", size="xxl"), p("The week’s best stories and the ones we argued about. No daily noise."), buttons([button("Get the newsletter")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30"))], width="36%", gap=sp("60")),
-        ], align="wide", gap=sp("60"))], "gunnr-filled"), setup=LEAD)
+                    when("$gunnr_newsletter", group([h(2, "Get the newsletter", size="xxl"), p("Our best stories, in your inbox."), buttons([button("Sign up", href="<?php echo esc_url( $gunnr_newsletter ); ?>")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30")))], width="36%", gap=sp("60")),
+        ], align="wide", gap=sp("60"))], "gunnr-filled"), setup=LEAD + "\n\n$gunnr_newsletter = get_page_by_path( 'newsletter' );\n$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';")
 
 pattern("top-five", "Top Five", "Five stories ranked with large numerals.",
         MAG + ["query", "posts"], "ranked, list, numbers, most read, popular",

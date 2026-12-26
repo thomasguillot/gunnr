@@ -5,7 +5,7 @@
  * Categories: gunnr, query, posts
  * Keywords: latest, list, sidebar, rail, picks, newsletter
  * Viewport width: 1280
- * Description: The latest stories as a dated list, beside a rail with the stories you have made sticky and a sign-up box.
+ * Description: The latest stories as a dated list, beside a rail with the stories you have made sticky. A site with a page at the address “newsletter” gets a box that links to it.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -14,6 +14,9 @@
 $gunnr_lead    = gunnr_front_lead();
 $gunnr_sticky  = $gunnr_lead['sticky'];
 $gunnr_exclude = $gunnr_lead['exclude'];
+
+$gunnr_newsletter = get_page_by_path( 'newsletter' );
+$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';
 
 ?>
 <!-- wp:group {"align":"full","className":"gunnr-filled","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
@@ -71,21 +74,23 @@ $gunnr_exclude = $gunnr_lead['exclude'];
 <!-- /wp:query --></div>
 <!-- /wp:group -->
 
+<?php if ( $gunnr_newsletter ) : ?>
 <!-- wp:group {"className":"is-style-section-color gunnr-textured","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-section-color gunnr-textured" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"fontSize":"xxl"} -->
-<h2 class="wp-block-heading has-xxl-font-size"><?php esc_html_e( 'One email, every Friday', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading has-xxl-font-size"><?php esc_html_e( 'Get the newsletter', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'The week’s best stories and the ones we argued about. No daily noise.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'Our best stories, in your inbox.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Get the newsletter', 'gunnr' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $gunnr_newsletter ); ?>"><?php esc_html_e( 'Sign up', 'gunnr' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+<?php endif; ?></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
