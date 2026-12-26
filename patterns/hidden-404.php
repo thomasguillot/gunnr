@@ -29,7 +29,7 @@
 <p class="is-style-lead"><?php esc_html_e( 'It has moved, or the address has a typo. Search for it, or read one of the stories below.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search stories', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search stories', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search stories', 'gunnr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search stories', 'gunnr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

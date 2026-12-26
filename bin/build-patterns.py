@@ -5,7 +5,10 @@ comment and its saved HTML cannot drift apart.
 Run from the theme folder: python3 bin/build-patterns.py
 (or pass another output folder as the first argument).
 """
-import json, os, re, sys
+import json
+import os
+import re
+import sys
 
 
 def esc(s):
@@ -23,7 +26,7 @@ def A(s):
 
 def finish(markup):
     markup = re.sub(r'"@!(\w+)!@"', lambda m: "<?php echo $%s; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>" % m.group(1), markup)
-    return re.sub(r'"@@(.+?)@@"', lambda m: "<?php echo serialize_block_attributes( __( '%s', 'gunnr' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>" % esc(m.group(1)), markup)
+    return re.sub(r'"@@(.+?)@@"', lambda m: "<?php echo serialize_block_attributes( __( '%s', 'gunnr' ) ); ?>" % esc(m.group(1)), markup)
 
 
 def comment(name, attrs):
@@ -160,7 +163,10 @@ def ul(items, c=""):
 
 def table(head, rows, c="", caption=None):
     a = {"hasFixedLayout": False, **({"className": c} if c else {})}
-    t = lambda x: x if re.fullmatch(r"[\d\s]*", x) else T(x)
+
+    def t(x):
+        return x if re.fullmatch(r"[\d\s]*", x) else T(x)
+
     th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % t(x) for x in head) if head else ""
     tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % t(x) for x in r) for r in rows)
     cap = '<figcaption class="wp-element-caption">%s</figcaption>' % T(caption) if caption else ""

@@ -2,5 +2,8 @@
 !.github/
 !.well-known/
 .DS_Store
+*.cache
 node_modules/
+release/
+vendor/
 demo/.export/

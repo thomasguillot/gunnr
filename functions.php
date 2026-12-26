@@ -431,8 +431,7 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 		unset( $query['post__in'] );
 		$query['offset']              = 0;
 		$query['ignore_sticky_posts'] = 1;
-		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- At most the stories of one page.
-		$query['post__not_in'] = gunnr_note_shown_story();
+		$query['post__not_in']        = gunnr_note_shown_story();
 
 		$sticky = array_diff( array_map( 'intval', get_option( 'sticky_posts', array() ) ), $query['post__not_in'] );
 		if ( ! $sticky || ! in_array( $place, array( 'lead', 'picks' ), true ) ) {
@@ -452,7 +451,6 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 				$ids,
 				get_posts(
 					array(
-						// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- At most the stories of one page.
 						'exclude'     => array_merge( $query['post__not_in'], $ids ),
 						'numberposts' => $count - count( $ids ),
 						'fields'      => 'ids',

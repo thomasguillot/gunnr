@@ -11,60 +11,60 @@ return array(
 		'blogdescription' => 'Soccer from Port Ellery, home of the football champions',
 	),
 	'images'     => array(
-		'champions' => 'Drawing of two hands lifting a gold trophy above a cheering crowd',
-		'mill-reach' => 'Drawing of a floodlit stadium on a river, with a red mill wheel in front',
-		'chasing-pack' => 'Drawing of players on six steps, the one in red on top with a trophy',
-		'corner-kick' => 'Drawing of players jumping for a corner in front of a goal with nobody on the posts',
-		'back-of-the-net' => 'Drawing of a ball stretching a white goal net against red',
-		'captain' => 'Drawing of a player in a red shirt with a white captain’s armband',
-		'stand-roof' => 'Drawing of a new roof truss over rows of red and white seats, with a worker in a hard hat',
-		'team-to-beat' => 'Drawing of a player in red on a target, with seven opponents running at him',
-		'title-parade' => 'Drawing of an open-top bus with a trophy and players, in a street full of people and confetti',
-		'signature' => 'Drawing of a red shirt beside a signed contract',
-		'big-drum' => 'Drawing of two arms beating a large drum above a crowd',
-		'silent-bench' => 'Drawing of a team bench under a speech bubble with three dots',
-		'keeper-free-kick' => 'Drawing of a goalkeeper curling a free kick over a wall of players',
-		'ten-players' => 'Drawing of six players in red standing in a line with a gap where one is missing, and a red card in it',
-		'the-pass' => 'Drawing of a midfielder passing left while a dashed line shows the pass to the right',
-		'tap-in' => 'Drawing of a forward tapping the ball into an open goal',
-		'tickets' => 'Drawing of three match tickets',
-		'inland-line' => 'Drawing of a red train crossing gold fields below blue hills',
-		'filming-the-flag' => 'Drawing of a phone filming a corner flag while players celebrate behind it',
-		'soup' => 'Drawing of a bowl of yellow soup with basil and tomatoes, seen from above',
-		'fog' => 'Drawing of a goal in fog with a red flare rising in front of it',
+		'champions'         => 'Drawing of two hands lifting a gold trophy above a cheering crowd',
+		'mill-reach'        => 'Drawing of a floodlit stadium on a river, with a red mill wheel in front',
+		'chasing-pack'      => 'Drawing of players on six steps, the one in red on top with a trophy',
+		'corner-kick'       => 'Drawing of players jumping for a corner in front of a goal with nobody on the posts',
+		'back-of-the-net'   => 'Drawing of a ball stretching a white goal net against red',
+		'captain'           => 'Drawing of a player in a red shirt with a white captain’s armband',
+		'stand-roof'        => 'Drawing of a new roof truss over rows of red and white seats, with a worker in a hard hat',
+		'team-to-beat'      => 'Drawing of a player in red on a target, with seven opponents running at him',
+		'title-parade'      => 'Drawing of an open-top bus with a trophy and players, in a street full of people and confetti',
+		'signature'         => 'Drawing of a red shirt beside a signed contract',
+		'big-drum'          => 'Drawing of two arms beating a large drum above a crowd',
+		'silent-bench'      => 'Drawing of a team bench under a speech bubble with three dots',
+		'keeper-free-kick'  => 'Drawing of a goalkeeper curling a free kick over a wall of players',
+		'ten-players'       => 'Drawing of six players in red standing in a line with a gap where one is missing, and a red card in it',
+		'the-pass'          => 'Drawing of a midfielder passing left while a dashed line shows the pass to the right',
+		'tap-in'            => 'Drawing of a forward tapping the ball into an open goal',
+		'tickets'           => 'Drawing of three match tickets',
+		'inland-line'       => 'Drawing of a red train crossing gold fields below blue hills',
+		'filming-the-flag'  => 'Drawing of a phone filming a corner flag while players celebrate behind it',
+		'soup'              => 'Drawing of a bowl of yellow soup with basil and tomatoes, seen from above',
+		'fog'               => 'Drawing of a goal in fog with a red flare rising in front of it',
 		'behind-the-pillar' => 'Drawing of a wide red pillar blocking the view of a match',
-		'scoreboard' => 'Drawing of a woman on a ladder hanging a 2 on a painted scoreboard that reads 2–1',
-		'tuesday-night' => 'Drawing of a crowd with raised arms in the rain under two floodlights',
-		'low-water' => 'Drawing of a rowing boat approaching a lighthouse at dusk',
-		'warm-pies' => 'Drawing of three steaming pies on a counter with a ball above them',
-		'triangle' => 'Drawing of three players in red closing in on an opponent from the points of a triangle',
-		'paper-plate' => 'Drawing of a paper plate with a 3-4-3 drawn on it and a spot of mustard',
-		'penalty-save' => 'Drawing of a goalkeeper diving to reach a penalty',
-		'forty-cones' => 'Drawing of a young player dribbling between rows of red cones',
-		'one-each' => 'Drawing of two goalkeepers sitting on the grass at sunset with the ball between them',
-		'bus-stop' => 'Drawing of a red bus on a winding road between colored map pins',
-		'first-start' => 'Drawing of a changing room with a red shirt on a hook, gold boots and a pile of schoolbooks',
+		'scoreboard'        => 'Drawing of a woman on a ladder hanging a 2 on a painted scoreboard that reads 2–1',
+		'tuesday-night'     => 'Drawing of a crowd with raised arms in the rain under two floodlights',
+		'low-water'         => 'Drawing of a rowing boat approaching a lighthouse at dusk',
+		'warm-pies'         => 'Drawing of three steaming pies on a counter with a ball above them',
+		'triangle'          => 'Drawing of three players in red closing in on an opponent from the points of a triangle',
+		'paper-plate'       => 'Drawing of a paper plate with a 3-4-3 drawn on it and a spot of mustard',
+		'penalty-save'      => 'Drawing of a goalkeeper diving to reach a penalty',
+		'forty-cones'       => 'Drawing of a young player dribbling between rows of red cones',
+		'one-each'          => 'Drawing of two goalkeepers sitting on the grass at sunset with the ball between them',
+		'bus-stop'          => 'Drawing of a red bus on a winding road between colored map pins',
+		'first-start'       => 'Drawing of a changing room with a red shirt on a hook, gold boots and a pile of schoolbooks',
 	),
 	'authors'    => array(
 		'marisol' => array( 'Marisol', 'Quint', 'Chief reporter. Has covered every Port Ellery home match since 2014, the good one included, and files from the same seat because the socket works.' ),
-		'theo' => array( 'Theo', 'Varley', 'Analysis editor. Former youth coach, current owner of eleven whiteboards. Writes about why things happen on a field.' ),
+		'theo'    => array( 'Theo', 'Varley', 'Analysis editor. Former youth coach, current owner of eleven whiteboards. Writes about why things happen on a field.' ),
 		'elliott' => array( 'Elliott', 'Moriya', 'Writer at large. Arrived in 2016 to write one long read and is still polishing the ending. Will defend a goalkeeper in any argument.' ),
-		'wes' => array( 'Wes', 'Calloway', 'News editor. Reads the league’s minutes so that you do not have to.' ),
-		'nadir' => array( 'Nadir', 'Sabet', 'Covers the women’s team and the academy. Knows most of the league’s bus drivers by name, and two of their dogs.' ),
+		'wes'     => array( 'Wes', 'Calloway', 'News editor. Reads the league’s minutes so that you do not have to.' ),
+		'nadir'   => array( 'Nadir', 'Sabet', 'Covers the women’s team and the academy. Knows most of the league’s bus drivers by name, and two of their dogs.' ),
 	),
 	'former'     => array(
-		'june' => 'June Halloran',
+		'june'  => 'June Halloran',
 		'anika' => 'Anika Dessai',
 	),
 	'categories' => array(
 		'Match Reports' => array( 'match-reports', 'The champions’ season, one afternoon at a time, from the press row.' ),
-		'News' => array( 'news', 'The title race, signings, stadiums and rules in the Seaboard League.' ),
-		'Analysis' => array( 'analysis', 'Diagrams, numbers and the occasional paper plate. How matches are won, slowly explained.' ),
-		'Long Reads' => array( 'long-reads', 'Stories that need a chair and a cup of something.' ),
-		'Opinion' => array( 'opinion', 'Our columnists, frequently wrong and never bored.' ),
-		'Women’s Team' => array( 'womens-team', 'Port Ellery Women, every match and everything between them.' ),
+		'News'          => array( 'news', 'The title race, signings, stadiums and rules in the Seaboard League.' ),
+		'Analysis'      => array( 'analysis', 'Diagrams, numbers and the occasional paper plate. How matches are won, slowly explained.' ),
+		'Long Reads'    => array( 'long-reads', 'Stories that need a chair and a cup of something.' ),
+		'Opinion'       => array( 'opinion', 'Our columnists, frequently wrong and never bored.' ),
+		'Women’s Team'  => array( 'womens-team', 'Port Ellery Women, every match and everything between them.' ),
 		'Off the Field' => array( 'off-the-field', 'What to eat, see and do in the hours that are not a match.' ),
-		'Academy' => array( 'academy', 'The champions of 2032, currently looking for their other boot.' ),
+		'Academy'       => array( 'academy', 'The champions of 2032, currently looking for their other boot.' ),
 	),
 	'pages'      => array(
 		'home'         => 'Home',
@@ -78,7 +78,7 @@ return array(
 	'plain'      => array( 'newsletter' ),
 	'menu'       => array( 'match-reports', 'news', 'analysis', 'long-reads', 'opinion', 'womens-team', 'academy', 'off-the-field' ),
 	'posts'      => array(
-		'champions-three-points-clear' => array(
+		'champions-three-points-clear'            => array(
 			'title'    => 'The champions are three points clear again',
 			'date'     => '2026-12-23 09:00:00',
 			'author'   => 'marisol',
@@ -88,7 +88,7 @@ return array(
 			'excerpt'  => 'Port Ellery won the league in May for the first time in 39 years. Everybody said that was the easy part. It is Christmas, and they are top.',
 			'sticky'   => true,
 		),
-		'first-against-second-at-mill-reach' => array(
+		'first-against-second-at-mill-reach'      => array(
 			'title'    => 'First against second at Mill Reach',
 			'date'     => '2026-12-22 15:00:00',
 			'author'   => 'wes',
@@ -97,7 +97,7 @@ return array(
 			'image'    => 'mill-reach',
 			'excerpt'  => 'Lakemont are three points behind and have won their last three. The champions have not won there since 2021. Sunday, three o’clock.',
 		),
-		'what-the-table-hides-about-lakemont' => array(
+		'what-the-table-hides-about-lakemont'     => array(
 			'title'    => 'What the table hides about Lakemont',
 			'date'     => '2026-12-22 10:00:00',
 			'author'   => 'theo',
@@ -115,7 +115,7 @@ return array(
 			'image'    => 'corner-kick',
 			'excerpt'  => 'The champions have left both posts empty at 71 corners this season. They have conceded twice. Here is what the spare players do instead.',
 		),
-		'brandvold-late-winner-port-ellery-top' => array(
+		'brandvold-late-winner-port-ellery-top'   => array(
 			'title'    => 'Brandvold’s late winner keeps the champions on top',
 			'date'     => '2026-12-20 18:10:00',
 			'author'   => 'marisol',
@@ -124,7 +124,7 @@ return array(
 			'image'    => 'back-of-the-net',
 			'excerpt'  => 'Twice ahead, twice pulled back, and then an 88th-minute turn that shook the old stand. Port Ellery 3, Fort Adeline 2, and three points clear for Christmas.',
 		),
-		'cal-osterman-interview' => array(
+		'cal-osterman-interview'                  => array(
 			'title'    => '“Now they want us”: Cal Osterman on defending the title',
 			'date'     => '2026-12-19 14:00:00',
 			'author'   => 'nadir',
@@ -133,7 +133,7 @@ return array(
 			'image'    => 'captain',
 			'excerpt'  => 'The captain who scored the goal that won the league, on Mondays, Sundays and the jar for people who say the word.',
 		),
-		'lantern-yard-roof-back-by-march' => array(
+		'lantern-yard-roof-back-by-march'         => array(
 			'title'    => 'Lantern Yard gets its roof back by March',
 			'date'     => '2026-12-19 11:00:00',
 			'author'   => 'wes',
@@ -142,7 +142,7 @@ return array(
 			'image'    => 'stand-roof',
 			'excerpt'  => 'Steelwork on the River Stand is ahead of schedule. The 2,900 people who have been watching in ponchos may believe it when they are dry.',
 		),
-		'the-team-everybody-wants-to-beat' => array(
+		'the-team-everybody-wants-to-beat'        => array(
 			'title'    => 'It is good to be the team everybody wants to beat',
 			'date'     => '2026-12-18 08:00:00',
 			'author'   => 'elliott',
@@ -151,7 +151,7 @@ return array(
 			'image'    => 'team-to-beat',
 			'excerpt'  => 'For 39 years people patted us on the head and took the points. Nobody pats us on the head now.',
 		),
-		'the-day-the-title-came-home' => array(
+		'the-day-the-title-came-home'             => array(
 			'title'    => 'The day the title came home',
 			'date'     => '2026-12-17 07:00:00',
 			'author'   => 'elliott',
@@ -162,7 +162,7 @@ return array(
 			'sticky'   => true,
 			'template' => 'single-long-read',
 		),
-		'venn-signs-through-2030' => array(
+		'venn-signs-through-2030'                 => array(
 			'title'    => 'Venn signs through 2030',
 			'date'     => '2026-12-17 16:45:00',
 			'author'   => 'wes',
@@ -171,7 +171,7 @@ return array(
 			'image'    => 'signature',
 			'excerpt'  => 'The midfielder turned down two richer offers to stay with the champions, four streets from home. The new deal has no release clause.',
 		),
-		'the-drummers-of-section-14' => array(
+		'the-drummers-of-section-14'              => array(
 			'title'    => 'The drummers of Section 14',
 			'date'     => '2026-12-16 07:00:00',
 			'author'   => 'elliott',
@@ -181,7 +181,7 @@ return array(
 			'excerpt'  => 'For 31 years the same nine people have kept time for Port Ellery. This winter, for the first time, they are looking for a tenth.',
 			'template' => 'single-long-read',
 		),
-		'league-to-try-silent-benches' => array(
+		'league-to-try-silent-benches'            => array(
 			'title'    => 'League to try silent benches in January',
 			'date'     => '2026-12-15 13:20:00',
 			'author'   => 'nadir',
@@ -190,7 +190,7 @@ return array(
 			'image'    => 'silent-bench',
 			'excerpt'  => 'For four weekends, coaches may not shout instructions during open play. Reaction has been loud.',
 		),
-		'let-the-goalkeeper-take-the-free-kick' => array(
+		'let-the-goalkeeper-take-the-free-kick'   => array(
 			'title'    => 'Let the goalkeeper take the free kick',
 			'date'     => '2026-12-14 08:00:00',
 			'author'   => 'nadir',
@@ -199,7 +199,7 @@ return array(
 			'image'    => 'keeper-free-kick',
 			'excerpt'  => 'She practices them every day, she strikes the ball better than your winger, and the walk back is the best theater in sports.',
 		),
-		'ten-players-one-header-bell-river' => array(
+		'ten-players-one-header-bell-river'       => array(
 			'title'    => 'Ten players, one header, three points at Bell River',
 			'date'     => '2026-12-13 17:55:00',
 			'author'   => 'marisol',
@@ -208,7 +208,7 @@ return array(
 			'image'    => 'ten-players',
 			'excerpt'  => 'Reduced to ten before halftime, the champions defended for an hour and won it with their only corner.',
 		),
-		'the-pass-venn-keeps-not-making' => array(
+		'the-pass-venn-keeps-not-making'          => array(
 			'title'    => 'The pass Venn keeps not making',
 			'date'     => '2026-12-12 10:15:00',
 			'author'   => 'theo',
@@ -217,7 +217,7 @@ return array(
 			'image'    => 'the-pass',
 			'excerpt'  => 'There is a ball to the right wing that Dario Venn sees every time and plays almost never. He says he is saving it.',
 		),
-		'halvery-hits-fifty-and-shrugs' => array(
+		'halvery-hits-fifty-and-shrugs'           => array(
 			'title'    => 'Halvery hits fifty, and shrugs',
 			'date'     => '2026-12-11 12:00:00',
 			'author'   => 'nadir',
@@ -227,7 +227,7 @@ return array(
 			'excerpt'  => 'Noor Halvery is the first player in Port Ellery Women’s history to reach fifty goals. She would like to talk about the other forward.',
 			'sticky'   => true,
 		),
-		'ticket-prices-frozen' => array(
+		'ticket-prices-frozen'                    => array(
 			'title'    => 'Champions freeze ticket prices for a third season',
 			'date'     => '2026-12-10 09:00:00',
 			'author'   => 'wes',
@@ -236,7 +236,7 @@ return array(
 			'image'    => 'tickets',
 			'excerpt'  => 'A seat behind the goal stays at $18. The club says it did the math twice.',
 		),
-		'a-weekend-in-lakemont' => array(
+		'a-weekend-in-lakemont'                   => array(
 			'title'    => 'A weekend in Lakemont, with a match at the end',
 			'date'     => '2026-12-09 08:00:00',
 			'author'   => 'nadir',
@@ -245,7 +245,7 @@ return array(
 			'image'    => 'inland-line',
 			'excerpt'  => 'A slow train, a hill, some cheese and the biggest match of the winter. What to do with the other 46 hours.',
 		),
-		'stop-filming-the-corner-flag' => array(
+		'stop-filming-the-corner-flag'            => array(
 			'title'    => 'Stop filming the corner flag',
 			'date'     => '2026-12-08 08:30:00',
 			'author'   => 'wes',
@@ -254,7 +254,7 @@ return array(
 			'image'    => 'filming-the-flag',
 			'excerpt'  => 'You had the best seat in the house for the goal that won the league, and you watched it on a five-inch screen.',
 		),
-		'the-soup-place-that-closes-at-two' => array(
+		'the-soup-place-that-closes-at-two'       => array(
 			'title'    => 'The soup place that closes at two',
 			'date'     => '2026-12-07 07:30:00',
 			'author'   => 'elliott',
@@ -263,7 +263,7 @@ return array(
 			'image'    => 'soup',
 			'excerpt'  => 'One pot a day, five minutes from the ground. On match days the line reaches the locksmith.',
 		),
-		'fog-a-flare-and-a-goalless-draw' => array(
+		'fog-a-flare-and-a-goalless-draw'         => array(
 			'title'    => 'Fog, a flare and a goalless draw at Saltmarsh',
 			'date'     => '2026-12-06 17:40:00',
 			'author'   => 'marisol',
@@ -272,7 +272,7 @@ return array(
 			'image'    => 'fog',
 			'excerpt'  => 'We can confirm that both goals were still there at the end. Very little else could be seen.',
 		),
-		'the-away-end-deserves-a-view' => array(
+		'the-away-end-deserves-a-view'            => array(
 			'title'    => 'The away end deserves a view',
 			'date'     => '2026-12-05 08:00:00',
 			'author'   => 'marisol',
@@ -281,7 +281,7 @@ return array(
 			'image'    => 'behind-the-pillar',
 			'excerpt'  => 'They drove four hours, they paid full price, and you sat them behind a pillar. It says more about us than about them.',
 		),
-		'the-last-hand-painted-scoreboard' => array(
+		'the-last-hand-painted-scoreboard'        => array(
 			'title'    => 'The last hand-painted scoreboard in the league',
 			'date'     => '2026-12-03 07:00:00',
 			'author'   => 'elliott',
@@ -291,7 +291,7 @@ return array(
 			'excerpt'  => 'It takes two people, a ladder and eleven seconds. Marguerite Teller has changed the score at Lantern Yard since 1988, and she is not finished.',
 			'template' => 'single-long-read',
 		),
-		'eleven-thousand-on-a-tuesday' => array(
+		'eleven-thousand-on-a-tuesday'            => array(
 			'title'    => 'Eleven thousand on a Tuesday night',
 			'date'     => '2026-12-01 22:15:00',
 			'author'   => 'nadir',
@@ -300,7 +300,7 @@ return array(
 			'image'    => 'tuesday-night',
 			'excerpt'  => 'It rained, it was a school night, and Port Ellery Women broke the attendance record anyway.',
 		),
-		'low-water-review' => array(
+		'low-water-review'                        => array(
 			'title'    => '“Low Water” takes its time, and earns it',
 			'date'     => '2026-11-30 13:20:00',
 			'author'   => 'theo',
@@ -309,7 +309,7 @@ return array(
 			'image'    => 'low-water',
 			'excerpt'  => 'No match this Friday? A lighthouse, two keepers and one long week. A first feature with the patience of a third.',
 		),
-		'four-goals-before-the-pies-were-warm' => array(
+		'four-goals-before-the-pies-were-warm'    => array(
 			'title'    => 'Four goals before the pies were warm',
 			'date'     => '2026-11-29 17:30:00',
 			'author'   => 'marisol',
@@ -318,7 +318,7 @@ return array(
 			'image'    => 'warm-pies',
 			'excerpt'  => 'Port Ellery scored in the 2nd, 5th, 9th and 11th minutes against Ashgrove, then played like people who had been told to drive home carefully.',
 		),
-		'pressing-in-threes' => array(
+		'pressing-in-threes'                      => array(
 			'title'    => 'Pressing in threes',
 			'date'     => '2026-11-26 09:45:00',
 			'author'   => 'theo',
@@ -327,7 +327,7 @@ return array(
 			'image'    => 'triangle',
 			'excerpt'  => 'Two players can chase a ball. Three can close a door. Why the champions hunt in triangles.',
 		),
-		'the-3-4-3-nobody-has-solved' => array(
+		'the-3-4-3-nobody-has-solved'             => array(
 			'title'    => 'The 3-4-3 nobody has solved',
 			'date'     => '2026-11-24 10:30:00',
 			'author'   => 'nadir',
@@ -336,7 +336,7 @@ return array(
 			'image'    => 'paper-plate',
 			'excerpt'  => 'Lucia Ferrant drew it on a paper plate in 2024. Port Ellery Women have lost one match since.',
 		),
-		'a-penalty-a-rebound-a-long-argument' => array(
+		'a-penalty-a-rebound-a-long-argument'     => array(
 			'title'    => 'A penalty, a rebound and a long argument',
 			'date'     => '2026-11-22 18:05:00',
 			'author'   => 'marisol',
@@ -345,7 +345,7 @@ return array(
 			'image'    => 'penalty-save',
 			'excerpt'  => 'Three Pines saved the penalty, then the rebound, then argued for six minutes that the third one had not crossed the line.',
 		),
-		'forty-cones-and-two-good-coaches' => array(
+		'forty-cones-and-two-good-coaches'        => array(
 			'title'    => 'A field, forty cones and two good coaches',
 			'date'     => '2026-11-19 08:00:00',
 			'author'   => 'elliott',
@@ -354,7 +354,7 @@ return array(
 			'image'    => 'forty-cones',
 			'excerpt'  => 'The Port Ellery academy has no hydrotherapy pool. It has Dot and Raymond, and seven of the champions.',
 		),
-		'a-draw-is-a-perfectly-good-result' => array(
+		'a-draw-is-a-perfectly-good-result'       => array(
 			'title'    => 'A draw is a perfectly good result',
 			'date'     => '2026-11-17 08:15:00',
 			'author'   => 'theo',
@@ -363,7 +363,7 @@ return array(
 			'image'    => 'one-each',
 			'excerpt'  => 'Nobody wrote a song about 1–1. Somebody should. Six of them won us the league.',
 		),
-		'every-ground-by-bus' => array(
+		'every-ground-by-bus'                     => array(
 			'title'    => 'Every ground in the league, by bus',
 			'date'     => '2026-11-12 07:00:00',
 			'author'   => 'nadir',
@@ -373,7 +373,7 @@ return array(
 			'excerpt'  => 'Eight grounds, 19 buses, one flask. What you learn about a league from its worst seats and its best drivers.',
 			'template' => 'single-long-read',
 		),
-		'strandley-seventeen-starts-on-sunday' => array(
+		'strandley-seventeen-starts-on-sunday'    => array(
 			'title'    => 'Strandley, seventeen, starts on Sunday',
 			'date'     => '2026-11-06 12:30:00',
 			'author'   => 'nadir',

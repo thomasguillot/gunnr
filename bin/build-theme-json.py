@@ -18,7 +18,9 @@ gunnr_preload_font() in functions.php names a font file as well.
 Every color holds its light and its dark side in light-dark(). The Ink section
 style works by switching to the other side.
 """
-import json, os, sys
+import json
+import os
+import sys
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = "https://schemas.wp.org/trunk/theme.json"
@@ -89,7 +91,7 @@ def ld(light, dark):
 
 
 def sides(style):
-    return [dict(zip(NAMES, STYLES[style][side].split())) for side in ("light", "dark")]
+    return [dict(zip(NAMES, STYLES[style][side].split(), strict=True)) for side in ("light", "dark")]
 
 
 def palette(style):
@@ -126,7 +128,10 @@ def custom(*path):
 def custom_color(style):
     """The palette again, under names a section style can read while it redefines the palette."""
     light, dark = sides(style)
-    pick = lambda k: ld(light[k], dark[k])
+
+    def pick(k):
+        return ld(light[k], dark[k])
+
     return {"brand": pick("accent"), "brandInk": pick("accent-ink"), "deep": pick("deep"), "deepInk": pick("deep-ink"),
             "band": ld(*BANDS[style]),
             "field": ld("color-mix(in oklab, %s 62%%, %s)" % (light["ink"], light["base"]), "color-mix(in oklab, %s 62%%, %s)" % (dark["ink"], dark["base"]))}
@@ -264,7 +269,12 @@ def size(name, slug, low, high=None):
 
 PLAIN_LINK = {"color": {"text": "currentColor"}, "typography": {"textDecoration": "none"}}
 QUIET_LINK = {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}}
-T = lambda k: custom("typography", k)
+
+
+def T(k):
+    return custom("typography", k)
+
+
 DISPLAY = {"fontFamily": T("display"), "fontWeight": T("display-weight"), "textTransform": T("display-case"),
            "letterSpacing": T("display-tracking"), "lineHeight": T("display-leading")}
 
