@@ -10,7 +10,7 @@
 /* eslint-disable no-console -- command-line script. */
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { serve, wp } from './site.mjs';
+import { serve, SITE, wp } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'pages.php' );
 const results = [];
@@ -147,6 +147,43 @@ try {
 		);
 		await screen.close();
 	}
+
+	const front = await browser.newPage( {
+		viewport: { width: 1280, height: 900 },
+	} );
+	await front.goto( SITE );
+	const layout = await front.evaluate( () => {
+		const box = ( selector ) =>
+			document.querySelector( selector ).getBoundingClientRect();
+		return {
+			clearance:
+				box( '.gunnr-lead-text' ).top -
+				box( '.gunnr-lead-picture' ).bottom,
+			room:
+				box( '.wp-block-columns:has(> * .gunnr-dated)' ).width -
+				box( '.gunnr-ruled:has(.gunnr-dated)' ).width,
+			footer: [ ...document.querySelectorAll( '.gunnr-footer-head' ) ]
+				.filter( ( heading ) => heading.checkVisibility() )
+				.map( ( heading ) => heading.textContent )
+				.join(),
+		};
+	} );
+	check(
+		'A lead headline of one line keeps the text below the picture',
+		layout.clearance >= 0,
+		layout.clearance
+	);
+	check(
+		'More stories take the room when nothing is beside them',
+		Math.abs( layout.room ) < 1,
+		layout.room
+	);
+	check(
+		'The footer has no heading without a list',
+		layout.footer === 'Latest',
+		layout.footer
+	);
+	await front.close();
 
 	await page.goto( urls.product );
 	const storeSpace = await page.evaluate( spaceUnderHeader );

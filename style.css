@@ -972,6 +972,10 @@ textarea {
 	margin: 0;
 }
 
+.gunnr-footer .wp-block-column:has(> .gunnr-footer-head):not(:has(li)) {
+	display: none;
+}
+
 .gunnr-footer .gunnr-small-print {
 	border-block-start: 1px solid var(--wp--preset--color--line);
 	padding-block-start: 1.5rem;

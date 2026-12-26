@@ -38,7 +38,18 @@ $story  = wp_insert_post(
 		'page_template' => 'single-long-read',
 	)
 );
-$file   = wp_tempnam( 'gunnr-test.jpg' );
+$older  = array();
+for ( $days = 1; $days <= 8; $days++ ) {
+	$older[] = wp_insert_post(
+		array(
+			'post_title'  => 'An older story',
+			'post_status' => 'publish',
+			'post_author' => $writer,
+			'post_date'   => gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ),
+		)
+	);
+}
+$file = wp_tempnam( 'gunnr-test.jpg' );
 imagejpeg( imagecreatetruecolor( 2400, 1600 ), $file );
 $opener  = wp_insert_post(
 	array(
@@ -69,7 +80,7 @@ $product->set_name( 'Mug' );
 $product->set_regular_price( '12' );
 $product->save();
 
-update_option( 'gunnr_test_pages', array( $story, $opener, $picture, $checkout, $product->get_id() ) );
+update_option( 'gunnr_test_pages', array_merge( $older, array( $story, $opener, $picture, $checkout, $product->get_id() ) ) );
 update_option( 'woocommerce_coming_soon', 'no' );
 
 echo wp_json_encode(
