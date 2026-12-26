@@ -577,3 +577,68 @@ if ( ! function_exists( 'gunnr_fix_current_page' ) ) :
 	}
 endif;
 add_filter( 'render_block_core/page-list', 'gunnr_fix_current_page' );
+
+if ( ! function_exists( 'gunnr_is_shop_front_page' ) ) :
+	/**
+	 * Says whether the shop page of WooCommerce is the homepage.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return bool
+	 */
+	function gunnr_is_shop_front_page() {
+		return function_exists( 'wc_get_page_id' ) && 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === wc_get_page_id( 'shop' );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_hide_front_page_template' ) ) :
+	/**
+	 * Leaves the theme's Front Page template out while the shop page is the homepage.
+	 *
+	 * It shows stories, not the products, and both WordPress and the Site Editor
+	 * use a front page template whenever one is listed. One the site owner has
+	 * edited is kept.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param WP_Block_Template[] $templates Templates or template parts.
+	 * @return WP_Block_Template[]
+	 */
+	function gunnr_hide_front_page_template( $templates ) {
+		if ( ! gunnr_is_shop_front_page() ) {
+			return $templates;
+		}
+
+		return array_values(
+			array_filter(
+				$templates,
+				static function ( $template ) {
+					return 'theme' !== $template->source || 'front-page' !== $template->slug;
+				}
+			)
+		);
+	}
+endif;
+add_filter( 'get_block_templates', 'gunnr_hide_front_page_template' );
+
+if ( ! function_exists( 'gunnr_shop_front_page_editor_template' ) ) :
+	/**
+	 * Opens the Product Catalog template in the Site Editor when the shop page is
+	 * the homepage.
+	 *
+	 * The editor looks the homepage up as a page once no front page template is listed.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string[] $templates Template candidates, the best match first.
+	 * @return string[]
+	 */
+	function gunnr_shop_front_page_editor_template( $templates ) {
+		if ( gunnr_is_shop_front_page() && in_array( 'page-' . get_post_field( 'post_name', wc_get_page_id( 'shop' ) ), $templates, true ) ) {
+			array_unshift( $templates, 'archive-product' );
+		}
+
+		return $templates;
+	}
+endif;
+add_filter( 'page_template_hierarchy', 'gunnr_shop_front_page_editor_template' );
