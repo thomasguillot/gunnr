@@ -584,8 +584,8 @@ textarea {
 	max-width: 42rem;
 }
 
-.gunnr-line > *,
-.gunnr-dated > * {
+.gunnr-line.gunnr-line > *,
+.gunnr-dated.gunnr-dated > * {
 	margin-block: 0;
 }
 
