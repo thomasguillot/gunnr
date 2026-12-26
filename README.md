@@ -49,7 +49,7 @@ Every style but Signal prints story pictures in its own tones, so any photo sits
 | Fern | Dark green to off-white | Darker green to pale lime |
 | Concrete | Gray scale | Gray scale, a little darker |
 
-This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Clear it to get the picture's own colors back. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
+This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Choose **Unset**, the crossed-out circle, to get the picture's own colors back; **Clear** returns to the tones of the style. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
 
 A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a type option (Poster, Broadsheet, Marquee, Banner, Essay, Plain). A palette and a type option leave the rest of the style alone.
 

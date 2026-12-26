@@ -47,7 +47,7 @@ The sign-up box shows when the site has a published page with the slug newslette
 
 = My pictures are not in full color. Why? =
 
-The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block and clear Filters, Duotone. The Signal style does not do this.
+The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block, go to Styles, Filters, Duotone and choose Unset, the crossed-out circle. The Signal style does not do this.
 
 = I set a static front page. Where does its content go? =
 
