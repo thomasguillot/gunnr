@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>clock</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => ( x + y ) / 1300 - 0.15, 12 ) );
+add( rect( 392, 430, 116, 170, 'ink' ) + circle( 466, 306, 236, 'ink', 'opacity=".45"' ) + circle( 450, 286, 236, 'ink' ) + circle( 450, 286, 206, 'paper' ) );
+for ( let i = 0; i < 60; i++ ) {
+	add( at( 450, 286, 1, i * 6, rect( i % 5 ? -2 : -7, -190, i % 5 ? 4 : 14, i % 5 ? 14 : 38, 'ink' ) ) );
+}
+add( at( 450, 286, 1, 306, rect( -9, -120, 18, 146, 'ink' ) ) + at( 450, 286, 1, 48, rect( -6, -172, 12, 202, 'ink' ) ) + at( 450, 286, 1, 180, rect( -3, -178, 6, 220, 'red' ) ) + circle( 450, 286, 17, 'red' ) );
+add( path( 'M640 600V360L560 300', 'line', 'style="stroke:var(--gold);stroke-width:16"' ) + circle( 640, 356, 20, 'gold' ) );
+</script>
+</body>
+</html>

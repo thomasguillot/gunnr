@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>low-water</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'tide' );
+add( dots( 'sea', ( x, y ) => 0.95 - y / 420, 12 ) );
+add( poly( [ [ 566, 172 ], [ -40, 40 ], [ -40, 250 ] ], 'gold', 'opacity=".75"' ) + poly( [ [ 634, 172 ], [ 940, 110 ], [ 940, 240 ] ], 'gold', 'opacity=".75"' ) );
+add( rect( 0, 420, W, 180, 'sea' ) + waves( 430, 'sky', 7 ) );
+add( path( 'M420 470q60 -70 180 -64t200 64l40 40H380z', 'ink' ) );
+add( poly( [ [ 566, 214 ], [ 634, 214 ], [ 656, 430 ], [ 544, 430 ] ], 'chalk' ) + poly( [ [ 561, 264 ], [ 639, 264 ], [ 644, 314 ], [ 556, 314 ] ], 'red' ) + poly( [ [ 550, 366 ], [ 650, 366 ], [ 655, 416 ], [ 545, 416 ] ], 'red' ) );
+add( rect( 552, 200, 96, 16, 'ink' ) + rect( 572, 144, 56, 58, 'gold' ) + path( 'M600 144V202M572 144V202M628 144V202', 'line dark' ) + poly( [ [ 558, 146 ], [ 642, 146 ], [ 600, 100 ] ], 'red' ) );
+add( at( 210, 466, 1, -5, poly( [ [ -96, 0 ], [ 96, 0 ], [ 66, 40 ], [ -66, 40 ] ], 'red' ) + circle( -14, -48, 16, 'ink' ) + path( 'M-38 2v-20q0 -20 24 -20t24 20v20z', 'ink' ) + path( 'M0 -14L112 34', 'line dark', '' ) ) );
+</script>
+</body>
+</html>

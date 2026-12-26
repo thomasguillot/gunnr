@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>record</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'ink' );
+add( dots( 'deep', ( x, y ) => 1 - Math.hypot( x - 480, y - 300 ) / 520, 13 ) );
+add( circle( 440, 310, 270, 'ink' ) );
+for ( let r = 262; r > 100; r -= 11 ) {
+	add( circle( 440, 310, r, '', 'fill="none" stroke="#3a302e" stroke-width="3"' ) );
+}
+add( path( 'M440 310L240 130A270 270 0 0 1 330 64Z', 'chalk', 'opacity=".14"' ) + path( 'M440 310L640 490A270 270 0 0 1 550 556Z', 'chalk', 'opacity=".14"' ) );
+add( circle( 440, 310, 92, 'red' ) + circle( 440, 310, 58, 'gold' ) + circle( 440, 310, 10, 'ink' ) );
+add( circle( 790, 96, 50, 'sky' ) + circle( 790, 96, 24, 'ink' ) + path( 'M790 96L770 330L640 420', 'line', 'style="stroke-width:18"' ) + at( 634, 424, 1, 145, rect( -20, -20, 74, 40, 'gold', 'rx="6"' ) ) );
+</script>
+</body>
+</html>

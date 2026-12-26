@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>last-row</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'deep' );
+for ( let i = 0; i < 15; i++ ) {
+	add( path( 'M' + i * 64 + ' 0q30 210 0 420h32q30 -210 0 -420z', 'red' ) );
+}
+add( dots( 'ink', ( x, y ) => Math.abs( x - 450 ) / 620 - 0.18, 12, [ 0, 0, W, 420 ] ) );
+add( poly( [ [ 390, 0 ], [ 510, 0 ], [ 700, 420 ], [ 200, 420 ] ], 'gold', 'opacity=".55"' ) );
+add( rect( 0, 408, W, 192, 'ink' ) + path( 'M200 416a250 34 0 0 0 500 0z', 'gold' ) );
+add( rect( 414, 318, 14, 96, 'ink' ) + rect( 474, 318, 14, 96, 'ink' ) + rect( 408, 300, 86, 24, 'ink' ) + rect( 408, 206, 14, 110, 'ink' ) + rect( 408, 206, 86, 16, 'ink' ) + rect( 480, 206, 14, 100, 'ink' ) + rect( 422, 246, 58, 12, 'ink' ) );
+for ( let x = 10; x < W; x += 98 ) {
+	add( path( 'M' + x + ' 600v-60q0 -26 26 -26h28q26 0 26 26v60z', 'red' ) );
+}
+</script>
+</body>
+</html>

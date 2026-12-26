@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>bus-stop</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'paper' );
+add( path( 'M-20 430C140 430 130 220 290 220S430 470 580 440S700 150 920 170', 'line', 'style="stroke:var(--ink);stroke-width:64"' ) + path( 'M-20 430C140 430 130 220 290 220S430 470 580 440S700 150 920 170', 'line dash', 'style="stroke-width:6"' ) );
+add( dots( 'sky', ( x, y ) => 0.95 - Math.hypot( x - 760, y - 540 ) / 260, 12 ) + dots( 'gold', ( x, y ) => 0.9 - Math.hypot( x - 120, y - 60 ) / 240, 12 ) );
+[ [ 110, 320, 'sea' ], [ 430, 110, 'leaf' ], [ 480, 560, 'gold' ], [ 720, 70, 'clay' ], [ 800, 320, 'red' ] ].forEach( ( [ x, y, c ] ) => add( path( 'M' + x + ' ' + ( y + 44 ) + 'C' + ( x - 46 ) + ' ' + ( y - 6 ) + ' ' + ( x - 36 ) + ' ' + ( y - 50 ) + ' ' + x + ' ' + ( y - 50 ) + 'S' + ( x + 46 ) + ' ' + ( y - 6 ) + ' ' + x + ' ' + ( y + 44 ) + 'Z', c ) + circle( x, y - 12, 13, 'chalk' ) ) );
+add( at( 345, 300, 1.3, 48, rect( -120, -54, 240, 108, 'red', 'rx="14"' ) + [ -96, -46, 4, 54 ].map( ( x ) => rect( x, -36, 40, 42, 'sky', 'rx="4"' ) ).join( '' ) + rect( -120, 18, 240, 12, 'chalk' ) + circle( -66, 56, 23, 'ink' ) + circle( 66, 56, 23, 'ink' ) + circle( -66, 56, 9, 'chalk' ) + circle( 66, 56, 9, 'chalk' ) ) );
+</script>
+</body>
+</html>

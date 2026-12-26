@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>behind-the-pillar</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => 0.7 - y / 500, 12 ) );
+add( rect( 60, 90, 780, 270, 'gold' ) + path( 'M60 90H230Q190 230 60 330ZM840 90H670Q710 230 840 330Z', 'red' ) + rect( 60, 350, 780, 22, 'ink' ) );
+[ 330, 560 ].forEach( ( x, i ) => add( circle( x, 236, 20, 'ink' ) + path( 'M' + ( x - 30 ) + ' 352v-60q0 -30 30 -30t30 30v60z', i ? 'sea' : 'red' ) ) );
+add( crowd( 450, 2, 120, [ 'tide', 'sky', 'paper' ], 0 ) );
+add( rect( 374, 0, 176, H, 'ink', 'opacity=".35"' ) + rect( 356, 0, 176, H, 'red' ) + rect( 492, 0, 40, H, 'deep' ) );
+</script>
+</body>
+</html>

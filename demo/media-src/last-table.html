@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>last-table</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'ink', ( x, y ) => Math.hypot( x - 450, y - 260 ) / 520 - 0.25, 12 ) );
+add( poly( [ [ 430, 90 ], [ 470, 90 ], [ 760, 470 ], [ 140, 470 ] ], 'gold', 'opacity=".45"' ) + path( 'M450 0V60', 'line dark' ) + path( 'M380 110a70 60 0 0 1 140 0z', 'red' ) + circle( 450, 112, 18, 'gold' ) );
+add( rect( 0, 520, W, 80, 'ink' ) + '<ellipse cx="450" cy="380" rx="240" ry="42" class="chalk"/>' + path( 'M210 380q0 90 34 110q24 -30 48 0t52 0t52 0t54 0t54 0t52 0t48 0q34 -20 36 -110a240 42 0 0 1 -480 0z', 'paper' ) + rect( 438, 480, 24, 50, 'ink' ) + rect( 380, 526, 140, 14, 'ink' ) );
+add( rect( 440, 306, 20, 60, 'red' ) + path( 'M450 306q-10 -18 0 -34q10 16 0 34z', 'gold' ) + '<ellipse cx="450" cy="368" rx="30" ry="7" class="ink"/>' );
+[ 326, 574 ].forEach( ( x ) => add( '<ellipse cx="' + x + '" cy="380" rx="50" ry="13" class="sky"/><ellipse cx="' + x + '" cy="378" rx="30" ry="7" class="chalk"/>' ) );
+[ [ 130, 1 ], [ 770, -1 ] ].forEach( ( [ x, s ] ) => add( '<g transform="translate(' + x + ' 0) scale(' + s + ' 1)">' + path( 'M-46 250V530M-46 420H60V530M-46 290h30v90h-30', 'line', 'style="stroke:var(--clay);stroke-width:15"' ) + '</g>' ) );
+</script>
+</body>
+</html>

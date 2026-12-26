@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>footbridge</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'clay' );
+add( dots( 'gold', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 330 ) / 380, 12 ) );
+add( circle( 450, 330, 104, 'chalk' ) + rect( 0, 380, W, 220, 'sea' ) + waves( 392, 'sky', 7 ) );
+add( path( 'M0 290C130 290 170 150 250 90C330 260 570 260 650 90C730 150 770 290 900 290', 'line dark', 'style="stroke-width:9"' ) );
+for ( let x = 30; x < W; x += 30 ) {
+	const y = x < 250 ? 290 - 200 * ( x / 250 ) ** 1.8 : x < 650 ? 90 + 128 * ( 1 - ( ( x - 450 ) / 200 ) ** 2 ) : 290 - 200 * ( ( 900 - x ) / 250 ) ** 1.8;
+	add( path( 'M' + x + ' ' + y.toFixed( 0 ) + 'V350', 'line dark thin' ) );
+}
+add( rect( 0, 344, W, 24, 'ink' ) + rect( 236, 70, 28, 420, 'ink' ) + rect( 636, 70, 28, 420, 'ink' ) + rect( 222, 470, 56, 40, 'ink' ) + rect( 622, 470, 56, 40, 'ink' ) );
+[ 330, 372, 480, 540 ].forEach( ( x, i ) => add( circle( x, 296, 10, i % 2 ? 'red' : 'ink' ) + path( 'M' + ( x - 11 ) + ' 346v-26q0 -12 11 -12t11 12v26z', i % 2 ? 'red' : 'ink' ) ) );
+</script>
+</body>
+</html>

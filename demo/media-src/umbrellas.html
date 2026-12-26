@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>umbrellas</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'clay', ( x, y ) => ( x * 0.4 + y ) / 900 - 0.2, 12 ) );
+const umbrella = ( x, y, s, turn, a, b ) => {
+	let out = path( 'M0 -128V96a24 24 0 0 0 48 0', 'line dark', 'style="stroke-width:10"' );
+	for ( let i = 0; i < 4; i++ ) {
+		out += path( 'M0 -130Q' + ( -150 + i * 75 ) + ' -120 ' + ( -140 + i * 70 ) + ' 0q35 -26 70 0Q' + ( -75 + i * 75 ) + ' -120 0 -130Z', i % 2 ? a : b );
+	}
+	return at( x, y, s, turn, out );
+};
+add( umbrella( 170, 210, 1.05, -14, 'red', 'deep' ) + umbrella( 480, 170, 0.95, 8, 'sea', 'tide' ) + umbrella( 760, 230, 1.1, -6, 'chalk', 'paper' ) );
+add( umbrella( 320, 450, 1.1, 12, 'chalk', 'sky' ) + umbrella( 640, 480, 1.05, -10, 'red', 'deep' ) + umbrella( 40, 500, 1, 4, 'sea', 'tide' ) + umbrella( 890, 540, 1, 14, 'leaf', 'sea' ) );
+</script>
+</body>
+</html>

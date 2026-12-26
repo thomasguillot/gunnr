@@ -11,10 +11,10 @@ return array(
 		'slug'     => 'lakemont-athletic-port-ellery-live',
 		'title'    => 'Live: Lakemont Athletic v Port Ellery',
 		'author'   => 'marisol',
-		'category' => 'match-reports',
+		'category' => 'sport',
 		'tags'     => array( 'port ellery', 'lakemont athletic', 'live' ),
 		'image'    => 'radio',
-		'alt'      => 'Drawing of a red radio on a field, with sound waves drawn as chalk circles',
+		'alt'      => 'Drawing of a red radio, with sound waves drawn as white and gold circles',
 		'excerpt'  => 'First against second at Mill Reach. Follow it as it happens.',
 	),
 	'score'    => array(

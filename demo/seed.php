@@ -1,6 +1,6 @@
 <?php
 /**
- * Seeds the Gunnr demo site, a fictional soccer magazine.
+ * Seeds the Gunnr demo site, a fictional city magazine.
  *
  * Run with `wp eval-file` on a site that has Gunnr active. Running it again
  * puts the demo content back as written here, without creating duplicates.
@@ -244,25 +244,41 @@ foreach ( $others as $other ) {
 	);
 }
 
-// The live match is all Gaffr blocks, so without the plugin there is nothing to show.
-$live = get_posts(
+// The live match and the league table are all Gaffr blocks, so without the plugin there is nothing to show.
+$gaffr_items = get_posts(
 	array(
+		'post_type'   => array( 'post', 'page' ),
 		'post_status' => 'any',
 		'meta_key'    => GUNNR_DEMO_META,
-		'meta_value'  => 'post-live-match',
-		'numberposts' => 1,
+		'meta_value'  => array( 'post-live-match', 'page-league-table' ),
+		'numberposts' => -1,
 	)
 );
-if ( $live ) {
+foreach ( $gaffr_items as $item ) {
 	wp_update_post(
 		array(
-			'ID'          => $live[0]->ID,
+			'ID'          => $item->ID,
 			'post_status' => gunnr_demo_has_gaffr() ? 'publish' : 'draft',
 		)
 	);
 }
 
-// export-static.py needs this to choose a kit and to leave out the live match.
+// Items of an earlier version of the demo go to the trash.
+$keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), wp_list_pluck( $gaffr_items, 'ID' ) );
+foreach ( get_posts(
+	array(
+		'post_type'   => array( 'post', 'page' ),
+		'post_status' => 'any',
+		'meta_key'    => GUNNR_DEMO_META,
+		'exclude'     => $keep,
+		'fields'      => 'ids',
+		'numberposts' => -1,
+	)
+) as $old ) {
+	wp_trash_post( $old );
+}
+
+// export-static.py needs this to choose a style and to leave out the live match.
 if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/static-export-switch.php', WPMU_PLUGIN_DIR . '/gunnr-static-export-switch.php' ) ) {
 	WP_CLI::warning( 'Could not install the static export switch in ' . WPMU_PLUGIN_DIR );
 }

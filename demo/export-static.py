@@ -3,20 +3,20 @@
 Export a WordPress demo site, seen signed out, as plain files for a static host.
 
 Usage:
-    demo/export-static.py SOURCE_URL TARGET_URL [OUTPUT_DIR] [--style KIT] [--search WORD]
+    demo/export-static.py SOURCE_URL TARGET_URL [OUTPUT_DIR] [--style STYLE] [--search WORD]
 
     SOURCE_URL  Origin of the running demo, such as https://example.test
     TARGET_URL  Origin the copy will be served from, such as https://demo.example.com
     OUTPUT_DIR  Defaults to .export next to this script. It is emptied first,
                 except for a .spacefast/ folder, which is kept.
-    --style     The kit to export, by file name: "home", "home-night", "away"
-                and so on. Without it, the kit the site has saved is exported.
+    --style     The style to export, by file name: "signal", "signal-night", "gazette"
+                and so on. Without it, the style the site has saved is exported.
     --search    Query for the one sample search results page, posts only.
                 Defaults to "goal". Only the first page of results is kept.
 
 Needs Python 3 only. Nothing is published. The live match that seed-gaffr.php adds
 is left out: it asks the server for news, and a static copy has none. That, and
-choosing a kit, need static-export-switch.php in the site's mu-plugins folder;
+choosing a style, need static-export-switch.php in the site's mu-plugins folder;
 seed.php puts it there.
 """
 
@@ -37,9 +37,9 @@ ASSET_DIRS = ('/wp-content/', '/wp-includes/')
 SKIP = re.compile(r'^/(wp-json|wp-admin|wp-login\.php|wp-signup\.php|wp-register\.php|xmlrpc\.php|wp-comments-post\.php|wp-trackback\.php)(/|$)|/(feed|embed|trackback)(/|$)')
 TEXT_TYPES = ('.css', '.js', '.mjs', '.json', '.svg')
 KEEP = '.spacefast'
-KITS = [f'{kit}{side}' for kit, side in (
-    ('home', ''), ('home', '-night'), ('away', ''), ('away', '-day'), ('third', ''), ('third', '-day'),
-    ('banana', ''), ('banana', '-night'), ('grass', ''), ('grass', '-day'), ('terrace', ''), ('terrace', '-night'))]
+STYLES = [f'{style}{side}' for style, side in (
+    ('signal', ''), ('signal', '-night'), ('gazette', ''), ('gazette', '-day'), ('velvet', ''), ('velvet', '-day'),
+    ('citrus', ''), ('citrus', '-night'), ('fern', ''), ('fern', '-day'), ('concrete', ''), ('concrete', '-night'))]
 
 
 def origin_of(url):
@@ -366,7 +366,7 @@ def main():
     parser.add_argument('target_url')
     parser.add_argument('output_dir', nargs='?', default=Path(__file__).resolve().parent / '.export')
     parser.add_argument('--search', default='goal')
-    parser.add_argument('--style', choices=KITS)
+    parser.add_argument('--style', choices=STYLES)
     args = parser.parse_args()
     export = Export(args.source_url, args.target_url, Path(args.output_dir).resolve(), args.search, args.style)
     sys.exit(export.run())

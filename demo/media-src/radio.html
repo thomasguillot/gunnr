@@ -10,8 +10,8 @@
 <svg></svg>
 <script src="gunnr-parts.js"></script>
 <script>
-ground( 'pitch' );
-add( mown( 9, 20 ) );
+ground( 'sea' );
+add( dots( 'tide', ( x, y ) => 0.9 - Math.hypot( x - 450, y - 300 ) / 560, 13 ) );
 [ 330, 262, 194 ].forEach( ( r, i ) => add( circle( 450, 300, r, '', 'fill="none" stroke="var(--' + ( i % 2 ? 'gold' : 'chalk' ) + ')" stroke-width="16"' ) ) );
 add( path( 'M640 205L742 40', 'line', 'style="stroke-width:12"' ) + circle( 742, 40, 15, 'red' ) );
 add( rect( 230, 200, 440, 250, 'ink', 'rx="26"' ) + rect( 246, 186, 440, 250, 'red', 'rx="26"' ) );

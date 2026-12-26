@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>small-park</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'gold' );
+add( dots( 'clay', ( x, y ) => 0.8 - y / 400, 12 ) );
+[ [ 0, 60, 190 ], [ 190, 140, 120 ], [ 610, 100, 130 ], [ 740, 30, 160 ] ].forEach( ( [ x, y, w ] ) => {
+	add( rect( x, y, w, 460, 'sea' ) );
+	for ( let r = y + 26; r < 440; r += 48 ) {
+		for ( let c = x + 18; c < x + w - 20; c += 36 ) {
+			add( rect( c, r, 18, 26, random() < 0.3 ? 'gold' : 'tide' ) );
+		}
+	}
+} );
+add( rect( 0, 480, W, 120, 'ink' ) + '<ellipse cx="460" cy="500" rx="230" ry="42" class="leaf"/>' + tree( 460, 500, 92, 'red', 'deep' ) );
+add( rect( 300, 462, 96, 9, 'paper' ) + rect( 300, 442, 96, 9, 'paper' ) + path( 'M312 440V492M384 440V492', 'line dark' ) + circle( 560, 440, 12, 'ink' ) + path( 'M546 496v-28q0 -14 14 -14t14 14v28z', 'ink' ) + path( 'M610 496q0 -16 18 -16h18l8 -10v26z', 'chalk' ) + path( 'M574 470L612 484', 'line thin' ) );
+</script>
+</body>
+</html>

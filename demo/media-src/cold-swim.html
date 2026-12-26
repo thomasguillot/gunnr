@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>cold-swim</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sea' );
+add( dots( 'tide', ( x, y ) => 0.25 + ( x + y ) / 1500, 13 ) );
+[ 130, 290, 450 ].forEach( ( y ) => {
+	for ( let x = 6; x < W; x += 44 ) {
+		add( rect( x, y - 8, 38, 16, ( x / 44 | 0 ) % 4 < 2 ? 'red' : 'chalk', 'rx="8"' ) );
+	}
+} );
+const swimmer = ( x, y, c ) => path( 'M' + ( x - 210 ) + ' ' + y + 'q40 -26 90 -14t100 14', 'line', 'style="opacity:.8"' ) + path( 'M' + ( x - 150 ) + ' ' + ( y + 8 ) + 'Q' + ( x - 70 ) + ' ' + ( y - 34 ) + ' ' + ( x - 8 ) + ' ' + ( y - 4 ) + 'L' + ( x - 14 ) + ' ' + ( y + 26 ) + 'Q' + ( x - 80 ) + ' ' + ( y + 34 ) + ' ' + ( x - 150 ) + ' ' + ( y + 8 ) + 'Z', 'clay' ) + path( 'M' + ( x - 30 ) + ' ' + ( y - 2 ) + 'Q' + ( x + 30 ) + ' ' + ( y - 74 ) + ' ' + ( x + 112 ) + ' ' + ( y - 14 ), 'line', 'style="stroke:var(--clay);stroke-width:22"' ) + circle( x + 18, y + 10, 30, c ) + path( 'M' + ( x + 60 ) + ' ' + ( y + 34 ) + 'q50 16 110 0', 'line' );
+add( swimmer( 330, 60, 'gold' ) + swimmer( 620, 210, 'red' ) + swimmer( 420, 372, 'chalk' ) + swimmer( 700, 530, 'gold' ) );
+</script>
+</body>
+</html>

@@ -11,7 +11,6 @@ const rect = ( x, y, w, h, c, more = '' ) => '<rect x="' + x + '" y="' + y + '" 
 const circle = ( x, y, r, c, more = '' ) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + c + '" ' + more + '/>';
 const path = ( data, c, more = '' ) => '<path d="' + data + '" class="' + c + '" ' + more + '/>';
 const poly = ( points, c, more = '' ) => '<polygon points="' + points.map( ( p ) => p.join() ).join( ' ' ) + '" class="' + c + '" ' + more + '/>';
-const words = ( text, x, y, size, c, more = '' ) => '<text x="' + x + '" y="' + y + '" font-size="' + size + '" class="' + c + '" ' + more + '>' + text + '</text>';
 const at = ( x, y, scale, turn, inner ) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + turn + ') scale(' + scale + ')">' + inner + '</g>';
 const ground = ( c ) => add( rect( 0, 0, W, H, c ) );
 
@@ -97,43 +96,20 @@ const crowd = ( top, rows, size, colors, arms = 0.25 ) => {
 	return out;
 };
 
-/* A plain shirt with a number, 200 wide and 220 high around its center. */
-const shirt = ( number, body, sleeve, figure ) =>
-	path( 'M-60 -100 L-118 -58 L-88 -8 L-62 -28 V108 H62 V-28 L88 -8 L118 -58 L60 -100 Z', sleeve ) +
-	path( 'M-60 -100 L-62 -28 V108 H62 V-28 L60 -100 H34 Q0 -66 -34 -100 Z', body ) +
-	path( 'M-34 -100 Q0 -66 34 -100', 'line', 'style="stroke:var(--' + sleeve + ');stroke-width:9"' ) +
-	words( number, 0, 66, 132, figure + ' numbers', 'text-anchor="middle"' );
-
-/* A scarf: stripes along its length and a fringe at both ends. */
-const scarf = ( length, width, colors ) => {
-	let out = rect( -length / 2, -width / 2, length, width, colors[ 0 ] );
-	const band = width * 0.62;
-	for ( let x = -length / 2 + band, i = 0; x < length / 2 - band * 0.5; x += band * 1.6, i++ ) {
-		out += rect( x, -width / 2, band * 0.8, width, colors[ 1 + ( i % ( colors.length - 1 ) ) ] );
-	}
-	for ( let y = -width / 2; y < width / 2 - 1; y += 7 ) {
-		out += rect( -length / 2 - 26, y, 26, 3.5, colors[ 0 ] ) + rect( length / 2, y, 26, 3.5, colors[ 0 ] );
-	}
-	return out;
-};
-
-/* A whole pitch in lines, 105 by 68, drawn from its top left corner. */
-const markings = ( scale, c = 'line' ) => {
-	const s = ( v ) => ( v * scale ).toFixed( 1 );
-	const box = ( x, y, w, h ) => 'M' + s( x ) + ' ' + s( y ) + 'h' + s( w ) + 'v' + s( h ) + 'h' + s( -w ) + 'z';
-	return path( box( 0, 0, 105, 68 ) + box( 0, 13.84, 16.5, 40.32 ) + box( 88.5, 13.84, 16.5, 40.32 ) + box( 0, 24.84, 5.5, 18.32 ) + box( 99.5, 24.84, 5.5, 18.32 ) +
-		'M' + s( 52.5 ) + ' 0V' + s( 68 ) + 'M' + s( 43.35 ) + ' ' + s( 34 ) + 'a' + s( 9.15 ) + ' ' + s( 9.15 ) + ' 0 1 0 ' + s( 18.3 ) + ' 0a' + s( 9.15 ) + ' ' + s( 9.15 ) + ' 0 1 0 ' + s( -18.3 ) + ' 0' +
-		'M' + s( 16.5 ) + ' ' + s( 26.7 ) + 'a' + s( 9.15 ) + ' ' + s( 9.15 ) + ' 0 0 1 0 ' + s( 14.6 ) + 'M' + s( 88.5 ) + ' ' + s( 26.7 ) + 'a' + s( 9.15 ) + ' ' + s( 9.15 ) + ' 0 0 0 0 ' + s( 14.6 ), c ) +
-		circle( s( 11 ), s( 34 ), s( 0.5 ), 'chalk' ) + circle( s( 94 ), s( 34 ), s( 0.5 ), 'chalk' ) + circle( s( 52.5 ), s( 34 ), s( 0.6 ), 'chalk' );
-};
-
-/* Bands of mown grass across the picture. */
-const mown = ( count = 9, turn = 0 ) => {
+/* Water: rows of short waves that get longer toward the bottom. */
+const waves = ( top, c, rows = 7, low = H ) => {
 	let out = '';
-	for ( let i = 0; i < count; i += 2 ) {
-		out += rect( -300 + i * 1500 / count, -300, 1500 / count, 1200, 'turf' );
+	for ( let row = 0; row < rows; row++ ) {
+		const t = row / rows;
+		const y = top + ( low - top ) * ( t * 0.6 + t * t * 0.4 ) + 14;
+		const l = 26 + 60 * t;
+		for ( let x = -80 + random() * 80; x < W + 40; x += l * ( 1.8 + random() * 1.6 ) ) {
+			out += 'M' + x.toFixed( 0 ) + ' ' + y.toFixed( 0 ) + 'q' + ( l / 4 ).toFixed( 0 ) + ' ' + ( -5 - 7 * t ).toFixed( 0 ) + ' ' + ( l / 2 ).toFixed( 0 ) + ' 0t' + ( l / 2 ).toFixed( 0 ) + ' 0';
+		}
 	}
-	return '<g transform="rotate(' + turn + ' 450 300)">' + out + '</g>';
+	return path( out, 'line thin', 'style="stroke:var(--' + c + ')"' );
 };
 
-const arrow = ( data, tip, turn, c = 'chalk', line = '' ) => path( data, 'line bold ' + line ) + at( tip[ 0 ], tip[ 1 ], 1, turn, poly( [ [ -26, -22 ], [ 20, 0 ], [ -26, 22 ] ], c ) );
+/* A round tree with a trunk, standing on y. */
+const tree = ( x, y, r, c, shade ) => rect( x - r * 0.09, y - r * 1.2, r * 0.18, r * 1.2, 'ink' ) + circle( x, y - r * 1.6, r, c ) +
+	dots( shade, ( a, b ) => Math.hypot( a - x, b - y + r * 1.6 ) < r * 0.94 ? ( a - x + b - y + r * 1.6 ) / r * 0.7 : 0, 11, [ x - r, y - r * 2.6, 2 * r, 2 * r ] );

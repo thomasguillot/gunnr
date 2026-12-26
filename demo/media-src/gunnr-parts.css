@@ -4,22 +4,12 @@
 	--ink: #17110f;
 	--paper: #f6f1ea;
 	--chalk: #ffffff;
-	--pitch: #1d6a3b;
-	--turf: #17582f;
+	--sea: #173f4d;
+	--tide: #2c6b7c;
+	--leaf: #3e7a52;
 	--sky: #bcd6e6;
 	--gold: #f2b632;
-}
-
-@font-face {
-	font-family: Display;
-	src: url("../../assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-wght-normal.woff2");
-	font-weight: 1 1000;
-}
-
-@font-face {
-	font-family: Numbers;
-	src: url("../../assets/fonts/big-shoulders/big-shoulders-latin-wght-normal.woff2");
-	font-weight: 100 900;
+	--clay: #dd8a5e;
 }
 
 html,
@@ -35,25 +25,17 @@ svg {
 	height: 100vh;
 }
 
-text {
-	font-family: Display, sans-serif;
-	font-weight: 900;
-}
-
-.numbers {
-	font-family: Numbers, sans-serif;
-	font-weight: 900;
-}
-
 .red { fill: var(--red); }
 .deep { fill: var(--deep); }
 .ink { fill: var(--ink); }
 .paper { fill: var(--paper); }
 .chalk { fill: var(--chalk); }
-.pitch { fill: var(--pitch); }
-.turf { fill: var(--turf); }
+.sea { fill: var(--sea); }
+.tide { fill: var(--tide); }
+.leaf { fill: var(--leaf); }
 .sky { fill: var(--sky); }
 .gold { fill: var(--gold); }
+.clay { fill: var(--clay); }
 
 .line {
 	fill: none;

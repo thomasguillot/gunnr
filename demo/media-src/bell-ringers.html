@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>bell-ringers</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'ink' );
+add( dots( 'deep', ( x, y ) => 1 - Math.hypot( ( x - 450 ) * 0.7, y - 250 ) / 420, 13 ) );
+add( rect( 0, 34, W, 34, 'clay' ) + rect( 0, 62, W, 8, 'deep' ) );
+const bell = ( x, s, turn, c, shade ) => {
+	const body = 'M-26 0C-30 60 -44 110 -84 162H84C44 110 30 60 26 0Z';
+	return at( x, 66, s, turn, rect( -10, -14, 20, 30, 'chalk' ) + circle( 0, 168, 22, 'chalk' ) + path( body, c ) + path( 'M8 0C14 60 20 110 40 162H84C44 110 30 60 26 0Z', shade ) + rect( -90, 150, 180, 20, c, 'rx="8"' ) );
+};
+add( bell( 130, 1, 12, 'gold', 'clay' ) + bell( 340, 1.25, -14, 'red', 'deep' ) + bell( 575, 1.4, 10, 'gold', 'clay' ) + bell( 790, 1.05, -12, 'red', 'deep' ) );
+[ 150, 330, 570, 770 ].forEach( ( x, i ) => add( path( 'M' + x + ' ' + ( 290 + i % 2 * 24 ) + 'V470', 'line', 'style="stroke:var(--sky);stroke-width:8"' ) + rect( x - 11, 372 - i % 2 * 30, 22, 70, i % 2 ? 'gold' : 'red' ) ) );
+add( crowd( 480, 3, 104, [ 'chalk', 'sea', 'red', 'tide' ], 0.55 ) );
+</script>
+</body>
+</html>

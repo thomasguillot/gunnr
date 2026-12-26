@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>inland-line</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'sky' );
+add( circle( 690, 130, 72, 'chalk' ) + path( 'M0 300Q160 150 330 270T660 220T900 280V600H0Z', 'tide' ) + dots( 'sea', ( x, y ) => y > 300 ? ( y - 280 ) / 260 : 0, 12, [ 0, 300, W, 120 ] ) );
+add( path( 'M0 400Q220 280 460 380T900 340V600H0Z', 'leaf' ) + path( 'M0 480Q300 420 900 470V600H0Z', 'gold' ) );
+for ( let i = 0; i < 9; i++ ) {
+	add( path( 'M' + ( i * 120 - 60 ) + ' 600Q' + ( i * 90 + 90 ) + ' 520 ' + ( i * 64 + 200 ) + ' 474', 'line', 'style="stroke:var(--clay);stroke-width:5"' ) );
+}
+add( rect( 0, 430, W, 12, 'ink' ) );
+[ 60, 268, 476 ].forEach( ( x ) => add( rect( x, 346, 196, 76, 'red', 'rx="9"' ) + rect( x, 392, 196, 9, 'chalk' ) + [ 14, 60, 106, 152 ].map( ( d ) => rect( x + d, 360, 32, 24, 'paper' ) ).join( '' ) + circle( x + 40, 426, 13, 'ink' ) + circle( x + 156, 426, 13, 'ink' ) ) );
+add( path( 'M684 422V346h70q60 0 76 76z', 'red' ) + path( 'M750 360q36 0 48 28h-48z', 'paper' ) + circle( 720, 426, 13, 'ink' ) + circle( 796, 426, 13, 'ink' ) );
+add( tree( 120, 480, 26, 'sea', 'ink' ) + tree( 820, 350, 20, 'sea', 'ink' ) );
+</script>
+</body>
+</html>

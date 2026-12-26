@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Gunnr demo",
-		"description": "The Gunnr theme with the Gunnr demo site.",
+		"description": "The Gunnr magazine theme with its demo site.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {

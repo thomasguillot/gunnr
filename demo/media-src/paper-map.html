@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>paper-map</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'red' );
+add( dots( 'deep', ( x, y ) => ( x + y ) / 1300 - 0.12, 12 ) );
+const folds = [ 90, 270, 450, 630, 810 ];
+for ( let i = 0; i < 4; i++ ) {
+	const [ a, b ] = i % 2 ? [ 60, 100 ] : [ 100, 60 ];
+	add( '<clipPath id="f' + i + '"><polygon points="' + folds[ i ] + ',' + a + ' ' + folds[ i + 1 ] + ',' + b + ' ' + folds[ i + 1 ] + ',' + ( b + 420 ) + ' ' + folds[ i ] + ',' + ( a + 420 ) + '"/></clipPath>' );
+	add( '<g clip-path="url(#f' + i + ')">' + rect( 90, 0, 720, H, 'paper' ) + path( 'M90 380Q300 280 470 400T810 330V600H90Z', 'sky' ) + path( 'M560 120h140v110H560zM160 160h110v80H160z', 'leaf' ) + path( 'M90 260L810 170M330 40L390 560M620 40L560 560M90 130L810 300', 'line', 'style="stroke:var(--gold);stroke-width:12"' ) + path( 'M200 420C260 300 360 350 420 250S560 240 660 150', 'line hot dash', 'style="stroke-width:9"' ) + ( i % 2 ? rect( folds[ i ], 0, 180, H, 'ink', 'opacity=".12"' ) : '' ) + '</g>' );
+}
+add( path( 'M660 158C626 118 632 84 660 84S694 118 660 158Z', 'red' ) + circle( 660, 110, 10, 'chalk' ) + circle( 200, 424, 15, 'ink' ) );
+</script>
+</body>
+</html>

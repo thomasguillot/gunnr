@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>filming-fireworks</title>
+<link rel="stylesheet" href="gunnr-parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="gunnr-parts.js"></script>
+<script>
+ground( 'ink' );
+const burst = ( x, y, r, c, n = 16 ) => {
+	let data = '';
+	let tips = '';
+	for ( let i = 0; i < n; i++ ) {
+		const a = i * 2 * Math.PI / n;
+		data += 'M' + ( x + Math.cos( a ) * r * 0.3 ).toFixed( 0 ) + ' ' + ( y + Math.sin( a ) * r * 0.3 ).toFixed( 0 ) + 'L' + ( x + Math.cos( a ) * r * 0.82 ).toFixed( 0 ) + ' ' + ( y + Math.sin( a ) * r * 0.82 ).toFixed( 0 );
+		tips += circle( ( x + Math.cos( a ) * r ).toFixed( 0 ), ( y + Math.sin( a ) * r ).toFixed( 0 ), r * 0.05, c );
+	}
+	return path( data, 'line', 'style="stroke:var(--' + c + ')"' ) + tips;
+};
+add( dots( 'sea', ( x, y ) => 0.9 - y / 620, 13 ) + burst( 180, 170, 150, 'red' ) + burst( 730, 190, 180, 'gold', 20 ) + burst( 440, 100, 90, 'sky' ) );
+add( crowd( 480, 2, 110, [ 'sea', 'tide', 'deep' ], 0.1 ) );
+add( at( 450, 360, 1, -7, path( 'M-150 260Q-160 120 -112 60L-96 260Z', 'clay' ) + rect( -112, -190, 224, 400, 'chalk', 'rx="26"' ) + rect( -98, -158, 196, 330, 'ink', 'rx="6"' ) + burst( 0, -10, 78, 'gold', 12 ) + circle( 0, 190, 9, 'red' ) + path( 'M112 40q40 0 40 40v180h-40z', 'clay' ) ) );
+</script>
+</body>
+</html>
