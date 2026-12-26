@@ -1038,7 +1038,7 @@ textarea {
 }
 
 .gunnr-story .has-drop-cap:not(:focus)::first-letter,
-.gunnr-long-story > p:first-of-type::first-letter {
+.gunnr-long-story > p:first-of-type:not(:lang(ar), :lang(ary), :lang(azb), :lang(ckb), :lang(fa), :lang(haz), :lang(ks), :lang(ps), :lang(sd), :lang(skr), :lang(syr), :lang(ug), :lang(ur))::first-letter {
 	color: var(--wp--preset--color--link);
 	float: inline-start !important;
 	font-family: var(--wp--custom--typography--numeral);
