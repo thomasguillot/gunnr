@@ -11,9 +11,10 @@
 <script src="gunnr-parts.js"></script>
 <script>
 ground( 'gold' );
-add( dots( 'clay', ( x, y ) => y / 700, 12 ) + grass( 470 ) );
-[ 70, 190, 310, 430, 670, 790 ].forEach( ( x, i ) => add( player( x, 330, 1.35, i % 3 === 1 ? 'reach' : 'stand', { skin: i % 2 ? 'umber' : 'clay' } ) ) );
-add( path( 'M506 196L594 344M594 196L506 344', 'line', 'style="stroke-width:12;opacity:0"' ) + '<ellipse cx="552" cy="474" rx="54" ry="11" class="ink" opacity=".4"/>' + at( 552, 270, 1, 10, rect( -36, -52, 72, 104, 'red', 'rx="8"' ) ) );
+add( dots( 'paper', ( x, y ) => 0.9 - y / 260, 12 ) + grass( 470 ) );
+add( [ 80, 200, 320, 440, 700, 820 ].map( ( x ) => '<ellipse cx="' + x + '" cy="486" rx="54" ry="9" class="ink" opacity=".35"/>' ).join( '' ) );
+[ [ 80, 'clay' ], [ 200, 'umber' ], [ 320, 'sand', 'rust' ], [ 440, 'bark' ], [ 700, 'clay' ], [ 820, 'umber' ] ].forEach( ( [ x, skin, hair ] ) => add( player( x, 334, 1.35, 'stand', { skin, hair } ) ) );
+add( '<ellipse cx="570" cy="486" rx="50" ry="9" class="ink" opacity=".35"/>' + at( 570, 300, 1.15, 10, rect( -36, -52, 72, 104, 'red', 'rx="8"' ) ) );
 </script>
 </body>
 </html>

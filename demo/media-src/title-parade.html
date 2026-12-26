@@ -20,8 +20,9 @@ add( dots( 'chalk', ( x, y ) => 0.95 - Math.hypot( x - 450, y - 120 ) / 420, 12 
 		}
 	}
 } );
-[ [ 270, 'clay' ], [ 350, 'umber' ], [ 550, 'clay' ], [ 632, 'umber' ] ].forEach( ( [ x, skin ] ) => add( player( x, 262, 0.82, 'cheer', { skin } ) ) );
+[ [ 236, 'clay' ], [ 322, 'umber' ], [ 578, 'sand', 'rust' ], [ 664, 'bark' ] ].forEach( ( [ x, skin, hair ] ) => add( player( x, 262, 0.82, 'cheer', { skin, hair } ) ) );
 add( cup( 450, 268, 0.85 ) );
+add( rect( 0, 440, W, 160, 'slate' ) + rect( 0, 440, W, 8, 'paper' ) + circle( 300, 470, 34, 'ink' ) + circle( 600, 470, 34, 'ink' ) );
 add( rect( 190, 258, 520, 210, 'red', 'rx="16"' ) + rect( 190, 288, 520, 14, 'chalk' ) + [ 220, 304, 388, 472, 556, 640 ].map( ( x ) => rect( x, 322, 62, 58, 'sky', 'rx="6"' ) ).join( '' ) + rect( 190, 404, 520, 12, 'deep' ) );
 add( confetti( 120, 470, [ 'chalk', 'gold', 'red', 'sea' ] ) + crowd( 474, 2, 108, [ 'red', 'sea', 'chalk', 'tide', 'deep' ], 0.55 ) );
 </script>
