@@ -26,7 +26,7 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin activate gaffr --al
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-gaffr.php --allow-root"
 ```
 
-It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 20 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the line-ups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
+It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 21 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the line-ups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
 
 Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. To go back to the site without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
 
@@ -48,7 +48,7 @@ The voice is US English, calm and a little dry: soccer and field, with match, cl
 - The two defeats: 1–0 at Lakemont in September and at Fort Adeline in early November.
 - The last five: 1–1 at Three Pines, 4–0 against Ashgrove, 0–0 at Saltmarsh, 1–0 at Bell River, 3–2 against Fort Adeline.
 - Next: Lakemont Athletic away on December 27, matchday 18. The live match is that one.
-- The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrigan 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahlgren 62', a red one for Kerrigan 66'. Solano for Fenn 60', Hartigan for Marsh 64'. The captains are Kerrigan and Osterman.
+- The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrigan 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahlgren 62', a red one for Kerrigan 66', after a review on the screen at 65'. Solano for Fenn 60', Hartigan for Marsh 64'. The captains are Kerrigan and Osterman.
 
 ## Files
 
