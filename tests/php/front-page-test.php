@@ -200,6 +200,7 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 			'one long word cannot break'         => array( 'Neighborhoodly', 14 ),
 			'two wide letters count as three'    => array( 'Mow', 4 ),
 			'an entity is one letter'            => array( 'Salt &amp; Ink', 10 ),
+			'a less-than sign starts no tag'     => array( 'I &lt;3 Music', 10 ),
 		);
 	}
 

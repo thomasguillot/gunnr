@@ -53,7 +53,7 @@ if ( ! function_exists( 'gunnr_name_styles' ) ) :
 	 * @return string A CSS rule.
 	 */
 	function gunnr_name_styles() {
-		$name  = trim( wp_strip_all_tags( html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) ) );
+		$name  = trim( html_entity_decode( wp_strip_all_tags( get_bloginfo( 'name' ) ), ENT_QUOTES, 'UTF-8' ) );
 		$width = static function ( $text ) {
 			$letters = function_exists( 'mb_strwidth' ) ? mb_strwidth( $text ) : mb_strlen( $text );
 			return $letters + (int) floor( preg_match_all( '/[mw]/i', $text ) / 2 );
