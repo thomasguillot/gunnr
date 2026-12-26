@@ -10,7 +10,7 @@ This page is for editors. After it, you can publish a story that looks good on t
 2. **Featured image.** Use a wide, large picture. Those of the demo are 1800 by 1200 pixels. Lists crop it, most often to 3 by 2, so keep the subject in the middle. Describe it in the **Alternative text** field: that text also names the link around the picture.
 3. **Excerpt.** One or two sentences. It is the introduction on the front page and under the headline of the story. Without one, WordPress uses the first words of the text.
 4. **Category.** Pick one. It is the label on the story, and it decides the row on the front page.
-5. **Author.** The story ends with the writer’s name, picture and biography. The biography is in the writer’s profile, under **Users**.
+5. **Author.** The story ends with the writer’s name, picture and biography. The biography is in the writer’s profile, under **Users**. The picture is the writer’s Gravatar, or the one from an avatar plugin.
 
 A story without a picture works too. When it leads the front page, its headline is set larger.
 
