@@ -108,9 +108,8 @@
 	line-height: 0.85;
 }
 
-.gaffr-standings__table td:not(.gaffr-standings__form) {
-	font-size: 1.125em;
-	font-weight: 700;
+.gaffr-standings__table td {
+	font-weight: 500;
 }
 
 @container (width >= 420px) {
