@@ -305,9 +305,9 @@ LOUD = {
 
 def gaffr():
     """Gaffr's blocks. WordPress skips these while the plugin is not active."""
-    rail = {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.4"}, "color": {"text": c("ink")}}
+    rail = {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.4"}}
     names = ("scoreboard", "timeline", "match-stats", "lineup", "form-guide", "player-card", "standings")
-    return {"gaffr/liveblog": {"color": {"text": c("ink")}, "typography": {"fontFamily": T("text"), "fontSize": "1.125rem", "lineHeight": "1.55"}},
+    return {"gaffr/liveblog": {"typography": {"fontFamily": T("text"), "fontSize": "1.125rem", "lineHeight": "1.55"}},
             **{"gaffr/" + n: rail for n in names}}
 
 
