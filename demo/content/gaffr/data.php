@@ -37,6 +37,7 @@ return array(
 		array( "60'", 'substitution', 'A defender for a midfielder, and Lakemont go to three at the back.', false, 7, 'home', 'Solano', 'Fenn' ),
 		array( "62'", 'yellow-card', 'Ahlgren stops a break near halfway and does not argue.', false, 5, 'away', 'Ahlgren' ),
 		array( "64'", 'substitution', 'Marsh gets a hand from Venn and a look that says dinner.', false, 3, 'away', 'Hartigan', 'Marsh' ),
+		array( "65'", 'review', 'Kerrigan catches Venn late. The referee is asked to come and look at the screen. He looks for a long time.', false, 2 ),
 		array( "66'", 'red-card', 'Kerrigan, studs up on Venn, and it is a straight red. The equalizer and the early shower, 25 minutes apart. <strong>Lakemont are down to ten.</strong>', true, 1, 'home', 'Kerrigan' ),
 		array( "67'", '', 'Rosa Whitfield is rearranging her defense with a water bottle and two cones.', false, 0 ),
 	),
