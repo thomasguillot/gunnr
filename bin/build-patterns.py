@@ -506,17 +506,21 @@ FULL_COLOR = {"style": {"color": {"duotone": "unset"}}}
 
 
 templates = {}
+EMPTY = section(['%s\n<div class="wp-block-query alignwide">%s</div>\n<!-- /wp:query -->' % (
+    comment("query", {"query": {"perPage": 1, "pages": 0, "offset": 0, "postType": "post", "order": "desc", "orderBy": "date", "author": "", "search": "", "exclude": [], "sticky": "ignore", "inherit": False}, "align": "wide", "layout": FLOW}),
+    wrap("query-no-results", [p("No stories yet.", "is-style-lead")]))])
 SLOT = "<?php if ( 'page' === get_option( 'show_on_front' ) ) : ?>\n%s\n<?php endif; ?>" % d("post-content", align="full", layout=PAGE, c="gunnr-front-content")
 
 
-def template(slug, name, types, description, inner):
+def template(slug, name, types, description, inner, setup=""):
     body = "\n\n".join([HEADER, group(["\n" + "\n\n".join(inner) + "\n"], tag="main", layout=PAGE, margin=ZERO, gap="0"), FOOTER])
-    pattern("hidden-" + slug, name, description, [], "", body, inserter=False, extra="Template Types: " + types if types else "")
+    pattern("hidden-" + slug, name, description, [], "", body, setup=setup, inserter=False, extra="Template Types: " + types if types else "")
     templates[slug] = '<!-- wp:pattern {"slug":"gunnr/hidden-%s"} /-->\n' % slug
 
 
 template("front-page", "Front Page", "front-page, home", "The lead story and the top five, then rows for the sections, a long read, the opinion columns, the latest stories and the editor’s picks.",
-         [d("site-title", level=1, isLink=False, c="screen-reader-text"), ref("lead-story"), ref("section-row"), SLOT, ref("long-read"), ref("section-cards"), ref("section-columns"), ref("opinion"), ref("latest-and-picks")])
+         [d("site-title", level=1, isLink=False, c="screen-reader-text"), when("$gunnr_empty", EMPTY), ref("lead-story"), ref("section-row"), SLOT, ref("long-read"), ref("section-cards"), ref("section-columns"), ref("opinion"), ref("latest-and-picks")],
+         setup="$gunnr_page  = 'page' === get_option( 'show_on_front' ) ? get_post( get_option( 'page_on_front' ) ) : null;\n$gunnr_empty = ! wp_count_posts()->publish && ( ! $gunnr_page || '' === trim( $gunnr_page->post_content ) );")
 
 PAGING = '<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->\n<!-- wp:query-pagination-previous /-->\n\n<!-- wp:query-pagination-numbers /-->\n\n<!-- wp:query-pagination-next /-->\n<!-- /wp:query-pagination -->'
 NOTHING = wrap("query-no-results", [p("Nothing here yet. Try another section, or search for a word from the story.", "is-style-lead")])
