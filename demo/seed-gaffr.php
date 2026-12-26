@@ -98,19 +98,20 @@ foreach ( $old as $entry_id ) {
 	wp_delete_post( $entry_id, true );
 }
 foreach ( $gaffr['entries'] as $row ) {
-	list( $minute, $kind, $text, $pinned, $ago, $team, $player ) = array_pad( $row, 7, '' );
+	list( $minute, $kind, $text, $pinned, $ago, $team, $player, $off ) = array_pad( $row, 8, '' );
 
 	$entry = gaffr_save_entry(
 		$post_id,
 		$gaffr['liveblog'],
 		array(
-			'minute'  => $minute,
-			'kind'    => $kind,
-			'content' => $text,
-			'pinned'  => $pinned,
-			'team'    => $team,
-			'player'  => $player,
-			'date'    => $now - $ago * MINUTE_IN_SECONDS,
+			'minute'    => $minute,
+			'kind'      => $kind,
+			'content'   => $text,
+			'pinned'    => $pinned,
+			'team'      => $team,
+			'player'    => $player,
+			'playerOff' => $off,
+			'date'      => $now - $ago * MINUTE_IN_SECONDS,
 		)
 	);
 	if ( is_wp_error( $entry ) ) {

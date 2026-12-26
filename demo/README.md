@@ -26,7 +26,7 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin activate gaffr --al
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-gaffr.php --allow-root"
 ```
 
-It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 20 entries. Its goals and cards have a team and a player, and the scoreboard, the timeline and the line-ups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
+It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 20 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the line-ups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
 
 Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. To go back to the site without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
 

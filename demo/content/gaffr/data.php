@@ -17,7 +17,7 @@ return array(
 		'alt'      => 'Drawing of a red radio, with sound waves drawn as white and gold circles',
 		'excerpt'  => 'First against second at Mill Reach. The champions can go six points clear. Follow it as it happens.',
 	),
-	// Minute, kind, text, whether it is pinned, how many minutes ago it was written, team and player.
+	// Minute, kind, text, whether it is pinned, how many minutes ago it was written, team, player and the player who goes off.
 	'entries'  => array(
 		array( '', 'update', 'Good afternoon from Mill Reach, where the river is higher than the visitors’ bench. The champions are three points clear. Lakemont Athletic would like that to stop.', false, 97 ),
 		array( '', 'update', 'Team news: Mateus Quill is back from suspension and goes straight in for Sandoval. <strong>Lakemont are unchanged.</strong>', false, 90 ),
@@ -34,9 +34,9 @@ return array(
 		array( "46'", 'kick-off', 'Back under way, no changes.', false, 21 ),
 		array( "51'", '', 'Wexley, low to his left. That was going in.', false, 16 ),
 		array( "58'", 'goal', '<strong>Lakemont Athletic 1–2 Port Ellery.</strong> Osterman takes the throw quickly, Brandvold rolls the defender, and you have read this report before.', true, 9, 'away', 'Brandvold' ),
-		array( "60'", 'substitution', 'Solano on for Fenn as Lakemont go to three at the back.', false, 7, 'home', 'Solano' ),
+		array( "60'", 'substitution', 'A defender for a midfielder, and Lakemont go to three at the back.', false, 7, 'home', 'Solano', 'Fenn' ),
 		array( "62'", 'yellow-card', 'Ahlgren stops a break near halfway and does not argue.', false, 5, 'away', 'Ahlgren' ),
-		array( "64'", 'substitution', 'Hartigan for Marsh, who gets a hand from Venn and a look that says dinner.', false, 3, 'away', 'Hartigan' ),
+		array( "64'", 'substitution', 'Marsh gets a hand from Venn and a look that says dinner.', false, 3, 'away', 'Hartigan', 'Marsh' ),
 		array( "66'", 'red-card', 'Kerrigan, studs up on Venn, and it is a straight red. The equalizer and the early shower, 25 minutes apart. <strong>Lakemont are down to ten.</strong>', true, 1, 'home', 'Kerrigan' ),
 		array( "67'", '', 'Rosa Whitfield is rearranging her defense with a water bottle and two cones.', false, 0 ),
 	),
