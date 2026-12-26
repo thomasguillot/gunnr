@@ -20,8 +20,6 @@ To choose the stories in a list, select its Query Loop block and use the setting
 
 <!-- site: PatternShots category="gunnr" -->
 
-The newsletter band has buttons, not a form. Put the block of your newsletter plugin in their place.
-
 ## For use in a story
 
 These are in the **Gunnr Story Parts** category. Replace the text with yours.

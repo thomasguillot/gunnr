@@ -10,19 +10,19 @@ First against second in the Seaboard League: Lakemont Athletic at home to Port E
 
 <!-- site: Frame block="scoreboard" theme="gunnr" -->
 
-[The Scoreboard block on the Gaffr site](https://gaffr.space.fast/#scoreboard)
+[How to use Scoreboard on the Gaffr site](https://gaffr.space.fast/blocks/scoreboard/)
 
 ## Live blog
 
 <!-- site: Frame block="liveblog" theme="gunnr" maxHeight={ 560 } -->
 
-[The Live Blog block on the Gaffr site](https://gaffr.space.fast/#liveblog)
+[How to use Live Blog on the Gaffr site](https://gaffr.space.fast/blocks/live-blog/)
 
 ## Match stats
 
 <!-- site: Frame block="match-stats" theme="gunnr" -->
 
-[The Match Stats block on the Gaffr site](https://gaffr.space.fast/#match-stats)
+[How to use Match Stats on the Gaffr site](https://gaffr.space.fast/blocks/match-stats/)
 
 ## Lineup
 
@@ -30,7 +30,7 @@ The field stays green in every style.
 
 <!-- site: Frame block="lineup" theme="gunnr" -->
 
-[The Lineup block on the Gaffr site](https://gaffr.space.fast/#lineup)
+[How to use Lineup on the Gaffr site](https://gaffr.space.fast/blocks/lineup/)
 
 ## Match timeline
 
@@ -38,7 +38,7 @@ From the round before: Port Ellery 3, Fort Adeline 2. Yellow and red cards keep 
 
 <!-- site: Frame block="timeline" theme="gunnr" -->
 
-[The Match Timeline block on the Gaffr site](https://gaffr.space.fast/#timeline)
+[How to use Match Timeline on the Gaffr site](https://gaffr.space.fast/blocks/timeline/)
 
 ## Standings
 
@@ -50,10 +50,10 @@ From the round before: Port Ellery 3, Fort Adeline 2. Yellow and red cards keep 
 
 <!-- site: Frame block="form-guide" theme="gunnr" -->
 
-[The Form Guide block on the Gaffr site](https://gaffr.space.fast/#form-guide)
+[How to use Form Guide on the Gaffr site](https://gaffr.space.fast/blocks/form-guide/)
 
 ## Player card
 
 <!-- site: Frame block="player-card" theme="gunnr" -->
 
-[The Player Card block on the Gaffr site](https://gaffr.space.fast/#player-card)
+[How to use Player Card on the Gaffr site](https://gaffr.space.fast/blocks/player-card/)

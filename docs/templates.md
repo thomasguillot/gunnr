@@ -8,7 +8,7 @@ This page is for site owners. After it, you know which template a page of your s
 
 You do not choose these. They follow the kind of page.
 
-<!-- site: TemplateShots -->
+<!-- site: TemplateShots group="picked by WordPress" -->
 
 | Template | Where it shows |
 | --- | --- |
@@ -22,6 +22,8 @@ You do not choose these. They follow the kind of page.
 | Pages | A page |
 
 ## The ones you pick
+
+<!-- site: TemplateShots group="picked by you" -->
 
 | Template | For | Use it when |
 | --- | --- | --- |

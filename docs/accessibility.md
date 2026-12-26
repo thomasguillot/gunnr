@@ -8,7 +8,7 @@ The aim is WCAG 2.2, level AA. The full report, with the pages, screen sizes and
 
 - A skip link to the content, and a visible outline on every element that has the focus.
 - Links in text are underlined.
-- Text has a contrast of at least 5.18:1 in all twelve styles. The rule asks for 4.5:1.
+- Text has a contrast of at least 5.18:1 in all six styles, by day and by night. The rule asks for 4.5:1.
 - The numerals beside stories are decoration, so screen readers skip them.
 - A table that is too wide scrolls in its own box, with the keyboard as well.
 - Things move only if the visitor has not asked for less motion.

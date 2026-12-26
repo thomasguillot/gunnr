@@ -1,6 +1,6 @@
 # Styles
 
-Six styles, each by day and by night. A style sets the colors, type, texture, corners and rules. Its title says which side it is, such as **Gazette, Night**.
+Six styles, each by day and by night, or light and dark. A style sets the colors, type, texture, corners and rules. Its title says which side it is, such as **Gazette, Night**.
 
 This page is for site owners. After it, you can pick a style, mix two of them and color a part of a page.
 
