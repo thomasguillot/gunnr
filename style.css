@@ -1055,6 +1055,10 @@ textarea {
 	position: relative;
 }
 
+.gunnr-opener:not(:has(.gunnr-opener-picture)) {
+	padding-block-start: var(--wp--preset--spacing--50);
+}
+
 .gunnr-opener-picture {
 	min-height: 20rem;
 }
