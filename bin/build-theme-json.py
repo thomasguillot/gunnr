@@ -142,7 +142,7 @@ TEXTURES = {
     "none": "none",
     "columns": f"repeating-linear-gradient(to right, {tone(14)} 0 1px, transparent 1px calc(100% / 12))",
     "halftone": f"radial-gradient({tone(14)} 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
-    "block": f"linear-gradient(to right, transparent 0 62%, {tone(9)} 62%)",
+    "block": f"linear-gradient(to right, transparent 0 62%, {tone(7)} 62%)",
     "ruled": f"repeating-linear-gradient(to bottom, transparent 0 calc(1.5rem - 1px), {tone(12)} calc(1.5rem - 1px) 1.5rem)",
     "grid": f"linear-gradient(to right, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem, linear-gradient(to bottom, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem",
 }
