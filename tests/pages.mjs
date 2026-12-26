@@ -294,6 +294,26 @@ try {
 			);
 		}
 	}
+	// The store puts an account and a cart in the header.
+	wp( 'plugin', 'deactivate', 'woocommerce' );
+	await front.setViewportSize( { width: 320, height: 900 } );
+	await front.goto( SITE );
+	await front.addStyleTag( { content: 'html { font-size: 200% }' } );
+	const enlarged = await front.evaluate( () => {
+		const row = document.querySelector( '.gunnr-bar-row' );
+		const title = row.querySelector( '.wp-block-site-title' );
+		const { lineHeight } = window.getComputedStyle( title );
+		return {
+			overflow: row.scrollWidth - row.clientWidth,
+			lines: Math.round( title.offsetHeight / parseFloat( lineHeight ) ),
+		};
+	} );
+	wp( 'plugin', 'activate', 'woocommerce' );
+	check(
+		'With text of twice the size, the header fits a phone and breaks the title between words',
+		enlarged.overflow <= 0 && enlarged.lines <= 3,
+		JSON.stringify( enlarged )
+	);
 	await front.close();
 
 	await page.goto( urls.product );

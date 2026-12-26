@@ -666,7 +666,7 @@ textarea {
 	background-color: var(--wp--custom--color--brand);
 	color: var(--wp--custom--color--brand-ink);
 	flex: none;
-	padding: 0.75rem 1rem 0.625rem;
+	padding: 0.75rem min(1rem, 5vw) 0.625rem;
 }
 
 .gunnr-wordmark .wp-block-site-title {
@@ -754,7 +754,9 @@ textarea {
 	background-color: transparent;
 	border-color: transparent;
 	color: var(--wp--preset--color--ink);
-	padding: 0.5rem;
+	align-items: center;
+	display: flex;
+	padding: min(0.5rem, 2.5vw);
 }
 
 .gunnr-header-search .wp-block-search__button.has-icon:hover {
@@ -762,10 +764,10 @@ textarea {
 }
 
 .gunnr-header-search .wp-block-search__button svg {
-	height: 1.75rem;
+	height: min(1.75rem, 8.75vw);
 	min-height: 0;
 	min-width: 0;
-	width: 1.75rem;
+	width: min(1.75rem, 8.75vw);
 }
 
 .gunnr-masthead-top {
@@ -802,13 +804,13 @@ textarea {
 
 .wp-block-navigation__responsive-container-open,
 .wp-block-navigation-overlay-close {
-	padding: 0.5rem;
+	padding: min(0.5rem, 2.5vw);
 }
 
 .wp-block-navigation__responsive-container-open svg,
 .wp-block-navigation-overlay-close svg {
-	height: 1.875rem;
-	width: 1.875rem;
+	height: min(1.875rem, 9.375vw);
+	width: min(1.875rem, 9.375vw);
 }
 
 .gunnr-sheet {
@@ -862,7 +864,7 @@ textarea {
 @media (max-width: 1099px) {
 
 	.gunnr-bar-row {
-		gap: 0.75rem;
+		gap: min(0.75rem, 3.75vw);
 	}
 
 	.gunnr-bar-row > .wp-block-navigation {
@@ -1334,7 +1336,7 @@ textarea {
 .wp-block-table :is(th, td) {
 	border: 0;
 	border-block-end: 1px solid var(--wp--preset--color--line);
-	padding: 0.625rem 0.5rem;
+	padding: 0.625rem clamp(0.25rem, 5.7vw - 0.9rem, 0.5rem);
 	text-align: start;
 }
 
