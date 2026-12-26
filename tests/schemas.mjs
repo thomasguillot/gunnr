@@ -12,7 +12,8 @@ import { setTimeout } from 'node:timers/promises';
 import Ajv from 'ajv';
 
 const THEME_JSON = 'https://schemas.wp.org/wp/7.2/theme.json';
-const BLUEPRINT = 'https://playground.wordpress.net/blueprint-schema.json';
+const BLUEPRINT =
+	'https://raw.githubusercontent.com/WordPress/wordpress-playground/v3.1.72/packages/playground/blueprints/public/blueprint-schema.json';
 
 const root = path.join( import.meta.dirname, '..' );
 const styles = fs
