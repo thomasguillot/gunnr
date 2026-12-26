@@ -20,12 +20,13 @@ const styles = fs
 	.readdirSync( path.join( root, 'styles' ), { recursive: true } )
 	.filter( ( file ) => file.endsWith( '.json' ) )
 	.map( ( file ) => path.join( 'styles', file ) );
-const blueprints = [ '', 'demo' ].flatMap( ( dir ) =>
-	fs
-		.readdirSync( path.join( root, dir ) )
-		.filter( ( file ) => /^blueprint.*\.json$/.test( file ) )
-		.map( ( file ) => path.join( dir, file ) )
-);
+const blueprints = [
+	'blueprint.json',
+	...fs
+		.readdirSync( path.join( root, 'demo' ), { recursive: true } )
+		.filter( ( file ) => /(^|\/)blueprint[^/]*\.json$/.test( file ) )
+		.map( ( file ) => path.join( 'demo', file ) ),
+];
 
 // Tries again after a failure, so a dropped connection does not fail the check.
 async function download( url, tries = 3 ) {
