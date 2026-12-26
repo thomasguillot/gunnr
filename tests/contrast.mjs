@@ -171,18 +171,23 @@ function measure( { style, scheme, base, surfaces, pairs } ) {
 
 const theme = read( 'theme.json' );
 
-// The texture of Citrus is a solid block, and a palette of another style can be under it.
-const [ , share ] = read(
-	'styles/06-citrus.json'
-).settings.custom.shape.texture.match(
-	/62%, color-mix\(in oklab, currentColor (\d+)%/
+// Most textures are thin lines or dots. One that ends in a solid block of tone is a
+// background of its own, and the palette of any style can be under it.
+const shares = [ 'theme.json', ...list( '' ) ].flatMap( ( file ) =>
+	[
+		...read( file ).settings.custom.shape.texture.matchAll(
+			/currentColor (\d+)%, transparent\) \d+%\)/g
+		),
+	].map( ( [ , share ] ) => Number( share ) )
 );
-SURFACES.push( {
-	name: 'a textured section',
-	text: custom( 'brand-ink' ),
-	background: `color-mix(in oklab, ${ custom( 'brand-ink' ) } ${ share }%, ${ custom( 'brand' ) })`,
-	colors: [ [ custom( 'brand-ink' ), TEXT ] ],
-} );
+if ( shares.length ) {
+	SURFACES.push( {
+		name: 'a textured section',
+		text: custom( 'brand-ink' ),
+		background: `color-mix(in oklab, ${ custom( 'brand-ink' ) } ${ Math.max( ...shares ) }%, ${ custom( 'brand' ) })`,
+		colors: [ [ custom( 'brand-ink' ), TEXT ] ],
+	} );
+}
 
 const blocks = list( 'blocks' ).map( read );
 const pairs = [
