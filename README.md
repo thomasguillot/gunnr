@@ -102,7 +102,7 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 ## Development
 
-The tools below only check it, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
 
 ```sh
 npm install
