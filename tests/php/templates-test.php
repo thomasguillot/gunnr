@@ -119,6 +119,22 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * In the style browser, half of the styles are the other side of one with the same name.
+	 */
+	public function test_every_style_says_whether_it_is_by_day_or_by_night() {
+		$sides = array();
+		foreach ( glob( get_theme_file_path( 'styles/*.json' ) ) as $file ) {
+			$style                    = wp_json_file_decode( $file, array( 'associative' => true ) );
+			$sides[ $style['title'] ] = $style['settings']['custom']['colorScheme'];
+		}
+
+		$this->assertCount( 11, $sides );
+		foreach ( $sides as $title => $scheme ) {
+			$this->assertStringEndsWith( 'dark' === $scheme ? ', Night' : ', Day', $title );
+		}
+	}
+
+	/**
 	 * A list without stories and a search without results are not the same news.
 	 */
 	public function test_an_empty_search_does_not_read_like_an_empty_section() {

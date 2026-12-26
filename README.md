@@ -31,14 +31,14 @@ Everything is under Appearance, Editor, Styles.
 
 | Style | Natural side | Colors | Type | Texture | Corners and rules |
 | --- | --- | --- | --- | --- | --- |
-| Signal (the default) | Day | White, red, near-black | Poster: bold capitals over sentence-case headlines | None | Square |
-| Gazette | Night | Navy and pale gold | Broadsheet: serif headlines | Column lines | Square, thin rules |
-| Velvet | Night | Black and pink | Marquee: lighter capitals | Halftone dots | Round, pill labels |
-| Citrus | Day | Yellow and navy | Banner: heavy capitals, set tight | One block of tone | Square, thick rules |
-| Fern | Night | Green and off-white | Essay: medium weight, sentence case | Ruled paper | Slightly round |
-| Concrete | Day | Gray and orange | Plain: heavy, sentence case, sans-serif text | Grid paper | Nearly square, thin rules |
+| Signal (the default) | Day | White, red, near-black | Bold capitals over sentence-case headlines | None | Square |
+| Gazette | Night | Navy and pale gold | Serif headlines | Column lines | Square, thin rules |
+| Velvet | Night | Black and pink | Lighter capitals | Halftone dots | Round, pill labels |
+| Citrus | Day | Yellow and navy | Heavy capitals, set tight | One block of tone | Square, thick rules |
+| Fern | Night | Green and off-white | Medium weight, sentence case | Ruled paper | Slightly round |
+| Concrete | Day | Gray and orange | Heavy, sentence case, sans-serif text | Grid paper | Nearly square, thin rules |
 
-Each style also comes in its other side: Signal, Night; Gazette, Day; Velvet, Day; Citrus, Night; Fern, Day; Concrete, Night.
+Each style also comes in its other side. The title says which one it is: Gazette, Night and Gazette, Day. Signal by day is what WordPress lists as Default.
 
 Every style but Signal prints story pictures in its own tones, so any photo sits well on a colored page:
 
@@ -52,7 +52,7 @@ Every style but Signal prints story pictures in its own tones, so any photo sits
 
 This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Choose **Unset**, the crossed-out circle, to get the picture's own colors back; **Clear** returns to the tones of the style. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
 
-A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a type option (Poster, Broadsheet, Marquee, Banner, Essay, Plain). A palette and a type option leave the rest of the style alone.
+A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a typeset (its lettering alone). Both have the name of the style they come from. A palette and a typeset leave the rest of the style alone.
 
 Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the other side of the style) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the style's texture to a section.
 

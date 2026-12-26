@@ -19,9 +19,9 @@ Under Appearance, Editor, Styles:
 
 * Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete. A style sets colors, texture, type, corners and rules.
 * Palettes: the colors of each style on their own, to mix with another style.
-* Type: Poster, Broadsheet, Marquee, Banner, Essay and Plain.
+* Typesets: the lettering of each style on its own.
 
-Pick the style first, then a palette or a type option.
+Pick the style first, then a palette or a typeset.
 
 Every style but Signal prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
 
@@ -74,7 +74,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.0.0 =
 * First version.
 * A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
-* Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete, with palettes and type options to mix.
+* Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete, with palettes and typesets to mix.
 * Story pictures in the tones of the style, through the duotone filter of WordPress.
 * Section styles for the Group block: Color, Deep, Ink and Paper.
 * Seventeen magazine patterns and six for use inside a story, two headers and two footers.

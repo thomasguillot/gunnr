@@ -173,42 +173,36 @@ FACE_SETTINGS = {
 
 TYPE = {
     "poster": {
-        "title": "Poster",
         "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
         "displayScale": "1", "highlightLeading": "1.12",
         "head": ff("display"), "headWeight": "800", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "broadsheet": {
-        "title": "Broadsheet",
         "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
         "displayScale": "0.86", "highlightLeading": "1.2",
         "head": ff("text"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "marquee": {
-        "title": "Marquee",
         "display": ff("display"), "displayWeight": "600", "displayCase": "uppercase", "displayTracking": "0.005em", "displayLeading": "0.96",
         "displayScale": "0.96", "highlightLeading": "1.14",
         "head": ff("display"), "headWeight": "600", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "banner": {
-        "title": "Banner",
         "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.025em", "displayLeading": "0.88",
         "displayScale": "1.04", "highlightLeading": "1.08",
         "head": ff("display"), "headWeight": "900", "headCase": "uppercase", "headTracking": "-0.02em", "headLeading": "1", "headScale": "0.88",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "essay": {
-        "title": "Essay",
         "display": ff("display"), "displayWeight": "650", "displayCase": "none", "displayTracking": "-0.025em", "displayLeading": "0.96",
         "displayScale": "1", "highlightLeading": "1.16",
         "head": ff("display"), "headWeight": "650", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.06", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
     "plain": {
-        "title": "Plain",
         "display": ff("display"), "displayWeight": "900", "displayCase": "none", "displayTracking": "-0.028em", "displayLeading": "0.94",
         "displayScale": "1", "highlightLeading": "1.14",
         "head": ff("display"), "headWeight": "800", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.02", "headScale": "1",
@@ -218,7 +212,7 @@ TYPE = {
 
 
 def type_settings(name):
-    return {k: v for k, v in TYPE[name].items() if k != "title"}
+    return dict(TYPE[name])
 
 
 def shape(style):
@@ -483,10 +477,10 @@ for style, k in STYLES.items():
         if style == "signal" and natural:
             continue
         order += 1
-        suffix = "" if natural else (", Night" if scheme == "dark" else ", Day")
+        side = "Night" if scheme == "dark" else "Day"
         other = "light" if scheme == "dark" else "dark"
         data = {
-            "$schema": SCHEMA, "version": 3, "title": k["title"] + suffix,
+            "$schema": SCHEMA, "version": 3, "title": f"{k['title']}, {side}",
             "settings": {
                 "color": {"duotone": duotone(style, scheme), "palette": palette(style)},
                 "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(style), "shape": shape(style), "typography": type_settings(SHAPE[style]["type"])},
@@ -497,14 +491,16 @@ for style, k in STYLES.items():
             data["styles"] = {"color": {"background": ld(dark["base"], "var(--wp--preset--color--base, transparent)"), "text": ld(dark["ink"], "var(--wp--preset--color--ink, currentColor)")}}
         if style != "signal":
             data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--print)"}}}
-        write(f"styles/{order:02d}-{style}{'' if natural else '-' + ('night' if scheme == 'dark' else 'day')}.json", data)
+        write(f"styles/{order:02d}-{style}{'' if natural else '-' + side.lower()}.json", data)
 
 for i, (style, k) in enumerate(STYLES.items(), 1):
     write(f"styles/colors/{i:02d}-{style}.json", {"$schema": SCHEMA, "version": 3, "title": k["title"],
           "settings": {"color": {"duotone": duotone(style, k["scheme"]), "palette": palette(style)}, "custom": {"color": custom_color(style)}}})
 
+# A type option has the name of the first style that uses it, like a palette, so there is one set of names to learn.
+type_titles = {SHAPE[style]["type"]: STYLES[style]["title"] for style in reversed(STYLES)}
 for i, (name, t) in enumerate(TYPE.items(), 1):
-    write(f"styles/typography/{i:02d}-{name}.json", {"$schema": SCHEMA, "version": 3, "title": t["title"],
+    write(f"styles/typography/{i:02d}-{name}.json", {"$schema": SCHEMA, "version": 3, "title": type_titles[name],
           "settings": {"custom": {"typography": type_settings(name)}, "typography": {"fontFamilies": FACES}},
           # The preview in the Styles panel reads the families from this file alone, by the names of their presets.
           "styles": {"typography": {"fontFamily": t["text"]}, "elements": {"heading": {"typography": {"fontFamily": t["head"]}}}}})

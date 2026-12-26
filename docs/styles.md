@@ -1,6 +1,6 @@
 # Styles
 
-Six styles, each by day and by night. A style sets the colors, type, texture, corners and rules.
+Six styles, each by day and by night. A style sets the colors, type, texture, corners and rules. Its title says which side it is, such as **Gazette, Night**.
 
 This page is for site owners. After it, you can pick a style, mix two of them and color a part of a page.
 
@@ -12,7 +12,7 @@ This page is for site owners. After it, you can pick a style, mix two of them an
 
 ## Signal
 
-White, red and near-black, with bold capitals over sentence-case headlines. Square corners, no texture. This is the default.
+White, red and near-black, with bold capitals over sentence-case headlines. Square corners, no texture. By day it is the default, and WordPress lists it as **Default**.
 
 <!-- site: StyleShots family="signal" -->
 
@@ -50,8 +50,10 @@ Gray and orange, with heavy headlines, sans-serif text, thin rules and grid pape
 
 Pick the style first, because a style sets everything. Then change one part of it:
 
+Both parts have the name of the style they come from.
+
 - A **palette** takes the colors of another style and leaves the rest alone. It is under **Colors**, **Edit palette**, **Palettes**.
-- A **type option** takes the lettering: Poster, Broadsheet, Marquee, Banner, Essay or Plain. It is under **Typography**, **Typesets**.
+- A **typeset** takes the lettering of another style. It is under **Typography**, **Typesets**.
 
 ## Pictures in the style’s tones
 

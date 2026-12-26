@@ -8,12 +8,12 @@ With axe-core (all its rules, best practices included), in Chrome: the front pag
 
 Contrast was measured from the rendered colors of all text on the same pages and patterns, in all twelve styles at 1280 and 390 pixels, with the style's texture counted as if it covered the whole surface. Text on pictures was not counted, and there is none but the lead headline, which brings its own background. The lowest value in each style:
 
-* Signal: 5.18:1. Signal, Night: 5.18:1.
-* Gazette: 7.02:1. Gazette, Day: 6.21:1.
-* Velvet: 5.22:1. Velvet, Day: 5.92:1.
-* Citrus: 7.35:1. Citrus, Night: 7.35:1.
-* Fern: 6.21:1. Fern, Day: 5.21:1.
-* Concrete: 5.5:1. Concrete, Night: 6.31:1.
+* Signal, Day: 5.18:1. Signal, Night: 5.18:1.
+* Gazette, Night: 7.02:1. Gazette, Day: 6.21:1.
+* Velvet, Night: 5.22:1. Velvet, Day: 5.92:1.
+* Citrus, Day: 7.35:1. Citrus, Night: 7.35:1.
+* Fern, Night: 6.21:1. Fern, Day: 5.21:1.
+* Concrete, Day: 5.5:1. Concrete, Night: 6.31:1.
 
 In the Gaffr plugin's blocks, on a live match, a report and a league table, the lowest value for text is 5.18:1 (Signal, Night). The star on a pinned entry of a live blog is an icon and has 3.19:1 (Signal, Night).
 
