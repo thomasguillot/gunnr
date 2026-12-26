@@ -120,4 +120,40 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 
 		$this->assertSame( array(), $broken );
 	}
+
+	/**
+	 * Data for test_attributes_of_the_wrong_type_do_not_break_a_block().
+	 *
+	 * @return array[]
+	 */
+	public function data_attributes_the_theme_reads() {
+		return array(
+			'the label of a search'           => array( '<!-- wp:search {"label":%s} /-->', 'aria-label="Search"' ),
+			'the button position of a search' => array( '<!-- wp:search {"buttonPosition":%s} /-->', '</form>' ),
+			'the class of a group'            => array( '<!-- wp:group {"className":%s} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+			'the class of a picture'          => array( '<!-- wp:post-featured-image {"className":%s} /-->', '<img' ),
+			'the shape of a picture'          => array( '<!-- wp:post-featured-image {"aspectRatio":%s} /-->', '<img' ),
+			'the place of a query'            => array( '<!-- wp:query {"query":{"perPage":1,"postType":"post","inherit":false,"gunnr":%s}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query -->', 'Bread' ),
+		);
+	}
+
+	/**
+	 * Post content can hold any JSON, and WordPress passes it to block filters as it is.
+	 *
+	 * @dataProvider data_attributes_the_theme_reads
+	 *
+	 * @param string $markup   Block markup, with %s for the value.
+	 * @param string $expected Part of the block that has to show.
+	 */
+	public function test_attributes_of_the_wrong_type_do_not_break_a_block( $markup, $expected ) {
+		$story   = self::factory()->post->create( array( 'post_title' => 'Bread' ) );
+		$picture = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg', $story );
+		set_post_thumbnail( $story, $picture );
+		$this->go_to( home_url( '/' ) );
+		$GLOBALS['post'] = get_post( $story ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride -- Dynamic blocks read it.
+
+		foreach ( array( '["a","b"]', '{"a":"b"}', '7', 'null' ) as $value ) {
+			$this->assertStringContainsString( $expected, do_blocks( sprintf( $markup, $value ) ), "With $value" );
+		}
+	}
 }

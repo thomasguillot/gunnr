@@ -399,7 +399,7 @@ if ( ! function_exists( 'gunnr_query_vars' ) ) :
 	 */
 	function gunnr_query_vars( $query, $block ) {
 		$place = isset( $block->context['query']['gunnr'] ) ? $block->context['query']['gunnr'] : '';
-		if ( ! $place || 'core/post-template' !== $block->name ) {
+		if ( ! $place || ! is_string( $place ) || 'core/post-template' !== $block->name ) {
 			return $query;
 		}
 
@@ -481,7 +481,7 @@ if ( ! function_exists( 'gunnr_drop_empty_rows' ) ) :
 	 * @return string The markup, or nothing.
 	 */
 	function gunnr_drop_empty_rows( $block_content, $block ) {
-		$classes = isset( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		$classes = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
 		if ( in_array( 'gunnr-no-stories', $classes, true ) ) {
 			return str_contains( $block_content, 'wp-block-query-no-results' ) ? $block_content : '';
 		}
@@ -511,7 +511,7 @@ if ( ! function_exists( 'gunnr_name_search_landmark' ) ) :
 	 * @return string Markup with the landmark named.
 	 */
 	function gunnr_name_search_landmark( $block_content, $block ) {
-		$label = isset( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+		$label = isset( $block['attrs']['label'] ) && is_string( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
 		$tags  = new WP_HTML_Tag_Processor( $block_content );
 		while ( $tags->next_tag() ) {
 			if ( ! in_array( $tags->get_tag(), array( 'SEARCH', 'FORM' ), true ) ) {
