@@ -28,6 +28,7 @@
 	--gaffr-radius: var(--wp--custom--shape--radius);
 	--gaffr-font-display: var(--wp--custom--typography--head);
 	--gaffr-font-numeric: var(--wp--custom--typography--numeral);
+	--gaffr-font-variant-numeric: lining-nums;
 	--gaffr-font-weight-numeric: var(--wp--custom--typography--numeral-weight);
 	--gaffr-font-size-small: var(--wp--preset--font-size--sm);
 	--gaffr-minute-color: var(--wp--preset--color--link);
