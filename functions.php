@@ -169,7 +169,8 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 	 * Finds the category that a row of the front page shows.
 	 *
 	 * Rows for opinion and long reads look for a category with a usual name.
-	 * The other rows take what is left, the most used category first.
+	 * The other rows take what is left, the most used category first, and in
+	 * alphabetical order when two are used as often.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -190,13 +191,18 @@ if ( ! function_exists( 'gunnr_front_section' ) ) :
 		$args  = array(
 			'taxonomy'   => 'category',
 			'hide_empty' => true,
-			'orderby'    => 'count',
-			'order'      => 'DESC',
 			'exclude'    => array( (int) get_option( 'default_category' ) ),
 		);
 		$terms = get_terms( $args );
 		$terms = is_wp_error( $terms ) ? array() : $terms;
 		$found = null;
+
+		usort(
+			$terms,
+			static function ( $a, $b ) {
+				return $a->count === $b->count ? strcasecmp( $a->name, $b->name ) : $b->count - $a->count;
+			}
+		);
 
 		if ( $slugs ) {
 			$by_slug = array_column( $terms, null, 'slug' );
@@ -509,3 +515,30 @@ if ( ! function_exists( 'gunnr_make_table_scrollable_by_keyboard' ) ) :
 	}
 endif;
 add_filter( 'render_block_core/table', 'gunnr_make_table_scrollable_by_keyboard' );
+
+if ( ! function_exists( 'gunnr_fix_current_page' ) ) :
+	/**
+	 * Marks no page as the current one while something other than a page is shown.
+	 *
+	 * The Page List block compares IDs alone, so a category or an author with the
+	 * ID of a page gets that page marked.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Page List block.
+	 * @return string Markup without a wrong current page.
+	 */
+	function gunnr_fix_current_page( $block_content ) {
+		if ( is_page() || is_home() ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		while ( $tags->next_tag( 'a' ) ) {
+			$tags->remove_attribute( 'aria-current' );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_core/page-list', 'gunnr_fix_current_page' );
