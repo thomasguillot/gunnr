@@ -11,12 +11,14 @@
 <script src="gunnr-parts.js"></script>
 <script>
 ground( 'gold' );
-add( dots( 'clay', ( x, y ) => Math.hypot( x - 450, y - 260 ) / 560 - 0.18, 12 ) + circle( 450, 236, 206, 'sea' ) );
-add( path( 'M180 640Q190 432 330 404L450 440L570 404Q710 432 720 640Z', 'red' ) + path( 'M612 418Q700 446 720 640H640Q640 520 612 418Z', 'deep' ) );
-add( path( 'M372 392Q450 470 528 392L510 330H390Z', 'clay' ) + path( 'M330 404Q450 520 570 404', 'line', 'style="stroke-width:16"' ) );
-add( rect( 356, 136, 188, 224, 'clay', 'rx="92"' ) + path( 'M348 226Q330 100 452 96Q574 98 552 226Q532 170 470 172Q392 172 348 226Z', 'ink' ) );
-add( circle( 414, 242, 8, 'ink' ) + circle( 486, 242, 8, 'ink' ) + path( 'M450 250L442 284H458M424 312Q450 328 478 310', 'line dark' ) + path( 'M396 220H430M470 220H504', 'line dark' ) );
-add( poly( [ [ 182, 536 ], [ 292, 516 ], [ 296, 580 ], [ 180, 600 ] ], 'chalk' ) + poly( [ [ 182, 550 ], [ 293, 530 ], [ 294, 544 ], [ 181, 564 ] ], 'ink' ) );
+add( dots( 'clay', ( x, y ) => Math.hypot( x - 450, y - 270 ) / 560 - 0.18, 12 ) + circle( 450, 262, 226, 'sea' ) );
+add( path( 'M390 316V372Q388 396 326 414Q450 520 574 414Q512 396 510 372V316Z', 'clay' ) + path( 'M390 326H510V362Q450 412 390 362Z', 'ink', 'opacity=".22"' ) );
+add( path( 'M328 408Q450 508 572 408C634 420 664 452 676 510L694 640H206L224 510C236 452 266 420 328 408Z', 'red' ) + path( 'M640 438Q666 464 676 510L694 640H602Q612 520 598 452Z', 'ink', 'opacity=".22"' ) );
+add( path( 'M322 410Q450 512 578 410', 'line', 'style="stroke-width:18"' ) + path( 'M306 640Q312 580 300 516', 'line', 'style="stroke:var(--deep);stroke-width:7"' ) );
+add( path( 'M226 496Q262 512 304 500L307 552Q262 566 217 548Z', 'chalk' ) + path( 'M223 515Q262 531 305 519L306 534Q262 547 220 530Z', 'ink' ) );
+add( circle( 356, 250, 21, 'clay' ) + circle( 544, 250, 21, 'clay' ) + path( 'M356 200C356 100 544 100 544 200V258C544 292 530 322 502 344C484 358 468 364 450 364S416 358 398 344C370 322 356 292 356 258Z', 'clay' ) );
+add( path( 'M352 240C338 186 342 126 384 108C428 76 524 78 548 126C566 160 562 204 548 240L541 238C544 208 538 186 526 168C492 160 442 168 402 146C392 168 376 180 366 188C360 204 358 222 359 238Z', 'ink' ) );
+add( circle( 412, 242, 10, 'ink' ) + circle( 488, 242, 10, 'ink' ) + path( 'M392 214Q412 206 432 214M468 214Q488 206 508 214', 'line dark', 'style="stroke-width:10"' ) + path( 'M451 248L442 280H459', 'line dark', 'style="stroke-width:7"' ) + path( 'M422 312Q454 328 484 302', 'line dark', 'style="stroke-width:8"' ) );
 </script>
 </body>
 </html>
