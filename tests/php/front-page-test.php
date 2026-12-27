@@ -51,6 +51,35 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Hide a story the way membership plugins do, in the SQL of every query.
+	 *
+	 * @param int $story Post ID.
+	 */
+	private function hide_story( $story ) {
+		add_filter(
+			'posts_where',
+			static function ( $where ) use ( $story ) {
+				global $wpdb;
+				return $where . $wpdb->prepare( " AND {$wpdb->posts}.ID <> %d", $story );
+			}
+		);
+	}
+
+	/**
+	 * A sticky story that the visitor may not see leaves the lead to the next one.
+	 */
+	public function test_a_hidden_sticky_story_does_not_empty_the_lead() {
+		$stories = $this->create_stories( array( 'Open to all', 'Members only' ) );
+		stick_post( $stories['Members only'] );
+		$this->hide_story( $stories['Members only'] );
+
+		$lead = $this->homepage( 'lead-split' );
+
+		$this->assertStringContainsString( 'Open to all', $lead );
+		$this->assertStringNotContainsString( 'Members only', $lead );
+	}
+
+	/**
 	 * Visit the homepage and print a pattern on it.
 	 *
 	 * @param string $slug Pattern slug.

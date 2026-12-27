@@ -622,9 +622,11 @@ if ( ! function_exists( 'gunnr_arrange_stories' ) ) :
 			return $query;
 		}
 
+		// get_posts() skips the filters that hide stories from some visitors, unless told not to.
 		$ids   = array(
-			'fields' => 'ids',
-			'offset' => 0,
+			'fields'           => 'ids',
+			'offset'           => 0,
+			'suppress_filters' => false,
 		) + $query;
 		$first = get_posts(
 			array(
@@ -747,8 +749,9 @@ if ( ! function_exists( 'gunnr_preview_stories' ) ) :
 		}
 
 		$newest = array(
-			'fields'         => 'ids',
-			'posts_per_page' => 1,
+			'fields'           => 'ids',
+			'posts_per_page'   => 1,
+			'suppress_filters' => false,
 		);
 		$above  = 'lead' === $place ? array() : get_posts( gunnr_arrange_stories( $newest, array(), true ) );
 		if ( 'more' === $place ) {
