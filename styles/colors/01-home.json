@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Signal, Night",
+	"title": "Home",
 	"settings": {
 		"color": {
 			"duotone": [
@@ -79,8 +79,6 @@
 			]
 		},
 		"custom": {
-			"colorScheme": "dark",
-			"colorSchemeInverse": "light",
 			"color": {
 				"brand": "light-dark(#cf0a1d, #d8142a)",
 				"brandInk": "#ffffff",
@@ -88,41 +86,7 @@
 				"deepInk": "#ffffff",
 				"band": "light-dark(#17110f, #2c2325)",
 				"field": "light-dark(color-mix(in oklab, #17110f 62%, #ffffff), color-mix(in oklab, #f8f4f3 62%, #171213))"
-			},
-			"shape": {
-				"texture": "none",
-				"radius": "0px",
-				"control": "0px",
-				"field": "0px",
-				"labelRadius": "0px",
-				"rule": "3px",
-				"bar": "8px"
-			},
-			"typography": {
-				"display": "var(--wp--preset--font-family--display)",
-				"displayWeight": "850",
-				"displayCase": "uppercase",
-				"displayTracking": "-0.012em",
-				"displayLeading": "0.92",
-				"displayScale": "1",
-				"highlightLeading": "1.12",
-				"head": "var(--wp--preset--font-family--display)",
-				"headWeight": "800",
-				"headRise": "0.344",
-				"headCase": "none",
-				"headTracking": "-0.012em",
-				"headLeading": "1.02",
-				"headScale": "1",
-				"text": "var(--wp--preset--font-family--text)",
-				"textSize": "1.25rem",
-				"textLeading": "1.58"
 			}
-		}
-	},
-	"styles": {
-		"color": {
-			"background": "light-dark(#171213, var(--wp--preset--color--base, transparent))",
-			"text": "light-dark(#f8f4f3, var(--wp--preset--color--ink, currentColor))"
 		}
 	}
 }

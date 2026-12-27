@@ -1,6 +1,6 @@
 /**
  * Checks the contrast of text and focus colors in every style and palette, in
- * light and in dark: 4.5:1 for text, 3:1 for focus rings and field edges.
+ * both color schemes: 4.5:1 for text, 3:1 for focus rings and field edges.
  *
  * Reads theme.json and styles/, and needs no WordPress.
  *

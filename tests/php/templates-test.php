@@ -119,19 +119,15 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * In the style browser, half of the styles are the other side of one with the same name.
+	 * The style browser lists the styles by their file names, after the default.
 	 */
-	public function test_every_style_says_whether_it_is_by_day_or_by_night() {
-		$sides = array();
+	public function test_the_styles_come_in_the_order_of_the_kits() {
+		$titles = array();
 		foreach ( glob( get_theme_file_path( 'styles/*.json' ) ) as $file ) {
-			$style                    = wp_json_file_decode( $file, array( 'associative' => true ) );
-			$sides[ $style['title'] ] = $style['settings']['custom']['colorScheme'];
+			$titles[] = wp_json_file_decode( $file, array( 'associative' => true ) )['title'];
 		}
 
-		$this->assertCount( 11, $sides );
-		foreach ( $sides as $title => $scheme ) {
-			$this->assertStringEndsWith( 'dark' === $scheme ? ', Night' : ', Day', $title );
-		}
+		$this->assertSame( array( 'Away', 'Third', 'Fourth', 'Goalkeeper' ), $titles );
 	}
 
 	/**

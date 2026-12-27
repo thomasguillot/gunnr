@@ -1,24 +1,24 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Gazette",
+	"title": "Away",
 	"settings": {
 		"custom": {
 			"typography": {
-				"display": "var(--wp--preset--font-family--text)",
-				"displayWeight": "700",
-				"displayCase": "none",
-				"displayTracking": "-0.03em",
-				"displayLeading": "1",
-				"displayScale": "0.86",
-				"highlightLeading": "1.2",
-				"head": "var(--wp--preset--font-family--text)",
-				"headWeight": "650",
-				"headRise": "0.235",
-				"headCase": "none",
-				"headTracking": "-0.015em",
-				"headLeading": "1.12",
-				"headScale": "0.9",
+				"display": "var(--wp--preset--font-family--display)",
+				"displayWeight": "900",
+				"displayCase": "uppercase",
+				"displayTracking": "-0.025em",
+				"displayLeading": "0.88",
+				"displayScale": "1.04",
+				"highlightLeading": "1.08",
+				"head": "var(--wp--preset--font-family--display)",
+				"headWeight": "900",
+				"headRise": "0.344",
+				"headCase": "uppercase",
+				"headTracking": "-0.02em",
+				"headLeading": "1",
+				"headScale": "0.88",
 				"text": "var(--wp--preset--font-family--text)",
 				"textSize": "1.25rem",
 				"textLeading": "1.58"
@@ -141,7 +141,7 @@
 		"elements": {
 			"heading": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--text)"
+					"fontFamily": "var(--wp--preset--font-family--display)"
 				}
 			}
 		}

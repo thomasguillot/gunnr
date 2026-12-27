@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Gazette",
+	"title": "Fourth",
 	"settings": {
 		"color": {
 			"duotone": [
@@ -79,6 +79,8 @@
 			]
 		},
 		"custom": {
+			"colorScheme": "dark",
+			"colorSchemeInverse": "light",
 			"color": {
 				"brand": "light-dark(#14296b, #e6c67d)",
 				"brandInk": "light-dark(#f6dfa6, #0b1533)",
@@ -86,6 +88,47 @@
 				"deepInk": "light-dark(#ffffff, #eff3fc)",
 				"band": "light-dark(#d9e0f1, #1b2b5e)",
 				"field": "light-dark(color-mix(in oklab, #0b1533 62%, #ffffff), color-mix(in oklab, #eff3fc 62%, #0b1533))"
+			},
+			"shape": {
+				"texture": "repeating-linear-gradient(to right, color-mix(in oklab, currentColor 14%, transparent) 0 1px, transparent 1px calc(100% / 12))",
+				"radius": "0px",
+				"control": "0px",
+				"field": "0px",
+				"labelRadius": "0px",
+				"rule": "1px",
+				"bar": "3px"
+			},
+			"typography": {
+				"display": "var(--wp--preset--font-family--text)",
+				"displayWeight": "700",
+				"displayCase": "none",
+				"displayTracking": "-0.03em",
+				"displayLeading": "1",
+				"displayScale": "0.86",
+				"highlightLeading": "1.2",
+				"head": "var(--wp--preset--font-family--text)",
+				"headWeight": "650",
+				"headRise": "0.235",
+				"headCase": "none",
+				"headTracking": "-0.015em",
+				"headLeading": "1.12",
+				"headScale": "0.9",
+				"text": "var(--wp--preset--font-family--text)",
+				"textSize": "1.25rem",
+				"textLeading": "1.58"
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "light-dark(#0b1533, var(--wp--preset--color--base, transparent))",
+			"text": "light-dark(#eff3fc, var(--wp--preset--color--ink, currentColor))"
+		},
+		"blocks": {
+			"core/post-featured-image": {
+				"filter": {
+					"duotone": "var(--wp--preset--duotone--print)"
+				}
 			}
 		}
 	}

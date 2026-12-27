@@ -1,27 +1,27 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Concrete",
+	"title": "Third",
 	"settings": {
 		"custom": {
 			"typography": {
 				"display": "var(--wp--preset--font-family--display)",
-				"displayWeight": "900",
-				"displayCase": "none",
-				"displayTracking": "-0.028em",
-				"displayLeading": "0.94",
-				"displayScale": "1",
+				"displayWeight": "600",
+				"displayCase": "uppercase",
+				"displayTracking": "0.005em",
+				"displayLeading": "0.96",
+				"displayScale": "0.96",
 				"highlightLeading": "1.14",
 				"head": "var(--wp--preset--font-family--display)",
-				"headWeight": "800",
+				"headWeight": "600",
 				"headRise": "0.344",
-				"headCase": "none",
-				"headTracking": "-0.015em",
-				"headLeading": "1.02",
-				"headScale": "1",
-				"text": "var(--wp--preset--font-family--sans)",
-				"textSize": "1.125rem",
-				"textLeading": "1.6"
+				"headCase": "uppercase",
+				"headTracking": "0.01em",
+				"headLeading": "1.08",
+				"headScale": "0.88",
+				"text": "var(--wp--preset--font-family--text)",
+				"textSize": "1.25rem",
+				"textLeading": "1.58"
 			}
 		},
 		"typography": {
@@ -136,7 +136,7 @@
 	},
 	"styles": {
 		"typography": {
-			"fontFamily": "var(--wp--preset--font-family--sans)"
+			"fontFamily": "var(--wp--preset--font-family--text)"
 		},
 		"elements": {
 			"heading": {

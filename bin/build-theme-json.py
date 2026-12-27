@@ -5,18 +5,20 @@ Run from the theme folder: python3 bin/build-theme-json.py
 
 How the choices split, so that they can be combined in the Site Editor:
 - a style (styles/*.json) sets everything: colors, texture, type, corners, rules,
-  and whether the site is light or dark.
+  and the color scheme.
 - a palette (styles/colors/) is a style's colors alone. Everything in it sits under
   a "color" key, which is what makes WordPress list it as a palette.
 - a type option (styles/typography/) sits under a "typography" key, for the same
   reason.
 
+Home is the default, in theme.json. The other styles are files in styles/.
+
 To change a typeface, edit FACES (the files), TYPE (weight, spacing and line
 height of headlines) and FACE_SETTINGS (labels, numerals and the site title). Only
 gunnr_preload_font() in functions.php names a font file as well.
 
-Every color holds its light and its dark side in light-dark(). The Ink section
-style works by switching to the other side.
+Every color holds two values in light-dark(): the one of the page, and its
+reverse. The Ink section style turns a section to the reverse colors.
 """
 import json
 import os
@@ -31,58 +33,54 @@ NAMES = {
     "spot": "Spot", "spot-ink": "Spot Ink", "deep": "Deep", "deep-ink": "Deep Ink",
 }
 
-# The order is the order of NAMES. Each style has a light side and a dark side.
+# The order is the order of NAMES. "page" colors the page, "reverse" colors a section
+# in the Ink style, and "scheme" says which of CSS's two schemes the page uses.
 STYLES = {
-    "signal": {
-        "title": "Signal", "scheme": "light",
-        "light": "#ffffff #f4f3f3 #17110f #615a59 #dcd8d7 #cf0a1d #ffffff #b80819 #17110f #ffffff #173f4d #ffffff",
-        "dark": "#171213 #241d1e #f8f4f3 #b9aeae #42383a #d8142a #ffffff #ff8b91 #f8f4f3 #171213 #1b3f4b #ffffff",
+    "home": {
+        "title": "Home", "scheme": "light",
+        "page": "#ffffff #f4f3f3 #17110f #615a59 #dcd8d7 #cf0a1d #ffffff #b80819 #17110f #ffffff #173f4d #ffffff",
+        "reverse": "#171213 #241d1e #f8f4f3 #b9aeae #42383a #d8142a #ffffff #ff8b91 #f8f4f3 #171213 #1b3f4b #ffffff",
     },
-    "gazette": {
-        "title": "Gazette", "scheme": "dark",
-        "light": "#ffffff #eef1f8 #0b1533 #4d587a #d2d9e8 #14296b #f6dfa6 #163a9e #d9b45b #0b1533 #5c1a2b #ffffff",
-        "dark": "#0b1533 #14214a #eff3fc #a9b6d6 #2f3f70 #e6c67d #0b1533 #f0d89c #8fd0ee #0b1533 #14214a #eff3fc",
+    "away": {
+        "title": "Away", "scheme": "light",
+        "page": "#ffdd33 #ffe978 #0c1c4a #3a4260 #d6b10f #0c1c4a #ffdd33 #0c1c4a #c4161c #ffffff #0c1c4a #ffdd33",
+        "reverse": "#0c1c4a #162962 #fff8d6 #b7bfdc #33457f #ffdd33 #0c1c4a #ffe566 #ff8a80 #0c1c4a #162962 #ffdd33",
     },
-    "velvet": {
-        "title": "Velvet", "scheme": "dark",
-        "light": "#ffd6e4 #ffc4d8 #160d11 #64404f #eba4bf #160d11 #ff9cc0 #8a0f48 #ffffff #160d11 #160d11 #ffd6e4",
-        "dark": "#0d0b0c #1c191a #f8f5f6 #b5acb0 #3b3538 #ff5c9a #0d0b0c #ff8bb7 #ffffff #0d0b0c #1c191a #ffb3cf",
+    "third": {
+        "title": "Third", "scheme": "dark",
+        "page": "#0d0b0c #1c191a #f8f5f6 #b5acb0 #3b3538 #ff5c9a #0d0b0c #ff8bb7 #ffffff #0d0b0c #1c191a #ffb3cf",
+        "reverse": "#ffd6e4 #ffc4d8 #160d11 #64404f #eba4bf #160d11 #ff9cc0 #8a0f48 #ffffff #160d11 #160d11 #ffd6e4",
     },
-    "citrus": {
-        "title": "Citrus", "scheme": "light",
-        "light": "#ffdd33 #ffe978 #0c1c4a #3a4260 #d6b10f #0c1c4a #ffdd33 #0c1c4a #c4161c #ffffff #0c1c4a #ffdd33",
-        "dark": "#0c1c4a #162962 #fff8d6 #b7bfdc #33457f #ffdd33 #0c1c4a #ffe566 #ff8a80 #0c1c4a #162962 #ffdd33",
+    "fourth": {
+        "title": "Fourth", "scheme": "dark",
+        "page": "#0b1533 #14214a #eff3fc #a9b6d6 #2f3f70 #e6c67d #0b1533 #f0d89c #8fd0ee #0b1533 #14214a #eff3fc",
+        "reverse": "#ffffff #eef1f8 #0b1533 #4d587a #d2d9e8 #14296b #f6dfa6 #163a9e #d9b45b #0b1533 #5c1a2b #ffffff",
     },
-    "fern": {
-        "title": "Fern", "scheme": "dark",
-        "light": "#f2f8ee #e0ecd9 #0c2817 #47604f #c1d5bb #12683a #ffffff #0f5a31 #f4cf3a #0c2817 #12683a #ffffff",
-        "dark": "#0f4a2a #0b3b21 #f6fbf3 #c3dcc8 #3f7b56 #f6fbf3 #0f4a2a #eaf7a8 #f4d64a #0c2817 #0b3b21 #f6fbf3",
-    },
-    "concrete": {
-        "title": "Concrete", "scheme": "light",
-        "light": "#e5e5e2 #d7d7d3 #1a1b1c #4a4c4d #b5b6b2 #a83408 #ffffff #942d06 #1a1b1c #e5e5e2 #4a4c4d #ffffff",
-        "dark": "#222426 #2d3033 #f0f0ed #b8bbba #4c5053 #ff8f45 #1a1b1c #ffab74 #f0f0ed #222426 #2d3033 #f0f0ed",
+    "goalkeeper": {
+        "title": "Goalkeeper", "scheme": "dark",
+        "page": "#0f4a2a #0b3b21 #f6fbf3 #c3dcc8 #3f7b56 #f6fbf3 #0f4a2a #eaf7a8 #f4d64a #0c2817 #0b3b21 #f6fbf3",
+        "reverse": "#f2f8ee #e0ecd9 #0c2817 #47604f #c1d5bb #12683a #ffffff #0f5a31 #f4cf3a #0c2817 #12683a #ffffff",
     },
 }
 
 
-# The strip behind the lead story. It is never the color of the title's block in the header.
+# The strip behind the lead story, on the page and in reverse. It is never the color
+# of the title's block in the header.
 BANDS = {
-    "signal": ("#17110f", "#2c2325"), "gazette": ("#d9e0f1", "#1b2b5e"), "velvet": ("#ff9cc0", "#262123"),
-    "citrus": ("#ffef9f", "#1d3579"), "fern": ("#cfe3c6", "#0b3b21"), "concrete": ("#4a4c4d", "#34383b"),
+    "home": ("#17110f", "#2c2325"), "away": ("#ffef9f", "#1d3579"), "third": ("#262123", "#ff9cc0"),
+    "fourth": ("#1b2b5e", "#d9e0f1"), "goalkeeper": ("#0b3b21", "#cfe3c6"),
 }
 
 
-# The tones of story pictures, shadows first, by day and by night. The middle one is
-# a step of the first color: without it, navy and yellow meet in a muddy gray. Signal
-# keeps its pictures in full color; its tones are for pictures an editor opts in.
+# The tones of story pictures, shadows first. The middle one is a step of the first
+# color: without it, navy and yellow meet in a muddy gray. Home keeps its pictures
+# in full color; its tones are for pictures an editor opts in.
 TONES = {
-    "signal": (("#17110f", "#cf0a1d", "#ffffff"), ("#17110f", "#cf0a1d", "#ffffff")),
-    "gazette": (("#14296b", "#3b55ad", "#f6e7c2"), ("#0b1533", "#3a5396", "#dfe7fb")),
-    "velvet": (("#160d11", "#8f2454", "#ff9cc0"), ("#0d0b0c", "#8a2f57", "#ffc4d8")),
-    "citrus": (("#0c1c4a", "#2747a3", "#ffe978"), ("#0c1c4a", "#2f52b8", "#fff3b0")),
-    "fern": (("#0c3a20", "#2f8a52", "#f2f8ee"), ("#062414", "#2f7d46", "#dcefc4")),
-    "concrete": (("#1a1b1c", "#ecece9"), ("#141516", "#dededa")),
+    "home": ("#17110f", "#cf0a1d", "#ffffff"),
+    "away": ("#0c1c4a", "#2747a3", "#ffe978"),
+    "third": ("#0d0b0c", "#8a2f57", "#ffc4d8"),
+    "fourth": ("#0b1533", "#3a5396", "#dfe7fb"),
+    "goalkeeper": ("#062414", "#2f7d46", "#dcefc4"),
 }
 
 
@@ -90,19 +88,24 @@ def ld(light, dark):
     return light if light == dark else f"light-dark({light}, {dark})"
 
 
-def sides(style):
-    return [dict(zip(NAMES, STYLES[style][side].split(), strict=True)) for side in ("light", "dark")]
+def pair(style, values):
+    """The page and reverse values of a style, in the order light-dark() takes them."""
+    return values if STYLES[style]["scheme"] == "light" else values[::-1]
+
+
+def colors(style):
+    return [dict(zip(NAMES, value.split(), strict=True)) for value in pair(style, (STYLES[style]["page"], STYLES[style]["reverse"]))]
 
 
 def palette(style):
     """The Styles panel draws a palette from its first colors, so the ones that tell styles apart come first."""
-    light, dark = sides(style)
+    light, dark = colors(style)
     order = ("accent", "base", "ink", "spot", "surface", "muted", "line", "accent-ink", "link", "spot-ink", "deep", "deep-ink")
     return [{"color": ld(light[k], dark[k]), "name": NAMES[k], "slug": k} for k in order]
 
 
-def duotone(style, scheme):
-    return [{"name": "Print", "slug": "print", "colors": list(TONES[style][scheme == "dark"])}]
+def duotone(style):
+    return [{"name": "Print", "slug": "print", "colors": list(TONES[style])}]
 
 
 def c(slug):
@@ -127,13 +130,13 @@ def custom(*path):
 
 def custom_color(style):
     """The palette again, under names a section style can read while it redefines the palette."""
-    light, dark = sides(style)
+    light, dark = colors(style)
 
     def pick(k):
         return ld(light[k], dark[k])
 
     return {"brand": pick("accent"), "brandInk": pick("accent-ink"), "deep": pick("deep"), "deepInk": pick("deep-ink"),
-            "band": ld(*BANDS[style]),
+            "band": ld(*pair(style, BANDS[style])),
             "field": ld("color-mix(in oklab, %s 62%%, %s)" % (light["ink"], light["base"]), "color-mix(in oklab, %s 62%%, %s)" % (dark["ink"], dark["base"]))}
 
 
@@ -152,17 +155,15 @@ TEXTURES = {
     "halftone": f"radial-gradient({tone(14)} 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
     "stripes": f"repeating-linear-gradient(110deg, transparent 0 {STRIPE}, {tone(7)} calc({STRIPE} + 1px) calc(2 * {STRIPE}), transparent calc(2 * {STRIPE} + 1px))",
     "ruled": f"repeating-linear-gradient(to bottom, transparent 0 calc(1.5rem - 1px), {tone(12)} calc(1.5rem - 1px) 1.5rem)",
-    "grid": f"linear-gradient(to right, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem, linear-gradient(to bottom, {tone(10)} 1px, transparent 1px) 0 0 / 2rem 2rem",
 }
 
 # What a style changes besides color. "bar" is the short mark above a section heading.
 SHAPE = {
-    "signal": {"texture": "none", "type": "poster", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
-    "gazette": {"texture": "columns", "type": "broadsheet", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
-    "velvet": {"texture": "halftone", "type": "marquee", "radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
-    "citrus": {"texture": "stripes", "type": "banner", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
-    "fern": {"texture": "ruled", "type": "essay", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
-    "concrete": {"texture": "grid", "type": "plain", "radius": "2px", "control": "2px", "field": "2px", "labelRadius": "2px", "rule": "2px", "bar": "2px"},
+    "home": {"texture": "none", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
+    "away": {"texture": "stripes", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
+    "third": {"texture": "halftone", "radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
+    "fourth": {"texture": "columns", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
+    "goalkeeper": {"texture": "ruled", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
 }
 
 # Values that depend on the typefaces, for everything but headlines. "wordmarkAdvance" is
@@ -175,41 +176,35 @@ FACE_SETTINGS = {
 }
 
 TYPE = {
-    "poster": {
+    "home": {
         "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
         "displayScale": "1", "highlightLeading": "1.12",
         "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
-    "broadsheet": {
-        "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
-        "displayScale": "0.86", "highlightLeading": "1.2",
-        "head": ff("text"), "headWeight": "650", "headRise": "0.235", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "marquee": {
-        "display": ff("display"), "displayWeight": "600", "displayCase": "uppercase", "displayTracking": "0.005em", "displayLeading": "0.96",
-        "displayScale": "0.96", "highlightLeading": "1.14",
-        "head": ff("display"), "headWeight": "600", "headRise": "0.344", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "banner": {
+    "away": {
         "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.025em", "displayLeading": "0.88",
         "displayScale": "1.04", "highlightLeading": "1.08",
         "head": ff("display"), "headWeight": "900", "headRise": "0.344", "headCase": "uppercase", "headTracking": "-0.02em", "headLeading": "1", "headScale": "0.88",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
-    "essay": {
+    "third": {
+        "display": ff("display"), "displayWeight": "600", "displayCase": "uppercase", "displayTracking": "0.005em", "displayLeading": "0.96",
+        "displayScale": "0.96", "highlightLeading": "1.14",
+        "head": ff("display"), "headWeight": "600", "headRise": "0.344", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+    },
+    "fourth": {
+        "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
+        "displayScale": "0.86", "highlightLeading": "1.2",
+        "head": ff("text"), "headWeight": "650", "headRise": "0.235", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+    },
+    "goalkeeper": {
         "display": ff("display"), "displayWeight": "650", "displayCase": "none", "displayTracking": "-0.025em", "displayLeading": "0.96",
         "displayScale": "1", "highlightLeading": "1.16",
         "head": ff("display"), "headWeight": "650", "headRise": "0.344", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.06", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "plain": {
-        "display": ff("display"), "displayWeight": "900", "displayCase": "none", "displayTracking": "-0.028em", "displayLeading": "0.94",
-        "displayScale": "1", "highlightLeading": "1.14",
-        "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.02", "headScale": "1",
-        "text": ff("sans"), "textSize": "1.125rem", "textLeading": "1.6",
     },
 }
 
@@ -220,7 +215,6 @@ def type_settings(name):
 
 def shape(style):
     k = dict(SHAPE[style])
-    k.pop("type")
     k["texture"] = TEXTURES[k["texture"]]
     return k
 
@@ -324,12 +318,12 @@ theme = {
             {"name": "Control", "slug": "control", "size": custom("shape", "control")},
             {"name": "Round", "slug": "round", "size": "9999px"},
         ]},
-        "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "duotone": duotone("signal", "light"), "palette": palette("signal")},
+        "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "duotone": duotone("home"), "palette": palette("home")},
         "custom": {
             "colorScheme": "light", "colorSchemeInverse": "dark",
-            "color": custom_color("signal"),
-            "shape": shape("signal"),
-            "typography": {**FACE_SETTINGS, **type_settings("poster")},
+            "color": custom_color("home"),
+            "shape": shape("home"),
+            "typography": {**FACE_SETTINGS, **type_settings("home")},
         },
         "layout": {"contentSize": "42rem", "wideSize": "80rem"},
         "shadow": {"defaultPresets": False},
@@ -476,39 +470,32 @@ def write(path, data):
 write("theme.json", theme)
 
 # The Styles panel draws its cards on the light admin page, where light-dark()
-# gives the light side, so a dark style names its dark colors there.
-order = 0
-for style, k in STYLES.items():
-    for scheme in ((k["scheme"], "dark" if k["scheme"] == "light" else "light")):
-        natural = scheme == k["scheme"]
-        if style == "signal" and natural:
-            continue
-        order += 1
-        side = "Night" if scheme == "dark" else "Day"
-        other = "light" if scheme == "dark" else "dark"
-        data = {
-            "$schema": SCHEMA, "version": 3, "title": f"{k['title']}, {side}",
-            "settings": {
-                "color": {"duotone": duotone(style, scheme), "palette": palette(style)},
-                "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(style), "shape": shape(style), "typography": type_settings(SHAPE[style]["type"])},
-            },
-        }
-        if scheme == "dark":
-            dark = sides(style)[1]
-            data["styles"] = {"color": {"background": ld(dark["base"], "var(--wp--preset--color--base, transparent)"), "text": ld(dark["ink"], "var(--wp--preset--color--ink, currentColor)")}}
-        if style != "signal":
-            data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--print)"}}}
-        write(f"styles/{order:02d}-{style}{'' if natural else '-' + side.lower()}.json", data)
+# gives the light value, so a style with a dark page names its colors there.
+others = [style for style in STYLES if style != "home"]
+for i, style in enumerate(others, 1):
+    scheme = STYLES[style]["scheme"]
+    other = "light" if scheme == "dark" else "dark"
+    data = {
+        "$schema": SCHEMA, "version": 3, "title": STYLES[style]["title"],
+        "settings": {
+            "color": {"duotone": duotone(style), "palette": palette(style)},
+            "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(style), "shape": shape(style), "typography": type_settings(style)},
+        },
+    }
+    if scheme == "dark":
+        dark = colors(style)[1]
+        data["styles"] = {"color": {"background": ld(dark["base"], "var(--wp--preset--color--base, transparent)"), "text": ld(dark["ink"], "var(--wp--preset--color--ink, currentColor)")}}
+    data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--print)"}}}
+    write(f"styles/{i:02d}-{style}.json", data)
 
 for i, (style, k) in enumerate(STYLES.items(), 1):
     write(f"styles/colors/{i:02d}-{style}.json", {"$schema": SCHEMA, "version": 3, "title": k["title"],
-          "settings": {"color": {"duotone": duotone(style, k["scheme"]), "palette": palette(style)}, "custom": {"color": custom_color(style)}}})
+          "settings": {"color": {"duotone": duotone(style), "palette": palette(style)}, "custom": {"color": custom_color(style)}}})
 
-# A type option has the name of the first style that uses it, like a palette, so there is one set of names to learn.
-type_titles = {SHAPE[style]["type"]: STYLES[style]["title"] for style in reversed(STYLES)}
-for i, (name, t) in enumerate(TYPE.items(), 1):
-    write(f"styles/typography/{i:02d}-{name}.json", {"$schema": SCHEMA, "version": 3, "title": type_titles[name],
-          "settings": {"custom": {"typography": type_settings(name)}, "typography": {"fontFamilies": FACES}},
+# A typeset has the name of its style, like a palette, so there is one set of names to learn.
+for i, (style, t) in enumerate(TYPE.items(), 1):
+    write(f"styles/typography/{i:02d}-{style}.json", {"$schema": SCHEMA, "version": 3, "title": STYLES[style]["title"],
+          "settings": {"custom": {"typography": type_settings(style)}, "typography": {"fontFamilies": FACES}},
           # The preview in the Styles panel reads the families from this file alone, by the names of their presets.
           "styles": {"typography": {"fontFamily": t["text"]}, "elements": {"heading": {"typography": {"fontFamily": t["head"]}}}}})
 
