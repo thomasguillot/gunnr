@@ -1,8 +1,8 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Gunnr demo: Citrus",
-		"description": "The Gunnr magazine theme with Citrus, a fictional magazine about eating and walking in a city.",
+		"title": "Gunnr demo: Away",
+		"description": "The Gunnr magazine theme with its demo about eating and walking in a city, in the Away style.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
@@ -36,7 +36,7 @@
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php citrus"
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php away"
 		},
 		{
 			"step": "login",

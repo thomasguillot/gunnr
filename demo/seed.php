@@ -3,8 +3,8 @@
  * Seeds a Gunnr demo site with one of three fictional magazines.
  *
  * Run with `wp eval-file` on a site that has Gunnr active, followed by the name
- * of the magazine's folder, such as citrus. Without a name it is
- * gunnr. Running it again puts the demo content back as written here,
+ * of the magazine's folder, such as away. Without a name it is
+ * home. Running it again puts the demo content back as written here,
  * without creating duplicates. Seeding another magazine replaces the one there.
  *
  * @package Gunnr
@@ -20,7 +20,7 @@ if ( 'gunnr' !== get_stylesheet() ) {
 
 require_once __DIR__ . '/helpers.php';
 
-$magazine = isset( $args[0] ) ? $args[0] : 'gunnr';
+$magazine = isset( $args[0] ) ? $args[0] : 'home';
 $data     = require gunnr_demo_folder( $magazine ) . '/data.php';
 if ( ! file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
 	delete_option( 'gunnr_demo_gaffr' );
@@ -153,6 +153,7 @@ foreach ( array(
 		);
 	}
 }
+gunnr_demo_forget_revisions( array_merge( array_values( $pages ), array_values( $posts ) ) );
 
 $comments = array();
 foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text ) ) {

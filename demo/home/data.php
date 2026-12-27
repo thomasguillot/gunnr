@@ -10,7 +10,7 @@ return array(
 		'blogname'        => 'Gunnr',
 		'blogdescription' => 'Soccer from Port Ellery, home of the football champions',
 	),
-	'style'      => 'signal',
+	'style'      => 'home',
 	'images'     => array(
 		'champions'         => 'Drawing of two hands lifting a gold trophy above a cheering crowd',
 		'mill-reach'        => 'Drawing of a floodlit stadium on a river, with a red mill wheel in front',

@@ -1,7 +1,7 @@
 <?php
 /**
- * Adds the Gaffr plugin's blocks to the gunnr magazine: a live match, a
- * match report and the league table.
+ * Adds the Gaffr plugin's blocks to the home magazine: a live match, a match
+ * report and the league table.
  *
  * Run with `wp eval-file` after seed.php, with Gaffr active. Without the plugin
  * it does nothing. Running it again starts the live match over, without
@@ -21,13 +21,13 @@ if ( ! function_exists( 'gaffr_save_entry' ) ) {
 
 require_once __DIR__ . '/helpers.php';
 
-$data    = require gunnr_demo_folder( 'gunnr' ) . '/data.php';
+$data    = require gunnr_demo_folder( 'home' ) . '/data.php';
 $gaffr   = require gunnr_demo_folder() . '/gaffr/data.php';
 $live    = $gaffr['live'];
 $author  = gunnr_demo_find_author( $live['author'] );
 $section = get_term_by( 'slug', $live['category'], 'category' );
 if ( 'gunnr' !== get_stylesheet() || ! $author || ! $section ) {
-	WP_CLI::error( 'Activate the gunnr theme and seed gunnr first.' );
+	WP_CLI::error( 'Activate the gunnr theme and seed home first.' );
 }
 
 gunnr_demo_sign_in();
@@ -84,6 +84,8 @@ foreach ( $ids as $folder => $found ) {
 		}
 	}
 }
+
+gunnr_demo_forget_revisions( array_merge( array( $post_id ), array_values( $ids['pages'] ), array_values( $ids['posts'] ) ) );
 
 $old = get_posts(
 	array(

@@ -36,7 +36,7 @@
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php gunnr"
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php home"
 		},
 		{
 			"step": "login",

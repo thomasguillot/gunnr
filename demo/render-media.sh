@@ -6,7 +6,7 @@
 #
 # Usage: demo/render-media.sh magazine [name ...]
 #
-# The magazine is a folder next to this script, such as citrus. Without a
+# The magazine is a folder next to this script, such as away. Without a
 # name, renders every image. Set CHROME to the browser binary when it
 # is not found, and QUALITY to change the WebP quality (0 to 1).
 

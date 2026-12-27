@@ -49,7 +49,7 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	 * @param string   $kind   Kind of meta.
 	 */
 	public function test_a_run_that_stops_leaves_nothing_without_a_mark( $create, $hook, $kind ) {
-		gunnr_demo_folder( 'citrus' );
+		gunnr_demo_folder( 'away' );
 		$left_behind = 0;
 		$stop        = static function ( $id ) use ( &$left_behind ) {
 			$left_behind = $id;
@@ -175,6 +175,34 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 		$this->assertSame( 'publish', get_post_status( $story ), 'A story under a demo writer is gone.' );
 		$this->assertSame( $keeper, (int) get_post( $story )->post_author );
 		$this->assertNotNull( term_exists( $binned, 'post_tag' ), 'A tag of a story in the trash is gone.' );
+	}
+
+	/**
+	 * A revision holds what a demo page said before, and the history of the owner's pages is theirs.
+	 */
+	public function test_the_demo_drops_the_revisions_of_its_own_pages_only() {
+		$demo  = gunnr_demo_post(
+			'page-about',
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'About',
+				'post_name'  => 'about',
+			)
+		);
+		$owned = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		foreach ( array( $demo, $owned ) as $id ) {
+			wp_update_post(
+				array(
+					'ID'           => $id,
+					'post_content' => 'Before.',
+				)
+			);
+		}
+
+		gunnr_demo_forget_revisions( array( $demo ) );
+
+		$this->assertSame( array(), wp_get_post_revisions( $demo, array( 'check_enabled' => false ) ) );
+		$this->assertNotEmpty( wp_get_post_revisions( $owned, array( 'check_enabled' => false ) ) );
 	}
 
 	/**

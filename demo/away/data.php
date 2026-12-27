@@ -7,10 +7,10 @@
 
 return array(
 	'site'       => array(
-		'blogname'        => 'Citrus',
+		'blogname'        => 'Gunnr',
 		'blogdescription' => 'Eating, walking and waiting in line in Marrowby',
 	),
-	'style'      => 'citrus',
+	'style'      => 'away',
 	'images'     => array(
 		'counter'     => 'Drawing of a cook behind a counter with four guests on stools and two steaming bowls',
 		'night-ferry' => 'Drawing of a red and white ferry crossing a harbor under a full moon',

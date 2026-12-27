@@ -7,10 +7,10 @@
 
 return array(
 	'site'       => array(
-		'blogname'        => 'Velvet',
+		'blogname'        => 'Gunnr',
 		'blogdescription' => 'Records, films and rooms with a stage in Garrowmouth',
 	),
-	'style'      => 'velvet',
+	'style'      => 'third',
 	'images'     => array(
 		'basement-club'  => 'Drawing of a singer on a small stage in a basement, below a row of washing machines',
 		'elevator'       => 'Drawing of a record in a yellow sleeve that shows a man in an elevator',

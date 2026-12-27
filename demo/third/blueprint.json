@@ -1,8 +1,8 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Gunnr demo: Velvet",
-		"description": "The Gunnr magazine theme with Velvet, a fictional magazine about records, films and clubs.",
+		"title": "Gunnr demo: Third",
+		"description": "The Gunnr magazine theme with its demo about records, films and clubs, in the Third style.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
@@ -36,7 +36,7 @@
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php velvet"
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php third"
 		},
 		{
 			"step": "login",

@@ -16,7 +16,6 @@ const temporary = fs.mkdtempSync( path.join( os.tmpdir(), 'gunnr-shot-' ) );
 const blueprint = path.join( temporary, 'blueprint.json' );
 const theme = root;
 
-// The demo sets its own title and style, so both are put back afterwards.
 const steps = [
 	{
 		step: 'installPlugin',
@@ -29,13 +28,7 @@ const steps = [
 	{
 		step: 'wp-cli',
 		command:
-			'wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php citrus',
-	},
-	{
-		step: 'runPHP',
-		code: `<?php require '/wordpress/wp-load.php';
-			update_option( 'blogname', 'Gunnr' );
-			wp_delete_post( WP_Theme_JSON_Resolver::get_user_global_styles_post_id(), true );`,
+			'wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php home',
 	},
 ];
 

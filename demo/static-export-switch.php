@@ -5,7 +5,7 @@
  *
  * It does nothing unless the request has the cookie wp_static_export. That holds
  * the name of a file in the theme's styles folder without its number, "nolive",
- * or both, for example wp_static_export=citrus.nolive. It changes nothing that
+ * or both, for example wp_static_export=away.nolive. It changes nothing that
  * is saved.
  * The name starts with "wp" so that page caches leave such requests alone.
  *
@@ -23,8 +23,8 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 	foreach ( $asked as $word ) {
 		if ( 'nolive' === $word ) {
 			$wanted[] = $word;
-		} elseif ( 'signal' === $word ) {
-			// Signal is what theme.json says on its own, so the saved style is left out.
+		} elseif ( 'home' === $word ) {
+			// Home is what theme.json says on its own, so the saved style is left out.
 			$wanted[] = $word;
 			$style    = array( 'version' => 3 );
 		} elseif ( '' !== $word ) {

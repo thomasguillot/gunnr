@@ -22,7 +22,7 @@ const GUNNR_DEMO_META = '_gunnr_demo_key';
  */
 function gunnr_demo_magazines() {
 	$names = array_map( 'basename', array_map( 'dirname', glob( __DIR__ . '/*/data.php' ) ) );
-	return array_values( array_unique( array_merge( array( 'gunnr' ), $names ) ) );
+	return array_values( array_unique( array_merge( array( 'home' ), $names ) ) );
 }
 
 /**
@@ -89,7 +89,7 @@ function gunnr_demo_settings( $settings ) {
 /**
  * Makes one of the theme's styles the style of the site.
  *
- * @param string $style File name in styles/ without its number. Signal has none: it is what theme.json says.
+ * @param string $style File name in styles/ without its number. Home has none: it is what theme.json says.
  */
 function gunnr_demo_style( $style ) {
 	$json  = array( 'version' => 3 );
@@ -102,7 +102,7 @@ function gunnr_demo_style( $style ) {
 				'title'   => true,
 			)
 		);
-	} elseif ( 'signal' !== $style ) {
+	} elseif ( 'home' !== $style ) {
 		WP_CLI::error( 'No such style: ' . $style );
 	}
 
@@ -227,6 +227,20 @@ function gunnr_demo_live_match() {
  */
 function gunnr_demo_urls( $ids ) {
 	return array_map( 'wp_make_link_relative', array_map( 'get_permalink', $ids ) );
+}
+
+/**
+ * Removes the revisions of what the seed has written, so that no earlier version
+ * of the demo stays behind.
+ *
+ * @param int[] $ids Posts and pages of the demo.
+ */
+function gunnr_demo_forget_revisions( $ids ) {
+	foreach ( $ids as $id ) {
+		foreach ( wp_get_post_revisions( $id, array( 'check_enabled' => false ) ) as $revision ) {
+			wp_delete_post_revision( $revision );
+		}
+	}
 }
 
 /**
