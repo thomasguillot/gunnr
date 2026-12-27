@@ -7,7 +7,7 @@
 
 return array(
 	'site'       => array(
-		'blogname'        => 'The Ellery Post',
+		'blogname'        => 'Gunnr',
 		'blogdescription' => 'Soccer from Port Ellery, home of the football champions',
 	),
 	'style'      => 'signal',

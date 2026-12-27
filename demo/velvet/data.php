@@ -7,7 +7,7 @@
 
 return array(
 	'site'       => array(
-		'blogname'        => 'Doors at Eight',
+		'blogname'        => 'Velvet',
 		'blogdescription' => 'Records, films and rooms with a stage in Garrowmouth',
 	),
 	'style'      => 'velvet',

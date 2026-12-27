@@ -7,7 +7,7 @@
 
 return array(
 	'site'       => array(
-		'blogname'        => 'Two Blocks Over',
+		'blogname'        => 'Citrus',
 		'blogdescription' => 'Eating, walking and waiting in line in Marrowby',
 	),
 	'style'      => 'citrus',

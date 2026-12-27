@@ -1,8 +1,8 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Gunnr demo: Two Blocks Over",
-		"description": "The Gunnr magazine theme with Two Blocks Over, a fictional magazine about eating and walking in a city.",
+		"title": "Gunnr demo",
+		"description": "The Gunnr magazine theme with its soccer demo, from a city whose football team won the league.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
@@ -27,7 +27,7 @@
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php two-blocks-over"
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php gunnr"
 		},
 		{
 			"step": "login",

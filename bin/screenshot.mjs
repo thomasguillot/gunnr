@@ -29,7 +29,7 @@ const steps = [
 	{
 		step: 'wp-cli',
 		command:
-			'wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php two-blocks-over',
+			'wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php citrus',
 	},
 	{
 		step: 'runPHP',

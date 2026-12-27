@@ -21,7 +21,8 @@ const GUNNR_DEMO_META = '_gunnr_demo_key';
  * @return string[] Folder names.
  */
 function gunnr_demo_magazines() {
-	return array_map( 'basename', array_map( 'dirname', glob( __DIR__ . '/*/data.php' ) ) );
+	$names = array_map( 'basename', array_map( 'dirname', glob( __DIR__ . '/*/data.php' ) ) );
+	return array_values( array_unique( array_merge( array( 'gunnr' ), $names ) ) );
 }
 
 /**
