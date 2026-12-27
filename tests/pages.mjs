@@ -144,6 +144,31 @@ function openSearch() {
 	};
 }
 
+// Runs in the browser. The category links, and whether each takes a tap over 24 pixels of height.
+function categoryLinks() {
+	return [
+		...document.querySelectorAll(
+			'main .is-style-kicker a, main .is-style-label a'
+		),
+	]
+		.filter( ( link ) => link.checkVisibility() )
+		.map( ( link ) => {
+			link.scrollIntoView( { block: 'center' } );
+			const { left, top, width, height } = link.getBoundingClientRect();
+			return {
+				kind: link.closest( '.is-style-label' ) ? 'label' : 'kicker',
+				tappable: [ -11.75, 11.75 ].every( ( offset ) =>
+					link.contains(
+						document.elementFromPoint(
+							left + width / 2,
+							top + height / 2 + offset
+						)
+					)
+				),
+			};
+		} );
+}
+
 // Runs in the browser. How far the first title in the numbered list starts below its numeral, in one type option.
 async function belowNumeral( typography ) {
 	for ( const [ key, value ] of Object.entries( typography ) ) {
@@ -308,6 +333,17 @@ try {
 		);
 	}
 	await front.setViewportSize( { width: 1280, height: 900 } );
+	wp( 'eval-file', fixtures, 'sections' );
+	await front.goto( SITE );
+	const links = await front.evaluate( categoryLinks );
+	for ( const kind of [ 'kicker', 'label' ] ) {
+		const found = links.filter( ( link ) => link.kind === kind );
+		check(
+			`Category links in the ${ kind } style are large enough to tap`,
+			found.length > 0 && found.every( ( { tappable } ) => tappable ),
+			JSON.stringify( found )
+		);
+	}
 	const types = path.join( import.meta.dirname, '../styles/typography' );
 	for ( const file of fs.readdirSync( types ) ) {
 		const { title, settings } = JSON.parse(

@@ -1,8 +1,9 @@
 <?php
 /**
  * Creates what tests/pages.mjs looks at, or with "remove" deletes it again. Prints the addresses as JSON.
+ * With "sections", puts the stories in sections, which the first checks have to do without.
  *
- * Usage: wp eval-file tests/pages.php [remove]
+ * Usage: wp eval-file tests/pages.php [remove|sections]
  *
  * @package Gunnr
  */
@@ -14,10 +15,26 @@ if ( array( 'remove' ) === $args ) {
 		wp_delete_post( $created, true );
 	}
 	delete_option( 'gunnr_test_pages' );
+	foreach ( array( 'news', 'long-reads' ) as $slug ) {
+		$section = get_term_by( 'slug', $slug, 'category' );
+		if ( $section ) {
+			wp_delete_term( $section->term_id, 'category' );
+		}
+	}
 	update_option( 'blogname', 'Gunnr' );
 	$writer = get_user_by( 'login', 'gunnr-test-writer' );
 	if ( $writer ) {
 		wp_delete_user( $writer->ID );
+	}
+	return;
+}
+
+if ( array( 'sections' ) === $args ) {
+	foreach ( get_option( 'gunnr_test_pages', array() ) as $created ) {
+		$template = get_page_template_slug( $created );
+		if ( 'post' === get_post_type( $created ) ) {
+			wp_set_object_terms( $created, 'single-long-read' === $template ? 'Long Reads' : 'News', 'category' );
+		}
 	}
 	return;
 }

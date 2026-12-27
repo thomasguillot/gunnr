@@ -136,9 +136,16 @@ textarea {
 	width: fit-content;
 }
 
+.is-style-label a {
+	padding-block: 0.1875rem;
+	position: relative;
+	z-index: 1;
+}
+
 .is-style-label a:focus-visible {
 	box-shadow: 0 0 0 6px var(--wp--preset--color--ink);
 	outline-offset: 0;
+	padding-block: 0;
 }
 
 .is-layout-constrained > .is-style-label {
@@ -220,6 +227,11 @@ textarea {
 .wp-block-post-author-name a {
 	display: inline-block;
 	padding-block: 0.1875rem;
+}
+
+.is-style-kicker a {
+	position: relative;
+	z-index: 1;
 }
 
 .wp-block-avatar {
