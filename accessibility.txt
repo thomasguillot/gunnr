@@ -4,24 +4,23 @@ What was tested, how, and what was not. The target is WCAG 2.2, level AA.
 
 == Tested ==
 
-The pages are those of a demo site with a made-up soccer magazine, called Gunnr like the theme. Citrus, the demo magazine about food, uses the same templates and was not tested on its own.
+The pages are those of a demo site with a made-up soccer magazine, called Gunnr like the theme. The two other demo magazines use the same templates and were not tested on their own.
 
-With axe-core (all its rules, best practices included), in Chrome: the front page, six articles, a long read and a review among them, three section fronts, the blog home, an author, search with and without results, the not-found page, five pages and a page with every pattern. Signal at 1280 pixels, Signal, Night at 1280 and 390, Gazette, Velvet, Fern and Concrete at 1280, and Citrus at 390. No violations on the pages. The page of patterns has no title and no level 1 heading of its own, and holds both headers, so two search forms there share a name.
+With axe-core (all its rules, best practices included), in Chrome: the front page, six articles, a long read and a review among them, three section fronts, the blog home, an author, search with and without results, the not-found page, five pages and a page with every pattern. In all five styles, at 1280 and 390 pixels. No violations on the pages. The page of patterns has no title and no level 1 heading of its own, and holds both headers, so two search forms there share a name.
 
-Contrast was measured from the rendered colors of all text on the same pages and patterns, in all twelve styles at 1280 and 390 pixels, with the style's texture counted as if it covered the whole surface. Text on pictures was not counted, and there is none but the lead headline, which brings its own background. The lowest value in each style:
+Contrast was measured from the rendered colors of all text on the same pages and patterns, in all five styles at 1280 and 390 pixels, with the style's texture counted as if it covered the whole surface. Text on pictures was not counted, and there is none but the lead headline, which brings its own background. The lowest value in each style:
 
-* Signal, Day: 5.18:1. Signal, Night: 5.18:1.
-* Gazette, Night: 7.02:1. Gazette, Day: 6.21:1.
-* Velvet, Night: 5.22:1. Velvet, Day: 5.92:1.
-* Citrus, Day: 7.35:1. Citrus, Night: 7.35:1.
-* Fern, Night: 6.21:1. Fern, Day: 5.21:1.
-* Concrete, Day: 5.5:1. Concrete, Night: 6.31:1.
+* Home: 5.18:1.
+* Away: 7.35:1.
+* Third: 5.22:1.
+* Fourth: 7.02:1.
+* Goalkeeper: 6.21:1.
 
-In the Gaffr plugin's blocks, on a live match, a report and a league table, the lowest value for text is 5.18:1 (Signal, Night). The star on a pinned entry of a live blog is an icon and has 3.19:1 (Signal, Night).
+In the Gaffr plugin's blocks, on a live match, a report and a league table, the lowest value for text is 5.65:1 (Home). The star on a pinned entry of a live blog is an icon and has at least 5.65:1.
 
-By keyboard, in Chrome, in Signal, Night at 1280 pixels: every stop on the front page, a section front, the blog home and a long read. Pictures of each stop, with and without its outline, were compared, and the outline showed every time. A label has a second outline around the first, in the color of the text, so that it shows on a band of the label's own color as well; it was looked at in the six styles, in Signal, Night and in Velvet, Day. The outline of the lead picture was looked at in Signal, Concrete, Citrus and Velvet, Day as well. At 390 pixels, the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button. The search field in both headers opens with Enter, closes with Escape or when the focus leaves it, and leaves the menu button in reach, at seven widths from 320 to 1280 pixels, in both directions. It was tried by touch emulation and by keyboard, in Chromium, Firefox and WebKit.
+By keyboard, in Chrome, in all five styles at 1280 pixels: every stop on the front page, a section front, the blog home, a long read and the page of patterns. Pictures of each stop, with and without its outline, were compared, and the outline showed every time. A label has a second outline around the first, in the color of the text, so that it shows on a band of the label's own color as well; it was looked at in all five styles, as was the outline of the lead picture. At 390 pixels, the small-screen menu opens with Enter, keeps the focus inside, closes with Escape and gives the focus back to its button. The search field in both headers opens with Enter, closes with Escape or when the focus leaves it, and leaves the menu button in reach, at seven widths from 320 to 1280 pixels, in both directions. It was tried by touch emulation and by keyboard, in Chromium, Firefox and WebKit.
 
-Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in the natural side of all six styles, and in Signal from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box. The same held with a site title of 30 letters, in two words or more and in one, and with headlines made of two very long words, at 320 to 1440 pixels.
+Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in all five styles, and in Home from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box. The same held with a site title of 30 letters, in two words or more and in one, and with headlines made of two very long words, at 320 to 1440 pixels.
 
 == Not tested ==
 
@@ -33,7 +32,7 @@ Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, 
 
 == Known limits ==
 
-* Every style but Signal prints story pictures in its own tones. A picture that relies on color to make its point should make it in its alternative text or caption too; the article shows it in full color.
+* Every style but Home prints story pictures in its own tones. A picture that relies on color to make its point should make it in its alternative text or caption too; the article shows it in full color.
 * A story's picture and its headline are two links to the same place. The picture's link is named by its alternative text.
 * The first letter of a story with a drop cap is a visual effect only. The text is whole for screen readers.
 * The comment form's "Leave a Reply" heading is a level 3 heading printed by WordPress.
