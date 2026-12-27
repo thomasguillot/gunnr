@@ -1761,4 +1761,8 @@ textarea {
 	.is-style-section-ink {
 		border: 1px solid CanvasText;
 	}
+
+	.gunnr-lead:not(:has(.gunnr-lead-picture)) .is-style-highlight {
+		border: 0;
+	}
 }
