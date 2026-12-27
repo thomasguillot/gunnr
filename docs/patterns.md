@@ -10,13 +10,13 @@ This page is for editors. After it, you know what there is, where to find it and
 2. Choose **Patterns**, then **Gunnr** or **Gunnr Story Parts**.
 3. Click a pattern to add it.
 
-What you add is yours. Change the text, move the blocks or delete some. The patterns are made of WordPress’s own blocks, so they keep working if you change themes, though they lose their look.
+What you add is yours. Change the text where it stands. To add, move or delete blocks, click in the pattern and choose **Edit pattern** in the sidebar. The **Settings** button at the top opens the sidebar. The patterns are made of WordPress’s own blocks, so they keep working if you change themes, though they lose their look.
 
 ## For pages
 
 These are in the **Gunnr** category. Most of them list stories, and fill themselves.
 
-To choose the stories in a list, select its Query Loop block and use the settings in the sidebar.
+To choose the stories in a list, choose **Edit pattern**, select the Query Loop block and use its settings in the sidebar. **List View**, at the top, helps to find the block. When the list is the whole pattern, the block has the name of the pattern there.
 
 <!-- site: PatternShots category="gunnr" -->
 
@@ -26,7 +26,7 @@ These are in the **Gunnr Story Parts** category. Replace the text with yours.
 
 <!-- site: PatternShots category="gunnr-story-parts" -->
 
-Listings, facts and timelines are Table blocks. Click in the table and use **Edit table** in the toolbar to add rows.
+Listings, facts and timelines are Table blocks. To add rows, choose **Edit pattern**, click in the table and use **Edit table** in the toolbar.
 
 ## Color a pattern
 

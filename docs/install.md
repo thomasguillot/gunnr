@@ -40,7 +40,7 @@ Open your site. The front page has already filled itself with your stories. If i
 These are the first things to set:
 
 1. **Your name.** Go to **Appearance**, **Editor**, **Identity** and fill in the site title and tagline. The title is set large, and Gunnr sizes it to fit. You can add a logo here too.
-2. **Your menu.** Go to **Appearance**, **Editor**, **Navigation** and add your sections. Until you do, the header lists your pages.
+2. **Your menu.** Go to **Appearance**, **Editor**, **Navigation** and add your sections. Until you do, the header lists your pages. [Edit the menu](headers-and-footers.md#edit-the-menu) says how.
 3. **Your style.** Go to **Appearance**, **Editor**, **Styles**, choose **Browse styles** and pick one of [the six](styles.md), by day or by night.
 
 <!-- site: Picture name="styles" -->

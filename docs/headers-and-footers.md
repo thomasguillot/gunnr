@@ -46,9 +46,10 @@ Both list all your pages. To choose which ones, delete the Page List block and a
 Until you make a menu, the header lists your pages. The footer finds your categories by itself, but the header does not, so add them here.
 
 1. Go to **Appearance**, **Editor**, **Navigation**.
-2. Use the plus button under the list to add a link. Search for a category or a page by name.
-3. Drag links to change their order, or open the menu beside one to remove it.
-4. Save.
+2. The first time, there is no plus button, because the menu is one list of all your pages. Open the **Actions** menu, the three dots beside the name of the menu, and choose **Edit**. Click the list of pages, choose **Detach** in the toolbar and confirm. Choose **Save**, then go back to **Navigation**. From then on, a new page is not added to the menu by itself.
+3. Use the plus button under the list to add a link. Search for a category or a page by name.
+4. Drag links to change their order, or open the menu beside one to remove it.
+5. Choose the **Review** button at the bottom, then **Save**.
 
 Six to eight short names fit in one line. On a small screen the menu becomes a button that opens it across the page, with a search field.
 
