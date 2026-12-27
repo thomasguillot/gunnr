@@ -333,6 +333,15 @@ try {
 		);
 	}
 	await front.setViewportSize( { width: 1280, height: 900 } );
+	const wordmark = front.locator( 'header .gunnr-wordmark' );
+	const resting = await wordmark.screenshot();
+	await front.keyboard.press( 'Tab' );
+	await wordmark.locator( 'a' ).focus();
+	check(
+		'The site title shows that it has the focus',
+		! resting.equals( await wordmark.screenshot() ),
+		'no outline'
+	);
 	wp( 'eval-file', fixtures, 'sections' );
 	await front.goto( SITE );
 	const links = await front.evaluate( categoryLinks );
