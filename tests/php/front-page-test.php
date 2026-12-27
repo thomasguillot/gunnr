@@ -589,6 +589,20 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The preview leaves out the lead that this visitor gets, not a story that is hidden from them.
+	 */
+	public function test_the_preview_counts_past_a_hidden_story() {
+		$stories = $this->create_stories( array( 'One', 'Two', 'Members only' ) );
+		$this->hide_story( $stories['Members only'] );
+
+		$request = new WP_REST_Request( 'GET', '/wp/v2/posts' );
+		$request->set_query_params( array( 'gunnr' => 'latest' ) );
+		$titles = array_column( rest_do_request( $request )->get_data(), 'title' );
+
+		$this->assertSame( array( 'One' ), wp_list_pluck( $titles, 'rendered' ) );
+	}
+
+	/**
 	 * Data for test_the_site_title_is_measured_by_its_longest_line_and_word().
 	 *
 	 * @return array[]
