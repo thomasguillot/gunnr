@@ -488,13 +488,23 @@ for i, style in enumerate(others, 1):
     data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--print)"}}}
     write(f"styles/{i:02d}-{style}.json", data)
 
+# A palette brings its color scheme along, so that it has its own colors on every
+# style. It is under "color", which keeps the file a palette.
 for i, (style, k) in enumerate(STYLES.items(), 1):
+    scheme = k["scheme"]
+    other = "light" if scheme == "dark" else "dark"
+    text = {"background": c("base"), "text": c("ink")}
+    if scheme == "dark":
+        dark = colors(style)[1]
+        text = {"background": ld(dark["base"], c("base")), "text": ld(dark["ink"], c("ink"))}
     write(f"styles/colors/{i:02d}-{style}.json", {"$schema": SCHEMA, "version": 3, "title": k["title"],
-          "settings": {"color": {"duotone": duotone(style), "palette": palette(style)}, "custom": {"color": custom_color(style)}}})
+          "settings": {"color": {"duotone": duotone(style), "palette": palette(style)},
+                       "custom": {"color": {**custom_color(style), "scheme": scheme, "schemeInverse": other}}},
+          "styles": {"color": text}})
 
 # A typeset has the name of its style, like a palette, so there is one set of names to learn.
 for i, (style, t) in enumerate(TYPE.items(), 1):
-    write(f"styles/typography/{i:02d}-{style}.json", {"$schema": SCHEMA, "version": 3, "title": STYLES[style]["title"],
+    write(f"styles/typography/{i:02d}-{style}-type.json", {"$schema": SCHEMA, "version": 3, "title": STYLES[style]["title"],
           "settings": {"custom": {"typography": type_settings(style)}, "typography": {"fontFamilies": FACES}},
           # The preview in the Styles panel reads the families from this file alone, by the names of their presets.
           "styles": {"typography": {"fontFamily": t["text"]}, "elements": {"heading": {"typography": {"fontFamily": t["head"]}}}}})
@@ -522,7 +532,7 @@ DEEP, DEEP_INK = custom("color", "deep"), custom("color", "deep-ink")
 
 variation("section-color", "Color", "section-color", GROUP, {"color": {"background": BRAND, "text": BRAND_INK}, "spacing": SECTION_PAD, "css": repaint(BRAND, BRAND_INK, 100)})
 variation("section-deep", "Deep", "section-deep", GROUP, {"color": {"background": DEEP, "text": DEEP_INK}, "spacing": SECTION_PAD, "css": repaint(DEEP, DEEP_INK)})
-variation("section-ink", "Ink", "section-ink", GROUP, {"color": {"background": c("base"), "text": c("ink")}, "spacing": SECTION_PAD, "css": "&{color-scheme:var(--wp--custom--color-scheme-inverse);}"})
+variation("section-ink", "Ink", "section-ink", GROUP, {"color": {"background": c("base"), "text": c("ink")}, "spacing": SECTION_PAD, "css": "&{color-scheme:var(--wp--custom--color--scheme-inverse, var(--wp--custom--color-scheme-inverse));}"})
 variation("section-paper", "Paper", "section-paper", GROUP, {"color": {"background": c("surface"), "text": c("ink")}, "spacing": SECTION_PAD})
 variation("group-box", "Box", "box", GROUP, {"border": {"color": "currentColor", "width": "2px", "style": "solid", "radius": custom("shape", "radius")}, "spacing": {"padding": {k: sp("40") for k in ("top", "bottom", "left", "right")}}})
 

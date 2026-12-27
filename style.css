@@ -14,7 +14,7 @@ Tags: news, blog, entertainment, grid-layout, one-column, two-columns, custom-co
 */
 
 :root {
-	color-scheme: var(--wp--custom--color-scheme);
+	color-scheme: var(--wp--custom--color--scheme, var(--wp--custom--color-scheme));
 	--gunnr-advance: var(--wp--custom--typography--wordmark-advance);
 	--gunnr-rule: var(--wp--custom--shape--rule);
 	--gunnr-edge: clamp(1rem, 3vw, 2rem);

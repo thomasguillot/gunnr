@@ -20,6 +20,6 @@
 				"right": "var(--wp--style--root--padding-right)"
 			}
 		},
-		"css": "&{color-scheme:var(--wp--custom--color-scheme-inverse);}"
+		"css": "&{color-scheme:var(--wp--custom--color--scheme-inverse, var(--wp--custom--color-scheme-inverse));}"
 	}
 }

@@ -220,23 +220,40 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 let checked = 0;
 let failed = 0;
-for ( const file of [ 'theme.json', ...list( '' ), ...list( 'colors' ) ] ) {
-	for ( const scheme of [ 'light', 'dark' ] ) {
-		const results = await page.evaluate( measure, {
-			base: properties( theme ),
-			style: properties( read( file ) ),
-			scheme,
-			surfaces,
-			pairs,
+const styles = [ 'theme.json', ...list( '' ) ];
+const cases = [ ...styles, ...list( 'colors' ) ].flatMap( ( file ) =>
+	[ 'light', 'dark' ].map( ( scheme ) => ( {
+		name: `${ file }, ${ scheme }`,
+		style: properties( read( file ) ),
+		scheme,
+	} ) )
+);
+// A palette on a style keeps its own color scheme.
+for ( const style of styles ) {
+	for ( const palette of list( 'colors' ) ) {
+		cases.push( {
+			name: `${ palette } on ${ style }`,
+			style: `${ properties( read( style ) ) };${ properties( read( palette ) ) }`,
+			scheme: read( palette ).settings.custom.color.scheme,
 		} );
-		checked += results.length;
-		for ( const { name, least, measured } of results ) {
-			if ( measured < least ) {
-				failed++;
-				console.error(
-					`${ file }, ${ scheme }: ${ name } is ${ measured.toFixed( 2 ) }:1, needs ${ least }:1`
-				);
-			}
+	}
+}
+
+for ( const { name: set, style, scheme } of cases ) {
+	const results = await page.evaluate( measure, {
+		base: properties( theme ),
+		style,
+		scheme,
+		surfaces,
+		pairs,
+	} );
+	checked += results.length;
+	for ( const { name, least, measured } of results ) {
+		if ( measured < least ) {
+			failed++;
+			console.error(
+				`${ set }: ${ name } is ${ measured.toFixed( 2 ) }:1, needs ${ least }:1`
+			);
 		}
 	}
 }

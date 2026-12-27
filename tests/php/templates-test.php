@@ -131,6 +131,32 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A palette changes the colors of any style, so it has to say which color scheme they are for.
+	 */
+	public function test_a_palette_brings_the_color_scheme_of_its_style() {
+		$schemes = array();
+		foreach ( glob( get_theme_file_path( 'styles/*.json' ) ) as $file ) {
+			$style                       = wp_json_file_decode( $file, array( 'associative' => true ) );
+			$schemes[ $style['title'] ] = $style['settings']['custom']['colorScheme'];
+		}
+		$schemes['Home'] = wp_get_global_settings( array( 'custom', 'colorScheme' ), array( 'origin' => 'base' ) );
+
+		foreach ( glob( get_theme_file_path( 'styles/colors/*.json' ) ) as $file ) {
+			$palette = wp_json_file_decode( $file, array( 'associative' => true ) );
+			$this->assertSame( $schemes[ $palette['title'] ], $palette['settings']['custom']['color']['scheme'], $palette['title'] );
+		}
+	}
+
+	/**
+	 * A child theme replaces a variation by its file name, whichever folder it is in.
+	 */
+	public function test_every_variation_has_a_file_name_of_its_own() {
+		$names = array_map( 'basename', array_merge( glob( get_theme_file_path( 'styles/*.json' ) ), glob( get_theme_file_path( 'styles/*/*.json' ) ) ) );
+
+		$this->assertSame( array_unique( $names ), $names );
+	}
+
+	/**
 	 * A list without stories and a search without results are not the same news.
 	 */
 	public function test_an_empty_search_does_not_read_like_an_empty_section() {

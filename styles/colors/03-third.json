@@ -85,8 +85,16 @@
 				"deep": "light-dark(#160d11, #1c191a)",
 				"deepInk": "light-dark(#ffd6e4, #ffb3cf)",
 				"band": "light-dark(#ff9cc0, #262123)",
-				"field": "light-dark(color-mix(in oklab, #160d11 62%, #ffd6e4), color-mix(in oklab, #f8f5f6 62%, #0d0b0c))"
+				"field": "light-dark(color-mix(in oklab, #160d11 62%, #ffd6e4), color-mix(in oklab, #f8f5f6 62%, #0d0b0c))",
+				"scheme": "dark",
+				"schemeInverse": "light"
 			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "light-dark(#0d0b0c, var(--wp--preset--color--base))",
+			"text": "light-dark(#f8f5f6, var(--wp--preset--color--ink))"
 		}
 	}
 }
