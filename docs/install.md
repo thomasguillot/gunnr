@@ -8,9 +8,9 @@ This page is for site owners. It takes a few minutes, and you do not need to kno
 
 Gunnr comes with three made-up magazines. You can open each one in your browser without installing anything:
 
-- [Two Blocks Over](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/two-blocks-over/blueprint.json), about food and the city
-- [Doors at Eight](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/doors-at-eight/blueprint.json), about music and film
-- [The Ellery Post](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/ellery-post/blueprint.json), about soccer
+- [Gunnr](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/gunnr/blueprint.json), about soccer
+- [Citrus](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/citrus/blueprint.json), about food and the city
+- [Velvet](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/velvet/blueprint.json), about music and film
 
 Each uses another style. Nothing you do there is kept.
 
