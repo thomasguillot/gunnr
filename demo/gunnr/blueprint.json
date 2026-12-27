@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Gunnr demo",
-		"description": "The Gunnr magazine theme with its soccer demo, from a city whose football team won the league.",
+		"description": "The Gunnr magazine theme with its soccer demo: the front page of a made-up city whose team has won the league.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {

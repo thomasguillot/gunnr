@@ -4,7 +4,7 @@ What was tested, how, and what was not. The target is WCAG 2.2, level AA.
 
 == Tested ==
 
-The pages are those of a demo site with a made-up soccer magazine, called Gunnr like the theme. Citrus, the demo magazine in the style of that name whose stories are in the screenshot, uses the same templates and was not tested on its own.
+The pages are those of a demo site with a made-up soccer magazine, called Gunnr like the theme. Citrus, the demo magazine about food, uses the same templates and was not tested on its own.
 
 With axe-core (all its rules, best practices included), in Chrome: the front page, six articles, a long read and a review among them, three section fronts, the blog home, an author, search with and without results, the not-found page, five pages and a page with every pattern. Signal at 1280 pixels, Signal, Night at 1280 and 390, Gazette, Velvet, Fern and Concrete at 1280, and Citrus at 390. No violations on the pages. The page of patterns has no title and no level 1 heading of its own, and holds both headers, so two search forms there share a name.
 
