@@ -119,6 +119,65 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * What the seed marks as its own, a later run may delete, so it must take nothing over.
+	 */
+	public function test_nothing_that_the_owner_made_becomes_the_demos() {
+		$account  = self::factory()->user->create(
+			array(
+				'user_login'   => 'gunnr-demo-walt',
+				'display_name' => 'Walter',
+				'role'         => 'author',
+			)
+		);
+		$category = self::factory()->category->create(
+			array(
+				'name' => 'Food',
+				'slug' => 'eat',
+			)
+		);
+		$tag      = self::factory()->tag->create( array( 'name' => 'lunch' ) );
+		$picture  = self::factory()->post->create(
+			array(
+				'post_type'   => 'attachment',
+				'post_status' => 'inherit',
+			)
+		);
+		$keeper   = gunnr_demo_author( 'minh', array( 'Minh', 'Averill', 'Cooks.' ) );
+		$writer   = gunnr_demo_author( 'walt', array( 'Walt', 'Pembry', 'Walks.' ) );
+		$this->assertNotSame( $account, $writer );
+		$this->assertSame( $category, gunnr_demo_section( 'Eat', 'eat', 'Where to sit down.' ) );
+		$story = self::factory()->post->create( array( 'post_author' => $writer ) );
+		gunnr_demo_tags( $story, array( 'lunch' ) );
+		wp_set_post_terms( $story, array(), 'post_tag' );
+
+		$parent = gunnr_demo_term( 'Walks', 'category', 'section-walks' )['term_id'];
+		$child  = self::factory()->category->create( array( 'parent' => $parent ) );
+		$binned = gunnr_demo_term( 'ferry', 'post_tag', 'tag' )['term_id'];
+		$thrown = self::factory()->post->create();
+		wp_set_post_terms( $thrown, array( $binned ), 'post_tag' );
+		wp_trash_post( $thrown );
+
+		gunnr_demo_clean(
+			array(
+				'categories' => array(),
+				'comments'   => array(),
+			),
+			array(),
+			array( $keeper )
+		);
+
+		$this->assertSame( 'Walter', get_userdata( $account )->display_name, 'An account of the owner was taken over.' );
+		$this->assertNotNull( term_exists( $category, 'category' ), 'A category of the owner was taken over.' );
+		$this->assertNotNull( term_exists( $tag, 'post_tag' ), 'A tag of the owner was taken over.' );
+		$this->assertNotNull( get_post( $picture ), 'A picture of the owner is gone.' );
+		$this->assertNotNull( term_exists( $parent, 'category' ), 'A section with a category of the owner below it is gone.' );
+		$this->assertSame( $parent, get_category( $child )->parent );
+		$this->assertSame( 'publish', get_post_status( $story ), 'A story under a demo writer is gone.' );
+		$this->assertSame( $keeper, (int) get_post( $story )->post_author );
+		$this->assertNotNull( term_exists( $binned, 'post_tag' ), 'A tag of a story in the trash is gone.' );
+	}
+
+	/**
 	 * A section of the magazine may have the address of one that the owner has made.
 	 */
 	public function test_a_category_of_the_owner_is_used_as_it_is() {
