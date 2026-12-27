@@ -1,6 +1,6 @@
 # Styles
 
-Six styles, each by day and by night, or light and dark. A style sets the colors, type, texture, corners and rules. Its title says which side it is, such as **Gazette, Night**.
+Six styles, each by day and by night, or light and dark. A style sets the colors, type, texture, corners and rules. Its title says which side it is, such as Gazette, Night.
 
 This page is for site owners. After it, you can pick a style, mix two of them and color a part of a page.
 
@@ -50,10 +50,10 @@ Gray and orange, with heavy headlines, sans-serif text, thin rules and grid pape
 
 Pick the style first, because a style sets everything. Then change one part of it:
 
-Both parts have the name of the style they come from.
-
 - A **palette** takes the colors of another style and leaves the rest alone. It is under **Colors**, **Edit palette**, **Palettes**.
 - A **typeset** takes the lettering of another style. It is under **Typography**, **Typesets**.
+
+Both parts have the name of the style they come from.
 
 ## Pictures in the style’s tones
 
