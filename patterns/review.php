@@ -32,7 +32,7 @@
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'For', 'gunnr' ); ?></h3>
+<h3 class="wp-block-heading has-lg-font-size"><?php echo esc_html_x( 'For', 'heading of the points in favor in a review', 'gunnr' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:list {"className":"is-style-ruled"} -->
@@ -52,7 +52,7 @@
 
 <!-- wp:column {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Against', 'gunnr' ); ?></h3>
+<h3 class="wp-block-heading has-lg-font-size"><?php echo esc_html_x( 'Against', 'heading of the points against in a review', 'gunnr' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:list {"className":"is-style-ruled"} -->

@@ -19,6 +19,10 @@ def T(s):
     return "<?php esc_html_e( '%s', 'gunnr' ); ?>" % esc(s)
 
 
+def X(s, context):
+    return "<?php echo esc_html_x( '%s', '%s', 'gunnr' ); ?>" % (esc(s), esc(context))
+
+
 def A(s):
     """A translated string as the whole value of a block attribute. finish() turns it into PHP that prints JSON."""
     return "@@%s@@" % s
@@ -216,7 +220,7 @@ def excerpt(words=24, **o):
 
 
 READ = d("post-time-to-read", displayAsRange=False)
-BY = p("<?php echo esc_html_x( 'By', 'before the name of an author', 'gunnr' ); ?>", "gunnr-by", raw=True)
+BY = p(X("By", "before the name of an author"), "gunnr-by", raw=True)
 
 
 def byline(avatar=False, read=False):
@@ -406,8 +410,8 @@ pattern("review", "Review", "A verdict with a score, the case for and against, a
         group([
             group([p('4 <span class="gunnr-out-of">%s</span>' % T("out of 5"), "is-style-number", raw=True), group([h(2, "The verdict", "is-style-label"), p("A quiet film that trusts you to keep up. It is at its best when nobody is talking.", "is-style-lead")], gap=sp("30"))], "gunnr-verdict", gap=sp("40")),
             columns([
-                column([h(3, "For", size="lg"), ul([T("The light, in every scene"), T("Two leads who listen to each other"), T("An ending that does not explain itself")], "is-style-ruled")], gap=sp("20")),
-                column([h(3, "Against", size="lg"), ul([T("A slow first half hour"), T("One storm too many")], "is-style-ruled")], gap=sp("20")),
+                column([h(3, X("For", "heading of the points in favor in a review"), raw=True, size="lg"), ul([T("The light, in every scene"), T("Two leads who listen to each other"), T("An ending that does not explain itself")], "is-style-ruled")], gap=sp("20")),
+                column([h(3, X("Against", "heading of the points against in a review"), raw=True, size="lg"), ul([T("A slow first half hour"), T("One storm too many")], "is-style-ruled")], gap=sp("20")),
             ], gap=sp("40")),
             table(None, [["Director", "Name of the director"], ["Length", "104 minutes"], ["In theaters", "Friday"]], "is-style-facts"),
         ], "gunnr-panel gunnr-review", gap=sp("40")), width=720)
