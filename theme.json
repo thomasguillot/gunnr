@@ -1238,7 +1238,7 @@
 					"fontSize": "1rem",
 					"lineHeight": "1.4"
 				},
-				"css": "& td{font-weight:500}& thead .gaffr-racing-results__position{font-weight:600 !important}& tbody .gaffr-racing-results__position{font-weight:500 !important}"
+				"css": "& td{font-weight:500}"
 			}
 		}
 	},
