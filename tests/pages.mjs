@@ -463,9 +463,7 @@ try {
 		const outside =
 			parseFloat( outlineOffset ) + parseFloat( outlineWidth );
 		const box = link.getBoundingClientRect();
-		const band = link
-			.closest( '.gunnr-masthead' )
-			.getBoundingClientRect();
+		const band = link.closest( '.gunnr-masthead' ).getBoundingClientRect();
 		return {
 			above: band.top - ( box.top - outside ),
 			below: box.bottom + outside - band.bottom,
@@ -478,28 +476,34 @@ try {
 	);
 
 	await page.goto( urls.product );
-	const sale = await page.locator( '.woocommerce span.onsale' ).evaluate( ( badge ) => {
-		const context = document.createElement( 'canvas' ).getContext( '2d' );
-		const luminance = ( color ) => {
-			context.fillStyle = color;
-			context.fillRect( 0, 0, 1, 1 );
-			const [ r, g, b ] = [ ...context.getImageData( 0, 0, 1, 1 ).data ]
-				.slice( 0, 3 )
-				.map( ( value ) => {
-					const c = value / 255;
-					return c <= 0.04045
-						? c / 12.92
-						: ( ( c + 0.055 ) / 1.055 ) ** 2.4;
-				} );
-			return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-		};
-		const style = window.getComputedStyle( badge );
-		const [ dark, light ] = [
-			luminance( style.color ),
-			luminance( style.backgroundColor ),
-		].sort( ( a, b ) => a - b );
-		return ( light + 0.05 ) / ( dark + 0.05 );
-	} );
+	const sale = await page
+		.locator( '.woocommerce span.onsale' )
+		.evaluate( ( badge ) => {
+			const context = document
+				.createElement( 'canvas' )
+				.getContext( '2d' );
+			const luminance = ( color ) => {
+				context.fillStyle = color;
+				context.fillRect( 0, 0, 1, 1 );
+				const [ r, g, b ] = [
+					...context.getImageData( 0, 0, 1, 1 ).data,
+				]
+					.slice( 0, 3 )
+					.map( ( value ) => {
+						const c = value / 255;
+						return c <= 0.04045
+							? c / 12.92
+							: ( ( c + 0.055 ) / 1.055 ) ** 2.4;
+					} );
+				return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+			};
+			const style = window.getComputedStyle( badge );
+			const [ dark, light ] = [
+				luminance( style.color ),
+				luminance( style.backgroundColor ),
+			].sort( ( a, b ) => a - b );
+			return ( light + 0.05 ) / ( dark + 0.05 );
+		} );
 	check( 'The badge of a sale can be read', sale >= 4.5, sale );
 
 	await page.goto( urls.product );

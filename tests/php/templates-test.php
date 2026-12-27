@@ -136,7 +136,7 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	public function test_a_palette_brings_the_color_scheme_of_its_style() {
 		$schemes = array();
 		foreach ( glob( get_theme_file_path( 'styles/*.json' ) ) as $file ) {
-			$style                       = wp_json_file_decode( $file, array( 'associative' => true ) );
+			$style                      = wp_json_file_decode( $file, array( 'associative' => true ) );
 			$schemes[ $style['title'] ] = $style['settings']['custom']['colorScheme'];
 		}
 		$schemes['Home'] = wp_get_global_settings( array( 'custom', 'colorScheme' ), array( 'origin' => 'base' ) );
