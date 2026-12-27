@@ -28,7 +28,7 @@ They need Python 3.10 or later and nothing else. `npm run build` runs both.
 - **The blocks on a page:** the pattern behind its template. A template is one line that points to a pattern, and those patterns start with `hidden-`.
 - **Something `theme.json` cannot express:** `style.css`.
 - **Which stories a list shows:** `functions.php`.
-- **The blocks of Gaffr:** `assets/css/gaffr.css`, which only loads with that plugin.
+- **The blocks of Gaffr:** `assets/css/gaffr.css`, which only loads with that plugin. Their type, and that of the results of Gaffr Racing, is in `gaffr()` in `bin/build-theme-json.py`.
 
 The [README](../../README.md#structure) has the full list, with every function, the classes that `functions.php` reads and the places a story list can have.
 

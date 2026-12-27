@@ -21,7 +21,7 @@ With axe-core on the front page, stories, sections, search and pages. By keyboar
 ## What was not tested
 
 - Screen readers.
-- Forced colors, such as the contrast themes of Windows. There are styles for them, but nobody has looked at them yet.
+- Forced colors, such as the contrast themes of Windows. There are styles for them, but only the top of the front page has been looked at, in a simulation in Chrome.
 - Real phones and tablets.
 - A palette of one style mixed with the type of another.
 
