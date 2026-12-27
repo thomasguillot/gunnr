@@ -306,6 +306,20 @@ def gaffr():
             "gaffr-racing/results": results}
 
 
+# How long things move, by what they are for, and along which curve. The same in
+# Plastc, Base Layr and Gunnr. The stylesheets set the times to zero for visitors
+# who ask for reduced motion.
+MOTION = {
+    "press": "160ms",
+    "hover": "125ms",
+    "small": "200ms",
+    "large": "300ms",
+    "leave": "150ms",
+    "spin": "700ms",
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+}
+
 theme = {
     "$schema": SCHEMA,
     "version": 3,
@@ -322,6 +336,7 @@ theme = {
         "custom": {
             "colorScheme": "light", "colorSchemeInverse": "dark",
             "color": custom_color("home"),
+            "motion": MOTION,
             "shape": shape("home"),
             "typography": {**FACE_SETTINGS, **type_settings("home")},
         },

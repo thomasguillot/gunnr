@@ -20,6 +20,17 @@ Tags: news, blog, entertainment, grid-layout, one-column, two-columns, custom-co
 	--gunnr-edge: clamp(1rem, 3vw, 2rem);
 }
 
+@media (prefers-reduced-motion: reduce) {
+
+	html:root {
+		--wp--custom--motion--press: 0ms;
+		--wp--custom--motion--hover: 0ms;
+		--wp--custom--motion--small: 0ms;
+		--wp--custom--motion--large: 0ms;
+		--wp--custom--motion--leave: 0ms;
+	}
+}
+
 body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -83,6 +94,25 @@ body:not(.block-editor-iframe__body) .wp-site-blocks {
 .wp-element-button,
 .wp-block-button__link {
 	cursor: pointer;
+}
+
+.wp-block-navigation a {
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease, border-color var(--wp--custom--motion--hover) ease;
+}
+
+:is(.wp-element-button, .wp-block-button__link, .wp-block-navigation-overlay-close, .wp-block-navigation__responsive-container-open) {
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease, border-color var(--wp--custom--motion--hover) ease, scale var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
+}
+
+:is(.wp-element-button, .wp-block-button__link, .wp-block-navigation-overlay-close, .wp-block-navigation__responsive-container-open):active:not(:disabled, [aria-disabled="true"]) {
+	scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:is(.wp-element-button, .wp-block-button__link, .wp-block-navigation-overlay-close, .wp-block-navigation__responsive-container-open):active:not(:disabled, [aria-disabled="true"]) {
+		scale: none;
+	}
 }
 
 :not(.is-style-outline) > .wp-element-button:is(.has-background, .has-text-color):is(:hover, :active) {
@@ -763,6 +793,15 @@ body .woocommerce span.onsale {
 	text-underline-offset: 0.35em;
 }
 
+.wp-block-navigation .has-child:not(.open-always) > .wp-block-navigation__submenu-container {
+	transform-origin: top;
+	transition: opacity var(--wp--custom--motion--small) var(--wp--custom--motion--ease-out), scale var(--wp--custom--motion--small) var(--wp--custom--motion--ease-out);
+}
+
+.wp-block-navigation .has-child:not(.open-always) > [aria-expanded="false"] ~ .wp-block-navigation__submenu-container {
+	scale: 0.95;
+}
+
 .wp-block-navigation .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
 	background-color: var(--wp--preset--color--base);
 	border: 2px solid var(--wp--preset--color--ink);
@@ -800,6 +839,10 @@ body .woocommerce span.onsale {
 	flex: none;
 }
 
+.gunnr-header-search.wp-block-search .wp-block-search__input.wp-block-search__input {
+	transition: none;
+}
+
 .gunnr-header-search .wp-block-search__button.has-icon {
 	background-color: transparent;
 	border-color: transparent;
@@ -809,8 +852,11 @@ body .woocommerce span.onsale {
 	padding: min(0.5rem, 2.5vw);
 }
 
-.gunnr-header-search .wp-block-search__button.has-icon:hover {
-	background-color: var(--wp--preset--color--surface);
+@media (hover: hover) and (pointer: fine) {
+
+	.gunnr-header-search .wp-block-search__button.has-icon:hover {
+		background-color: var(--wp--preset--color--surface);
+	}
 }
 
 .gunnr-header-search .wp-block-search__button svg {
@@ -887,6 +933,21 @@ body .woocommerce span.onsale {
 .wp-block-navigation-overlay-close svg {
 	height: min(1.875rem, 9.375vw);
 	width: min(1.875rem, 9.375vw);
+}
+
+.wp-block-navigation__responsive-container.disable-default-overlay.is-menu-open {
+	animation: none;
+}
+
+.is-menu-open .gunnr-sheet {
+	animation: gunnr-sheet-in var(--wp--custom--motion--large) var(--wp--custom--motion--ease-drawer);
+}
+
+@keyframes gunnr-sheet-in {
+
+	from {
+		translate: 0 -100%;
+	}
 }
 
 .gunnr-sheet {
@@ -1739,25 +1800,6 @@ body .woocommerce span.onsale {
 
 	.gunnr-verdict {
 		grid-template-columns: auto minmax(0, 1fr);
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-	:is(.gunnr-card, .gunnr-strip, .gunnr-line) .wp-block-post-featured-image img {
-		transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-	}
-
-	:is(.gunnr-card, .gunnr-strip, .gunnr-line):hover .wp-block-post-featured-image img {
-		scale: 1.025;
-	}
-
-	.wp-element-button,
-	.wp-block-button__link,
-	.wp-block-navigation a,
-	input,
-	textarea {
-		transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 	}
 }
 

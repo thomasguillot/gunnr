@@ -116,6 +116,16 @@
 				"band": "light-dark(#17110f, #2c2325)",
 				"field": "light-dark(color-mix(in oklab, #17110f 62%, #ffffff), color-mix(in oklab, #f8f4f3 62%, #171213))"
 			},
+			"motion": {
+				"press": "160ms",
+				"hover": "125ms",
+				"small": "200ms",
+				"large": "300ms",
+				"leave": "150ms",
+				"spin": "700ms",
+				"easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+				"easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+			},
 			"shape": {
 				"texture": "none",
 				"radius": "0px",
