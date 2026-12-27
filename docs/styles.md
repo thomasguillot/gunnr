@@ -49,6 +49,8 @@ Pick the style first, because a style sets everything. Then change one part of i
 
 Both parts have the name of the style they come from.
 
+For the colors of Home, pick the **Home** palette. **Default** is something else: on Third, Fourth and Goalkeeper it shows Home’s colors turned around.
+
 ## Pictures in the style’s tones
 
 Every style but Home prints the pictures in story lists in its own tones, so any photo sits well on a colored page. The picture at the top of an article, and those in its text, keep their colors.
