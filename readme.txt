@@ -7,7 +7,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A magazine and blog theme with strong headlines, confident color and six styles, each by day and by night.
+A magazine and blog theme with strong headlines, confident color and five styles.
 
 == Description ==
 
@@ -17,13 +17,13 @@ The front page fills itself from your stories and categories. Make a story stick
 
 Under Appearance, Editor, Styles:
 
-* Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete. A style sets colors, texture, type, corners and rules.
+* Five styles: Home, Away, Third, Fourth and Goalkeeper. A style sets colors, texture, type, corners and rules.
 * Palettes: the colors of each style on their own, to mix with another style.
 * Typesets: the lettering of each style on its own.
 
 Pick the style first, then a palette or a typeset.
 
-Every style but Signal prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
+Every style but Home prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
 
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
@@ -51,7 +51,7 @@ The sign-up box shows when the site has a published page with the slug newslette
 
 = My pictures are not in full color. Why? =
 
-The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block, go to Styles, Filters, Duotone and choose Unset, the crossed-out circle. The Signal style does not do this.
+The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block, go to Styles, Filters, Duotone and choose Unset, the crossed-out circle. The Home style does not do this.
 
 = I set a static front page. Where does its content go? =
 
@@ -70,7 +70,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.0.0 =
 * First version.
 * A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
-* Six styles, each by day and by night: Signal, Gazette, Velvet, Citrus, Fern and Concrete, with palettes and typesets to mix.
+* Five styles: Home, Away, Third, Fourth and Goalkeeper, with palettes and typesets to mix.
 * Story pictures in the tones of the style, through the duotone filter of WordPress.
 * Section styles for the Group block: Color, Deep, Ink and Paper.
 * Seventeen magazine patterns and six for use inside a story, two headers and two footers.
@@ -109,4 +109,4 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The screenshot shows the Signal style, with Gunnr as the site title and the stories of Citrus, a demo magazine about food and the city. That magazine, and the people and places named in it and in the patterns, are made up.
+The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The screenshot shows the Home style, with Gunnr as the site title and the stories of the soccer demo. That magazine, and the people and places named in it and in the patterns, are made up.

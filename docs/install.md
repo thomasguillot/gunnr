@@ -8,9 +8,9 @@ This page is for site owners. It takes a few minutes, and you do not need to kno
 
 Gunnr comes with three made-up magazines. You can open each one in your browser without installing anything:
 
-- [Gunnr](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/gunnr/blueprint.json), about soccer
-- [Citrus](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/citrus/blueprint.json), about food and the city
-- [Velvet](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/velvet/blueprint.json), about music and film
+- [Home](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint.json), about soccer
+- [Away](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/away/blueprint.json), about food and the city
+- [Third](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/third/blueprint.json), about music and film
 
 Each uses another style. Nothing you do there is kept.
 
@@ -41,7 +41,7 @@ These are the first things to set:
 
 1. **Your name.** Go to **Appearance**, **Editor**, **Identity** and fill in the site title and tagline. The title is set large, and Gunnr sizes it to fit. You can add a logo here too.
 2. **Your menu.** Go to **Appearance**, **Editor**, **Navigation** and add your sections. Until you do, the header lists your pages. [Edit the menu](headers-and-footers.md#edit-the-menu) says how.
-3. **Your style.** Go to **Appearance**, **Editor**, **Styles**, choose **Browse styles** and pick one of [the six](styles.md), by day or by night.
+3. **Your style.** Go to **Appearance**, **Editor**, **Styles**, choose **Browse styles** and pick one of [the five](styles.md).
 
 <!-- site: Picture name="styles" -->
 

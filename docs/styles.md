@@ -1,6 +1,6 @@
 # Styles
 
-Six styles, each by day and by night, or light and dark. A style sets the colors, type, texture, corners and rules. Its title says which side it is, such as Gazette, Night.
+Five styles, named like the kits of a team: Home, Away, Third, Fourth and Goalkeeper. A style sets the colors, type, texture, corners and rules.
 
 This page is for site owners. After it, you can pick a style, mix two of them and color a part of a page.
 
@@ -10,41 +10,35 @@ This page is for site owners. After it, you can pick a style, mix two of them an
 
 <!-- site: TryNote -->
 
-## Signal
+## Home
 
-White, red and near-black, with bold capitals over sentence-case headlines. Square corners, no texture. By day it is the default, and WordPress lists it as **Default**.
+White, red and near-black, with bold capitals over sentence-case headlines. Square corners, no texture. It is the default, and WordPress lists it as **Default**.
 
-<!-- site: StyleShots family="signal" -->
+<!-- site: StyleShots family="home" -->
 
-## Gazette
-
-Navy and pale gold, with serif headlines, thin rules and column lines.
-
-<!-- site: StyleShots family="gazette" -->
-
-## Velvet
-
-Black and pink, with lighter capitals, round corners, pill labels and halftone dots.
-
-<!-- site: StyleShots family="velvet" -->
-
-## Citrus
+## Away
 
 Yellow and navy, with heavy capitals set tight, thick rules and broad diagonal stripes, like a market awning.
 
-<!-- site: StyleShots family="citrus" -->
+<!-- site: StyleShots family="away" -->
 
-## Fern
+## Third
+
+Black and pink, with lighter capitals, round corners, pill labels and halftone dots.
+
+<!-- site: StyleShots family="third" -->
+
+## Fourth
+
+Navy and pale gold, with serif headlines, thin rules and column lines.
+
+<!-- site: StyleShots family="fourth" -->
+
+## Goalkeeper
 
 Green and off-white, with medium-weight headlines in sentence case, slightly round corners and ruled paper.
 
-<!-- site: StyleShots family="fern" -->
-
-## Concrete
-
-Gray and orange, with heavy headlines, sans-serif text, thin rules and grid paper.
-
-<!-- site: StyleShots family="concrete" -->
+<!-- site: StyleShots family="goalkeeper" -->
 
 ## Mix your own
 
@@ -57,7 +51,7 @@ Both parts have the name of the style they come from.
 
 ## Pictures in the style’s tones
 
-Every style but Signal prints the pictures in story lists in its own tones, so any photo sits well on a colored page. The picture at the top of an article, and those in its text, keep their colors.
+Every style but Home prints the pictures in story lists in its own tones, so any photo sits well on a colored page. The picture at the top of an article, and those in its text, keep their colors.
 
 This is WordPress’s own duotone filter. To turn it off for a list:
 
@@ -76,7 +70,7 @@ The Group block has four section styles, under **Styles** in the sidebar. Everyt
 | --- | --- |
 | Color | The main color |
 | Deep | A second, darker color |
-| Ink | The other side of the style: night on a day page, day on a night page |
+| Ink | The page’s colors turned around: dark on a light page, light on a dark one |
 | Paper | The page’s own color |
 
 ## If a style does not apply

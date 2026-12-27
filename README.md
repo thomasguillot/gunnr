@@ -29,47 +29,36 @@ Give a story the **Long Read** template for a full-width opener. Give a page the
 
 Everything is under Appearance, Editor, Styles.
 
-| Style | Natural side | Colors | Type | Texture | Corners and rules |
+| Style | Colors | Type | Texture | Corners and rules | Story pictures |
 | --- | --- | --- | --- | --- | --- |
-| Signal (the default) | Day | White, red, near-black | Bold capitals over sentence-case headlines | None | Square |
-| Gazette | Night | Navy and pale gold | Serif headlines | Column lines | Square, thin rules |
-| Velvet | Night | Black and pink | Lighter capitals | Halftone dots | Round, pill labels |
-| Citrus | Day | Yellow and navy | Heavy capitals, set tight | Broad diagonal stripes | Square, thick rules |
-| Fern | Night | Green and off-white | Medium weight, sentence case | Ruled paper | Slightly round |
-| Concrete | Day | Gray and orange | Heavy, sentence case, sans-serif text | Grid paper | Nearly square, thin rules |
+| Home (the default) | White, red, near-black | Bold capitals over sentence-case headlines | None | Square | In full color |
+| Away | Yellow and navy | Heavy capitals, set tight | Broad diagonal stripes | Square, thick rules | Navy and blue to yellow |
+| Third | Black and pink | Lighter capitals | Halftone dots | Round, pill labels | Black and plum to pale pink |
+| Fourth | Navy and pale gold | Serif headlines | Column lines | Square, thin rules | Navy to ice blue |
+| Goalkeeper | Green and off-white | Medium weight, sentence case | Ruled paper | Slightly round | Darker green to pale lime |
 
-Each style also comes in its other side. The title says which one it is: Gazette, Night and Gazette, Day. Signal by day is what WordPress lists as Default.
+WordPress lists Home as Default.
 
-Every style but Signal prints story pictures in its own tones, so any photo sits well on a colored page:
-
-| Style | Shadows to highlights by day | By night |
-| --- | --- | --- |
-| Gazette | Royal blue to pale gold | Navy to ice blue |
-| Velvet | Black and plum to pink | Black and plum to pale pink |
-| Citrus | Navy and blue to yellow | Navy and blue to cream |
-| Fern | Dark green to off-white | Darker green to pale lime |
-| Concrete | Gray scale | Gray scale, a little darker |
-
-This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Choose **Unset**, the crossed-out circle, to get the picture's own colors back; **Clear** returns to the tones of the style. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
+Every style but Home prints story pictures in its own tones, so any photo sits well on a colored page. This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Choose **Unset**, the crossed-out circle, to get the picture's own colors back; **Clear** returns to the tones of the style. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
 
 A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a typeset (its lettering alone). Both have the name of the style they come from. A palette and a typeset leave the rest of the style alone.
 
-Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the other side of the style) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the style's texture to a section.
+Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the page's colors turned around) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the style's texture to a section.
 
 ### Add a style
 
 In `bin/build-theme-json.py`:
 
-1. Add the colors to `STYLES`, a light side and a dark side, in the order of `NAMES`, and say which side is natural.
+1. Add the colors to `STYLES`, in the order of `NAMES`: those of the page, and those of a section in the Ink style. Say whether the page is light or dark.
 2. Add the strip behind the lead story to `BANDS`. It must differ from `accent`, or the site title's block in the header gets lost.
-3. Add the tones of its pictures to `TONES`, by day and by night. Two are enough when they blend cleanly; add a middle one when they meet in gray.
-4. Add its texture, type, corners and rules to `SHAPE`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
+3. Add the tones of its pictures to `TONES`. Two are enough when they blend cleanly; add a middle one when they meet in gray.
+4. Add its texture, corners and rules to `SHAPE`, and its headlines and reading text to `TYPE`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
 5. Run the script, then `npm run test:contrast`. Text needs 4.5:1 on every surface, and field edges 3:1.
-6. To use it with `demo/export-static.py --style`, add its name to `STYLES` there.
+6. Add its title to the list in `tests/php/templates-test.php`, and its name to `STYLES` in `demo/export-static.py`.
 
 ### Change a typeface
 
-Headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text and the headlines of Gazette use Faustina.
+Headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text and the headlines of Fourth use Faustina.
 
 Everything that depends on a typeface is in `bin/build-theme-json.py`. The only other place that names a font is `gunnr_preload_font()` in `functions.php`.
 
@@ -86,7 +75,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
 | `style.css` | What `theme.json` cannot express |
 | `assets/css/gaffr.css` | Dresses the Gaffr plugin's blocks. Loaded only with the plugin |
-| `assets/css/woocommerce.css` | Keeps the labels of WooCommerce's cart and checkout readable in the night styles. Loaded only with those blocks |
+| `assets/css/woocommerce.css` | Keeps the labels of WooCommerce's cart and checkout readable in the styles with a dark page. Loaded only with those blocks |
 | `functions.php` | See below |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
@@ -139,7 +128,7 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 `bin/`, `demo/`, `tests/`, `blueprint.json`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is a capture of the front page with the stories of Citrus, one of the demo magazines, signed out. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Gunnr, in Signal. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly.
+`screenshot.png` (1200×900) is a capture of the front page with the soccer demo, signed out. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Gunnr, in Home. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly.
 
 ## Development
 
@@ -156,7 +145,7 @@ npm run lint                          # CSS, JavaScript, PHP, Python and shell s
 npm run test:js                       # the scripts for releases and for these checks
 npm run test:generated                # generated files match the scripts in bin/
 npm run test:schemas                  # theme.json, styles and blueprints are valid
-npm run test:contrast                 # text and focus colors of every style, by day and by night
+npm run test:contrast                 # text and focus colors of every style, in both color schemes
 npm run release:archive               # release/gunnr.zip, with a list of its files
 ```
 
@@ -231,11 +220,11 @@ All of them are core blocks.
 
 Open Gunnr in WordPress Playground, as one of three made-up magazines:
 
-- [Gunnr](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/gunnr/blueprint.json), soccer, in the Signal style
-- [Citrus](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/citrus/blueprint.json), food and the city, in Citrus
-- [Velvet](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/velvet/blueprint.json), music and film, in Velvet
+- [Home](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint.json), soccer
+- [Away](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/away/blueprint.json), food and the city
+- [Third](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/third/blueprint.json), music and film
 
-They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens Gunnr, the first of them.
+They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens Home, the first of them.
 
 ## Demo sites
 
