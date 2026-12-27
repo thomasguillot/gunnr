@@ -49,7 +49,7 @@ Pick the style first, because a style sets everything. Then change one part of i
 
 Both parts have the name of the style they come from.
 
-For the colors of Home, pick the **Home** palette. **Default** is something else: on Third, Fourth and Goalkeeper it shows Home’s colors turned around.
+For the colors of Home, pick the **Home** palette. **Default** is something else: on Third, Fourth and Goalkeeper it shows Home’s colors turned around. The small pictures in the list of palettes can show a dark palette in its light colors. On your site it is dark.
 
 ## Pictures in the style’s tones
 
