@@ -25,7 +25,7 @@ Gunnr is a WordPress block theme for magazines and blogs. It has no build step: 
 | --- | --- |
 | `bin/build-theme-json.py` | Writes `theme.json` and everything in `styles/` |
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
-| `style.css`, `assets/css/` | What `theme.json` cannot say. By hand |
+| `style.css`, `assets/` | What `theme.json` cannot say, and the typefaces. By hand |
 | `functions.php` | Loads files, and picks the stories of each list. By hand |
 | `docs/` | The documentation, which the website shows |
 | `demo/` | Three demo sites, each with a style. [Its README](demo/README.md) has the facts of their stories |
@@ -146,6 +146,9 @@ These are the same for Gunnr, Gaffr and its extensions, Base Layr, Plastc and Si
 
 - Show the product as it is on your branch, in WordPress 7.2, in US English.
 - Use light mode and the default style, unless the page is about another one.
+- One size for all: a window of 1280 x 900, and 390 x 844 for a phone, both at density 2. When something is higher than the window, make the window higher, never wider. When something is small, crop closer.
+- PNG for the editor and WP Admin. JPEG, quality 86, for public pages with photos or drawings, and PNG for the others.
+- Many pictures are older than these two rules. When you retake one, use the size and format above, whatever it had.
 - Take public pages signed out. Take the editor and WP Admin signed in, without the admin bar.
 - When the admin bar has to show, the user is James Smith, with a plain blue dot (`#003da5`) as avatar. Only the listing on WordPress.org shows it, because those pictures are of a whole window.
 - When an author shows, it is one of the demo. Never your own name or face.
@@ -156,9 +159,8 @@ These are the same for Gunnr, Gaffr and its extensions, Base Layr, Plastc and Si
 - Point something out with WordPress itself: select the block, open the menu or hover over the choice. Draw no arrow, circle, number or highlight, and blur nothing.
 - Leave out the browser window, the cursor, notices, welcome guides, plugin offers and the messages at the bottom of the editor. A message shows only when the page is about it.
 - Add no border, shadow, background or rounded corner. The website adds its own frame.
-- Do not scale a picture after you took it. Change the window or the density.
+- Do not scale a picture after you took it.
 - Wait for typefaces and images, and ask for reduced motion.
-- PNG for the editor and WP Admin.
 - Retake only the pictures that your change makes untrue.
 - The page has to make sense without the picture. A picture shows no fact that the text leaves out.
 
@@ -174,18 +176,18 @@ Alternative text:
 - **Site:** the demo `home`, soccer in Port Ellery, with the title Gunnr. `demo/seed.php home` makes it, and the blueprint above runs it.
 - **Style:** Home. Another one shows only where the page is about it: `shot-<style>`, and the two demos `away` and `third`.
 - **Facts:** scores, names and dates come from [the demo](demo/README.md#home-soccer). The live match of Gaffr is not in the pictures.
-- **Format:** public pages are JPEG, quality 86, because they hold large drawings. The editor is PNG.
+- **Format:** all public pages are JPEG, because they hold large drawings.
 - **File names:** a letter for the kind, then the slug.
 
-| Name | Shows | Window and density | Crop |
+| Name | Shows | Window | Crop |
 | --- | --- | --- | --- |
-| `t-<template>.jpg` | A page with that template | 1280 x 900, 1.5 | The window |
-| `p-<pattern>.jpg` | A pattern on an empty page | 1280 x 900, 1.5 | The pattern, all of its width |
-| `h-<part>.jpg` | A header or a footer | 1280 x 900, 1.5 | The part |
-| `h-menu.jpg` | The menu on a phone | 390 x 844, 1.5 | The window |
-| `shot-<style>.jpg` | The front page in a style | 1280 x 900, 1 | The window |
-| `demo-<demo>.jpg` | The top of a demo | 1280 x 1024, 2 | The window |
-| `e-<subject>.png` | The editor | 1280 x 720 to 860, 2 | The window, or its right half |
+| `t-<template>.jpg` | A page with that template | 1280 x 900 | The window |
+| `p-<pattern>.jpg` | A pattern on an empty page | 1280 x 900 | The pattern, all of its width |
+| `h-<part>.jpg` | A header or a footer | 1280 x 900 | The part |
+| `h-menu.jpg` | The menu on a phone | 390 x 844 | The window |
+| `shot-<style>.jpg` | The front page in a style | 1280 x 900 | The window |
+| `demo-<demo>.jpg` | The top of a demo | 1280 x 900 | The window |
+| `e-<subject>.png` | The editor | 1280 x 900 | The window, or its right half |
 
 The docs name a picture in a comment that GitHub hides. Leave these in:
 
@@ -214,7 +216,7 @@ import { chromium } from 'playwright';
 const site = 'http://127.0.0.1:9481';
 const path = '/champions-three-points-clear/';
 const file = 'release/t-article.jpg';
-const [ width, height, scale ] = [ 1280, 900, 1.5 ];
+const [ width, height, scale ] = [ 1280, 900, 2 ];
 const show = []; // What to crop to. Empty for the whole window.
 const [ edge, least ] = [ 0, 0 ]; // Room around it, and the least width of the crop.
 const pattern = ''; // A pattern to show on a page of its own, instead of the path.
@@ -319,7 +321,7 @@ Attach the picture to the pull request. `release/` is not in Git. A maintainer t
 2. Compare every label with the text of the page and with the alternative text.
 3. Go through the rules above, from the first to the last.
 4. Compare the size: `file release/t-article.jpg` says how many pixels it has. The width of the window times the density is the most it can be.
-5. Put it beside its neighbors on the same page of the website. Same window, same style, same people.
+5. Put it beside its neighbors on the same page of the website. Same style, same site, same people.
 
 ### For maintainers
 
@@ -337,7 +339,7 @@ The script says which pictures it could not take. It does not see an ugly crop, 
 
 `screenshot.png` is what WordPress shows under Appearance, Themes, and on WordPress.org.
 
-- It shows the front page of the demo `home`, signed out, 1200 x 900, density 1.
+- It shows the front page of the demo `home`, signed out, 1200 x 900, density 1. That is the size WordPress.org asks for, and the only exception to the size above.
 - The title of the site is the name of the theme, Gunnr, in the default style, Home, as it is right after activation.
 - Take it with a script, never by hand. It needs port 9471:
 
