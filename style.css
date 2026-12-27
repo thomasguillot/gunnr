@@ -234,6 +234,11 @@ textarea {
 	z-index: 1;
 }
 
+body .woocommerce span.onsale {
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--accent-ink);
+}
+
 .wp-block-avatar {
 	flex: none;
 	line-height: 0;
@@ -851,6 +856,11 @@ textarea {
 .gunnr-masthead,
 .gunnr-footer .wp-block-column:first-child {
 	container-type: inline-size;
+}
+
+.gunnr-masthead-title a:focus-visible {
+	display: block;
+	outline-offset: -3px;
 }
 
 .gunnr-masthead-title {

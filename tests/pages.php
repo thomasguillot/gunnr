@@ -93,12 +93,21 @@ $checkout = wp_insert_post(
 		'post_status'  => 'publish',
 	)
 );
+$masthead = wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_title'   => 'Test masthead',
+		'post_content' => '<!-- wp:pattern {"slug":"gunnr/header-masthead"} /-->',
+		'post_status'  => 'publish',
+	)
+);
 $product  = new WC_Product_Simple();
 $product->set_name( 'Mug' );
 $product->set_regular_price( '12' );
+$product->set_sale_price( '9' );
 $product->save();
 
-update_option( 'gunnr_test_pages', array_merge( $older, array( $story, $opener, $picture, $checkout, $product->get_id() ) ) );
+update_option( 'gunnr_test_pages', array_merge( $older, array( $story, $opener, $picture, $checkout, $masthead, $product->get_id() ) ) );
 update_option( 'woocommerce_coming_soon', 'no' );
 update_option( 'blogname', 'The Harbor Post' );
 
@@ -107,6 +116,7 @@ echo wp_json_encode(
 		'writer'   => get_author_posts_url( $writer ),
 		'story'    => get_permalink( $story ),
 		'opener'   => get_permalink( $opener ),
+		'masthead' => get_permalink( $masthead ),
 		'product'  => $product->get_permalink(),
 		'checkout' => add_query_arg( 'add-to-cart', $product->get_id(), get_permalink( $checkout ) ),
 	)
