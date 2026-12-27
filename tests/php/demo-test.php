@@ -69,6 +69,73 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The seed deletes what another magazine has left, on a site that may have its own content.
+	 */
+	public function test_cleaning_up_takes_only_what_the_seed_made() {
+		$mark   = static fn( $key ) => array( GUNNR_DEMO_META => $key );
+		$owner  = self::factory()->user->create( array( 'role' => 'author' ) );
+		$admin  = self::factory()->user->create(
+			array(
+				'role'       => 'administrator',
+				'meta_input' => $mark( 'author-ada' ),
+			)
+		);
+		$writer = gunnr_demo_author( 'walt', array( 'Walt', 'Pembry', 'Walks.' ) );
+		$story  = self::factory()->post->create( array( 'post_author' => $owner ) );
+		$page   = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$stale  = self::factory()->post->create( array( 'meta_input' => $mark( 'post-stale' ) ) );
+
+		$comment  = self::factory()->comment->create( array( 'comment_post_ID' => $story ) );
+		$category = self::factory()->category->create();
+		$tag      = self::factory()->tag->create();
+		$shared   = gunnr_demo_term( 'Lunch', 'post_tag', 'tag' )['term_id'];
+		$section  = gunnr_demo_term( 'Eat', 'category', 'section-eat' )['term_id'];
+		$unused   = gunnr_demo_term( 'Walks', 'category', 'section-walks' )['term_id'];
+		wp_set_post_terms( $story, array( $shared ), 'post_tag' );
+		wp_set_post_terms( $story, array( $section ), 'category' );
+
+		gunnr_demo_clean(
+			array(
+				'categories' => array(),
+				'comments'   => array(),
+			),
+			array(),
+			array()
+		);
+
+		$this->assertNotFalse( get_userdata( $owner ), 'An account of the owner is gone.' );
+		$this->assertNotFalse( get_userdata( $admin ), 'An administrator is gone.' );
+		$this->assertSame( 'publish', get_post_status( $story ), 'A story of the owner is gone.' );
+		$this->assertSame( 'publish', get_post_status( $page ), 'A page of the owner is gone.' );
+		$this->assertNotNull( get_comment( $comment ), 'A comment of the owner is gone.' );
+		$this->assertNotNull( term_exists( $category, 'category' ), 'A category of the owner is gone.' );
+		$this->assertNotNull( term_exists( $tag, 'post_tag' ), 'A tag of the owner is gone.' );
+		$this->assertNotNull( term_exists( $shared, 'post_tag' ), 'A tag that the owner uses is gone.' );
+		$this->assertNotNull( term_exists( $section, 'category' ), 'A section that the owner uses is gone.' );
+
+		$this->assertFalse( get_userdata( $writer ) );
+		$this->assertSame( 'trash', get_post_status( $stale ) );
+		$this->assertNull( term_exists( $unused, 'category' ) );
+	}
+
+	/**
+	 * A section of the magazine may have the address of one that the owner has made.
+	 */
+	public function test_a_category_of_the_owner_is_used_as_it_is() {
+		$owned = self::factory()->category->create(
+			array(
+				'name'        => 'Food',
+				'slug'        => 'eat',
+				'description' => 'Ours.',
+			)
+		);
+
+		$this->assertSame( $owned, gunnr_demo_section( 'Eat', 'eat', 'Where to sit down.' ) );
+		$this->assertSame( 'Food', get_term( $owned )->name );
+		$this->assertSame( 'Ours.', get_term( $owned )->description );
+	}
+
+	/**
 	 * WordPress lets a page and a story have one address, and shows the page.
 	 *
 	 * @testWith ["post", "page"]
