@@ -1232,6 +1232,13 @@
 					"lineHeight": "1.4"
 				}
 			},
+			"gaffr/live-scores": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontSize": "1rem",
+					"lineHeight": "1.4"
+				}
+			},
 			"gaffr-racing/results": {
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--sans)",

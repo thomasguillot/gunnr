@@ -297,7 +297,7 @@ LOUD = {
 def gaffr():
     """Gaffr's blocks. WordPress skips these while the plugin is not active."""
     rail = {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.4"}}
-    names = ("scoreboard", "timeline", "match-stats", "lineup", "form-guide", "player-card", "standings")
+    names = ("scoreboard", "timeline", "match-stats", "lineup", "form-guide", "player-card", "standings", "live-scores")
     # The results of Gaffr Racing stand beside the league table, so they are set like it.
     # Its weights are here, not in gaffr.css, so a site without the extension gets none of them.
     results = {**rail, "css": "& td{font-weight:500}"}
