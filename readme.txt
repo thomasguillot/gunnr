@@ -109,4 +109,4 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The screenshot shows Two Blocks Over, a magazine about food and the city, in the Citrus style. That magazine, and the people and places named in it and in the patterns, are made up.
+The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The screenshot shows the Signal style, with Gunnr as the site title and the stories of Two Blocks Over, a demo magazine about food and the city. That magazine, and the people and places named in it and in the patterns, are made up.

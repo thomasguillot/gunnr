@@ -10,7 +10,7 @@ Three made-up magazines show Gunnr at work on three subjects. Every person, plac
 
 ## Open one in your browser
 
-Each magazine has a blueprint for [WordPress Playground](https://playground.wordpress.net/): `demo/<folder>/blueprint.json`. The one at the top of the repository, `blueprint.json`, opens Two Blocks Over, the magazine in the theme's screenshot.
+Each magazine has a blueprint for [WordPress Playground](https://playground.wordpress.net/): `demo/<folder>/blueprint.json`. The one at the top of the repository, `blueprint.json`, opens Two Blocks Over, the magazine whose stories are in the theme's screenshot.
 
 - [The Ellery Post](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/ellery-post/blueprint.json)
 - [Two Blocks Over](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/two-blocks-over/blueprint.json)
