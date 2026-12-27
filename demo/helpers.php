@@ -233,10 +233,13 @@ function gunnr_demo_urls( $ids ) {
  * Removes the revisions of what the seed has written, so that no earlier version
  * of the demo stays behind.
  *
- * @param int[] $ids Posts and pages of the demo.
+ * @param int[] $ids Posts and pages. One without the mark keeps its revisions.
  */
 function gunnr_demo_forget_revisions( $ids ) {
 	foreach ( $ids as $id ) {
+		if ( ! get_post_meta( $id, GUNNR_DEMO_META, true ) ) {
+			continue;
+		}
 		foreach ( wp_get_post_revisions( $id, array( 'check_enabled' => false ) ) as $revision ) {
 			wp_delete_post_revision( $revision );
 		}

@@ -199,7 +199,7 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 			);
 		}
 
-		gunnr_demo_forget_revisions( array( $demo ) );
+		gunnr_demo_forget_revisions( array( $demo, $owned ) );
 
 		$this->assertSame( array(), wp_get_post_revisions( $demo, array( 'check_enabled' => false ) ) );
 		$this->assertNotEmpty( wp_get_post_revisions( $owned, array( 'check_enabled' => false ) ) );
