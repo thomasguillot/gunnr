@@ -100,7 +100,7 @@ $product->save();
 
 update_option( 'gunnr_test_pages', array_merge( $older, array( $story, $opener, $picture, $checkout, $product->get_id() ) ) );
 update_option( 'woocommerce_coming_soon', 'no' );
-update_option( 'blogname', 'The Ellery Post' );
+update_option( 'blogname', 'The Harbor Post' );
 
 echo wp_json_encode(
 	array(

@@ -49,7 +49,7 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	 * @param string   $kind   Kind of meta.
 	 */
 	public function test_a_run_that_stops_leaves_nothing_without_a_mark( $create, $hook, $kind ) {
-		gunnr_demo_folder( 'two-blocks-over' );
+		gunnr_demo_folder( 'citrus' );
 		$left_behind = 0;
 		$stop        = static function ( $id ) use ( &$left_behind ) {
 			$left_behind = $id;

@@ -377,7 +377,7 @@ try {
 	// On a new site, WooCommerce adds its icons to the header after a first visit to the dashboard.
 	await ( await signIn( browser ) ).close();
 	await front.setViewportSize( { width: 320, height: 900 } );
-	for ( const name of [ 'The Ellery Post', 'Neighborhoodly' ] ) {
+	for ( const name of [ 'The Harbor Post', 'Neighborhoodly' ] ) {
 		wp( 'option', 'update', 'blogname', name );
 		await front.goto( SITE );
 		for ( const size of [ '100%', '200%' ] ) {
