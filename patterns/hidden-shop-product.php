@@ -40,11 +40,11 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"gunnr-product-buy","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-product-buy"><!-- wp:group {"className":"gunnr-price","style":{"spacing":{"blockGap":"0.5rem 1.25rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group gunnr-price"><!-- wp:woocommerce/product-price /-->
+<div class="wp-block-group gunnr-product-buy"><!-- wp:group {"className":"gunnr-product-price","style":{"spacing":{"blockGap":"0.5rem 1.25rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group gunnr-product-price"><!-- wp:woocommerce/product-price /-->
 
-<!-- wp:group {"className":"gunnr-price-note","layout":{"type":"default"}} -->
-<div class="wp-block-group gunnr-price-note"><!-- wp:woocommerce/product-sale-badge /--></div>
+<!-- wp:group {"className":"gunnr-product-price-note","layout":{"type":"default"}} -->
+<div class="wp-block-group gunnr-product-price-note"><!-- wp:woocommerce/product-sale-badge /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

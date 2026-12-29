@@ -548,15 +548,15 @@ if ( ! function_exists( 'gunnr_shape_shop_groups' ) ) :
 	 */
 	function gunnr_shape_shop_groups( $block_content, $block, $instance ) {
 		$classes = gunnr_block_classes( $block );
-		if ( in_array( 'gunnr-price', $classes, true ) && preg_match_all( '/\d(?:[\d.,\x{a0}\x{202f} ]*\d)?/u', html_entity_decode( wp_strip_all_tags( $block_content ), ENT_QUOTES, 'UTF-8' ), $prices ) ) {
-			return max( array_map( 'mb_strlen', $prices[0] ) ) > 6 ? preg_replace( '/gunnr-price\b/', 'gunnr-price gunnr-long-price', $block_content, 1 ) : $block_content;
+		if ( in_array( 'gunnr-product-price', $classes, true ) && preg_match_all( '/\d(?:[\d.,\x{a0}\x{202f} ]*\d)?/u', html_entity_decode( wp_strip_all_tags( $block_content ), ENT_QUOTES, 'UTF-8' ), $prices ) ) {
+			return max( array_map( 'mb_strlen', $prices[0] ) ) > 6 ? preg_replace( '/gunnr-product-price\b/', 'gunnr-product-price gunnr-long-price', $block_content, 1 ) : $block_content;
 		}
 
 		if ( in_array( 'gunnr-stocked', $classes, true ) && ! str_contains( $block_content, 'wc-block-product ' ) ) {
 			return '';
 		}
 
-		$product = array_intersect( array( 'gunnr-related', 'gunnr-reviews', 'gunnr-average', 'gunnr-price-note' ), $classes ) ? gunnr_block_product( $instance ) : null;
+		$product = array_intersect( array( 'gunnr-related', 'gunnr-reviews', 'gunnr-average', 'gunnr-product-price-note' ), $classes ) ? gunnr_block_product( $instance ) : null;
 		if ( ! $product ) {
 			return $block_content;
 		}

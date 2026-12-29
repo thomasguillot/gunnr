@@ -500,7 +500,7 @@ try {
 
 	await page.goto( urls.product );
 	const sale = await page
-		.locator( '.gunnr-price .wc-block-components-product-sale-badge' )
+		.locator( '.gunnr-product-price .wc-block-components-product-sale-badge' )
 		.evaluate( ( badge ) => {
 			const context = document
 				.createElement( 'canvas' )

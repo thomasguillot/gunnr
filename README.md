@@ -126,7 +126,7 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-stocked` | A Group block with a list of products | Leaves the group out, heading included, when there is no product |
 | `gunnr-related` | A Group block | Leaves the group out when the product has upsells |
 | `gunnr-reviews`, `gunnr-average` | A Group block | Leaves the group out when reviews are switched off, or while there are none |
-| `gunnr-price`, `gunnr-price-note` | A Group block with a price | Sets a long price smaller, and says when a sale ends |
+| `gunnr-product-price`, `gunnr-product-price-note` | A Group block with a price | Sets a long price smaller, and says when a sale ends |
 | `gunnr-family` | A Terms Query block | Shows the categories that belong to the one on the page |
 
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.

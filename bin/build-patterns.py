@@ -778,7 +778,7 @@ REVIEWS = section([columns([
 
 MORE_TABS = '%s\n<div class="wp-block-woocommerce-product-details alignwide"><!-- wp:accordion -->\n<div role="group" class="wp-block-accordion"><!-- wp:accordion-item -->\n<div class="wp-block-accordion-item"><!-- wp:accordion-heading {"level":2} -->\n<h2 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">%s</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h2>\n<!-- /wp:accordion-heading -->\n\n<!-- wp:accordion-panel -->\n<div role="region" class="wp-block-accordion-panel"></div>\n<!-- /wp:accordion-panel --></div>\n<!-- /wp:accordion-item --></div>\n<!-- /wp:accordion --></div>\n<!-- /wp:woocommerce/product-details -->' % (
     comment("woocommerce/product-details", {"align": "wide", "metadata": {"name": A("Tabs added by plugins")}}), T("More details"))
-PRICE = group([w("product-price"), group([w("product-sale-badge")], "gunnr-price-note")], "gunnr-price", layout=WRAP, gap="0.5rem 1.25rem")
+PRICE = group([w("product-price"), group([w("product-sale-badge")], "gunnr-product-price-note")], "gunnr-product-price", layout=WRAP, gap="0.5rem 1.25rem")
 
 template("shop-product", "Single Product", "single-product", "A product: its name on a block of color across its picture, the price as a large numeral, sizes as buttons and the facts beside it. Then the reviews and what goes with it.", [
     group([NOTICES, group([

@@ -1445,11 +1445,11 @@
 	margin-block-start: var(--wp--preset--spacing--40);
 }
 
-.gunnr-price {
+.gunnr-product-price {
 	align-items: flex-end;
 }
 
-:root .gunnr-price .wc-block-components-product-price {
+:root .gunnr-product-price .wc-block-components-product-price {
 	align-items: flex-end;
 	color: var(--wp--preset--color--link);
 	column-gap: 1.25rem;
@@ -1462,7 +1462,7 @@
 	line-height: var(--wp--custom--typography--numeral-leading);
 }
 
-:root .gunnr-price .wc-block-components-product-price:has(> .woocommerce-Price-amount ~ .woocommerce-Price-amount) {
+:root .gunnr-product-price .wc-block-components-product-price:has(> .woocommerce-Price-amount ~ .woocommerce-Price-amount) {
 	column-gap: 0.12em;
 	font-size: clamp(3rem, 6vw, 4.75rem);
 }
@@ -1475,7 +1475,7 @@
 	font-size: clamp(2rem, 11cqi, 4.75rem);
 }
 
-:root .gunnr-price .wc-block-components-product-price del {
+:root .gunnr-product-price .wc-block-components-product-price del {
 	color: var(--wp--preset--color--ink);
 	font-family: var(--wp--preset--font-family--sans);
 	font-size: 1.0625rem;
@@ -1486,22 +1486,22 @@
 	order: 2;
 }
 
-.gunnr-price-note {
+.gunnr-product-price-note {
 	align-items: center;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 }
 
-.gunnr-price-note:not(:has(*)) {
+.gunnr-product-price-note:not(:has(*)) {
 	display: none;
 }
 
-:root .gunnr-price-note > * {
+:root .gunnr-product-price-note > * {
 	margin: 0;
 }
 
-:root .gunnr-price-note .wc-block-components-product-sale-badge {
+:root .gunnr-product-price-note .wc-block-components-product-sale-badge {
 	box-shadow: none;
 	position: static;
 }
@@ -2077,11 +2077,11 @@ main:has(> .gunnr-to-read) {
 	position: absolute;
 }
 
-.gunnr-product-buy > .gunnr-price:has(+ * .gunnr-ways) + * {
+.gunnr-product-buy > .gunnr-product-price:has(+ * .gunnr-ways) + * {
 	margin-block-start: 0;
 }
 
-.gunnr-product-buy:has(.gunnr-ways) > .gunnr-price,
+.gunnr-product-buy:has(.gunnr-ways) > .gunnr-product-price,
 .gunnr-product-buy:has(.gunnr-ways) .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute-name,
 .gunnr-product-buy:has(.gunnr-ways) .wp-block-woocommerce-add-to-cart-with-options-variation-description {
 	clip-path: inset(50%);
