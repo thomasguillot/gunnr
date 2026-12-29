@@ -127,11 +127,13 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-opening` | The first block of a page, a Group block | Gives the page the template Page, No Title while the group holds a level 1 heading. Read by `inc/pages.php` |
 | `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
 | `gunnr-stocked` | A Group block with a list of products | Leaves the group out, heading included, when there is no product |
-| `gunnr-related` | A Group block | Leaves the group out when the product has upsells |
+| `gunnr-related` | A Group block | Leaves the group out when the product has upsells and the template has a row for them |
 | `gunnr-reviews`, `gunnr-average` | A Group block | Leaves the group out when reviews are switched off, or while there are none |
 | `gunnr-product-price`, `gunnr-product-price-note` | A Group block with a price | Tells the stylesheet how many characters the price has, in `--gunnr-price-length`, so that it fits, and says when a sale ends |
 | `gunnr-family` | A Terms Query block | Shows the categories that belong to the one on the page |
-
+| `gunnr-issue-number` | A Paragraph block bound to `gunnr/issue-number` | Leaves the number out when the product has no attribute Issue |
+| `gunnr-upsells` | A Group block in a product template | Takes the place of the plain list of upsells of WooCommerce. A template without it keeps that list |
+| `gunnr-cart-more` | A Group block with cross-sells in a cart template | Leaves out the list of cross-sells inside the Cart block |
 | `gunnr-shop-part` | A Group block | Loads the stylesheet of the shop patterns. Without WooCommerce, leaves the group out |
 | `gunnr-one-product` | A Group block with a Product block | Leaves the group out when the product is gone |
 | `gunnr-has-stands` | A Group block with a list of categories | Leaves the group out when there is no category |

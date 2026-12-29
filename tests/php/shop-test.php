@@ -619,4 +619,56 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		$html = $this->print_on_product( $this->create_product( array( 'attributes' => array( $fact ) ) ), '<!-- wp:woocommerce/product-specifications /-->' );
 		$this->assertStringContainsString( 'Color', $html );
 	}
+
+	/**
+	 * A shop owner may have a product template from before the theme, or an edited one.
+	 *
+	 * @group shop
+	 */
+	public function test_a_template_without_a_row_for_upsells_keeps_those_of_woocommerce() {
+		$category = self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) );
+		$others   = array();
+		foreach ( array( 'Upsell', 'Related' ) as $name ) {
+			$others[] = $this->create_product(
+				array(
+					'name'         => $name,
+					'category_ids' => array( $category ),
+				)
+			)->get_id();
+		}
+		$product = $this->create_product(
+			array(
+				'category_ids' => array( $category ),
+				'upsell_ids'   => array( $others[0] ),
+			)
+		);
+		$show    = function () use ( $product ) {
+			add_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+			$this->print_on_product( $product, '' );
+			ob_start();
+			do_action( 'woocommerce_after_single_product_summary' );
+			return ob_get_clean();
+		};
+		$group   = '<!-- wp:group {"className":"gunnr-related"} --><div class="wp-block-group gunnr-related">Row</div><!-- /wp:group -->';
+
+		$this->use_template( '<!-- wp:woocommerce/product-details /-->' );
+		$this->assertStringContainsString( 'up-sells', $show() );
+		$this->assertStringContainsString( 'Row', $this->print_on_product( $product, $group ) );
+
+		$this->use_template( '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product"} /-->' );
+		$this->assertStringNotContainsString( 'up-sells', $show() );
+		$this->assertStringNotContainsString( 'Row', $this->print_on_product( $product, $group ) );
+	}
+
+	/**
+	 * An issue can go with a mug, and still lead to the other issues.
+	 *
+	 * @group shop
+	 */
+	public function test_a_product_to_read_shows_its_upsells() {
+		$content = WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/hidden-shop-product-to-read' )['content'];
+
+		$this->assertStringContainsString( 'gunnr-upsells', $content );
+		$this->assertStringNotContainsString( 'gunnr-related', $content );
+	}
 }

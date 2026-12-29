@@ -802,7 +802,8 @@ template("shop-product-to-read", "Product, to Read", "", "An issue, a book or a 
     group([group([PRICE, w("add-to-cart-with-options"), w("product-rating")], "gunnr-product-buy", gap=sp("30")),
            w("product-description")], "gunnr-to-read gunnr-story", align="full"),
     REVIEWS,
-    shelf("Other issues", "related", "gunnr-rack", product_card(3, "md", "3/4"), 6, 6, 1, order="desc", orderBy="date"),
+    shelf("Goes with it", "upsells", "", product_card(), 4, 4, 2, "is-style-section-paper"),
+    shelf("Other issues", "related", "gunnr-rack", product_card(3, "md", "3/4"), 6, 6, 1, order="desc", orderBy="date").replace(" gunnr-related", ""),
     ref("hidden-shop-returns")], files=["single-product-to-read"], frame=False)
 
 pattern("checkout-header", "Header, Checkout", "The site title and a link back to the cart, with nothing else to click.", [], "",

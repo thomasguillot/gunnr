@@ -179,6 +179,43 @@ if ( ! function_exists( 'gunnr_shop_front_page_editor_template' ) ) :
 endif;
 add_filter( 'page_template_hierarchy', 'gunnr_shop_front_page_editor_template' );
 
+if ( ! function_exists( 'gunnr_template_markup' ) ) :
+	/**
+	 * Returns the markup of the template in use, with its patterns and template parts.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return string Block markup. Without a template, that of the header.
+	 */
+	function gunnr_template_markup() {
+		global $_wp_current_template_content;
+		static $known = array();
+
+		$markup = $_wp_current_template_content ? (string) $_wp_current_template_content : '<!-- wp:template-part {"slug":"header"} /-->';
+		$key    = md5( $markup );
+		if ( ! isset( $known[ $key ] ) ) {
+			// A template of the theme names a pattern, which names a part, which names a pattern.
+			for ( $depth = 0; $depth < 4; $depth++ ) {
+				$markup = (string) preg_replace_callback(
+					'#<!-- wp:(pattern|template-part) \{[^}]*"slug":"([^"]+)"[^}]*\} /-->#',
+					static function ( $found ) {
+						if ( 'pattern' === $found[1] ) {
+							$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $found[2] );
+							return $pattern ? $pattern['content'] : '';
+						}
+						$part = get_block_template( get_stylesheet() . '//' . $found[2], 'wp_template_part' );
+						return $part ? $part->content : '';
+					},
+					$markup
+				);
+			}
+			$known[ $key ] = $markup;
+		}
+
+		return $known[ $key ];
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_shop_utility_page_ids' ) ) :
 	/**
 	 * Lists the pages that menus and lists of pages leave out: the cart, the checkout
@@ -619,8 +656,22 @@ if ( ! function_exists( 'gunnr_related_products_without_upsells' ) ) :
 endif;
 add_filter( 'woocommerce_related_products', 'gunnr_related_products_without_upsells', 10, 2 );
 
-// The templates of the theme show upsells as cards, so the plain list of WooCommerce is left out.
-remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+if ( ! function_exists( 'gunnr_leave_out_plain_upsells' ) ) :
+	/**
+	 * Leaves out the plain list of upsells of WooCommerce when the template shows them
+	 * as cards. A template without that row keeps it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return void
+	 */
+	function gunnr_leave_out_plain_upsells() {
+		if ( str_contains( gunnr_template_markup(), 'gunnr-upsells' ) ) {
+			remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+		}
+	}
+endif;
+add_action( 'woocommerce_after_single_product_summary', 'gunnr_leave_out_plain_upsells', 1 );
 
 if ( ! function_exists( 'gunnr_price_length' ) ) :
 	/**
@@ -650,7 +701,7 @@ if ( ! function_exists( 'gunnr_shape_shop_groups' ) ) :
 	 * sale runs, and tells the stylesheet how long a price is, which makes it fit.
 	 *
 	 * A row without products goes with its heading. Related products go when the shop
-	 * owner has chosen upsells, which show in the same place. Reviews go when they
+	 * owner has chosen upsells and the template shows them in the same place. Reviews go when they
 	 * are switched off, and their average as long as there are none.
 	 *
 	 * @since Gunnr 1.0.0
@@ -684,7 +735,7 @@ if ( ! function_exists( 'gunnr_shape_shop_groups' ) ) :
 		}
 
 		if ( in_array( 'gunnr-related', $classes, true ) ) {
-			return array_filter( array_map( 'wc_get_product', $product->get_upsell_ids() ), 'wc_products_array_filter_visible' ) ? '' : $block_content;
+			return str_contains( gunnr_template_markup(), 'gunnr-upsells' ) && array_filter( array_map( 'wc_get_product', $product->get_upsell_ids() ), 'wc_products_array_filter_visible' ) ? '' : $block_content;
 		}
 		if ( in_array( 'gunnr-reviews', $classes, true ) ) {
 			return $product->get_reviews_allowed() && wc_reviews_enabled() ? $block_content : '';
