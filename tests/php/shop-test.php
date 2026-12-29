@@ -86,6 +86,24 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Say which template shows the page.
+	 *
+	 * @param string $markup Block markup.
+	 */
+	private function use_template( $markup ) {
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress sets it for the template of a page.
+		$GLOBALS['_wp_current_template_content'] = $markup;
+	}
+
+	/**
+	 * Forget the template.
+	 */
+	public function tear_down() {
+		$this->use_template( null );
+		parent::tear_down();
+	}
+
+	/**
 	 * Print a block on the page of a product.
 	 *
 	 * @param WC_Product $visited The product.
@@ -255,6 +273,7 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	 * @group shop
 	 */
 	public function test_upsells_take_the_place_of_related_products() {
+		$this->use_template( '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product"} /-->' );
 		$category = self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) );
 		$other    = $this->create_product(
 			array(
@@ -512,5 +531,65 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 			$this->assertStringContainsString( "$title page", $html );
 		}
 		$this->assertStringNotContainsString( 'About page', $html );
+	}
+
+	/**
+	 * Create a variable product whose variations have a picture each, and no picture of its own.
+	 *
+	 * @return WC_Product
+	 */
+	private function create_product_with_pictures_on_variations() {
+		$product = $this->create_variable_product(
+			array(
+				'Red'  => array( 12, '', 'instock' ),
+				'Blue' => array( 12, '', 'instock' ),
+			)
+		);
+		foreach ( $product->get_children() as $id ) {
+			$variation = wc_get_product( $id );
+			$variation->set_image_id( self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' ) );
+			$variation->save();
+		}
+
+		return wc_get_product( $product->get_id() );
+	}
+
+	/**
+	 * Shirts in several colors often have their pictures on the variations only.
+	 *
+	 * @group shop
+	 */
+	public function test_the_gallery_shows_the_pictures_of_variations() {
+		$markup = '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product"} /-->';
+
+		$html = $this->print_on_product( $this->create_product_with_pictures_on_variations(), $markup );
+		$this->assertStringContainsString( 'wc-block-product-gallery-large-image', $html );
+		$this->assertStringContainsString( 'canola', $html );
+		$this->assertStringNotContainsString( 'data-image-id="0"', $html );
+
+		$html = $this->print_on_product( $this->create_product(), $markup );
+		$this->assertStringNotContainsString( 'wc-block-product-gallery-large-image', $html );
+	}
+
+	/**
+	 * WooCommerce puts a video in the place of a placeholder picture, so that has to stay in the gallery.
+	 *
+	 * @group shop
+	 */
+	public function test_a_placeholder_in_the_gallery_stays_a_picture() {
+		$seen = '';
+		add_filter(
+			'render_block_woocommerce/product-image',
+			static function ( $html ) use ( &$seen ) {
+				$seen .= $html;
+				return $html;
+			},
+			99
+		);
+		$this->print_on_product( $this->create_product(), '<!-- wp:woocommerce/product-gallery --><div class="wp-block-woocommerce-product-gallery wc-block-product-gallery"><!-- wp:woocommerce/product-gallery-large-image --><div class="wp-block-woocommerce-product-gallery-large-image wc-block-product-gallery-large-image__inner-blocks"><!-- wp:woocommerce/product-image /--></div><!-- /wp:woocommerce/product-gallery-large-image --></div><!-- /wp:woocommerce/product-gallery -->' );
+		$this->assertStringContainsString( '<img', $seen );
+
+		$html = $this->print_on_product( $this->create_product(), '<!-- wp:woocommerce/product-image /-->' );
+		$this->assertStringContainsString( 'gunnr-no-picture', $html );
 	}
 }

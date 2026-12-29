@@ -8,7 +8,7 @@ This page is for shop owners. After it, you know what each field of a product do
 
 | In the product | On its page |
 | --- | --- |
-| Product image and gallery | The large picture and the small ones below it. Without any, the name stands on a block of color |
+| Product image and gallery | The large picture and the small ones below it. Pictures of variations and videos show there too. Without any, the name stands on a block of color |
 | Short description | The opening below the pictures |
 | Description | The text below that |
 | Variations | A row of buttons for each attribute, such as Size. A choice out of stock is struck out |

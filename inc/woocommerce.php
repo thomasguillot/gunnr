@@ -464,25 +464,76 @@ if ( ! function_exists( 'gunnr_dress_product_image' ) ) :
 endif;
 add_filter( 'render_block_woocommerce/product-image', 'gunnr_dress_product_image', 10, 3 );
 
-if ( ! function_exists( 'gunnr_drop_empty_gallery' ) ) :
+if ( ! function_exists( 'gunnr_first_variation_image' ) ) :
 	/**
-	 * Leaves the gallery out for a product without pictures. The stylesheet then puts
-	 * the name on a block of color of its own.
+	 * Gives a product without a picture that of its first variation with one, so that
+	 * its gallery does not start with the placeholder.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @param string   $block_content Markup of the Product Gallery block.
-	 * @param array    $block         The parsed block.
-	 * @param WP_Block $instance      The block instance.
-	 * @return string
+	 * @param int|string $image   Attachment ID.
+	 * @param WC_Product $product The product.
+	 * @return int|string
 	 */
-	function gunnr_drop_empty_gallery( $block_content, $block, $instance ) {
-		$product = gunnr_block_product( $instance );
+	function gunnr_first_variation_image( $image, $product ) {
+		if ( $image || ! $product instanceof WC_Product_Variable ) {
+			return $image;
+		}
 
-		return $product && ! $product->get_image_id() && ! $product->get_gallery_image_ids() ? '' : $block_content;
+		foreach ( $product->get_visible_children() as $id ) {
+			$found = (int) get_post_thumbnail_id( $id );
+			if ( $found ) {
+				return $found;
+			}
+		}
+
+		return $image;
 	}
 endif;
-add_filter( 'render_block_woocommerce/product-gallery', 'gunnr_drop_empty_gallery', 10, 3 );
+
+if ( ! function_exists( 'gunnr_open_gallery' ) ) :
+	/**
+	 * Leaves the pictures inside a gallery as they are, because WooCommerce puts a
+	 * video in the place of the placeholder.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return array
+	 */
+	function gunnr_open_gallery( $block ) {
+		if ( 'woocommerce/product-gallery' === $block['blockName'] ) {
+			remove_filter( 'render_block_woocommerce/product-image', 'gunnr_dress_product_image' );
+			add_filter( 'woocommerce_product_get_image_id', 'gunnr_first_variation_image', 10, 2 );
+		}
+
+		return $block;
+	}
+endif;
+add_filter( 'render_block_data', 'gunnr_open_gallery' );
+
+if ( ! function_exists( 'gunnr_drop_empty_gallery' ) ) :
+	/**
+	 * Ends what gunnr_open_gallery() started, and leaves out a gallery that holds
+	 * nothing but the placeholder. The stylesheet then puts the name on a block of
+	 * color of its own.
+	 *
+	 * The gallery also shows the pictures of variations, and videos, so its markup is
+	 * what counts, and not the pictures of the product.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Product Gallery block.
+	 * @return string
+	 */
+	function gunnr_drop_empty_gallery( $block_content ) {
+		add_filter( 'render_block_woocommerce/product-image', 'gunnr_dress_product_image', 10, 3 );
+		remove_filter( 'woocommerce_product_get_image_id', 'gunnr_first_variation_image' );
+
+		return preg_match( '#<video\b|data-image-id="[1-9]#', $block_content ) ? $block_content : '';
+	}
+endif;
+add_filter( 'render_block_woocommerce/product-gallery', 'gunnr_drop_empty_gallery' );
 
 if ( ! function_exists( 'gunnr_size_product_name' ) ) :
 	/**

@@ -109,6 +109,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 - Leaves the cart, the checkout and the account out of lists of pages. Below the checkout, `gunnr_checkout_page_ids()` says which pages stay.
 - Puts a filter behind a button, for the block style `is-style-key`.
 - Shows the name of a product without a picture on a block of color, and sets long names and long prices smaller.
+- Shows the pictures of variations when the product has none of its own.
 - Leaves out rows without products, and related products when there are upsells.
 - Shows the categories below the one on the page, or its neighbors.
 - Registers two sources for block bindings: `gunnr/issue-number` is the attribute Issue of a product, and `gunnr/average-rating` its average rating.
