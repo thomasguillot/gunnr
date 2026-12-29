@@ -32,6 +32,8 @@ You do not choose these. They follow the kind of page.
 
 Open the post or page, choose **Template** in the sidebar and pick one.
 
+A page that starts with one of the [full pages](full-pages.md#the-title-of-the-page) uses **Page, No Title** by itself.
+
 ## Change a template
 
 1. Go to **Appearance**, **Editor**, **Templates** and open the template. Click the page to edit it.

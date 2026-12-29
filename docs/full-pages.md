@@ -1,0 +1,52 @@
+# Full pages
+
+A whole page in one pattern: about, subscribe, events, contact, advertise and newsletter.
+
+This page is for editors. After it, you can make one of these pages, name it, and put your own links and forms in.
+
+## Make a page
+
+1. Go to **Pages**, **Add Page**, and give the page a title. The menu shows it.
+2. Open the block inserter, the plus button at the top of the editor.
+3. Choose **Patterns**, then **Gunnr Pages**, and click a pattern.
+4. Replace the text and the pictures with yours, and publish.
+
+<!-- site: PatternShots category="gunnr-pages" -->
+
+| Pattern | What is on it |
+| --- | --- |
+| About Page | The team as a list with the year each one came, what you stand for, and how you got here |
+| Subscribe Page, One Price | One offer with a very large price, two others beside it, questions and a quote |
+| Subscribe Page, Letter | A letter that says why, one price beside three covers, a table that compares, and three stories |
+| Event Page, Poster | The date as large as a poster, the facts, a ticket button, a picture and the program |
+| Event Page, Program | The name across a picture, then the program with large times beside a box with prices |
+| Contact Page | One address for each reason to write, then where you are |
+| Advertise Page | How many people read you, places with sizes and prices, and what you say no to |
+| Newsletter Page | A large promise, the way to sign up, a look inside the last one, and older ones |
+
+## The title of the page
+
+Each of these patterns starts with a large heading of its own. While the pattern is at the top of the page and has that heading, visitors do not see the title of the page above it. The page then uses the template **Page, No Title** without you picking it. The editor still shows the title, because that is where you name the page.
+
+- When you put something above the pattern, or set its first heading to another level, the title of the page shows again.
+- A template that you pick for the page yourself stays.
+- For any other page that brings its own heading, [pick **Page, No Title**](templates.md#the-ones-you-pick).
+- Do not make one of these your home page. The home page shows [your stories](front-page.md), with the content of the page below the first row.
+
+## Links to a page, a product or a form
+
+The buttons lead nowhere until you give them an address. Click a button, then the link in its toolbar.
+
+- **Subscribe and tickets.** Link to a page that says how to pay, or to a product of your shop. The theme needs no shop.
+- **Newsletter.** Put the sign-up form of your newsletter plugin in place of the button, and delete the line below it that says so.
+- **Tickets with a plugin.** Put its block in place of the button in **Event Page, Program**.
+- **Contact.** The addresses open an email. To have a form as well, add the block of your form plugin between the two sections.
+- **Read one first** in **Subscribe Page, Letter** shows your three newest stories. To choose others, choose **Edit pattern**, select the Query Loop block and use its settings.
+
+## Change what is there
+
+- **A portrait in place of initials.** In **About Page**, delete the initials and put an Image block in their place, between the year and the name. It becomes square. In the program of an event, set the width of the image to 44 pixels.
+- **Another person, date or line in the program.** Choose **Edit pattern**, open **List View**, select the group and choose **Duplicate** in its **Options** menu.
+- **A price.** The very large one looks best with up to three characters, such as $5 or $12.
+- **The covers** are Cover blocks with the title of your site and a number. Replace the picture of each.
+- **The color of a section.** See [Color a pattern](patterns.md#color-a-pattern).

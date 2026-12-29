@@ -10,6 +10,8 @@ import os
 import re
 import sys
 
+import page_patterns
+
 
 def esc(s):
     return s.replace("\\", "\\\\").replace("'", "\\'")
@@ -182,9 +184,9 @@ def quote(text, cite, c="is-style-loud", **o):
     return "%s\n<blockquote%s>%s<cite>%s</cite></blockquote>\n<!-- /wp:quote -->" % (comment("quote", b.attrs), b.html(), p(text), T(cite))
 
 
-def art(name, alt, ratio, **o):
+def art(name, alt, ratio, c="", **o):
     """One of the drawings in assets/images/, as an Image block."""
-    b = Box("wp-block-image", "", **o)
+    b = Box("wp-block-image", c, **o)
     k = b.cls + " size-full"
     a = {"aspectRatio": ratio, "scale": "cover", "sizeSlug": "full", "linkDestination": "none", **b.attrs}
     src = "<?php echo esc_url( get_theme_file_uri( 'assets/images/%s' ) ); ?>" % name
@@ -271,7 +273,7 @@ def section_head(var):
 out = []
 
 
-def pattern(slug, name, description, categories, keywords, body, setup="", width=1280, inserter=True, extra=""):
+def pattern(slug, name, description, categories, keywords, body, setup="", width=1280, inserter=True, extra="", since="1.0.0"):
     lines = ["Title: " + name, "Slug: gunnr/" + slug]
     if categories:
         lines.append("Categories: " + ", ".join(categories))
@@ -281,8 +283,8 @@ def pattern(slug, name, description, categories, keywords, body, setup="", width
         lines.append(extra)
     lines.append("Viewport width: %d" % width if inserter else "Inserter: no")
     lines.append("Description: " + description)
-    out.append((slug, "<?php\n/**\n%s\n *\n * @package Gunnr\n * @since Gunnr 1.0.0\n */\n\n%s?>\n%s\n" % (
-        "\n".join(" * " + x for x in lines), setup + "\n\n" if setup else "", finish(body))))
+    out.append((slug, "<?php\n/**\n%s\n *\n * @package Gunnr\n * @since Gunnr %s\n */\n\n%s?>\n%s\n" % (
+        "\n".join(" * " + x for x in lines), since, setup + "\n\n" if setup else "", finish(body))))
 
 
 MAG = ["gunnr"]
@@ -617,6 +619,8 @@ template("page", "Page", "page", "A page: its title at poster size, then its con
     d("post-content", align="full", layout=PAGE, c="gunnr-story", style={"spacing": {"padding": {"bottom": sp("80")}}})])
 
 template("page-no-title", "Page, No Title", "", "A page whose content brings its own heading.", [d("post-content", align="full", layout=PAGE)])
+
+page_patterns.write(sys.modules[__name__])
 
 PARTS = ("header", "header-masthead", "footer", "footer-simple", "navigation-overlay")
 

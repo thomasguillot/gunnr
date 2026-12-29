@@ -4,7 +4,7 @@ These pages are also on the Gunnr site, with live examples and more pictures. Th
 
 **Start**: [Install Gunnr](install.md), [How the front page works](front-page.md), [Your first stories](first-stories.md)
 
-**Design**: [Styles](styles.md), [Patterns](patterns.md), [Templates](templates.md), [Headers and footers](headers-and-footers.md)
+**Design**: [Styles](styles.md), [Patterns](patterns.md), [Full pages](full-pages.md), [Templates](templates.md), [Headers and footers](headers-and-footers.md)
 
 **With Gaffr**: [Match day](match-day.md)
 

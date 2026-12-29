@@ -23,7 +23,7 @@ The front page fills itself:
 
 The footer lists the eight most used top-level categories. A default category that nobody has renamed is left out there, and off the stories in lists; the page of a story still names it.
 
-Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading.
+Give a story the **Long Read** template for a full-width opener. Give a page the **Page, No Title** template when its content brings its own heading. A page that starts with one of the full page patterns gets it by itself.
 
 ## Styles
 
@@ -73,10 +73,13 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | --- | --- |
 | `bin/build-theme-json.py` | Writes `theme.json` and everything in `styles/` |
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
+| `bin/page_patterns.py` | The full pages, for `bin/build-patterns.py` |
 | `style.css` | What `theme.json` cannot express |
 | `assets/css/gaffr.css` | Dresses the Gaffr plugin's blocks. Loaded only with the plugin |
 | `assets/css/woocommerce.css` | Keeps the labels of WooCommerce's cart and checkout readable in the styles with a dark page. Loaded only with those blocks |
+| `assets/css/pages.css` | What the full pages need. Loaded only with one of their sections |
 | `functions.php` | See below |
+| `inc/pages.php` | The group of the full pages in the inserter, their stylesheet, and the template without a title for a page that brings its own |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
 | `tests/` | See Development |
@@ -102,6 +105,8 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-filled` | A Group block | Leaves the group out, heading included, when no list in it found a story |
 | `gunnr-no-stories` | A Group block with a No Results block | Leaves the group out once there is a story |
 | `gunnr-sections` | A Term Template block | Leaves out a default category that nobody has renamed |
+| `gunnr-page-part` | A Group block | Loads the stylesheet of the full pages. Read by `inc/pages.php` |
+| `gunnr-opening` | The first block of a page, a Group block | Gives the page the template Page, No Title while the group holds a level 1 heading. Read by `inc/pages.php` |
 | `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
 
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.
@@ -158,7 +163,7 @@ npm run release:archive && bin/install-wordpress.sh
 npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
-npm run test:pages                    # pages with a long name, no picture, joined letters or a checkout
+npm run test:pages                    # pages with a long name, no picture, joined letters or a checkout, and the full pages in every style
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
@@ -202,6 +207,8 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 ## Patterns
 
 **Gunnr**: lead story with latest five, lead story in color, section row, section cards, section columns, long read band, opinion row, more stories and editor's picks, latest five, story grid, story list, related stories, section heading, newsletter band, pull quote, photo essay, author card.
+
+**Gunnr Pages**, each a whole page: about, subscribe with one price or with a letter, event as a poster or as a program, contact, advertise, newsletter.
 
 **Gunnr Story Parts**, for use inside a story: fact box, review, key figures, questions and answers, timeline, listings.
 

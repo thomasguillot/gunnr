@@ -11,7 +11,7 @@ There is no bundler. The folder is the theme, and you can edit the CSS and the P
 | Script | Writes |
 | --- | --- |
 | `bin/build-theme-json.py` | `theme.json` and everything in `styles/` |
-| `bin/build-patterns.py` | `patterns/`, `templates/` and `parts/` |
+| `bin/build-patterns.py` | `patterns/`, `templates/` and `parts/`. The full pages are in `bin/page_patterns.py`, which it runs |
 
 Do not edit those files by hand. The next run overwrites them, and deletes files it did not write. Change the script, then run it from the theme folder:
 
@@ -28,6 +28,7 @@ They need Python 3.10 or later and nothing else. `npm run build` runs both.
 - **The blocks on a page:** the pattern behind its template. A template is one line that points to a pattern, and those patterns start with `hidden-`.
 - **Something `theme.json` cannot express:** `style.css`.
 - **Which stories a list shows:** `functions.php`.
+- **The full pages:** `bin/page_patterns.py` for the blocks, `assets/css/pages.css` for what `theme.json` cannot say, and `inc/pages.php`.
 - **The blocks of Gaffr:** `assets/css/gaffr.css`, which only loads with that plugin. Their type, and that of the results of Gaffr Racing, is in `gaffr()` in `bin/build-theme-json.py`.
 
 The [README](../../README.md#structure) has the full list, with every function, the classes that `functions.php` reads and the places a story list can have.
@@ -43,6 +44,14 @@ Shapes and type are custom properties too, such as `--wp--custom--shape--radius`
 A Query Loop block can say which place it has, in the `gunnr` key of its `query`: `lead`, `latest`, `fresh`, `picks` and so on. The theme then adds what WordPress cannot do itself: leave out stories that the page has already shown, and put sticky stories first without going over the number asked for. What an editor sets in the block still counts.
 
 A row that finds no story is left out, heading included.
+
+## How a full page works
+
+Every section of a full page has the class `gunnr-page-part`. When one is printed, `inc/pages.php` asks for `assets/css/pages.css`, so other pages do without it. The editors always load it.
+
+The first section also has `gunnr-opening`. While it is the first block of a page and holds a level 1 heading, `gunnr_leave_out_page_title()` puts the template Page, No Title ahead of Pages, so that the page has one main heading. A template picked for the page, or made for its address, comes first, and a page behind a password keeps its title. It looks for the class and not for any heading at the top, so pages from before these patterns stay as they are.
+
+In Event Page, Program the prices come before the program, because a phone shows them first. On wide screens the stylesheet puts them at the end of the line.
 
 ## Work on it
 

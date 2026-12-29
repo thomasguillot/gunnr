@@ -27,11 +27,11 @@ Every style but Home prints the pictures in story lists in its own tones, with t
 
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
-Patterns: two lead stories, three section rows, a long read band, opinion columns, more stories with editor's picks, a latest five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. There are two headers and two footers.
+Patterns: two lead stories, three section rows, a long read band, opinion columns, more stories with editor's picks, a latest five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. Full pages: about, two to subscribe, two for an event, contact, advertise and newsletter. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. There are two headers and two footers.
 
 Section styles for the Group block: Color, Deep, Ink and Paper.
 
-The newsletter patterns hold buttons, not a form. Put the block of your newsletter plugin in their place.
+The newsletter patterns hold buttons, not a form. Put the block of your newsletter plugin in their place. The buttons on the pages to subscribe and for events are links: point them at a page or a product.
 
 == Frequently Asked Questions ==
 

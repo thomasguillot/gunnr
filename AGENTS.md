@@ -12,7 +12,7 @@ Gunnr is a WordPress block theme for magazines and blogs. It has no build step: 
 | Palette, typeset | `styles/colors/`, `styles/typography/` | The colors or the lettering of a style alone |
 | Color, Deep, Ink, Paper | `section-*` | Section styles of the Group block |
 | Print | `print` | The duotone that a style puts on story pictures |
-| Gunnr, Gunnr Story Parts | `gunnr`, `gunnr-story-parts` | The two groups of patterns |
+| Gunnr, Gunnr Pages, Gunnr Story Parts | `gunnr`, `gunnr-pages`, `gunnr-story-parts` | The groups of patterns |
 
 - Say story for a post and section for a category, in docs and in the demo.
 - Say style. Kit is where the names come from, and not a word on the screen.
@@ -24,9 +24,10 @@ Gunnr is a WordPress block theme for magazines and blogs. It has no build step: 
 | Path | What it holds |
 | --- | --- |
 | `bin/build-theme-json.py` | Writes `theme.json` and everything in `styles/` |
-| `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
+| `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/`. The full pages are in `bin/page_patterns.py` |
 | `style.css`, `assets/` | What `theme.json` cannot say, and the typefaces. By hand |
 | `functions.php` | Loads files, and picks the stories of each list. By hand |
+| `inc/pages.php` | What the full pages need. By hand |
 | `docs/` | The documentation, which the website shows |
 | `demo/` | Three demo sites, each with a style. [Its README](demo/README.md) has the facts of their stories |
 | `tests/` | The tests |
@@ -74,7 +75,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:php` | PHPUnit, without and with WooCommerce |
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
-| `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout |
+| `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, and the full pages in every style |
 | `npm test` | All tests, also those above |
 
 - The tests empty the tables of that database. Never point them at one that matters.
@@ -111,7 +112,7 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 - the slugs of patterns, `gunnr/lead-story`, and of templates and parts
 - the slugs of colors, sizes, typefaces, spaces and duotones
 - the slugs of block styles, which are classes in posts: `is-style-section-ink`
-- the `gunnr` key in the query of a Query Loop, and the classes that `functions.php` reads. The [README](README.md#structure) lists both
+- the `gunnr` key in the query of a Query Loop, and the classes that `functions.php` and `inc/pages.php` read. The [README](README.md#structure) lists both
 
 File names in `styles/` may change. The slug inside may not.
 
@@ -124,7 +125,7 @@ In one pull request:
 | What people see or do | Its page in `docs/`, and the pictures it makes untrue |
 | Which stories a list shows | [The front page](docs/front-page.md), and the lists in the README |
 | A style, palette or typeface | [Styles](docs/styles.md), and the steps under [Add a style](README.md#add-a-style) |
-| A pattern | [Patterns](docs/patterns.md), and the lists in `README.md` and `readme.txt` |
+| A pattern | [Patterns](docs/patterns.md) or [Full pages](docs/full-pages.md), and the lists in `README.md` and `readme.txt` |
 | A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |
