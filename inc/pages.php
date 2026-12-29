@@ -127,7 +127,8 @@ if ( ! function_exists( 'gunnr_leave_out_page_title' ) ) :
 	 * @return string[]
 	 */
 	function gunnr_leave_out_page_title( $templates ) {
-		$page  = is_page() ? get_queried_object() : null;
+		// In a preview, the queried object still holds the published text.
+		$page  = is_page() ? $GLOBALS['wp_query']->post : null;
 		$place = array_search( 'page.php', $templates, true );
 		if ( false !== $place && $page instanceof WP_Post && ! post_password_required( $page ) && gunnr_page_brings_its_title( $page ) ) {
 			array_splice( $templates, $place, 0, 'page-no-title.php' );

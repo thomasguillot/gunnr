@@ -15,20 +15,71 @@ class Gunnr_Page_Patterns_Test extends WP_UnitTestCase {
 	const TEXT = '<!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph -->';
 
 	/**
-	 * Visit a page and name the template WordPress shows it with.
+	 * Create a page and name the template WordPress shows it with.
 	 *
 	 * @param array $args Arguments for the page.
 	 * @return string Slug of the template.
 	 */
 	private function template_of( $args ) {
+		return $this->visited_template( get_permalink( self::factory()->post->create( array( 'post_type' => 'page' ) + $args ) ) );
+	}
+
+	/**
+	 * Visit a page and name the template WordPress shows it with.
+	 *
+	 * @param string $url Address.
+	 * @return string Slug of the template.
+	 */
+	private function visited_template( $url ) {
 		global $_wp_current_template_id;
 
-		$id = self::factory()->post->create( array( 'post_type' => 'page' ) + $args );
-		$this->go_to( get_permalink( $id ) );
+		$this->go_to( $url );
 		$_wp_current_template_id = null;
 		get_page_template();
 
 		return preg_replace( '#^.*//#', '', (string) $_wp_current_template_id );
+	}
+
+	/**
+	 * A preview shows the text that is not published yet, so the template has to fit that one.
+	 *
+	 * @testWith [true]
+	 *           [false]
+	 *
+	 * @param bool $added Whether the pattern was added since the page was published, or removed.
+	 */
+	public function test_a_preview_gets_the_template_of_the_text_it_shows( $added ) {
+		$this->set_permalink_structure( '/%postname%/' );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$texts   = $added ? array( self::TEXT, self::OPENING ) : array( self::OPENING, self::TEXT );
+		$slugs   = $added ? array( 'page', 'page-no-title' ) : array( 'page-no-title', 'page' );
+		$page_id = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => $texts[0],
+			)
+		);
+		require_once ABSPATH . 'wp-admin/includes/post.php';
+		$autosave = wp_create_post_autosave(
+			array(
+				'post_ID'      => $page_id,
+				'post_type'    => 'page',
+				'post_title'   => 'Draft',
+				'post_content' => $texts[1],
+			)
+		);
+		$this->assertIsInt( $autosave );
+		$this->assertSame( $slugs[0], $this->visited_template( get_permalink( $page_id ) ) );
+
+		$query = array(
+			'preview_id'    => $page_id,
+			'preview_nonce' => wp_create_nonce( 'post_preview_' . $page_id ),
+		);
+		// WordPress does this on init, which has passed.
+		$_GET = $query;
+		_show_post_preview();
+		$this->assertSame( $slugs[1], $this->visited_template( get_preview_post_link( $page_id, $query ) ) );
+		$this->assertSame( $texts[1], get_post()->post_content );
 	}
 
 	/**
