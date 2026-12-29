@@ -35,14 +35,14 @@ To change to another magazine, seed that one. It replaces the one that is there:
 
 ### What it changes, and what it leaves alone
 
-The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, picture, menu, comment, writer, section and tag that it creates. It overwrites, moves to the trash and deletes only what carries the mark, so make lasting changes in the files here. It removes the revisions of its own pages and stories. What you made stays as it is, with these names too:
+The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, picture, menu, comment, writer, section and tag that it creates. It overwrites, moves to the trash and deletes only what carries the mark, so make lasting changes in the files here. The footer is an exception, see below. It removes the revisions of its own pages and stories. What you made stays as it is, with these names too:
 
 - **Accounts.** The writers get logins such as `gunnr-demo-walt`, with a number after it when that login or its address is taken. An administrator is never deleted, not even a writer whom you made one. A story of yours that belongs to a deleted writer goes to the first writer of the new magazine.
 - **Sections.** When you already have a category with the slug, the stories go in yours, with your name and description. It stays when the magazine goes.
 - **Tags.** One of yours with the same name is used, and stays.
 - **Pages and stories.** When an address is taken, the one of the demo gets a number, such as `/about-2/`, and the links in the demo go there.
 - **Menus.** Yours stay published. The header shows the one of the demo, because it is the newest.
-- **The footer.** One that you have edited in the Site Editor stays, and the seed says so.
+- **The footer.** Once you have edited the footer or its menu in the Site Editor, both stay as they are, also when you seed another magazine, and the seed says so. For the one of the demo, delete the menu called Footer, choose **Reset** for the footer, and seed again.
 - **Sticky stories.** Yours stay sticky, so one of them can lead the front page.
 
 A section or tag of the demo stays as long as a story or draft of yours uses it.
@@ -55,7 +55,17 @@ These belong to the whole site, so the seed does change them:
 
 An earlier version of the seed put no mark on writers, sections and tags. On a site that had it, those count as yours: delete the old writers by hand.
 
-Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The soccer magazine has more: Subscribe, Why Subscribe, Advertise, Eight Grounds, One Night, and Open Day at Lantern Yard. These, and its About, Contact and Newsletter, are made from the full page patterns. The menu in the header holds the sections, and has no room for one more on a small laptop. The footer has a menu of its own, `footer` in `data.php`: About, Subscribe, Advertise, Contact and Newsletter, and with Gaffr also Fixtures and League Table. Contact links to the two events, and Subscribe to Why Subscribe. The footers of the two other magazines list all pages, as the theme does.
+Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The soccer magazine also has these pages:
+
+- “League Table”
+- “Fixtures”
+- “Subscribe”
+- “Why Subscribe”
+- “Advertise”
+- “Eight Grounds, One Night”
+- “Open Day at Lantern Yard”
+
+The last five, and its About, Contact and Newsletter, are made from the full page patterns. The menu in the header holds the sections, and has no room for one more on a small laptop. The footer has a menu of its own, `footer` in `data.php`: About, Subscribe, Advertise, Contact and Newsletter, and with Gaffr also Fixtures and League Table. Contact links to the two events, and Subscribe to Why Subscribe. The footers of the two other magazines list all pages, as the theme does.
 
 The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). Without it, the seed warns and carries on without portraits.
 

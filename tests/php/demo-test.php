@@ -16,6 +16,9 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	public static function set_up_before_class() {
 		parent::set_up_before_class();
 		require_once dirname( __DIR__, 2 ) . '/demo/helpers.php';
+		if ( ! class_exists( 'WP_CLI' ) ) {
+			require_once __DIR__ . '/class-wp-cli.php';
+		}
 	}
 
 	/**
@@ -254,6 +257,37 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 		$this->seed_footer( array() );
 		$this->assertSame( 1, $count( 'wp_navigation' ) );
 		$this->assertSame( 0, $count( 'wp_template_part' ) );
+	}
+
+	/**
+	 * What somebody has changed in the Site Editor is theirs, in this magazine and the next.
+	 *
+	 * @testWith ["wp_template_part"]
+	 *           ["wp_navigation"]
+	 *
+	 * @param string $type What they have changed.
+	 */
+	public function test_an_edited_footer_stays_with_its_menu( $type ) {
+		gunnr_demo_folder( 'away' );
+		$read = static function () {
+			return wp_list_pluck( get_posts( array( 'post_type' => array( 'wp_template_part', 'wp_navigation' ) ) ), 'post_content', 'ID' );
+		};
+		$this->seed_footer( array( 'about' ) );
+		wp_update_post(
+			array(
+				'ID'           => get_posts( array( 'post_type' => $type ) )[0]->ID,
+				'post_content' => '<!-- wp:paragraph --><p>Ours.</p><!-- /wp:paragraph -->',
+			)
+		);
+		$edited = $read();
+		$this->assertCount( 2, $edited );
+
+		WP_CLI::$warnings = array();
+		$this->seed_footer( array( 'about' ) );
+		$this->assertSame( $edited, $read(), 'Seeding again has changed it.' );
+		$this->seed_footer( array() );
+		$this->assertSame( $edited, $read(), 'Seeding another magazine has changed it.' );
+		$this->assertCount( 2, WP_CLI::$warnings, 'The seed has not said so.' );
 	}
 
 	/**

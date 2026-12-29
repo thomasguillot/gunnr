@@ -334,10 +334,24 @@ function gunnr_demo_post( $key, $args ) {
 }
 
 /**
+ * Tells whether something is no longer as the seed wrote it.
+ *
+ * Without a hash, a run has stopped before it was done, so the next one goes on.
+ *
+ * @param int $id Post ID, or 0.
+ * @return bool
+ */
+function gunnr_demo_is_edited( $id ) {
+	$hash = $id ? get_post_meta( $id, '_gunnr_demo_hash', true ) : '';
+
+	return $hash && md5( get_post_field( 'post_content', $id, 'raw' ) ) !== $hash;
+}
+
+/**
  * Gives the magazine a footer with a menu of its own, or takes the one of another magazine away.
  *
  * It is the footer of the theme with a Navigation block in place of its list of
- * all pages. A footer that somebody else has edited is left alone.
+ * all pages. Once somebody has edited the footer or its menu, both are left alone.
  *
  * @param array $data  What this magazine has.
  * @param int[] $pages Page IDs by slug.
@@ -346,6 +360,10 @@ function gunnr_demo_footer( $data, $pages ) {
 	$menu  = gunnr_demo_find( 'menu-footer', 'wp_navigation' );
 	$part  = gunnr_demo_find( 'part-footer', 'wp_template_part' );
 	$slugs = isset( $data['footer'] ) ? $data['footer'] : array();
+	if ( gunnr_demo_is_edited( $menu ) || gunnr_demo_is_edited( $part ) ) {
+		WP_CLI::warning( 'The footer of this site or its menu has been edited, so both stay as they are.' );
+		return;
+	}
 	if ( ! $slugs ) {
 		foreach ( array_filter( array( $menu, $part ) ) as $id ) {
 			wp_delete_post( $id, true );
@@ -420,6 +438,9 @@ function gunnr_demo_footer( $data, $pages ) {
 	);
 	wp_set_object_terms( $part, 'gunnr', 'wp_theme' );
 	wp_set_object_terms( $part, 'footer', 'wp_template_part_area' );
+	foreach ( array( $menu, $part ) as $id ) {
+		update_post_meta( $id, '_gunnr_demo_hash', md5( get_post_field( 'post_content', $id, 'raw' ) ) );
+	}
 	gunnr_demo_forget_revisions( array( $menu, $part ) );
 }
 
