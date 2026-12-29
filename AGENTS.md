@@ -77,8 +77,8 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, the full pages in every style, and all of the magazine with larger text in the browser |
-| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, the filters by keyboard, a purchase, the shop patterns with 0 to 240 products, and larger text in the browser |
-| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in all five styles, at 1280, 390 and 320 pixels. Takes four to five minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
+| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, every filter in both designs, also by keyboard, a purchase, the shop patterns with 0 to 240 products, and larger text in the browser |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, and on the menu, the search, the filters and the cart when they are open, in all five styles, at 1280, 390 and 320 pixels. Takes four to five minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 
 - The tests empty the tables of that database. Never point them at one that matters.
@@ -86,7 +86,7 @@ npm run release:archive && bin/install-wordpress.sh
 - Set `GUNNR_TESTS_DIR` to use another folder than `/tmp/gunnr-tests`, for the script and for the tests. The site is always on port 8889, so it has to be free.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
 - `test:pages` and `test:shop` read the output of WP-CLI, so notices of PHP in it make the test fail. WP-CLI 2.12 prints some with PHP 8.6.
-- For `test:axe`, a pattern that the inserter does not offer, such as `hidden-404`, needs the address of a page that shows it. The test clicks only the menu button, so open the cart in the header and the filters, and check them by hand. It has to see an address signed out, so use the test site, with an address that starts with `/`.
+- For `test:axe`, a pattern that the inserter does not offer, such as `hidden-404`, needs the address of a page that shows it. Without a name, the test also opens the menu, the search, the filters and the cart. `npm run test:axe -- open-menu open-search open-filters open-filter open-cart` does only that. Check anything else that opens by hand. It has to see an address signed out, so use the test site, with an address that starts with `/`.
 - When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
 When you are done: `docker rm -f -v gunnr-db`. The database is kept in memory, so it leaves nothing behind.

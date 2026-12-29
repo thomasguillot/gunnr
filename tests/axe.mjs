@@ -5,12 +5,13 @@
  * A pattern is put alone on a page of its own, between the header and the footer.
  * A header, a footer or the small-screen menu takes the place of the part it is
  * made for. An address is opened as it is. Without a name, every pattern that the
- * inserter offers is checked. What the script adds to the site, it removes again.
+ * inserter offers is checked, and what somebody can open: the menu, the search, the
+ * filters and the cart. What the script adds to the site, it removes again.
  *
  * Run bin/install-wordpress.sh first. It needs no other setup.
  *
- * Usage: node tests/axe.mjs [pattern or address...]
- * Such as: node tests/axe.mjs section-row shop-sale /sample-page/
+ * Usage: node tests/axe.mjs [pattern, address or open-...]
+ * Such as: node tests/axe.mjs section-row open-filters /sample-page/
  */
 
 /* eslint-disable no-console -- command-line script. */
@@ -35,6 +36,45 @@ const TAGS = [
 const STYLES = [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ];
 const WIDTHS = [ 1280, 390, 320 ];
 const PAGES_AT_ONCE = 4;
+
+// What somebody opens on a page: where it is, how to open it, and what shows then.
+const OPENED = {
+	'open-menu': {
+		path: '/',
+		widths: [ 390, 320 ],
+		press: [
+			'header .wp-block-navigation__responsive-container-open:visible',
+		],
+		shows: '.wp-block-navigation__responsive-container.is-menu-open',
+	},
+	'open-search': {
+		path: '/',
+		widths: [ 1280 ],
+		press: [ '.gunnr-header-search .wp-block-search__button' ],
+		shows: '.gunnr-header-search:not(.wp-block-search__searchfield-hidden) input',
+	},
+	'open-filters': {
+		path: '/?post_type=product',
+		widths: [ 390, 320 ],
+		press: [ '.wc-block-product-filters__open-overlay' ],
+		shows: '.is-overlay-opened .gunnr-filter-panel',
+	},
+	'open-filter': {
+		path: '/?post_type=product',
+		widths: [ 1280 ],
+		press: [ '.gunnr-filter-key:visible' ],
+		shows: '.gunnr-filter-panel:popover-open',
+	},
+	'open-cart': {
+		path: '/product/axe-test-thing-1/',
+		widths: WIDTHS,
+		press: [
+			'main .wc-block-components-product-button__button, main .single_add_to_cart_button',
+			'.wc-block-mini-cart__button',
+		],
+		shows: '.wc-block-mini-cart__drawer .wc-block-cart-items__row',
+	},
+};
 
 // Reports that do not come from the theme. A selector limits one to the elements
 // whose markup matches, and closed to patterns that do not open a page.
@@ -84,8 +124,11 @@ const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const started = Date.now();
 const args = process.argv.slice( 2 );
+const opened = Object.keys( OPENED ).filter(
+	( name ) => ! args.length || args.includes( name )
+);
 const names = args
-	.filter( ( name ) => ! isAddress( name ) )
+	.filter( ( name ) => ! isAddress( name ) && ! OPENED[ name ] )
 	.map( ( name ) => name.replace( `${ SLUG }/`, '' ) );
 const found = new Map();
 let browser;
@@ -114,6 +157,11 @@ try {
 			url: new URL( url, SITE ).href,
 			opens: true,
 		} ) ),
+		...opened.map( ( name ) => ( {
+			name,
+			url: new URL( OPENED[ name ].path, SITE ).href,
+			opens: true,
+		} ) ),
 		...checked.filter( ( { area } ) => ! area ),
 	];
 	const parts = checked.filter( ( { area } ) => area );
@@ -139,7 +187,8 @@ try {
 			);
 			reports.set( key, report );
 		};
-		for ( const width of WIDTHS ) {
+		const { widths = WIDTHS, press = [], shows } = OPENED[ name ] ?? {};
+		for ( const width of widths ) {
 			const tab = await browser.newPage( {
 				viewport: { width, height: width > 600 ? 900 : 844 },
 				reducedMotion: 'reduce',
@@ -159,6 +208,14 @@ try {
 				if ( await button.count() ) {
 					await button.click();
 				}
+			}
+			for ( const button of press ) {
+				await tab.locator( button ).first().click();
+				await tab.waitForLoadState( 'networkidle' );
+			}
+			if ( shows ) {
+				await tab.locator( shows ).first().waitFor();
+				await tab.waitForTimeout( 500 );
 			}
 			await tab.addScriptTag( { path: AXE } );
 			const { violations, incomplete, sideways } = await tab.evaluate(
@@ -246,7 +303,8 @@ try {
 			}
 			wrong++;
 			const where =
-				places.size === STYLES.length * WIDTHS.length
+				places.size ===
+				STYLES.length * ( OPENED[ name ]?.widths ?? WIDTHS ).length
 					? 'everywhere'
 					: [ ...places ].join( ', ' );
 			lines.push(
