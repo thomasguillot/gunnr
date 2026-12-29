@@ -54,7 +54,7 @@ These belong to the whole site, so the seed does change them:
 
 An earlier version of the seed put no mark on writers, sections and tags. On a site that had it, those count as yours: delete the old writers by hand.
 
-Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu.
+Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The soccer magazine has more: Subscribe, Why Subscribe, Advertise, Eight Grounds, One Night, and Open Day at Lantern Yard. These, and its About, Contact and Newsletter, are made from the full page patterns. The menu in the header holds the sections, and has no room for one more on a small laptop. The footer lists the pages.
 
 The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). Without it, the seed warns and carries on without portraits.
 
@@ -96,6 +96,9 @@ Soccer and field, with match, club and league where the game uses them. Only the
 - The last five: 1–1 at Three Pines, 4–0 against Ashgrove, 0–0 at Saltmarsh, 1–0 at Bell River, 3–2 against Fort Adeline.
 - Next: Lakemont Athletic away on December 27, matchday 18. The live match is that one.
 - The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrigan 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahlgren 62', a red one for Kerrigan 66', after a review on the screen at 65'. Solano for Fenn 60', Hartigan for Marsh 64'. The captains are Kerrigan and Osterman.
+- The writers came in 2014 (Marisol Quint), 2016 (Elliott Moriya), 2017 (Theo Varley), 2019 (Wes Calloway) and 2021 (Nadir Sabet). The first printed issue is from 2015, and there are 48. The Annual comes out in July.
+- A subscription costs $5 a month, $60 a year with the printed magazine, and $90 with the Annual.
+- Eight Grounds, One Night: Friday, January 8, 2027, at 7:00 PM, in the Old Customs House, 3 Pier Street. The open day at Lantern Yard: Saturday, January 23, 2027, at 10 AM.
 - Emmerich Pollard's barber shop is at 6 Tallow Street. The magazine is at number 14, above the locksmith.
 
 ### Away: food and the city
@@ -139,7 +142,7 @@ And in the folder of each magazine:
 | `media-src/` | One HTML source per picture, and the magazine's palette |
 | `gaffr/` | Only in `home`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
 
-In the block markup, `{{url:slug}}` is replaced by the address of a page or story, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
+In the block markup, `{{url:slug}}` is replaced by the address of a page or story, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. `{{author_id:name}}` and `{{author_url:name}}` are the account of a writer and the address of their stories, with the name that `data.php` uses. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
 
 A folder with a `data.php` is a magazine: to add a fourth, copy one and change what is in it.
 

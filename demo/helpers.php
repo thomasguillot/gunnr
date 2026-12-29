@@ -605,7 +605,7 @@ function gunnr_demo_avatar( $plugin, $user_id, $file ) {
 }
 
 /**
- * Reads a content file, in its Gaffr version once seed-gaffr.php has run, and fills in its {{url:}}, {{image_url:}}, {{image_id:}} and {{image_alt:}} placeholders.
+ * Reads a content file, in its Gaffr version once seed-gaffr.php has run, and fills in its {{url:}}, {{image_url:}}, {{image_id:}}, {{image_alt:}}, {{author_id:}} and {{author_url:}} placeholders.
  *
  * Pages that list the live match say that it is on, instead of when it starts.
  *
@@ -634,6 +634,17 @@ function gunnr_demo_content( $path, $urls = array(), $images = array() ) {
 	}
 
 	$content = strtr( trim( file_get_contents( $file ) ), $replace );
+	$content = preg_replace_callback(
+		'#{{author_(id|url):([a-z]+)}}#',
+		static function ( $found ) {
+			$author = gunnr_demo_find_author( $found[2] );
+			if ( ! $author ) {
+				WP_CLI::error( 'No such writer: ' . $found[2] );
+			}
+			return 'id' === $found[1] ? $author->ID : wp_make_link_relative( get_author_posts_url( $author->ID ) );
+		},
+		$content
+	);
 	if ( str_starts_with( $path, 'pages/' ) && gunnr_demo_has_gaffr() && gunnr_demo_live_match() ) {
 		$content = preg_replace( '#(<td>Lakemont Athletic(?: v Port Ellery|, away)</td><td>)3:00[^<]*#', '$1Live now', $content );
 	}
