@@ -464,6 +464,22 @@ if ( ! function_exists( 'gunnr_short_name' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'gunnr_is_tall_picture' ) ) :
+	/**
+	 * Says whether a picture is much taller than wide, such as a cover.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param int $image Attachment ID.
+	 * @return bool
+	 */
+	function gunnr_is_tall_picture( $image ) {
+		$file = wp_get_attachment_metadata( $image );
+
+		return ! empty( $file['width'] ) && ! empty( $file['height'] ) && $file['height'] > $file['width'] * 1.2;
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_dress_product_image' ) ) :
 	/**
 	 * Shows the name of a product on a block of color where it has no picture, and
@@ -497,9 +513,8 @@ if ( ! function_exists( 'gunnr_dress_product_image' ) ) :
 			);
 		}
 
-		$file = wp_get_attachment_metadata( $product->get_image_id() );
 		$tags = new WP_HTML_Tag_Processor( $block_content );
-		if ( ! empty( $file['width'] ) && ! empty( $file['height'] ) && $file['height'] > $file['width'] * 1.2 && $tags->next_tag() ) {
+		if ( gunnr_is_tall_picture( $product->get_image_id() ) && $tags->next_tag() ) {
 			$tags->add_class( 'gunnr-tall-picture' );
 		}
 
@@ -1162,6 +1177,56 @@ if ( ! function_exists( 'gunnr_list_ways_to_buy' ) ) :
 endif;
 add_filter( 'render_block_woocommerce/add-to-cart-with-options-variation-selector-attribute', 'gunnr_list_ways_to_buy' );
 
+if ( ! function_exists( 'gunnr_whole_cart_pictures' ) ) :
+	/**
+	 * Gives the cart, the mini cart and the checkout the whole picture of something
+	 * tall. The thumbnail of WooCommerce is cut to a square.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param object[] $images Pictures of a product in the cart.
+	 * @return object[]
+	 */
+	function gunnr_whole_cart_pictures( $images ) {
+		foreach ( $images as $image ) {
+			$whole = ! empty( $image->id ) && gunnr_is_tall_picture( $image->id ) ? wp_get_attachment_image_src( $image->id, 'medium' ) : false;
+			if ( $whole ) {
+				$image->thumbnail        = $whole[0];
+				$image->thumbnail_srcset = (string) wp_get_attachment_image_srcset( $image->id, 'medium' );
+				$image->thumbnail_sizes  = '6rem';
+			}
+		}
+
+		return $images;
+	}
+endif;
+add_filter( 'woocommerce_store_api_cart_item_images', 'gunnr_whole_cart_pictures' );
+
+if ( ! function_exists( 'gunnr_dress_grid_item' ) ) :
+	/**
+	 * Does the same in the lists that WooCommerce puts into an empty cart, and shows
+	 * the name of a product without a picture.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string     $html    Markup of the product.
+	 * @param object     $data    Its parts.
+	 * @param WC_Product $product The product.
+	 * @return string
+	 */
+	function gunnr_dress_grid_item( $html, $data, $product ) {
+		$image = (int) $product->get_image_id();
+		if ( $image && ! gunnr_is_tall_picture( $image ) ) {
+			return $html;
+		}
+
+		$picture = $image ? wp_get_attachment_image( $image, 'large' ) : '<span class="gunnr-no-picture" style="aspect-ratio:1"><span>' . esc_html( gunnr_short_name( $product->get_name() ) ) . '</span></span>';
+
+		return str_replace( $data->image, '<div class="wc-block-grid__product-image">' . $picture . '</div>', $html );
+	}
+endif;
+add_filter( 'woocommerce_blocks_product_grid_item_html', 'gunnr_dress_grid_item', 10, 3 );
+
 if ( ! function_exists( 'gunnr_order_item_picture' ) ) :
 	/**
 	 * Puts the picture of a product before its name.
@@ -1174,7 +1239,8 @@ if ( ! function_exists( 'gunnr_order_item_picture' ) ) :
 	 */
 	function gunnr_order_item_picture( $name, $item ) {
 		$product = is_callable( array( $item, 'get_product' ) ) ? $item->get_product() : null;
-		$picture = $product && $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_gallery_thumbnail', false, array( 'alt' => '' ) ) : '';
+		$image   = $product ? (int) $product->get_image_id() : 0;
+		$picture = $image ? wp_get_attachment_image( $image, gunnr_is_tall_picture( $image ) ? 'medium' : 'woocommerce_gallery_thumbnail', false, array( 'alt' => '' ) ) : '';
 
 		return '<span class="gunnr-order-picture">' . $picture . '</span>' . $name;
 	}

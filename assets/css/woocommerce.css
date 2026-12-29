@@ -2317,17 +2317,36 @@ main:has(> .gunnr-to-read) {
 	border-radius: min(var(--wp--custom--shape--radius), 0.5rem);
 	display: block;
 	height: auto;
-	object-fit: cover;
+	object-fit: contain;
 	width: 100%;
 }
 
-:root .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__image a:has(img[src*="woocommerce-placeholder"]) {
-	box-shadow: inset 0 0 0 1px var(--wp--preset--color--line);
-	background-color: var(--wp--custom--color--deep);
+:root .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__image img {
+	background-color: var(--wp--preset--color--surface);
 }
 
-:root .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__image img[src*="woocommerce-placeholder"] {
+:root :is(.wc-block-cart-item__image a, .wc-block-components-order-summary-item__image):has(img[src*="woocommerce-placeholder"]),
+.gunnr-order-picture:empty {
+	background: var(--wp--custom--shape--texture), var(--wp--custom--color--deep);
+	border-radius: min(var(--wp--custom--shape--radius), 0.5rem);
+	box-shadow: inset 0 0 0 1px var(--wp--custom--color--field);
+}
+
+:root :is(.wc-block-cart-item__image a, .wc-block-components-order-summary-item__image):has(img[src*="woocommerce-placeholder"]) {
+	position: relative;
+}
+
+:root :is(.wc-block-cart-item__image a, .wc-block-components-order-summary-item__image) img[src*="woocommerce-placeholder"] {
 	opacity: 0;
+}
+
+:root :is(.wc-block-cart-item__image a, .wc-block-components-order-summary-item__image):has(img[src*="woocommerce-placeholder"])::after,
+.gunnr-order-picture:empty::after {
+	background-color: var(--wp--custom--color--deep-ink);
+	content: "";
+	inset: 25%;
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7zM3 7l9 4.5L21 7M12 11.5v10"/></svg>') center / contain no-repeat;
+	position: absolute;
 }
 
 :root .wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product-name {

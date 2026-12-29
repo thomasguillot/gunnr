@@ -730,4 +730,34 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		$this->use_template( '<!-- wp:pattern {"slug":"gunnr/hidden-shop-catalog"} /-->' );
 		$this->assertStringNotContainsString( 'Utility', do_blocks( '<!-- wp:page-list /-->' ) );
 	}
+
+	/**
+	 * The thumbnails of WooCommerce are cut to a square, and a cover has its name at the top.
+	 *
+	 * @group shop
+	 */
+	public function test_the_cart_gets_the_whole_picture_of_something_tall() {
+		$tall = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/2004-07-22-DSC_0008.jpg' );
+		$wide = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$give = static function ( $id ) {
+			return gunnr_whole_cart_pictures(
+				array(
+					(object) array(
+						'id'        => $id,
+						'thumbnail' => 'square',
+					),
+				)
+			)[0]->thumbnail;
+		};
+		wp_update_attachment_metadata(
+			$tall,
+			array(
+				'width'  => 600,
+				'height' => 800,
+			) + (array) wp_get_attachment_metadata( $tall )
+		);
+
+		$this->assertStringContainsString( 'DSC_0008', $give( $tall ) );
+		$this->assertSame( 'square', $give( $wide ) );
+	}
 }

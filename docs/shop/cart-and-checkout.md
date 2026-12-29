@@ -12,6 +12,8 @@ This page is for shop owners. After it, you can change these pages without break
 | **Order Confirmation** | What was ordered, where it goes, and your newest story to read |
 | **My Account** | The menu beside the page, or above it on a phone |
 
+A product without a picture has a drawing of a box in its place. Buying needs JavaScript, because the cart and the checkout of WooCommerce do.
+
 ## Change them
 
 The design is in the templates **Page: Cart**, **Page: Checkout**, **Order Confirmation** and **Page My Account**, under **Appearance**, **Editor**, **Templates**. The steps of the checkout and the fields in it are on the page itself: go to **Pages** and edit **Checkout**. Select a block to see its settings.
