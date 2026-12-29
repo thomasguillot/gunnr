@@ -15,8 +15,8 @@ $gunnr_returns = $gunnr_returns > 0 && 'publish' === get_post_status( $gunnr_ret
 ?>
 <?php if ( $gunnr_returns ) : ?>
 <!-- wp:group {"align":"full","className":"gunnr-ship","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-ship" style="margin-top:0;margin-bottom:0"><!-- wp:group {"align":"wide","className":"gunnr-ship-row","style":{"spacing":{"blockGap":"0.5rem 2rem"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group alignwide gunnr-ship-row"><!-- wp:paragraph {"className":"gunnr-ship-title"} -->
+<div class="wp-block-group alignfull gunnr-ship" style="margin-top:0;margin-bottom:0"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"0.5rem 2rem"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"gunnr-ship-title"} -->
 <p class="gunnr-ship-title"><?php echo esc_html( get_the_title( $gunnr_returns ) ); ?></p>
 <!-- /wp:paragraph -->
 

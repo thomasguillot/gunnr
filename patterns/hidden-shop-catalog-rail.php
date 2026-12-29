@@ -33,8 +33,8 @@ $gunnr_attributes = function_exists( 'gunnr_has_short_values' ) ? array_slice( w
 <!-- wp:term-description {"align":"wide"} /-->
 
 <!-- wp:columns {"align":"wide","className":"gunnr-shop-columns","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide gunnr-shop-columns"><!-- wp:column {"width":"16rem","className":"gunnr-shop-rail"} -->
-<div class="wp-block-column gunnr-shop-rail" style="flex-basis:16rem"><!-- wp:woocommerce/product-filters {"overlayMode":"mobile","className":"gunnr-filter-rail"} -->
+<div class="wp-block-columns alignwide gunnr-shop-columns"><!-- wp:column {"width":"16rem"} -->
+<div class="wp-block-column" style="flex-basis:16rem"><!-- wp:woocommerce/product-filters {"overlayMode":"mobile","className":"gunnr-filter-rail"} -->
 <div class="wp-block-woocommerce-product-filters wc-block-product-filters gunnr-filter-rail"><!-- wp:heading {"className":"gunnr-filters-title"} -->
 <h2 class="wp-block-heading gunnr-filters-title"><?php esc_html_e( 'Filters', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->

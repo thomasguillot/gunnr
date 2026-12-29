@@ -87,15 +87,6 @@
 	max-width: 42rem;
 }
 
-.gunnr-account-part {
-	font-family: var(--wp--custom--typography--display);
-	font-size: calc(var(--wp--preset--font-size--xxxl) * var(--wp--custom--typography--display-scale)) !important;
-	font-weight: var(--wp--custom--typography--display-weight);
-	letter-spacing: var(--wp--custom--typography--display-tracking);
-	line-height: var(--wp--custom--typography--display-leading);
-	text-transform: var(--wp--custom--typography--display-case);
-}
-
 :root .woocommerce table.shop_table {
 	border: 0;
 	border-collapse: collapse;

@@ -736,7 +736,7 @@ template("shop-catalog", "Product Catalog", CATALOG, "The shop, a category, a ta
 
 template("shop-catalog-rail", "Product Catalog, with Filter Rail", CATALOG, "The same pages for hundreds of products: the filters beside the list, and four products in a row.", [
     group([NOTICES, w("breadcrumbs"), group([d("query-title", type="archive", showPrefix=False, level=1), w("product-results-count")], "gunnr-shop-title", align="wide", layout=WRAP, gap="0.25rem 1rem"), d("term-description", align="wide"),
-           columns([column([filters("gunnr-filter-rail")], "16rem", "gunnr-shop-rail"),
+           columns([column([filters("gunnr-filter-rail")], "16rem"),
                     column([group([CHOSEN, w("catalog-sorting")], "gunnr-shop-bar"), catalog("gunnr-shop-grid", 4, product_card(2, "md")).replace(" alignwide", "").replace(',"align":"wide"', "")])],
                    "gunnr-shop-columns", align="wide", gap=sp("60"))], "gunnr-shop", pad={"top": sp("50"), "bottom": sp("80")}, gap=sp("30"), **BAND)],
     setup=ATTRIBUTES, files=[])
@@ -760,7 +760,7 @@ pattern("hidden-shop-returns", "Shipping and Returns Line", "One line under a ru
         when("$gunnr_returns", group([group([
             p("<?php echo esc_html( get_the_title( $gunnr_returns ) ); ?>", "gunnr-ship-title", raw=True),
             p('<?php echo esc_html( wp_trim_words( preg_match( \'#<p[^>]*>(.+?)</p>#s\', $gunnr_returns->post_content, $gunnr_first ) ? $gunnr_first[1] : $gunnr_returns->post_content, 28 ) ); ?> <a href="<?php echo esc_url( get_permalink( $gunnr_returns ) ); ?>"><?php esc_html_e( \'More about it\', \'gunnr\' ); ?></a>', raw=True),
-        ], "gunnr-ship-row", align="wide", layout=BETWEEN, gap="0.5rem 2rem")], "gunnr-ship", align="full", layout=PAGE, margin=ZERO)), setup=RETURNS, inserter=False)
+        ], align="wide", layout=BETWEEN, gap="0.5rem 2rem")], "gunnr-ship", align="full", layout=PAGE, margin=ZERO)), setup=RETURNS, inserter=False)
 
 
 def shelf(text, collection, c, card, cols, per, key, tone="", **query):
@@ -866,7 +866,7 @@ pattern("hidden-shop-coming-soon", "Coming Soon", "What visitors see before a sh
                 h(1, "<?php echo $gunnr_shop_only ? esc_html__( 'The shop opens soon', 'gunnr' ) : esc_html( get_bloginfo( 'name' ) ); ?>", "is-style-poster", raw=True),
                 p("We are still stacking the shelves. Come back in a while.", "is-style-lead"),
                 buttons([button("Log in", "is-style-outline", href="<?php echo esc_url( wp_login_url() ); ?>")]),
-            ], "gunnr-soon-text", align="wide", gap=sp("40"))], "is-style-section-color gunnr-textured gunnr-soon", tag="main", align="full", layout=PAGE, margin=ZERO),
+            ], align="wide", gap=sp("40"))], "is-style-section-color gunnr-textured gunnr-soon", tag="main", align="full", layout=PAGE, margin=ZERO),
             when("$gunnr_shop_only", FOOTER)])], "gunnr-coming-soon"),
         setup=CLOSED, inserter=False, extra="Template Types: coming-soon")
 templates["coming-soon"] = '<!-- wp:pattern {"slug":"gunnr/hidden-shop-coming-soon"} /-->\n'

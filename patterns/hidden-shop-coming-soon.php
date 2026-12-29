@@ -18,8 +18,8 @@ $gunnr_shop_only = 'yes' === get_option( 'woocommerce_store_pages_only', 'no' );
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 <?php endif; ?>
 <!-- wp:group {"tagName":"main","align":"full","className":"is-style-section-color gunnr-textured gunnr-soon","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group alignfull is-style-section-color gunnr-textured gunnr-soon" style="margin-top:0;margin-bottom:0"><!-- wp:group {"align":"wide","className":"gunnr-soon-text","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide gunnr-soon-text"><!-- wp:paragraph {"className":"is-style-label"} -->
+<main class="wp-block-group alignfull is-style-section-color gunnr-textured gunnr-soon" style="margin-top:0;margin-bottom:0"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"is-style-label"} -->
 <p class="is-style-label"><?php esc_html_e( 'Coming soon', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 

@@ -105,7 +105,7 @@ def write(b):
              when("$gunnr_rows", stocked([row_head(first), columns([
                  column([products(group([image("3/2"), group([name(3, "xxl"), summary(30), PRICE], "gunnr-card-text", gap="0.5rem")], "gunnr-product-card", gap="0.875rem"), 1, 1, "gunnr-one", align=None, key=5, gunnrShop="rest", taxQuery="@!gunnr_first_tax!@", orderBy="menu_order")], width="58%"),
                  column([products(strip(), 4, 1, "gunnr-strips", align=None, key=6, gunnrShop="rest", taxQuery="@!gunnr_first_tax!@", orderBy="menu_order")], width="42%"),
-             ], "gunnr-shop-row", align="wide", gap=sp("50"))])),
+             ], align="wide", gap=sp("50"))])),
              when("isset( %s )" % second, stocked([row_head(second), products(b.product_card(3), 4, 4, "gunnr-shelf", key=7, gunnrShop="rest", taxQuery="@!gunnr_second_tax!@", orderBy="menu_order")], PAPER)),
          ], setup=setup(("rows", "function_exists( 'gunnr_shop_rows' ) ? gunnr_shop_rows( 2, 0, true ) : array()"), tax("first_tax", 0), tax("second_tax", 1)))
 
@@ -158,9 +158,9 @@ def write(b):
              ], align="wide", gap="0")]),
              when("$gunnr_row", stocked([row_head("$gunnr_row"), products(b.product_card(3, "md", "3/4"), 6, 6, "gunnr-shelf gunnr-rack", key=1, gunnrShop="rest", taxQuery="@!gunnr_row_tax!@", **NEWEST, **ANY_STOCK)], PAPER)),
              when("$gunnr_rows", part([columns([
-                 column([group([row_head(first), products(strip(words=18, buy=True), 3, 1, "gunnr-strips gunnr-strips-first", align=None, key=2, gunnrShop="rest", taxQuery="@!gunnr_first_tax!@", orderBy="menu_order")], "gunnr-stocked", gap=sp("40"))], width="58%"),
+                 column([group([row_head(first), products(strip(words=18, buy=True), 3, 1, "gunnr-strips", align=None, key=2, gunnrShop="rest", taxQuery="@!gunnr_first_tax!@", orderBy="menu_order")], "gunnr-stocked", gap=sp("40"))], width="58%"),
                  when("isset( %s )" % second, column([group([row_head(second), products(b.product_card(3, "lg", "3/2"), 2, 1, "gunnr-pair", align=None, key=3, gunnrShop="rest", taxQuery="@!gunnr_second_tax!@", orderBy="menu_order")], "gunnr-stocked", gap=sp("40"))], width="42%"), nested=True),
-             ], "gunnr-shop-columns-two", align="wide", gap=sp("50"))])),
+             ], align="wide", gap=sp("50"))])),
          ], setup=setup(("issue", "function_exists( 'gunnr_newest_issue' ) ? gunnr_newest_issue() : 0"), ("row", "$gunnr_issue ? gunnr_shop_row_of( $gunnr_issue ) : array()"), ("row_tax", "$gunnr_row ? $gunnr_row['tax'] : '{}'"),
                                                  ("rows", "$gunnr_issue ? gunnr_shop_rows( 2, $gunnr_issue ) : array()"), tax("first_tax", 0), tax("second_tax", 1)))
 
