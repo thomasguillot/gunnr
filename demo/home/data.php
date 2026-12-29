@@ -76,7 +76,7 @@ return array(
 		'open-day-at-lantern-yard' => 'Open Day at Lantern Yard',
 		'advertise'                => 'Advertise',
 	),
-	'plain'      => array( 'newsletter' ),
+	'plain'      => array(),
 	'menu'       => array( 'match-reports', 'news', 'analysis', 'long-reads', 'opinion', 'womens-team', 'academy', 'off-the-field' ),
 	'footer'     => array( 'about', 'subscribe', 'advertise', 'contact', 'newsletter' ),
 	'posts'      => array(
