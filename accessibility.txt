@@ -36,12 +36,14 @@ The shop patterns, on the pages of the demo shop, on its front page and in two s
 
 Every pattern in the inserter, both headers, both footers and the open menu on small screens, each on a page of its own with made-up stories and products: axe-core with its WCAG 2.0 to 2.2 rules for A and AA and its best practices, in Chrome, at 1280, 390 and 320 pixels, in all five styles. No violations, and nothing scrolled sideways. axe-core cannot measure text on pictures and textures.
 
+Larger text in the settings of the browser, in Home, with text of 150 and 200 percent at 1280, 1024 and 390 pixels: the front page, stories, a long read, an interview, sections, the list of all stories, the search, the eight full pages, and every pattern on a page of its own. Nothing scrolled sideways but wide tables, inside their own box, and no text was left with room for a letter or two.
+
 == Not tested ==
 
 * Screen readers.
 * Browsers other than Chrome, except for the search field in the header, and real touch devices.
 * Windows High Contrast and other forced-colors modes. There are styles for them, but only the top of the front page was looked at, as Chrome simulates the mode.
-* Text spacing, and zoom beyond what the narrow widths cover. Larger text in the settings of the browser was tested in the shop and in the header only. With text of 200 percent, some lists of the front page leave very little room for words at 1024 pixels, and the About page scrolls sideways.
+* Text spacing, and zoom beyond what the narrow widths cover.
 * Palettes and type options mixed across styles. A palette was measured in its own style only.
 
 == Known limits ==

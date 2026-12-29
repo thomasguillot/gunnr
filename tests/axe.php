@@ -1,6 +1,6 @@
 <?php
 /**
- * Prepares the site for tests/axe.mjs: stories, products, a menu and a page for each pattern.
+ * Prepares the site for tests/axe.mjs and tests/large-text.mjs: stories, products, a menu and a page for each pattern.
  *
  * Usage: wp eval-file tests/axe.php setup [pattern...], and it prints the patterns as JSON
  *        wp eval-file tests/axe.php part <pattern> <area>, which puts it in place of a template part
@@ -155,6 +155,7 @@ for ( $index = 0; $index < 30; $index++ ) {
 			'post_content'  => '<!-- wp:paragraph --><p>The bus was late again.</p><!-- /wp:paragraph -->',
 			'post_category' => array( gunnr_axe_term( $sections[ $index % 5 ], 'category' ) ),
 			'post_date'     => wp_date( 'Y-m-d H:i:s', time() - ( $index + 1 ) * HOUR_IN_SECONDS ),
+			'page_template' => 4 === $index % 5 ? 'single-long-read' : '',
 			'meta_input'    => array( $mark => 1 ),
 		)
 	);

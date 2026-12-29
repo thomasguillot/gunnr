@@ -265,7 +265,7 @@
 	padding-block-start: 1.25rem;
 }
 
-@media (min-width: 782px) {
+@media (min-width: 48.875em) {
 
 	.gunnr-program > .wp-block-column:first-child {
 		order: 1;
@@ -322,7 +322,7 @@
 	vertical-align: baseline;
 }
 
-@media (min-width: 782px) {
+@media (min-width: 48.875em) {
 
 	.gunnr-sign-up > .wp-block-column:first-child {
 		padding-block-end: var(--wp--preset--spacing--60);
@@ -411,7 +411,7 @@
 	overflow-wrap: anywhere;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 
 	.gunnr-member {
 		grid-template-columns: 6rem minmax(0, 1fr);
@@ -440,7 +440,7 @@
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 
 	.gunnr-schedule td:first-child {
 		font-size: 1.75rem;

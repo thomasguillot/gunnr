@@ -40,6 +40,12 @@ Each color holds two values, the one of the page and its reverse, with the CSS f
 
 Shapes and type are custom properties too, such as `--wp--custom--shape--radius`. So a block never needs a rule for one style.
 
+## How the layout follows the text
+
+Breakpoints are in `em`, in the stylesheets and under `viewport` in `theme.json`, which WooCommerce uses for the filters. So they follow the size of text in the settings of the browser, and larger text gets the layout of a smaller window. 60em is 960 pixels with text of the usual size.
+
+WordPress stacks the Columns block at 781 pixels, whatever the size of the text. `style.css` does the same at 48.8125em. Below 18em, which is a phone with text of twice the size, pictures in lists go below the text.
+
 ## How the front page finds its stories
 
 A Query Loop block can say which place it has, in the `gunnr` key of its `query`: `lead`, `latest`, `fresh`, `picks` and so on. The theme then adds what WordPress cannot do itself: leave out stories that the page has already shown, and put sticky stories first without going over the number asked for. What an editor sets in the block still counts.
@@ -72,7 +78,6 @@ Some things are done in an unusual way, for a reason:
 - **Double classes and `:root` in selectors.** The stylesheets of WooCommerce are as specific, and some load later.
 - **Filters open with the Popover API.** The block style Key (`is-style-key`) of a filter prints a button and a popover, and the browser does the rest. The theme prints one line of JavaScript below a list with these buttons, which closes an open filter when the focus moves on. CSS places the popover below its button with anchor positioning. A browser without that shows it in the middle of the window. Up to 60em, which is 960 pixels with text of the usual size, WooCommerce lists the filters in a panel instead, so the buttons are hidden there.
 - **The name on a block of color** takes the place of the placeholder that WooCommerce shows. In a list it is in the link of the picture. On the page of a product it is the title itself.
-- **Breakpoints in `em`** in the stylesheets of the shop, and under `viewport` in `theme.json`, which WooCommerce uses for the filters. They follow the size of text in the settings of the browser, so larger text gets the layout of a smaller window.
 - **The drawing in the cart** for a product without a picture is a mask in `woocommerce.css`, so that it takes the colors of the style.
 - **Prices and descriptions beside the choices** in Product, to Read are a list of their own, with the buttons of WooCommerce laid over it. WooCommerce draws those buttons again in the browser and keeps only their name.
 - **Cross-sells** are in the Cart template, so that they can be the full width of the page. The list that WooCommerce puts inside the Cart block is left out.

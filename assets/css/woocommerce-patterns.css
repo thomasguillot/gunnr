@@ -834,14 +834,6 @@
 
 @media (max-width: 48.8125em) {
 
-	.gunnr-shop-part .wp-block-columns {
-		flex-wrap: wrap !important;
-	}
-
-	:root .gunnr-shop-part .wp-block-columns > .wp-block-column.wp-block-column {
-		flex-basis: 100% !important;
-	}
-
 	.gunnr-spread {
 		display: block;
 	}
