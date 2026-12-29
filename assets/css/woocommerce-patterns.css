@@ -124,7 +124,7 @@
 }
 
 :root :is(.gunnr-product-strip, .gunnr-table-row) .gunnr-no-picture > span {
-	font-size: calc(clamp(0.875rem, 16cqi, 1.25rem) * var(--wp--custom--typography--display-scale));
+	font-size: calc(min(clamp(0.875rem, 16cqi, 1.25rem), var(--gunnr-fit)) * var(--wp--custom--typography--display-scale));
 	-webkit-line-clamp: 4;
 }
 
@@ -443,9 +443,11 @@
 }
 
 .gunnr-wall .wp-block-term-name {
+	--gunnr-fit: max(0.75rem, 100cqi / (var(--gunnr-longest, 1) * 0.47));
+
 	color: inherit;
 	font-family: var(--wp--custom--typography--display);
-	font-size: calc(clamp(2rem, 17cqi, 5.5rem) * var(--wp--custom--typography--display-scale));
+	font-size: calc(min(clamp(2rem, 17cqi, 5.5rem), var(--gunnr-fit)) * var(--wp--custom--typography--display-scale));
 	font-weight: var(--wp--custom--typography--display-weight);
 	letter-spacing: var(--wp--custom--typography--display-tracking);
 	line-height: var(--wp--custom--typography--display-leading);
@@ -455,7 +457,7 @@
 }
 
 .gunnr-wall .wp-block-term:first-child .wp-block-term-name {
-	font-size: calc(clamp(2.5rem, 19cqi, 10rem) * var(--wp--custom--typography--display-scale));
+	font-size: calc(min(clamp(2.5rem, 19cqi, 10rem), var(--gunnr-fit)) * var(--wp--custom--typography--display-scale));
 }
 
 .gunnr-wall .wp-block-term-name a {
@@ -510,7 +512,7 @@
 	}
 
 	.gunnr-wall:not(:has(.wp-block-term:nth-child(5 of .wp-block-term:not([style*="none"])))) .wp-block-term-template:has(> :nth-child(4 of .wp-block-term:not([style*="none"]))) .wp-block-term-name {
-		font-size: calc(clamp(2rem, 17cqi, 4rem) * var(--wp--custom--typography--display-scale));
+		font-size: calc(min(clamp(2rem, 17cqi, 4rem), var(--gunnr-fit)) * var(--wp--custom--typography--display-scale));
 	}
 
 	.gunnr-wall:not(:has(.wp-block-term:nth-child(5 of .wp-block-term:not([style*="none"])))) .wp-block-term-template:has(> :nth-child(4 of .wp-block-term:not([style*="none"]))) .wp-block-term-count {
@@ -889,7 +891,7 @@
 	}
 
 	.gunnr-wall .wp-block-term-name.wp-block-term-name {
-		font-size: calc(clamp(1.5rem, 15cqi, 4.5rem) * var(--wp--custom--typography--display-scale));
+		font-size: calc(min(clamp(1.5rem, 15cqi, 4.5rem), var(--gunnr-fit)) * var(--wp--custom--typography--display-scale));
 	}
 }
 

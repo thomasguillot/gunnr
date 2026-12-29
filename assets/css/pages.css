@@ -458,6 +458,11 @@
 	.gunnr-member > .gunnr-initials {
 		font-size: 1.75rem;
 	}
+
+	.gunnr-wide-button .wp-block-button__link {
+		font-size: 1rem;
+		padding-inline: 0.25rem;
+	}
 }
 
 @media (max-width: 37.5em) {

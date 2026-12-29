@@ -592,6 +592,22 @@ if ( ! function_exists( 'gunnr_close_stands' ) ) :
 endif;
 add_filter( 'render_block_core/terms-query', 'gunnr_close_stands', 10, 2 );
 
+if ( ! function_exists( 'gunnr_fit_stand' ) ) :
+	/**
+	 * Fits the longest word of the name of a category into its block of color. Only inside a
+	 * list that gunnr_open_stands() has opened.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Term Name block.
+	 * @return string
+	 */
+	function gunnr_fit_stand( $block_content ) {
+		return has_action( 'pre_get_terms', 'gunnr_query_stands' ) ? gunnr_fit_longest_word( $block_content ) : $block_content;
+	}
+endif;
+add_filter( 'render_block_core/term-name', 'gunnr_fit_stand' );
+
 if ( ! function_exists( 'gunnr_count_stand' ) ) :
 	/**
 	 * Counts the products of the categories below too, and says to screen readers what

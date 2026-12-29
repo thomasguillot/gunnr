@@ -378,10 +378,12 @@
 }
 
 .gunnr-no-picture > span {
+	--gunnr-fit: max(0.75rem, 100cqi / (var(--gunnr-longest, 1) * 0.47));
+
 	-webkit-box-orient: vertical;
 	display: -webkit-box;
 	font-family: var(--wp--custom--typography--display);
-	font-size: calc(clamp(1.25rem, 13cqi, 5rem) * var(--wp--custom--typography--display-scale));
+	font-size: calc(min(clamp(1.25rem, 13cqi, 5rem), var(--gunnr-fit)) * var(--wp--custom--typography--display-scale));
 	font-weight: var(--wp--custom--typography--display-weight);
 	letter-spacing: var(--wp--custom--typography--display-tracking);
 	-webkit-line-clamp: 5;
@@ -420,8 +422,14 @@
 	margin-block-start: 0.375rem;
 }
 
+:is(.gunnr-product-card, .gunnr-product-card .gunnr-card-text):has(> .wp-block-post-title) {
+	container-type: inline-size;
+}
+
 .gunnr-product-card .wp-block-post-title {
-	font-size: calc(var(--gunnr-size, var(--wp--preset--font-size--lg)) * var(--wp--custom--typography--head-scale)) !important;
+	--gunnr-fit: max(0.75rem, 100cqi / (var(--gunnr-longest, 1) * 0.47));
+
+	font-size: calc(min(var(--gunnr-size, var(--wp--preset--font-size--lg)), var(--gunnr-fit)) * var(--wp--custom--typography--head-scale)) !important;
 }
 
 .gunnr-product-card .wp-block-post-title.has-md-font-size {
@@ -906,7 +914,7 @@
 }
 
 :root .gunnr-shop-search .wp-block-query-title {
-	font-size: calc(var(--wp--preset--font-size--headline) * var(--wp--custom--typography--display-scale));
+	font-size: calc(min(var(--wp--preset--font-size--headline), max(1.5rem, (100vw - 2 * var(--gunnr-edge) - 1.25rem) / (var(--gunnr-longest, 1) * 0.47))) * var(--wp--custom--typography--display-scale));
 }
 
 .gunnr-shop-search + .gunnr-shop-bar {
@@ -2180,6 +2188,10 @@ main:has(> .gunnr-to-read) {
 		width: min(13rem, 60vw);
 	}
 
+	.gunnr-rack .gunnr-no-picture {
+		padding: 0.375rem;
+	}
+
 	:root .gunnr-rack.gunnr-rack .wc-block-product-template.wc-block-product-template {
 		gap: 1.25rem 0.75rem;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2638,6 +2650,10 @@ main:has(> .gunnr-to-read) {
 
 	.gunnr-shop-bar > .wc-block-catalog-sorting {
 		flex-basis: 100%;
+	}
+
+	:root .wc-block-product-filters__apply {
+		padding-inline: 0.5rem;
 	}
 
 	:root .wc-block-product-filters__open-overlay {

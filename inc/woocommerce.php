@@ -493,6 +493,76 @@ if ( ! function_exists( 'gunnr_short_name' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'gunnr_longest_word' ) ) :
+	/**
+	 * Says how many letters the longest word of a name has, so that the stylesheet can fit it into its box.
+	 *
+	 * A word of more than 16 letters does not count. It would make the whole name too small, so it breaks.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $name Name.
+	 * @return int
+	 */
+	function gunnr_longest_word( $name ) {
+		$words = array_map( 'gunnr_text_width', preg_split( '/[\s\p{Pd}]+/u', html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+
+		return max( 1, ...array_filter( $words, static fn( $letters ) => $letters <= 16 ) );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_fit_longest_word' ) ) :
+	/**
+	 * Tells the stylesheet how long the longest word in a block is.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of a block with a name.
+	 * @return string
+	 */
+	function gunnr_fit_longest_word( $block_content ) {
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag() ) {
+			$style = $tags->get_attribute( 'style' );
+			$tags->set_attribute( 'style', ( is_string( $style ) ? rtrim( $style, ';' ) . ';' : '' ) . '--gunnr-longest:' . gunnr_longest_word( wp_strip_all_tags( $block_content ) ) );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_fit_search_title' ) ) :
+	/**
+	 * Fits the longest word of a search for products into the window.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Query Title block.
+	 * @return string
+	 */
+	function gunnr_fit_search_title( $block_content ) {
+		return is_search() ? gunnr_fit_longest_word( $block_content ) : $block_content;
+	}
+endif;
+add_filter( 'render_block_core/query-title', 'gunnr_fit_search_title' );
+
+if ( ! function_exists( 'gunnr_name_instead_of_picture' ) ) :
+	/**
+	 * Writes the name of a product on a block of color, for one without a picture.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param WC_Product $product Product.
+	 * @param string     $style   Style attribute with a leading space, or nothing.
+	 * @return string Markup.
+	 */
+	function gunnr_name_instead_of_picture( $product, $style = '' ) {
+		$name = gunnr_short_name( $product->get_name() );
+
+		return '<span class="gunnr-no-picture"' . $style . '><span style="--gunnr-longest:' . gunnr_longest_word( $name ) . '">' . esc_html( $name ) . '</span></span>';
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_is_tall_picture' ) ) :
 	/**
 	 * Says whether a picture is much taller than wide, such as a cover.
@@ -535,7 +605,7 @@ if ( ! function_exists( 'gunnr_dress_product_image' ) ) :
 				static function ( $image ) use ( $product ) {
 					$style = preg_match( '#aspect-ratio:[^;"]+#', $image[0], $ratio ) ? ' style="' . esc_attr( $ratio[0] ) . '"' : '';
 
-					return '<span class="gunnr-no-picture"' . $style . '><span>' . esc_html( gunnr_short_name( $product->get_name() ) ) . '</span></span>';
+					return gunnr_name_instead_of_picture( $product, $style );
 				},
 				$block_content,
 				1
@@ -662,7 +732,8 @@ add_filter( 'render_block_woocommerce/product-gallery', 'gunnr_drop_empty_galler
 
 if ( ! function_exists( 'gunnr_size_product_name' ) ) :
 	/**
-	 * Marks a long name of a product on its own page, which is then set smaller.
+	 * Marks a long name of a product on its own page, which is then set smaller, and fits the
+	 * longest word of a name in a list into its card.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -671,8 +742,11 @@ if ( ! function_exists( 'gunnr_size_product_name' ) ) :
 	 * @return string
 	 */
 	function gunnr_size_product_name( $block_content, $block ) {
-		if ( ! isset( $block['attrs']['__woocommerceNamespace'], $block['attrs']['level'] ) || 1 !== $block['attrs']['level'] ) {
+		if ( ! isset( $block['attrs']['__woocommerceNamespace'] ) ) {
 			return $block_content;
+		}
+		if ( 1 !== ( $block['attrs']['level'] ?? 2 ) ) {
+			return gunnr_fit_longest_word( $block_content );
 		}
 
 		$letters = mb_strlen( trim( html_entity_decode( wp_strip_all_tags( $block_content ), ENT_QUOTES, 'UTF-8' ) ) );
@@ -1287,7 +1361,7 @@ if ( ! function_exists( 'gunnr_dress_grid_item' ) ) :
 			return $html;
 		}
 
-		$picture = $image ? wp_get_attachment_image( $image, 'large' ) : '<span class="gunnr-no-picture" style="aspect-ratio:1"><span>' . esc_html( gunnr_short_name( $product->get_name() ) ) . '</span></span>';
+		$picture = $image ? wp_get_attachment_image( $image, 'large' ) : gunnr_name_instead_of_picture( $product, ' style="aspect-ratio:1"' );
 
 		return str_replace( $data->image, '<div class="wc-block-grid__product-image">' . $picture . '</div>', $html );
 	}
