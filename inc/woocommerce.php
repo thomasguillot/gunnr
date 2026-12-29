@@ -218,17 +218,24 @@ endif;
 
 if ( ! function_exists( 'gunnr_shop_utility_page_ids' ) ) :
 	/**
-	 * Lists the pages that menus and lists of pages leave out: the cart, the checkout
-	 * and the account, which the header leads to.
+	 * Lists the pages that menus and lists of pages leave out, because the header leads
+	 * to them: the cart and the checkout when it has a cart, and the account when it
+	 * has a link to it.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @return int[]
 	 */
 	function gunnr_shop_utility_page_ids() {
+		$markup = gunnr_template_markup();
+		$names  = array_merge(
+			preg_match( '#<!-- wp:woocommerce/(?:mini-cart|cart-link)\b#', $markup ) ? array( 'cart', 'checkout' ) : array(),
+			str_contains( $markup, '<!-- wp:woocommerce/customer-account' ) ? array( 'myaccount' ) : array()
+		);
+
 		return array_values(
 			array_filter(
-				array_map( 'wc_get_page_id', array( 'cart', 'checkout', 'myaccount' ) ),
+				array_map( 'wc_get_page_id', $names ),
 				static function ( $id ) {
 					return $id > 0;
 				}

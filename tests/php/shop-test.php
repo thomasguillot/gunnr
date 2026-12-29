@@ -671,4 +671,36 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'gunnr-upsells', $content );
 		$this->assertStringNotContainsString( 'gunnr-related', $content );
 	}
+
+	/**
+	 * Somebody with another header would have no way to the cart otherwise.
+	 *
+	 * @group shop
+	 */
+	public function test_page_lists_keep_what_the_header_does_not_lead_to() {
+		foreach ( array( 'cart', 'myaccount' ) as $name ) {
+			update_option(
+				"woocommerce_{$name}_page_id",
+				self::factory()->post->create(
+					array(
+						'post_type'  => 'page',
+						'post_title' => "Utility $name",
+					)
+				)
+			);
+		}
+
+		$this->use_template( '<!-- wp:site-title /--><!-- wp:page-list /-->' );
+		$html = do_blocks( '<!-- wp:page-list /-->' );
+		$this->assertStringContainsString( 'Utility cart', $html );
+		$this->assertStringContainsString( 'Utility myaccount', $html );
+
+		$this->use_template( '<!-- wp:woocommerce/mini-cart /--><!-- wp:page-list /-->' );
+		$html = do_blocks( '<!-- wp:page-list /-->' );
+		$this->assertStringNotContainsString( 'Utility cart', $html );
+		$this->assertStringContainsString( 'Utility myaccount', $html );
+
+		$this->use_template( '<!-- wp:pattern {"slug":"gunnr/hidden-shop-catalog"} /-->' );
+		$this->assertStringNotContainsString( 'Utility', do_blocks( '<!-- wp:page-list /-->' ) );
+	}
 }

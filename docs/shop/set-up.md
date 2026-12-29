@@ -13,7 +13,7 @@ The shop needs [WooCommerce](https://wordpress.org/plugins/woocommerce/), a free
 3. Open your site. The header now has an account link and the cart.
 4. Add the shop to your menu, as in [Edit the menu](../headers-and-footers.md#edit-the-menu). Without a menu, the header lists your pages, and the shop is one of them.
 
-The theme has no settings for the shop. The cart, the checkout and the account stay out of a list of your pages, because the header leads to them. In the editor you still see them there.
+The theme has no settings for the shop. The cart, the checkout and the account stay out of a list of your pages, because the header leads to them. With a header that has no cart or no account link, they are in the list. In the editor you still see them there.
 
 WooCommerce hides a new shop from visitors until you say so. See [Open the shop](open-the-shop.md).
 
