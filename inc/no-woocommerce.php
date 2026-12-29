@@ -29,6 +29,23 @@ if ( ! function_exists( 'gunnr_unregister_shop_patterns' ) ) :
 endif;
 add_action( 'init', 'gunnr_unregister_shop_patterns', 11 );
 
+if ( ! function_exists( 'gunnr_hide_shop_parts' ) ) :
+	/**
+	 * Leaves the shop patterns out of pages and stories that hold them. WordPress
+	 * would print what is left of their blocks.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Markup of the Group block.
+	 * @param array  $block         The parsed block.
+	 * @return string
+	 */
+	function gunnr_hide_shop_parts( $block_content, $block ) {
+		return in_array( 'gunnr-shop-part', gunnr_block_classes( $block ), true ) ? '' : $block_content;
+	}
+endif;
+add_filter( 'render_block_core/group', 'gunnr_hide_shop_parts', 10, 2 );
+
 if ( ! function_exists( 'gunnr_hide_shop_templates' ) ) :
 	/**
 	 * Leaves the shop templates and template parts out of the Site Editor and of

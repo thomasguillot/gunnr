@@ -1103,3 +1103,5 @@ if ( ! function_exists( 'gunnr_drop_cart_cross_sells' ) ) :
 endif;
 add_filter( 'render_block_woocommerce/cart-cross-sells-block', 'gunnr_drop_cart_cross_sells', 10, 2 );
 add_filter( 'render_block_woocommerce/product-collection', 'gunnr_drop_cart_cross_sells', 10, 2 );
+
+require_once get_parent_theme_file_path( 'inc/shop-patterns.php' );

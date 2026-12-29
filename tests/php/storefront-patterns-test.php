@@ -1,0 +1,313 @@
+<?php
+/**
+ * Tests the shop patterns: which products and categories fill them, and when they hide.
+ *
+ * @package Gunnr
+ */
+
+/**
+ * Shop pattern tests.
+ */
+class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
+
+	/**
+	 * Leave out the tests that need a store.
+	 */
+	public function set_up() {
+		parent::set_up();
+		if ( in_array( 'shop', $this->getGroups(), true ) && ! class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs WooCommerce.' );
+		}
+		if ( class_exists( 'WooCommerce' ) ) {
+			WC_Install::create_terms();
+		}
+	}
+
+	/**
+	 * Create a product.
+	 *
+	 * @param array $props Properties besides the name and the price.
+	 * @return int Product ID.
+	 */
+	private function create_product( $props = array() ) {
+		$product = new WC_Product_Simple();
+		$product->set_props(
+			$props + array(
+				'name'          => 'Brass whistle',
+				'regular_price' => 12,
+			)
+		);
+		$product->save();
+		WC_Cache_Helper::get_transient_version( 'product', true );
+		WC_Cache_Helper::get_transient_version( 'product_query', true );
+
+		return $product->get_id();
+	}
+
+	/**
+	 * Create a product category.
+	 *
+	 * @param string $name  Name.
+	 * @param int    $above Category above it.
+	 * @return int Term ID.
+	 */
+	private function create_category( $name, $above = 0 ) {
+		return self::factory()->term->create(
+			array(
+				'taxonomy' => 'product_cat',
+				'name'     => $name,
+				'parent'   => $above,
+			)
+		);
+	}
+
+	/**
+	 * Print a list of products with a place on the page.
+	 *
+	 * @param string $place Its place.
+	 * @param int    $per   Number of products.
+	 * @return string[] Names.
+	 */
+	private function list_products( $place, $per = 5 ) {
+		$query = wp_json_encode(
+			array(
+				'perPage'                  => $per,
+				'pages'                    => 1,
+				'offset'                   => 0,
+				'postType'                 => 'product',
+				'order'                    => 'desc',
+				'orderBy'                  => 'date',
+				'inherit'                  => false,
+				'isProductCollectionBlock' => true,
+				'gunnrShop'                => $place,
+			)
+		);
+		$html  = do_blocks( '<!-- wp:woocommerce/product-collection {"queryId":' . wp_unique_id() . ',"query":' . $query . '} --><div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template --><!-- wp:post-title /--><!-- /wp:woocommerce/product-template --></div><!-- /wp:woocommerce/product-collection -->' );
+		preg_match_all( '#wp-block-post-title">([^<]+)#', $html, $names );
+
+		return $names[1];
+	}
+
+	/**
+	 * Without the plugin, WordPress would print what is left of the blocks.
+	 */
+	public function test_a_site_without_woocommerce_shows_nothing_of_a_shop_pattern() {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+
+		$this->assertFalse( WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'gunnr-shop' ) );
+		$this->assertSame( '', do_blocks( '<!-- wp:group {"className":"gunnr-shop-part"} --><div class="wp-block-group gunnr-shop-part"><!-- wp:heading --><h2>From the shop</h2><!-- /wp:heading --></div><!-- /wp:group -->' ) );
+	}
+
+	/**
+	 * They have a group of their own, and the others stay as they are.
+	 *
+	 * @group shop
+	 */
+	public function test_shop_patterns_are_listed_in_their_own_group() {
+		$found = 0;
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			if ( ! str_starts_with( $pattern['name'], 'gunnr/shop-' ) ) {
+				$this->assertNotContains( 'gunnr-shop', $pattern['categories'] ?? array(), $pattern['name'] );
+				continue;
+			}
+			++$found;
+			$this->assertContains( 'gunnr-shop', $pattern['categories'] );
+			$this->assertSame( array(), array_intersect( array( 'gunnr', 'gunnr-pages', 'gunnr-story-parts' ), $pattern['categories'] ) );
+		}
+		$this->assertSame( 11, $found );
+	}
+
+	/**
+	 * Nobody has bought anything yet, so nothing is a best seller.
+	 *
+	 * @group shop
+	 */
+	public function test_best_sellers_need_three_products_that_have_sold() {
+		foreach ( array( 5, 9, 0, 0 ) as $index => $sales ) {
+			$this->create_product(
+				array(
+					'name'         => "Thing $index",
+					'total_sales'  => $sales,
+					'date_created' => time() - $index * HOUR_IN_SECONDS,
+				)
+			);
+		}
+		$this->assertSame( array(), $this->list_products( 'sellers' ) );
+		$this->assertSame( array( 'Thing 0', 'Thing 1', 'Thing 2', 'Thing 3' ), $this->list_products( 'others' ) );
+	}
+
+	/**
+	 * The numerals beside them say an order, so it has to be that of the sales.
+	 *
+	 * @group shop
+	 */
+	public function test_best_sellers_come_in_the_order_of_their_sales() {
+		foreach ( array( 5, 9, 7, 0 ) as $index => $sales ) {
+			$this->create_product(
+				array(
+					'name'        => "Seller $index",
+					'total_sales' => $sales,
+				)
+			);
+		}
+		$this->assertSame( array( 'Seller 1', 'Seller 2', 'Seller 0' ), $this->list_products( 'sellers' ) );
+		$this->assertSame( array(), $this->list_products( 'others' ) );
+	}
+
+	/**
+	 * A page leads with what the owner has marked, and shows nothing twice.
+	 *
+	 * @group shop
+	 */
+	public function test_the_lead_is_the_featured_product_and_does_not_come_again() {
+		$this->create_product( array( 'name' => 'Newest' ) );
+		$this->create_product(
+			array(
+				'name'         => 'Marked, gone',
+				'featured'     => true,
+				'stock_status' => 'outofstock',
+			)
+		);
+		$this->create_product(
+			array(
+				'name'         => 'Marked',
+				'featured'     => true,
+				'date_created' => time() - DAY_IN_SECONDS,
+			)
+		);
+
+		$this->assertSame( array( 'Marked' ), $this->list_products( 'lead', 1 ) );
+		$rest = $this->list_products( 'rest' );
+		$this->assertContains( 'Newest', $rest );
+		$this->assertNotContains( 'Marked', $rest );
+	}
+
+	/**
+	 * A category counts what is in the ones below it, and its row lists those too.
+	 *
+	 * @group shop
+	 */
+	public function test_categories_come_with_the_products_of_the_ones_below() {
+		$shirts = $this->create_category( 'Shirts' );
+		$season = $this->create_category( 'This season', $shirts );
+		$books  = $this->create_category( 'Books' );
+		$this->create_category( 'Empty' );
+		$this->create_product( array( 'category_ids' => array( $books ) ) );
+		$this->create_product( array( 'category_ids' => array( $season ) ) );
+		$this->create_product( array( 'category_ids' => array( $season ) ) );
+
+		$rows = gunnr_shop_rows( 5 );
+		$this->assertSame( array( 'Shirts', 'Books' ), wp_list_pluck( $rows, 'name' ) );
+		$this->assertSame( array( 'product_cat' => array( $shirts, $season ) ), json_decode( $rows[0]['tax'], true ) );
+
+		$html = do_blocks( '<!-- wp:pattern {"slug":"gunnr/shop-category-row"} /-->' );
+		$text = preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( '<', ' <', $html ) ) );
+		$this->assertStringContainsString( 'Shirts 2 2 products Books 1 1 product', $text );
+	}
+
+	/**
+	 * A band without a product or a category would be a strip of color.
+	 *
+	 * @group shop
+	 * @testWith ["shop-front"]
+	 *           ["shop-five-things"]
+	 *           ["shop-product-band"]
+	 *           ["shop-product-panel"]
+	 *           ["shop-end-of-story"]
+	 *           ["shop-category-row"]
+	 *           ["shop-sale"]
+	 *
+	 * @param string $slug Pattern.
+	 */
+	public function test_an_empty_shop_shows_nothing_empty( $slug ) {
+		$html = do_blocks( WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/$slug" )['content'] );
+		$this->assertStringNotContainsString( 'gunnr-shop-part', $html );
+	}
+
+	/**
+	 * The number is that of the shop, so nobody has to type it.
+	 *
+	 * @group shop
+	 */
+	public function test_a_sale_shows_the_largest_discount() {
+		$this->create_product();
+		$this->create_product(
+			array(
+				'regular_price' => 30,
+				'sale_price'    => 20,
+			)
+		);
+		$this->create_product(
+			array(
+				'regular_price' => 30,
+				'sale_price'    => 10,
+				'stock_status'  => 'outofstock',
+			)
+		);
+		delete_transient( 'wc_products_onsale' );
+
+		$this->assertSame( 33, gunnr_top_discount() );
+	}
+
+	/**
+	 * Small shops do without the sections that would only repeat their products.
+	 *
+	 * @group shop
+	 */
+	public function test_a_section_can_wait_for_a_larger_shop() {
+		$group = '<!-- wp:group {"className":"gunnr-over-1"} --><div class="wp-block-group gunnr-over-1">More</div><!-- /wp:group -->';
+		$this->create_product();
+		$this->assertSame( '', do_blocks( $group ) );
+		$this->create_product();
+		$this->assertStringContainsString( 'More', do_blocks( $group ) );
+	}
+
+	/**
+	 * Data for test_a_home_page_has_one_main_heading().
+	 *
+	 * @return array[]
+	 */
+	public function data_homes() {
+		return array(
+			array( 'shop-front' ),
+			array( 'shop-table' ),
+			array( 'shop-stands' ),
+			array( 'shop-five-things' ),
+			array( 'shop-newsstand' ),
+		);
+	}
+
+	/**
+	 * The template leaves the title of the page out only when the pattern has a heading in its place.
+	 *
+	 * @group shop
+	 * @dataProvider data_homes
+	 *
+	 * @param string $slug Pattern.
+	 */
+	public function test_a_home_page_has_one_main_heading( $slug ) {
+		foreach ( array( false, true ) as $has_product ) {
+			if ( $has_product ) {
+				$this->create_product();
+			}
+			$registry = WP_Block_Patterns_Registry::get_instance();
+			ob_start();
+			include $registry->get_registered( "gunnr/$slug" )['filePath'] ?? get_theme_file_path( "patterns/$slug.php" );
+			$content = ob_get_clean();
+			$page    = self::factory()->post->create_and_get(
+				array(
+					'post_type'    => 'page',
+					'post_content' => wp_slash( $content ),
+				)
+			);
+
+			$headings = substr_count( do_blocks( $content ), '<h1' );
+			$this->assertSame( $headings, (int) gunnr_page_brings_its_title( $page ), $has_product ? 'With a product' : 'In an empty shop' );
+			if ( $has_product ) {
+				$this->assertSame( 1, $headings );
+			}
+		}
+	}
+}

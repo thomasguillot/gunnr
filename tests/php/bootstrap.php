@@ -31,6 +31,8 @@ tests_add_filter(
 		if ( getenv( 'WITH_WOOCOMMERCE' ) ) {
 			require WP_PLUGIN_DIR . '/woocommerce/woocommerce.php';
 			tests_add_filter( 'setup_theme', array( 'WC_Install', 'install' ) );
+			// WooCommerce looks for this class to know that its terms change between tests.
+			class_alias( 'stdClass', 'WC_Unit_Tests_Bootstrap' );
 		}
 	}
 );

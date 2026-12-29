@@ -11,6 +11,7 @@ import re
 import sys
 
 import page_patterns
+import shop_patterns
 
 
 def esc(s):
@@ -244,9 +245,10 @@ def strip_story(size="lg", level=3):
     return group([group([title(level, size), excerpt(28), d("post-date")], "gunnr-card-text", gap="0.375rem"), picture("3/2")], "gunnr-strip", layout=ROW, gap=sp("30"))
 
 
-def when(condition, inner):
-    """Blocks that a pattern only holds if a PHP condition is true."""
-    return "<?php if ( %s ) : ?>\n%s\n<?php endif; ?>" % (condition, inner)
+def when(condition, inner, nested=False):
+    """Blocks that a pattern only holds if a PHP condition is true. Inside another condition, the PHP is indented."""
+    tab = "\t" if nested else ""
+    return "%s<?php if ( %s ) : ?>\n%s\n%s<?php endif; ?>" % (tab, condition, inner, tab)
 
 
 def head(text, link=None, condition=None):
@@ -880,6 +882,8 @@ pattern("mini-cart", "Mini Cart", "The cart that opens beside the page: its titl
                 cart_block("mini-cart-items-block", [cart_block("mini-cart-products-table-block")]),
                 cart_block("mini-cart-footer-block", [cart_block("mini-cart-cart-button-block"), cart_block("mini-cart-checkout-button-block")])]),
             cart_block("empty-mini-cart-contents-block", [h(2, "Nothing in here yet", "is-style-section"), p("What you pick shows up here."), cart_block("mini-cart-shopping-button-block")])]), inserter=False)
+
+shop_patterns.write(sys.modules[__name__])
 
 SHOP_PARTS = ("checkout-header", "mini-cart")
 

@@ -107,7 +107,21 @@ if ( ! function_exists( 'gunnr_page_brings_its_title' ) ) :
 				continue;
 			}
 
-			return in_array( 'gunnr-opening', gunnr_block_classes( $block ), true ) && str_contains( serialize_block( $block ), '<h1' );
+			if ( ! in_array( 'gunnr-opening', gunnr_block_classes( $block ), true ) ) {
+				return false;
+			}
+
+			$opening = serialize_block( $block );
+
+			/**
+			 * Filters whether the opening of a page holds its level 1 heading.
+			 *
+			 * @since Gunnr 1.0.0
+			 *
+			 * @param bool   $has_title Whether the text of the page has one.
+			 * @param string $opening   Markup of the first block of the page.
+			 */
+			return (bool) apply_filters( 'gunnr_opening_has_title', str_contains( $opening, '<h1' ), $opening );
 		}
 
 		return false;
