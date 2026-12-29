@@ -35,6 +35,12 @@ Shop: with the WooCommerce plugin, there are templates for lists of products, pr
 
 The newsletter patterns hold buttons, not a form. Put the block of your newsletter plugin in their place. The buttons on the pages to subscribe and for events are links: point them at a page or a product.
 
+== Documentation ==
+
+How to set up the theme and change it, step by step and with pictures: https://gunnr.space.fast
+
+For AI assistants, a list of all the documentation pages: https://gunnr.space.fast/llms.txt
+
 == Frequently Asked Questions ==
 
 = How do I choose the lead story? =
