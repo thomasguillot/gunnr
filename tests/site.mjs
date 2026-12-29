@@ -98,3 +98,31 @@ export async function signIn( browser ) {
 	await page.waitForURL( /wp-admin/ );
 	return page;
 }
+
+/**
+ * Names texts that have room for a letter or two only. Runs in the browser.
+ *
+ * @return {string[]} The start of each text.
+ */
+export function squeezed() {
+	return [ ...document.querySelectorAll( 'main *' ) ]
+		.filter( ( element ) => {
+			const text = [ ...element.childNodes ]
+				.filter( ( node ) => node.nodeType === 3 )
+				.map( ( node ) => node.data.trim() )
+				.join( '' );
+			const { fontSize, display, clipPath } =
+				window.getComputedStyle( element );
+			const box = display === 'inline' ? element.parentElement : element;
+			return (
+				text.length > 5 &&
+				clipPath === 'none' &&
+				! element.closest( '.screen-reader-text' ) &&
+				element.checkVisibility() &&
+				box.clientWidth > 1 &&
+				box.clientWidth < parseFloat( fontSize ) * 2 &&
+				box.clientHeight > parseFloat( fontSize ) * 4
+			);
+		} )
+		.map( ( element ) => element.textContent.trim().slice( 0, 30 ) );
+}

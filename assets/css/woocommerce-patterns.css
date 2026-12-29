@@ -491,7 +491,7 @@
 	font-size: 6.5rem;
 }
 
-@media (min-width: 782px) {
+@media (min-width: 48.875em) {
 
 	.gunnr-wall:not(:has(.wp-block-term:nth-child(5 of .wp-block-term:not([style*="none"])))) .wp-block-term-template:has(> :nth-child(4 of .wp-block-term:not([style*="none"]))) {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -756,7 +756,7 @@
 	margin: 0;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 
 	:root .gunnr-five .wc-block-product-template {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -825,7 +825,7 @@
 	}
 }
 
-@media (max-width: 781px) {
+@media (max-width: 48.8125em) {
 
 	.gunnr-spread {
 		display: block;
@@ -885,7 +885,7 @@
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 
 	:root .gunnr-three .wc-block-product-template.wc-block-product-template,
 	:root .gunnr-five .wc-block-product-template.wc-block-product-template {
@@ -920,6 +920,44 @@
 
 	.gunnr-offer-line > .wp-block-buttons {
 		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 18em) {
+
+	:root .gunnr-table .wc-block-product {
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+	}
+
+	.gunnr-table-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gunnr-panel-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:root .gunnr-discount.gunnr-discount {
+		font-size: 30vw;
+	}
+
+	.gunnr-product-strip {
+		flex-wrap: wrap !important;
+	}
+
+	.gunnr-product-strip > .gunnr-card-text {
+		flex-basis: 100%;
+	}
+
+	:root .gunnr-table-row.gunnr-table-row > * {
+		grid-column: 1;
+		grid-row: auto;
+		justify-self: start;
+		max-width: 100%;
+	}
+
+	.gunnr-table-name {
+		overflow-wrap: anywhere;
 	}
 }
 

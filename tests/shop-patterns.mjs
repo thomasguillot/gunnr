@@ -1,8 +1,10 @@
 /**
  * Looks at a page made from each shop pattern, in shops with 0, 1, 5, 60 and 240
  * products: it has one main heading, shows no section without content, and nothing
- * sticks out from 320 to 1440 pixels, and the largest prices stay on one line. The products have very long names, high prices
- * and no pictures, and some are on sale or out of stock.
+ * sticks out from 320 to 1440 pixels. The largest prices stay on one line. The
+ * products have very long names, high prices and no pictures, and some are on sale
+ * or out of stock. The wall of categories has no hole with 1 to 12 of them, and
+ * larger text in the settings of the browser gets the narrow layouts.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -12,7 +14,7 @@
 /* eslint-disable no-console -- command-line script. */
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { serve, wp } from './site.mjs';
+import { serve, squeezed, wp } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'shop-patterns.php' );
 const styles = path.join( import.meta.dirname, 'page-patterns.php' );
@@ -23,6 +25,12 @@ const STYLES = {
 	60: [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ],
 	240: [ 'home' ],
 };
+// The size of text in the browser, and the width of the window. 16 is the usual size.
+const LARGE_TEXT = [
+	[ 32, 1280 ],
+	[ 32, 390 ],
+	[ 24, 1024 ],
+];
 const WIDTHS = [ 320, 390, 600, 601, 781, 782, 960, 961, 1100, 1280, 1440 ];
 
 // Runs in the browser. What ends outside the window or its own section.
@@ -82,6 +90,41 @@ function brokenPrices() {
 		.map( ( price ) => price.textContent.trim().replace( /\s+/g, ' ' ) );
 }
 
+// Runs in the browser. Gives the wall of categories a number of them, and names the
+// rows that do not reach from one edge to the other.
+function holes( number ) {
+	const list = document.querySelector(
+		'.gunnr-wall .wp-block-term-template'
+	);
+	const terms = [ ...list.children ];
+	list.replaceChildren(
+		...Array.from( { length: number }, ( _, index ) =>
+			terms[ index % terms.length ].cloneNode( true )
+		)
+	);
+	const { left, right } = list.getBoundingClientRect();
+	const rows = {};
+	for ( const term of list.children ) {
+		term.style.removeProperty( 'display' );
+		const box = term.getBoundingClientRect();
+		( rows[ Math.round( box.top ) ] ??= [] ).push( box );
+	}
+	return Object.values( rows )
+		.map( ( row, index ) => {
+			const filled =
+				row.reduce( ( sum, box ) => sum + box.width, 0 ) +
+				( row.length - 1 ) *
+					parseFloat( window.getComputedStyle( list ).columnGap );
+			const narrow = row.some( ( box ) => box.width < 100 );
+			return narrow || Math.abs( filled - ( right - left ) ) > 2
+				? `row ${ index + 1 }: ${ row
+						.map( ( box ) => Math.round( box.width ) )
+						.join( ' + ' ) } of ${ Math.round( right - left ) }`
+				: '';
+		} )
+		.filter( Boolean );
+}
+
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const browser = await chromium.launch();
@@ -130,6 +173,62 @@ try {
 			}
 		}
 	}
+
+	const urls = JSON.parse(
+		wp( 'eval-file', fixtures, 60 ).split( '\n' ).pop()
+	);
+	const wall = await browser.newPage();
+	let walls = 0;
+	for ( const [ name, url ] of Object.entries( urls ) ) {
+		await wall.goto( url );
+		if ( ! ( await wall.locator( '.gunnr-wall' ).count() ) ) {
+			continue;
+		}
+		for ( const width of [ 320, 390, 781, 782, 1440 ] ) {
+			await wall.setViewportSize( { width, height: 900 } );
+			for ( let number = 1; number <= 12; number++ ) {
+				const found = await wall.evaluate( holes, number );
+				walls++;
+				if ( found.length ) {
+					problems.push(
+						`${ name }, ${ number } categories, ${ width } pixels: ${ found.join( ', ' ) }`
+					);
+				}
+			}
+		}
+	}
+	if ( ! walls ) {
+		problems.push( 'No wall of categories found' );
+	}
+	looked += walls;
+
+	for ( const [ size, width ] of LARGE_TEXT ) {
+		const enlarged = await chromium.launch( {
+			args: [ `--blink-settings=defaultFontSize=${ size }` ],
+		} );
+		try {
+			const large = await enlarged.newPage( {
+				viewport: { width, height: 900 },
+			} );
+			for ( const [ name, url ] of Object.entries( urls ) ) {
+				await large.goto( url );
+				const found = await large.evaluate( squeezed );
+				const reaches = await large.evaluate(
+					() =>
+						document.documentElement.scrollWidth - window.innerWidth
+				);
+				looked++;
+				if ( found.length || reaches > 0 ) {
+					problems.push(
+						`${ name }, text of ${ size } pixels, ${ width } wide: ${ [ reaches, ...found ].join( ', ' ) }`
+					);
+				}
+			}
+		} finally {
+			await enlarged.close();
+		}
+	}
+
 	if ( ! looked ) {
 		problems.push( 'No shop pattern found' );
 	}

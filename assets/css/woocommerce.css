@@ -2537,3 +2537,10 @@ main:has(> .gunnr-to-read) {
 		forced-color-adjust: none;
 	}
 }
+
+@media (max-width: 18em) {
+
+	:root .gunnr-rack.gunnr-rack .wc-block-product-template.wc-block-product-template {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
