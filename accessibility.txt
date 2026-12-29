@@ -28,7 +28,7 @@ The shop, with WooCommerce 11.4.1 and the products of the demo: two designs for 
 
 * With axe-core (all its rules, best practices included), in Chrome, at 1280 and 390 pixels, in all five styles where nothing else is said. What it found is under Known limits.
 * By keyboard, in Chrome, in Home and Third, at 1280 pixels: every stop on these pages has an outline. Filters open with Enter, close with Escape and give the focus back to their button. A size is chosen with the space bar.
-* With larger text in the settings of the browser, in Home: lists of products, products, the cart, the mini cart, the checkout, the page to log in and the shop patterns, with text of 200 percent at 1280, 1024 and 390 pixels, and of 150 percent at 1024 pixels. All but the shop patterns also with 150 percent at 1280 pixels. Nothing scrolled sideways, and no text was left with room for a letter or two.
+* With larger text in the settings of the browser, in Home: lists of products, products, the cart, the mini cart, the checkout, the page to log in and the shop patterns, with text of 200 percent at 1280, 1024 and 390 pixels, and of 150 percent at 1024 pixels. All but the shop patterns also with 150 percent at 1280 pixels, and with 200 percent at 480 and 320 pixels, with the form for an address and a scrollbar that takes 17 pixels. The checkout was not tested at 320 pixels: a price of seven figures with cents is wider than that. Nothing scrolled sideways, and no text was left with room for a letter or two.
 * The open filter closes when the focus moves on to the products.
 * Reflow, in Home, at six widths from 320 to 1440 pixels, with a product name of 140 letters and a price of seven figures. A purchase from the size to the confirmation at 320, 390, 782 and 1440 pixels. Nothing scrolled sideways.
 
@@ -36,7 +36,7 @@ The shop patterns, on the pages of the demo shop, on its front page and in two s
 
 Every pattern in the inserter, both headers, both footers and the open menu on small screens, each on a page of its own with made-up stories and products: axe-core with its WCAG 2.0 to 2.2 rules for A and AA and its best practices, in Chrome, at 1280, 390 and 320 pixels, in all five styles. The same for the menu, the search in the header, the filters of a list on small screens, one filter beside the list and the cart in the header with a product in it, all open. No violations, and nothing scrolled sideways. axe-core cannot measure text on pictures and textures.
 
-Larger text in the settings of the browser, in Home, with text of 150 and 200 percent at 1280, 1024 and 390 pixels: the front page, stories, a long read, an interview, sections, the list of all stories, the search, the eight full pages, and every pattern on a page of its own. Nothing scrolled sideways but wide tables, inside their own box, and no text was left with room for a letter or two.
+Larger text in the settings of the browser, in Home, with text of 150 and 200 percent at 1280, 1024, 390, 360 and 320 pixels and a scrollbar that takes 17 pixels: the front page, stories, a long read, an interview, sections, the list of all stories, the search, the eight full pages, and every pattern on a page of its own. Nothing scrolled sideways but wide tables, inside their own box, and no text was left with room for a letter or two.
 
 == Not tested ==
 

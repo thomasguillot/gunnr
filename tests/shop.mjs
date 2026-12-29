@@ -11,7 +11,14 @@
 /* eslint-disable no-console -- command-line script. */
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { serve, signIn, squeezed, wp } from './site.mjs';
+import {
+	SCROLLBAR,
+	serve,
+	signIn,
+	squeezed,
+	withScrollbar,
+	wp,
+} from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'shop.php' );
 const WIDTHS = [ 320, 390, 782, 960, 1100, 1440 ];
@@ -152,11 +159,11 @@ function hiddenFilter( filter ) {
 }
 
 const urls = JSON.parse( wp( 'eval-file', fixtures ).split( '\n' ).pop() );
-const browser = await chromium.launch();
+const browser = withScrollbar( await chromium.launch( SCROLLBAR ) );
 try {
 	const page = await browser.newPage();
-	const fits = async ( name ) => {
-		for ( const width of WIDTHS ) {
+	const fits = async ( name, widths = WIDTHS ) => {
+		for ( const width of widths ) {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.waitForTimeout( 150 );
 			const found = await page.evaluate( tooWide );
@@ -182,6 +189,42 @@ try {
 		await open( urls[ name ] );
 		await fits( `The page "${ name }"` );
 	}
+
+	// One Product, Full Width starts and ends at the line of the header.
+	check(
+		'The scrollbar takes room',
+		( await page.evaluate(
+			() => window.innerWidth - document.documentElement.clientWidth
+		) ) === 17,
+		'none'
+	);
+	await open( urls.things );
+	for ( const width of [ 1280, 1440, 1920 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		const lines = await page.evaluate( () => {
+			const edges = ( element ) => {
+				const { left, right } = element.getBoundingClientRect();
+				const { paddingLeft, paddingRight } =
+					window.getComputedStyle( element );
+				return [
+					left + parseFloat( paddingLeft ),
+					right - parseFloat( paddingRight ),
+				];
+			};
+			const [ first, second ] =
+				document.querySelectorAll( '.gunnr-spread-text' );
+			const [ left, right ] = edges(
+				document.querySelector( 'header .alignwide' )
+			);
+			return [ edges( first )[ 1 ] - right, edges( second )[ 0 ] - left ];
+		} );
+		check(
+			`One product across the page ends at the line of the header, ${ width } wide`,
+			lines.every( ( line ) => Math.abs( line ) < 1 ),
+			lines
+		);
+	}
+	await page.setViewportSize( { width: 1440, height: 900 } );
 
 	await open( urls.colors );
 	const seen = [ await page.evaluate( shownPicture ) ];
@@ -341,13 +384,18 @@ try {
 	for ( const [ text, width ] of [
 		[ 32, 1280 ],
 		[ 32, 1024 ],
+		[ 32, 480 ],
 		[ 32, 390 ],
+		[ 32, 320 ],
 		[ 24, 1280 ],
 		[ 24, 1024 ],
 	] ) {
-		const enlarged = await chromium.launch( {
-			args: [ `--blink-settings=defaultFontSize=${ text }` ],
-		} );
+		const enlarged = withScrollbar(
+			await chromium.launch( {
+				...SCROLLBAR,
+				args: [ `--blink-settings=defaultFontSize=${ text }` ],
+			} )
+		);
 		const large = await enlarged.newPage( {
 			storageState: session,
 			viewport: { width, height: 900 },
@@ -356,6 +404,10 @@ try {
 			[ 'cart', '.wc-block-cart-items__row' ],
 			[ 'checkout', '#email' ],
 		] ) {
+			// The price of seven figures with cents is wider than this.
+			if ( name === 'checkout' && text === 32 && width === 320 ) {
+				continue;
+			}
 			await large.goto( urls[ name ], { waitUntil: 'networkidle' } );
 			await large.locator( item ).first().waitFor();
 			await large.waitForTimeout( 500 );
@@ -386,6 +438,17 @@ try {
 			];
 			check(
 				`The page "${ name }" fits with text of ${ text } pixels, ${ width } wide`,
+				! found.length,
+				found
+			);
+		}
+		const signedIn = await signIn( enlarged );
+		await signedIn.setViewportSize( { width, height: 900 } );
+		for ( const name of [ 'form', 'address' ] ) {
+			await signedIn.goto( urls[ name ], { waitUntil: 'networkidle' } );
+			const found = await signedIn.evaluate( tooWide );
+			check(
+				`The page "${ name }" of the account fits with text of ${ text } pixels, ${ width } wide`,
 				! found.length,
 				found
 			);
@@ -440,7 +503,8 @@ try {
 	await page.waitForTimeout( 1500 );
 	await page.click( '.wc-block-components-checkout-place-order-button' );
 	await page.waitForURL( /order-received/, { timeout: 30000 } );
-	await fits( 'The confirmation' );
+	// Prices of seven figures with cents need all of 320 pixels, beside the scrollbar.
+	await fits( 'The confirmation', [ 337, ...WIDTHS.slice( 1 ) ] );
 	await pictures( 'The confirmation' );
 
 	const member = await signIn( browser );
@@ -484,9 +548,12 @@ try {
 		[ 16, [ 'no-preference', 'reduce' ] ],
 		[ 32, [ 'reduce' ] ],
 	] ) {
-		const sized = await chromium.launch( {
-			args: [ `--blink-settings=defaultFontSize=${ text }` ],
-		} );
+		const sized = withScrollbar(
+			await chromium.launch( {
+				...SCROLLBAR,
+				args: [ `--blink-settings=defaultFontSize=${ text }` ],
+			} )
+		);
 		for ( const reducedMotion of motions ) {
 			const tab = await sized.newPage( { reducedMotion } );
 			for ( const design of [ 'shop', 'rail' ] ) {

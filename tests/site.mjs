@@ -98,6 +98,31 @@ export async function serve( folder = wordpress, port = PORT ) {
 }
 
 /**
+ * Gives the pages of a browser a scrollbar that takes room, as on Windows and Linux.
+ * On other systems it lies over the page, and the browser of the tests has none at all.
+ *
+ * @param {Object} browser Browser, started with SCROLLBAR.
+ * @return {Object} The browser. A new page has the scrollbar.
+ */
+export function withScrollbar( browser ) {
+	const open = browser.newPage.bind( browser );
+	browser.newPage = async ( options ) => {
+		const page = await open( options );
+		await page.addInitScript( () => {
+			const bar = new window.CSSStyleSheet();
+			bar.replaceSync(
+				'html { overflow-y: scroll } html::-webkit-scrollbar { width: 17px }'
+			);
+			document.adoptedStyleSheets = [ bar ];
+		} );
+		return page;
+	};
+	return browser;
+}
+
+export const SCROLLBAR = { ignoreDefaultArgs: [ '--hide-scrollbars' ] };
+
+/**
  * Signs in as the administrator of the site.
  *
  * @param {Object} browser Browser.

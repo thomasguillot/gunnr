@@ -178,17 +178,22 @@ $gunnr_rail = wp_insert_post(
 wp_set_object_terms( $gunnr_rail, get_stylesheet(), 'wp_theme' );
 $gunnr_ids[] = $gunnr_rail;
 
-// A list whose products have a button.
-$gunnr_ids[]         = wp_insert_post(
-	array(
-		'post_type'    => 'page',
-		'post_status'  => 'publish',
-		'post_title'   => 'The table',
-		'post_name'    => 'gunnr-test-table',
-		'post_content' => wp_slash( WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/shop-table' )['content'] ),
-	)
-);
-$gunnr_urls['table'] = get_permalink( end( $gunnr_ids ) );
+// A list whose products have a button, and products across the page.
+foreach ( array(
+	'table'  => 'shop-table',
+	'things' => 'shop-five-things',
+) as $gunnr_key => $gunnr_pattern ) {
+	$gunnr_ids[]              = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => $gunnr_key,
+			'post_name'    => "gunnr-test-$gunnr_key",
+			'post_content' => wp_slash( WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/$gunnr_pattern" )['content'] ),
+		)
+	);
+	$gunnr_urls[ $gunnr_key ] = get_permalink( end( $gunnr_ids ) );
+}
 
 update_option( 'gunnr_test_shop', $gunnr_ids );
 flush_rewrite_rules();

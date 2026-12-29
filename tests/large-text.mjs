@@ -2,7 +2,7 @@
  * Looks at the magazine with larger text in the settings of the browser: the front
  * page, a story, a long read, a section, the search and a page made from each
  * pattern, with text of 150 and 200 percent. Nothing scrolls sideways, and no text
- * is left with room for a letter or two.
+ * is left with room for a letter or two. The scrollbar takes room, as on Windows.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -12,10 +12,17 @@
 /* eslint-disable no-console -- command-line script. */
 import { chromium } from 'playwright';
 import { makePages } from './patterns.mjs';
-import { SITE, serve, squeezed, wp } from './site.mjs';
+import {
+	SCROLLBAR,
+	SITE,
+	serve,
+	squeezed,
+	withScrollbar,
+	wp,
+} from './site.mjs';
 
 const SIZES = [ 24, 32 ];
-const WIDTHS = [ 1280, 1024, 390 ];
+const WIDTHS = [ 1280, 1024, 390, 360, 320 ];
 
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
@@ -39,11 +46,14 @@ try {
 	};
 	for ( const size of SIZES ) {
 		// Playwright would end the script itself, before the pages are removed.
-		browser = await chromium.launch( {
-			handleSIGINT: false,
-			handleSIGTERM: false,
-			args: [ `--blink-settings=defaultFontSize=${ size }` ],
-		} );
+		browser = withScrollbar(
+			await chromium.launch( {
+				...SCROLLBAR,
+				handleSIGINT: false,
+				handleSIGTERM: false,
+				args: [ `--blink-settings=defaultFontSize=${ size }` ],
+			} )
+		);
 		const page = await browser.newPage();
 		for ( const [ name, url ] of Object.entries( pages ) ) {
 			const response = await page.goto( url );
@@ -62,10 +72,20 @@ try {
 				await page.setViewportSize( { width, height: 900 } );
 				const reaches = await page.evaluate(
 					() =>
-						document.documentElement.scrollWidth - window.innerWidth
+						document.documentElement.scrollWidth -
+						document.documentElement.clientWidth
 				);
 				const texts = await page.evaluate( squeezed );
 				looked++;
+				const { innerWidth, clientWidth } = await page.evaluate(
+					() => ( {
+						innerWidth: window.innerWidth,
+						clientWidth: document.documentElement.clientWidth,
+					} )
+				);
+				if ( innerWidth - clientWidth !== 17 ) {
+					problems.push( `${ name } has no scrollbar of 17 pixels` );
+				}
 				if ( reaches > 0 || texts.length ) {
 					problems.push(
 						`${ name }, text of ${ size } pixels, ${ width } wide: ${ [ reaches, ...texts ].join( ', ' ) }`
