@@ -2,6 +2,9 @@
 /**
  * Tests the shop patterns: which products and categories fill them, and when they hide.
  *
+ * The name of the file puts it after shop-test.php. WooCommerce remembers the place of the
+ * first list that a process prints, and the tests of upsells there need to print the first.
+ *
  * @package Gunnr
  */
 
@@ -309,5 +312,101 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 				$this->assertSame( 1, $headings );
 			}
 		}
+	}
+
+	/**
+	 * What the pattern cannot list must not say how large the discount is.
+	 *
+	 * @group shop
+	 */
+	public function test_the_discount_counts_what_the_pattern_can_list() {
+		$sale = static function ( $price ) {
+			return array(
+				'regular_price' => 100,
+				'sale_price'    => $price,
+			);
+		};
+		$this->create_product( $sale( 80 ) );
+		$trashed = $this->create_product( $sale( 10 ) );
+		$this->create_product( $sale( 20 ) + array( 'catalog_visibility' => 'hidden' ) );
+		$this->create_product( $sale( 30 ) + array( 'status' => 'draft' ) );
+		$this->create_product( $sale( 40 ) + array( 'post_password' => 'pie' ) );
+		$this->create_product( $sale( 50 ) + array( 'stock_status' => 'outofstock' ) );
+
+		$this->assertSame( 90, gunnr_top_discount() );
+		wp_trash_post( $trashed );
+		$this->assertSame( 20, gunnr_top_discount() );
+	}
+
+	/**
+	 * A variation is as visible as the product it belongs to.
+	 *
+	 * @group shop
+	 */
+	public function test_the_discount_of_a_variation_follows_its_product() {
+		$attribute = new WC_Product_Attribute();
+		$attribute->set_name( 'Size' );
+		$attribute->set_options( array( 'S' ) );
+		$attribute->set_variation( true );
+		$product = new WC_Product_Variable();
+		$product->set_props(
+			array(
+				'name'       => 'Shirt',
+				'attributes' => array( $attribute ),
+			)
+		);
+		$product->save();
+		$variation = new WC_Product_Variation();
+		$variation->set_props(
+			array(
+				'parent_id'     => $product->get_id(),
+				'attributes'    => array( 'size' => 'S' ),
+				'regular_price' => 100,
+				'sale_price'    => 75,
+			)
+		);
+		$variation->save();
+		WC_Product_Variable::sync( $product->get_id() );
+		$this->assertSame( 25, gunnr_top_discount() );
+
+		$product = wc_get_product( $product->get_id() );
+		$product->set_catalog_visibility( 'hidden' );
+		$product->save();
+		$this->assertSame( 0, gunnr_top_discount() );
+	}
+
+	/**
+	 * A busy shop would look for it again all day otherwise.
+	 *
+	 * @group shop
+	 */
+	public function test_the_discount_is_kept_until_a_price_changes() {
+		$asked = 0;
+		add_filter(
+			'query',
+			static function ( $query ) use ( &$asked ) {
+				$asked += (int) str_contains( $query, 'SELECT MAX( 100' );
+				return $query;
+			}
+		);
+		$id = $this->create_product(
+			array(
+				'regular_price'  => 100,
+				'sale_price'     => 80,
+				'manage_stock'   => true,
+				'stock_quantity' => 9,
+			)
+		);
+		$this->assertSame( 20, gunnr_top_discount() );
+		$this->assertSame( 1, $asked );
+
+		wc_update_product_stock( $id, 1, 'decrease' );
+		$this->assertSame( 20, gunnr_top_discount() );
+		$this->assertSame( 1, $asked );
+
+		$product = wc_get_product( $id );
+		$product->set_sale_price( 60 );
+		$product->save();
+		$this->assertSame( 40, gunnr_top_discount() );
 	}
 }

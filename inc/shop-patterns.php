@@ -563,31 +563,112 @@ add_filter( 'render_block_woocommerce/product-stock-indicator', 'gunnr_say_in_st
 
 if ( ! function_exists( 'gunnr_top_discount' ) ) :
 	/**
-	 * Finds the largest discount in the shop, among products that can be bought.
+	 * Finds the largest discount among the products that a list of the theme can show:
+	 * published, in the catalog, in stock and without a password. For a variation, its
+	 * product decides.
+	 *
+	 * It asks the database once, however many products are on sale, and keeps the answer
+	 * until a price, a product or the stock status of one changes.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @return int Percent, or 0.
 	 */
 	function gunnr_top_discount() {
-		$version = WC_Cache_Helper::get_transient_version( 'product' ) . gmdate( 'Ymd' );
-		$known   = get_transient( 'gunnr_top_discount' );
-		if ( is_array( $known ) && $version === $known[0] ) {
-			return $known[1];
+		$known = get_transient( 'gunnr_top_discount' );
+		if ( false !== $known ) {
+			return (int) $known;
 		}
 
-		$most = 0;
-		foreach ( array_filter( array_map( 'wc_get_product', wc_get_product_ids_on_sale() ) ) as $product ) {
-			$regular = (float) $product->get_regular_price();
-			if ( $regular > 0 && $product->is_on_sale() && $product->is_in_stock() ) {
-				$most = max( $most, 100 - 100 * (float) $product->get_price() / $regular );
-			}
-		}
-		set_transient( 'gunnr_top_discount', array( $version, (int) floor( $most ) ), DAY_IN_SECONDS );
+		global $wpdb;
+		$hidden = wc_get_product_visibility_term_ids()['exclude-from-catalog'];
+		$sql    = $wpdb->prepare(
+			"SELECT MAX( 100 - 100 * item.min_price / ( regular.meta_value + 0 ) )
+			FROM {$wpdb->wc_product_meta_lookup} AS item
+			INNER JOIN {$wpdb->posts} AS post ON post.ID = item.product_id AND post.post_status = 'publish'
+			INNER JOIN {$wpdb->posts} AS product ON product.ID = IF( post.post_type = 'product_variation', post.post_parent, post.ID )
+			INNER JOIN {$wpdb->wc_product_meta_lookup} AS stock ON stock.product_id = product.ID
+			INNER JOIN {$wpdb->postmeta} AS regular ON regular.post_id = item.product_id AND regular.meta_key = '_regular_price'
+			WHERE item.onsale = 1
+			AND item.stock_status <> 'outofstock'
+			AND stock.stock_status <> 'outofstock'
+			AND product.post_type = 'product'
+			AND product.post_status = 'publish'
+			AND product.post_password = ''
+			AND regular.meta_value + 0 > 0
+			AND NOT EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} AS hidden WHERE hidden.object_id = product.ID AND hidden.term_taxonomy_id = %d )",
+			$hidden
+		);
+		// phpcs:ignore WordPress.DB -- WooCommerce has no function for this that does not load every product. The line below keeps the answer.
+		$most = (int) floor( (float) $wpdb->get_var( $sql ) );
+		set_transient( 'gunnr_top_discount', $most, DAY_IN_SECONDS );
 
-		return (int) floor( $most );
+		return $most;
 	}
 endif;
+
+if ( ! function_exists( 'gunnr_forget_top_discount' ) ) :
+	/**
+	 * Looks for the largest discount again after somebody has saved a product, or its
+	 * stock status has changed. A sale that leaves some in stock changes neither.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return void
+	 */
+	function gunnr_forget_top_discount() {
+		delete_transient( 'gunnr_top_discount' );
+	}
+endif;
+add_action( 'save_post_product', 'gunnr_forget_top_discount' );
+add_action( 'save_post_product_variation', 'gunnr_forget_top_discount' );
+add_action( 'woocommerce_product_set_stock_status', 'gunnr_forget_top_discount' );
+add_action( 'woocommerce_variation_set_stock_status', 'gunnr_forget_top_discount' );
+
+if ( ! function_exists( 'gunnr_watch_visibility' ) ) :
+	/**
+	 * Looks for it again after a product has left the catalog or come back.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param int    $object_id Post ID.
+	 * @param array  $terms     Terms.
+	 * @param int[]  $ids       Their IDs.
+	 * @param string $taxonomy  Name of the taxonomy.
+	 * @return void
+	 */
+	function gunnr_watch_visibility( $object_id, $terms, $ids, $taxonomy ) {
+		if ( 'product_visibility' === $taxonomy ) {
+			gunnr_forget_top_discount();
+		}
+	}
+endif;
+add_action( 'set_object_terms', 'gunnr_watch_visibility', 10, 4 );
+
+if ( ! function_exists( 'gunnr_watch_prices' ) ) :
+	/**
+	 * Looks for it again after a price has changed. An order changes the stock only.
+	 *
+	 * WooCommerce notes the price in its table after this, so the answer is dropped a
+	 * second time at the end of the request.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param int|int[] $meta_id   ID of the entry.
+	 * @param int       $object_id Post ID.
+	 * @param string    $meta_key  Name of the entry.
+	 * @return void
+	 */
+	function gunnr_watch_prices( $meta_id, $object_id, $meta_key ) {
+		if ( in_array( $meta_key, array( '_price', '_regular_price' ), true ) ) {
+			gunnr_forget_top_discount();
+			add_action( 'shutdown', 'gunnr_forget_top_discount' );
+		}
+	}
+endif;
+add_action( 'added_post_meta', 'gunnr_watch_prices', 10, 3 );
+add_action( 'updated_post_meta', 'gunnr_watch_prices', 10, 3 );
+add_action( 'deleted_post_meta', 'gunnr_watch_prices', 10, 3 );
 
 if ( ! function_exists( 'gunnr_register_shop_bindings' ) ) :
 	/**
