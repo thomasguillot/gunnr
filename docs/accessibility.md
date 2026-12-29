@@ -26,13 +26,13 @@ With axe-core on the front page, stories, sections, search and pages. By keyboar
 - Real phones and tablets.
 - A palette of one style mixed with the type of another.
 
+If you can test one of these, your report helps.
+
 ## Known limits
 
 - On the page of a product, the strip of small pictures scrolls smoothly when somebody picks one, also for visitors who ask for less motion. A script of WooCommerce does that, and the theme cannot stop it.
 
 [accessibility.txt](../accessibility.txt) lists the others.
-
-If you can test one of these, your report helps.
 
 ## What is up to you
 
