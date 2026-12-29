@@ -817,13 +817,31 @@ return array(
 		array( 'post-the-drummers-of-section-14', 'post', 'end-of-story', array( 'section-14-scarf', 'print-drummers', 'beanie' ), '' ),
 	),
 	// What issue 48 holds, and what the page Subscribe offers, in place of the words of the pattern.
+	// What the demo writes in place of the sample text of a pattern, in the order of the pattern.
 	'words'      => array(
-		'The first story, and why it comes first'   => 'First against second at Mill Reach',
-		'The one that people will talk about'       => 'The barber who closes after a defeat',
-		'What something costs, and who pays for it' => 'What a corner flag costs, and who pays',
-		'Letters, one of them angry'                => 'Letters, one of them from Lakemont',
-		'Everything we print'                       => 'Print, digital and the Annual',
-		'All of the above, and our book of the year before the shop has it.' => 'All of the above, and the Annual in July, before the shop has it.',
+		'newsstand' => array(
+			array( '<td>00</td>', '<td>12</td>' ),
+			array( '[The first story, and why it comes first]', 'First against second at Mill Reach' ),
+			array( '<td>00</td>', '<td>34</td>' ),
+			array( '[The one that people will talk about]', 'The barber who closes after a defeat' ),
+			array( '<td>00</td>', '<td>58</td>' ),
+			array( '[What something costs, and who pays for it]', 'What a corner flag costs, and who pays' ),
+			array( '<td>00</td>', '<td>72</td>' ),
+			array( '[Letters, one of them angry]', 'Letters, one of them from Lakemont' ),
+			array( '[What it opens, such as every story on the site.]', 'Every story on the site, and every issue as a file.' ),
+			array( '$00', '$5' ),
+			array( '[How many issues a year], and all of the above.', 'Four issues a year through your door, and all of the above.' ),
+			array( '$00', '$60' ),
+			array( 'Everything we print', 'Print, digital and the Annual' ),
+			array( 'All of the above, and [what nobody else gets].', 'All of the above, and the Annual in July, before the shop has it.' ),
+			array( '$00', '$90' ),
+		),
+		'shipping'  => array(
+			array( '$00', '$6' ),
+			array( '[amount]', '$80' ),
+			array( '>00<', '>2<' ),
+			array( '>00<', '>30<' ),
+		),
 	),
 	'footer'     => array( 'shop', 'shipping-and-returns' ),
 	'pages'      => array(

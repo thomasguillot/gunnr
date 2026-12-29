@@ -132,7 +132,8 @@ These are on purpose. Open an issue before you change one.
 - **Full pages and shop home pages bring their main heading.** The title of the page then hides by itself, and nobody has to pick a template.
 - **One design for the lists of all shops.** The second design, with the filters beside the list, is for hundreds of products. People pick it under **Design** in the editor, and it never shows by itself.
 - **Products to read have a template of their own**, Product, to Read. It is for issues, books and subscriptions, and no product gets it by itself.
-- **Texts in patterns are true for any site.** What only the shop can know, such as a number, a discount or a best seller, comes from the shop. Best sellers are those of all time, so never write of this week or this month. The exception: prices and terms that a shop has to type, such as what shipping costs, are samples. The description of the pattern says so.
+- **Texts in patterns are true for any site.** What only the shop can know, such as a number, a discount or a best seller, comes from the shop. Best sellers are those of all time, so never write of this week or this month. What a site could publish by accident as its own promise or news is in brackets, such as [Where you are and when]: prices, terms, times, places, and what somebody said. Its numbers are zeros, such as $00, because a large numeral has no room for brackets. The description of the pattern says to replace them. The demo writes its own words in their place.
+- **The shop is for modern versions of WooCommerce**, 11.4 or later. There is no fallback for older ones.
 
 ## What changes together
 

@@ -288,7 +288,7 @@ function gunnr_demo_shop_link() {
 }
 
 /**
- * Writes the markup of a shop pattern with products of the demo in it.
+ * Writes the markup of a shop pattern with products and words of the demo in it.
  *
  * @param string $name     Name of the pattern, without shop-.
  * @param int[]  $products Products in place of those that the pattern picks.
@@ -300,6 +300,17 @@ function gunnr_demo_shop_pattern( $name, $products = array() ) {
 	if ( $products ) {
 		$content = preg_replace( '/"productId":\d+/', '"productId":' . $products[0], $content );
 		$content = str_replace( '"woocommerceHandPickedProducts":[]', '"woocommerceHandPickedProducts":' . wp_json_encode( array_map( 'strval', $products ) ), $content );
+	}
+
+	$data = require gunnr_demo_folder() . '/shop/data.php';
+	$from = 0;
+	foreach ( isset( $data['words'][ $name ] ) ? $data['words'][ $name ] : array() as list( $sample, $words ) ) {
+		$place = strpos( $content, $sample, $from );
+		if ( false === $place ) {
+			WP_CLI::error( "The pattern shop-$name has no text $sample any more. Correct the words in data.php." );
+		}
+		$content = substr_replace( $content, $words, $place, strlen( $sample ) );
+		$from    = $place + strlen( $words );
 	}
 
 	return trim( $content );

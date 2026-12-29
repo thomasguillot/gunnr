@@ -440,6 +440,17 @@
 	}
 }
 
+@media (max-width: 18em) {
+
+	.is-style-number.gunnr-day {
+		font-size: 75vw;
+	}
+
+	.is-style-number.gunnr-offer-price {
+		font-size: 45vw;
+	}
+}
+
 @media (max-width: 37.5em) {
 
 	.gunnr-schedule td:first-child {

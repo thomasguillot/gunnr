@@ -5,7 +5,7 @@
  * Categories: gunnr-story-parts, text
  * Keywords: timeline, events, history, dates, chronology
  * Viewport width: 720
- * Description: Moments in order, each with its time. Any unit works: years, hours, chapters.
+ * Description: Moments in order, each with its time. Any unit works: years, hours, chapters. Replace the zeros and the text in brackets.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -20,6 +20,6 @@
 <!-- /wp:group -->
 
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-timeline"} -->
-<figure class="wp-block-table is-style-timeline"><table><tbody><tr><td>1931</td><td><?php esc_html_e( 'The first ferry crosses the harbor, with eleven passengers and a goat.', 'gunnr' ); ?></td></tr><tr><td>1968</td><td><?php esc_html_e( 'The bridge opens. The night boat keeps running for the people who live by it.', 'gunnr' ); ?></td></tr><tr><td>2009</td><td><?php esc_html_e( 'The last night boat ties up in October.', 'gunnr' ); ?></td></tr><tr><td>2026</td><td><?php esc_html_e( 'The city finds the money, and the captain finds her old keys.', 'gunnr' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-timeline"><table><tbody><tr><td>0000</td><td><?php esc_html_e( '[What happened first, and who was there.]', 'gunnr' ); ?></td></tr><tr><td>0000</td><td><?php esc_html_e( '[What changed it, and for whom.]', 'gunnr' ); ?></td></tr><tr><td>0000</td><td><?php esc_html_e( '[What came to an end.]', 'gunnr' ); ?></td></tr><tr><td>0000</td><td><?php esc_html_e( '[Where things stand now.]', 'gunnr' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->

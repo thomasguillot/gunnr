@@ -10,7 +10,7 @@ This page is for editors. After it, you know what there is, where to find it and
 2. Choose **Patterns**, then **Gunnr**, **Gunnr Pages**, **Gunnr Story Parts** or, with a shop, **Gunnr Shop**.
 3. Click a pattern to add it.
 
-What you add is yours. Change the text where it stands. To add, move or delete blocks, click in the pattern and choose **Edit pattern** in the sidebar. The **Settings** button at the top opens the sidebar. The patterns are made of WordPress’s own blocks, so they keep working if you change themes, though they lose their look.
+What you add is yours. Change the text where it stands. Text in brackets and zeros hold the place of facts that only you know, so replace all of them before you publish. To add, move or delete blocks, click in the pattern and choose **Edit pattern** in the sidebar. The **Settings** button at the top opens the sidebar. The patterns are made of WordPress’s own blocks, so they keep working if you change themes, though they lose their look.
 
 ## For pages
 

@@ -499,7 +499,7 @@ foreach ( $data['homes'] as $slug => list( $name, $patterns ) ) {
 		$books = gunnr_shop_row( get_term( $categories['books'], 'product_cat' ) );
 		$text  = strtr(
 			$text,
-			$data['words'] + array(
+			array(
 				$row['tax']                              => $books['tax'],
 				esc_url( $row['url'] )                   => esc_url( $books['url'] ),
 				esc_html( $row['more'] )                 => esc_html( $books['more'] ),

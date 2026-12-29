@@ -5,7 +5,7 @@
  * Categories: gunnr-pages, call-to-action
  * Keywords: subscribe, subscription, membership, price, pricing, plans, support, full page
  * Viewport width: 1280
- * Description: A page that sells a subscription: one offer with a very large price, two others beside it, then questions and a quote. The buttons are links: point them at a page or a product. A price of up to three characters looks best.
+ * Description: A page that sells a subscription: one offer with a very large price, two others beside it, then questions and a quote. The buttons are links: point them at a page or a product. A price of up to three characters looks best. Replace the zeros and the text in brackets.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -16,34 +16,34 @@
 <div class="wp-block-group alignfull gunnr-page-part gunnr-opening" style="margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0"><!-- wp:columns {"align":"full","className":"gunnr-offers","style":{"spacing":{"blockGap":{"top":"0","left":"0"}}}} -->
 <div class="wp-block-columns alignfull gunnr-offers"><!-- wp:column {"width":"58.33%","className":"is-style-section-color gunnr-textured gunnr-offer-main","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 <div class="wp-block-column is-style-section-color gunnr-textured gunnr-offer-main" style="flex-basis:58.33%"><!-- wp:heading {"level":1,"className":"is-style-poster gunnr-size-headline"} -->
-<h1 class="wp-block-heading is-style-poster gunnr-size-headline"><?php esc_html_e( 'Every story, for a coffee a month', 'gunnr' ); ?></h1>
+<h1 class="wp-block-heading is-style-poster gunnr-size-headline"><?php esc_html_e( 'Every story, for [a coffee] a month', 'gunnr' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-number gunnr-offer-price"} -->
-<p class="is-style-number gunnr-offer-price"><?php esc_html_e( '$5', 'gunnr' ); ?></p>
+<p class="is-style-number gunnr-offer-price"><?php esc_html_e( '$00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( 'a month, for everything on the site and every issue as a file. Stop when you like.', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'a month, for [everything on the site]. [How somebody can stop.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-ruled gunnr-ticks"} -->
 <ul class="wp-block-list is-style-ruled gunnr-ticks"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Every story, on every day', 'gunnr' ); ?></li>
+<li><?php esc_html_e( '[Every story, on every day]', 'gunnr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Every issue, to read or download', 'gunnr' ); ?></li>
+<li><?php esc_html_e( '[Every issue, to read or download]', 'gunnr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'No ads between the paragraphs', 'gunnr' ); ?></li>
+<li><?php esc_html_e( '[No ads between the paragraphs]', 'gunnr' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Subscribe for $5 a month', 'gunnr' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Subscribe for [price] a month', 'gunnr' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
@@ -56,7 +56,7 @@
 
 <!-- wp:group {"className":"gunnr-price","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group gunnr-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '$60', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '$00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -65,7 +65,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Four printed issues through your door, and everything on the site.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[How many printed issues, and what else comes with them.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -82,7 +82,7 @@
 
 <!-- wp:group {"className":"gunnr-price","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group gunnr-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '$90', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '$00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -91,7 +91,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'The same for you and somebody you like. We send them a card.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[What the second person gets, and how you tell them.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -116,25 +116,25 @@
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:details {"showContent":true} -->
 <details class="wp-block-details" open><summary><?php esc_html_e( 'Can I stop?', 'gunnr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes, from your account, in two clicks. You keep what you paid for until the end of the month.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[How to stop, and until when somebody keeps what they paid for.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Do you ship to other countries?', 'gunnr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. The magazine takes about a week, and costs $3 more an issue.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[Where to, how long it takes and what it costs.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Is there a price for students?', 'gunnr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Half. Write to us from the address of your school.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[How much it is, and how to ask for it.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Can I give it to somebody?', 'gunnr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. We send them a card that does not say what it cost.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[How a gift works, and what you send.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>
@@ -143,8 +143,8 @@
 <!-- wp:column {"width":"42%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 <div class="wp-block-column" style="flex-basis:42%"><!-- wp:quote {"className":"is-style-loud"} -->
 <blockquote class="wp-block-quote is-style-loud"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'I came for one story. That was six years ago.', 'gunnr' ); ?></p>
-<!-- /wp:paragraph --><cite><?php esc_html_e( 'A reader, in a letter', 'gunnr' ); ?></cite></blockquote>
+<p><?php esc_html_e( '[What a reader wrote to you, in a sentence or two.]', 'gunnr' ); ?></p>
+<!-- /wp:paragraph --><cite><?php esc_html_e( '[Name], [since when they read you]', 'gunnr' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

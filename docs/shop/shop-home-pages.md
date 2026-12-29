@@ -42,7 +42,7 @@ A product that the page has already shown does not come again further down, but 
 
 - **The categories of the rows** in Front Page, Table and Newsstand. They are the largest at the moment when you add the pattern. To change one, select its list of products, change the category in its settings, and type the new heading and link.
 - **The products in Five Things and the issue in Newsstand.** To show another, open **List View**, select **Product** and choose **Edit selected product** in the toolbar.
-- **The contents of the issue and the subscriptions in Newsstand** are samples. Type yours before you publish, and link each **Sign up** button to a product or a page.
+- **The contents of the issue and the subscriptions in Newsstand** have zeros and text in brackets. Type yours before you publish, and link each **Sign up** button to a product or a page.
 
 ## Small shops and large ones
 

@@ -9,7 +9,7 @@ This page is for editors. After it, you can make one of these pages, name it, an
 1. Go to **Pages**, **Add Page**, and give the page a title. The menu shows it.
 2. Open the block inserter, the plus button at the top of the editor.
 3. Choose **Patterns**, then **Gunnr Pages**, and click a pattern.
-4. Replace the text and the pictures with yours, and publish.
+4. Replace the text and the pictures with yours, and publish. What is in brackets, such as **[Place and street]**, and zeros, such as **$00**, are there for you to fill in: prices, dates, places and promises that only you can make.
 
 <!-- site: PatternShots category="gunnr-pages" -->
 

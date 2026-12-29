@@ -5,7 +5,7 @@
  * Categories: gunnr-pages, contact
  * Keywords: contact, email, address, phone, corrections, tips, office, full page
  * Viewport width: 1280
- * Description: A page with one address for each reason to write, then where you are and when the door is open.
+ * Description: A page with one address for each reason to write, then where you are and when the door is open. Replace the addresses and the text in brackets.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -25,7 +25,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Three sentences are enough. We answer within two weeks.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'Three sentences are enough. [How soon you answer.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -43,7 +43,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'We correct it at the top of the story, with the time.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[Where you correct it, and how you say so.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -79,7 +79,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Sizes and prices are on their own page.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[Where your sizes and prices are.]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -102,15 +102,15 @@
 
 <!-- wp:column {"width":"42%","className":"gunnr-end","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column gunnr-end" style="flex-basis:42%"><!-- wp:paragraph {"className":"gunnr-address"} -->
-<p class="gunnr-address"><?php esc_html_e( '14 Tallow Street, second floor', 'gunnr' ); ?></p>
+<p class="gunnr-address"><?php esc_html_e( '[Street and number], [floor]', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-address"} -->
-<p class="gunnr-address"><?php esc_html_e( 'Weekdays from 9 to 5. On the day we go to print, ring twice.', 'gunnr' ); ?></p>
+<p class="gunnr-address"><?php esc_html_e( '[Which days, and from when until when.] On the day we go to print, ring twice.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-address"} -->
-<p class="gunnr-address"><a href="tel:5550114">555-0114</a></p>
+<p class="gunnr-address"><a href="#"><?php esc_html_e( '[Phone number]', 'gunnr' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
