@@ -538,4 +538,25 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 		$this->assertSame( '', trim( $print( array(), 'other' ) ) );
 		$this->assertStringContainsString( 'Out of stock', $print( array( 'stock_status' => 'outofstock' ), 'gunnr-says-in-stock' ) );
 	}
+
+	/**
+	 * Without the plugin the opening is hidden with its heading, so the title of the page has to show.
+	 *
+	 * @testWith ["<h1>Things in the shop</h1>"]
+	 *           ["<!-- wp:post-title {\"level\":1} /-->"]
+	 *
+	 * @param string $heading Markup of the heading.
+	 */
+	public function test_a_shop_home_page_keeps_its_title_without_woocommerce( $heading ) {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+		$page = self::factory()->post->create_and_get(
+			array(
+				'post_type'    => 'page',
+				'post_content' => '<!-- wp:group {"className":"gunnr-shop-part gunnr-opening"} --><div class="wp-block-group gunnr-shop-part gunnr-opening">' . $heading . '</div><!-- /wp:group -->',
+			)
+		);
+		$this->assertFalse( gunnr_page_brings_its_title( $page ) );
+	}
 }

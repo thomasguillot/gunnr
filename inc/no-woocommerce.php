@@ -46,6 +46,23 @@ if ( ! function_exists( 'gunnr_hide_shop_parts' ) ) :
 endif;
 add_filter( 'render_block_core/group', 'gunnr_hide_shop_parts', 10, 2 );
 
+if ( ! function_exists( 'gunnr_shop_part_has_no_title' ) ) :
+	/**
+	 * Keeps the title of a page whose opening is a shop pattern, because the heading of
+	 * the opening is hidden with it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param bool   $has_title Whether a level 1 heading was found.
+	 * @param string $opening   Markup of the first block of the page.
+	 * @return bool
+	 */
+	function gunnr_shop_part_has_no_title( $has_title, $opening ) {
+		return $has_title && ! str_contains( $opening, 'gunnr-shop-part' );
+	}
+endif;
+add_filter( 'gunnr_opening_has_title', 'gunnr_shop_part_has_no_title', 10, 2 );
+
 if ( ! function_exists( 'gunnr_hide_shop_templates' ) ) :
 	/**
 	 * Leaves the shop templates and template parts out of the Site Editor and of
