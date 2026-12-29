@@ -491,7 +491,7 @@ textarea {
 	display: none;
 }
 
-@media (min-width: 37.5625em) {
+@media (width > 37.5em) {
 
 	.gunnr-row-columns > .wp-block-column:not(:has(.wp-block-post)) {
 		display: none;
@@ -551,7 +551,7 @@ textarea {
 	}
 }
 
-@media (min-width: 60.0625em) {
+@media (width > 60em) {
 
 	.gunnr-divided > .wp-block-post {
 		position: relative;
@@ -585,7 +585,7 @@ textarea {
 	padding-block-start: var(--wp--preset--spacing--70);
 }
 
-@media (min-width: 37.5625em) {
+@media (width > 37.5em) {
 
 	.gunnr-divided > .wp-block-post:only-child {
 		grid-column: 1 / -1;
@@ -632,7 +632,7 @@ textarea {
 	margin-block: 0;
 }
 
-@media (min-width: 60.0625em) {
+@media (width > 60em) {
 
 	.gunnr-front {
 		grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
@@ -987,7 +987,7 @@ textarea {
 	width: auto;
 }
 
-@media (min-width: 600px) and (max-width: 1099px), (min-width: 600px) and (max-width: 68.6875em) {
+@media (min-width: 600px) and (width < 1100px), (min-width: 600px) and (width < 68.75em) {
 
 	:is(.gunnr-header, .gunnr-header-masthead) .wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: flex;
@@ -998,7 +998,7 @@ textarea {
 	}
 }
 
-@media (max-width: 1099px), (max-width: 68.6875em) {
+@media (width < 1100px), (width < 68.75em) {
 
 	.gunnr-bar-row {
 		flex-wrap: wrap;
@@ -1208,7 +1208,7 @@ textarea {
 	margin-block: 0;
 }
 
-@media (min-width: 60.0625em) {
+@media (width > 60em) {
 
 	.gunnr-standfirst {
 		grid-template-columns: minmax(0, 1fr) 19rem;
@@ -1745,13 +1745,13 @@ textarea {
 	}
 }
 
-@media (max-width: 48.8125em) {
+@media (min-width: 782px) and (width < 48.875em) {
 
 	.wp-block-columns:not(.is-not-stacked-on-mobile) {
 		flex-wrap: wrap !important;
 	}
 
-	.wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column.wp-block-column {
+	.wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
 		flex-basis: 100% !important;
 	}
 }
@@ -1871,7 +1871,7 @@ textarea {
 	}
 }
 
-@media (min-width: 37.5625em) {
+@media (width > 37.5em) {
 
 	.gunnr-verdict {
 		grid-template-columns: auto minmax(0, 1fr);

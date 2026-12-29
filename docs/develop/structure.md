@@ -44,7 +44,7 @@ Shapes and type are custom properties too, such as `--wp--custom--shape--radius`
 
 Breakpoints are in `em`, in the stylesheets and under `viewport` in `theme.json`, which WooCommerce uses for the filters. So they follow the size of text in the settings of the browser, and larger text gets the layout of a smaller window. 60em is 960 pixels with text of the usual size.
 
-WordPress stacks the Columns block at 781 pixels, whatever the size of the text. `style.css` does the same at 48.8125em. Below 18em, which is a phone with text of twice the size, pictures in lists go below the text.
+WordPress stacks the Columns block at 781 pixels, whatever the size of the text. From there, `style.css` stacks it until the window is 48.875em wide. Below 18em, which is a phone with text of twice the size, pictures in lists go below the text.
 
 ## How the front page finds its stories
 

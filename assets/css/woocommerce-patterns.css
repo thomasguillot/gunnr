@@ -832,7 +832,7 @@
 	}
 }
 
-@media (max-width: 48.8125em) {
+@media (width < 48.875em) {
 
 	.gunnr-spread {
 		display: block;

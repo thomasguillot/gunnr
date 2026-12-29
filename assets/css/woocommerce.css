@@ -957,7 +957,7 @@
 	padding-block: var(--wp--preset--spacing--50);
 }
 
-@media (min-width: 60.0625em) {
+@media (width > 60em) {
 
 	:root .wc-block-product-filters.is-mobile-overlay .wc-block-product-filters__open-overlay {
 		display: none;
