@@ -46,7 +46,8 @@ run_chrome() {
 }
 
 if [ "$#" -eq 0 ]; then
-	for source in "$magazine"/media-src/*.html "$magazine"/media-src/avatars/*.html; do
+	for source in "$magazine"/media-src/*.html "$magazine"/media-src/avatars/*.html "$magazine"/media-src/shop/*.html; do
+		[ -f "$source" ] || continue
 		name="${source#"$magazine"/media-src/}"
 		set -- "$@" "${name%.html}"
 	done

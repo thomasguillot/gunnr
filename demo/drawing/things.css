@@ -1,0 +1,96 @@
+@font-face {
+	font-family: "Mona Sans";
+	font-stretch: 75% 100%;
+	font-weight: 200 900;
+	src: url("../../assets/fonts/mona-sans/mona-sans-latin-wdth-normal.woff2");
+}
+
+:root {
+	--honey: #f7cc6c;
+	--ember: #a80616;
+	--night: #0d2831;
+	--frost: #eaf3f8;
+}
+
+.figure {
+	font: 900 150px/1 "Mona Sans";
+	font-stretch: 75%;
+}
+
+.cover {
+	background: var(--red);
+	color: var(--chalk);
+	container-type: size;
+	font: 900 27cqw/0.86 "Mona Sans";
+	font-stretch: 75%;
+	height: 100vh;
+	letter-spacing: -0.02em;
+	overflow: hidden;
+	position: relative;
+}
+
+.cover > * {
+	position: absolute;
+}
+
+.cover img {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	width: 100%;
+}
+
+.cover b {
+	background: var(--red);
+	font-size: 27cqw;
+	inset: 0 0 auto;
+	padding: 0.13em 0.1em 0.06em;
+	text-align: center;
+}
+
+.cover p {
+	font-size: 8.2cqw;
+	font-weight: 850;
+	letter-spacing: -0.012em;
+	inset: auto 36cqw 5cqw 5cqw;
+	line-height: 1.24;
+	margin: 0;
+	text-transform: uppercase;
+}
+
+.cover span {
+	background: var(--red);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding: 0.08em 0.18em;
+}
+
+.cover i {
+	background: var(--chalk);
+	color: var(--red);
+	font-size: 23cqw;
+	font-style: normal;
+	inset: auto 5cqw 5cqw auto;
+	line-height: 0.8;
+	padding: 0.1em 0.1em 0.06em;
+}
+
+.cover.light b {
+	background: var(--chalk);
+	color: var(--red);
+}
+
+.stack {
+	background: var(--gold);
+	height: 100vh;
+	position: relative;
+}
+
+.stack .cover {
+	box-shadow: 0 0 0 0.6vw var(--gold);
+	height: 54vh;
+	inset: 23vh auto auto calc(var(--i) * 13vw + 10vw);
+	position: absolute;
+	rotate: calc(var(--i) * 6deg - 9deg);
+	width: 40.5vh;
+}
