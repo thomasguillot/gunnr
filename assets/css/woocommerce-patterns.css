@@ -275,6 +275,11 @@
 	overflow-wrap: anywhere;
 }
 
+.gunnr-table-row .wp-block-post-title a {
+	display: inline-block;
+	min-height: 1.5rem;
+}
+
 :root .gunnr-table-row > .wc-block-components-product-image {
 	width: var(--gunnr-thumb, 3.75rem);
 }
@@ -305,6 +310,8 @@
 
 .gunnr-table-name .wp-block-post-terms a {
 	color: inherit;
+	display: inline-block;
+	padding-block: 0.25rem;
 }
 
 :root .gunnr-table .wc-block-components-product-stock-indicator--in-stock {

@@ -900,6 +900,10 @@ textarea {
 	container-type: inline-size;
 }
 
+.gunnr-masthead-title a {
+	display: inline-block;
+}
+
 .gunnr-masthead-title a:focus-visible {
 	display: block;
 	outline-offset: -3px;

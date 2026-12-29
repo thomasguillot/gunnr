@@ -482,7 +482,7 @@ pattern("navigation-overlay", "Navigation Overlay", "The small-screen menu in th
         ["navigation"], "", group([
             group([d("site-title", level=0), d("navigation-overlay-close")], layout=APART),
             d("navigation", overlayMenu="never", showSubmenuIcon=False, submenuVisibility="always", layout={"type": "flex", "orientation": "vertical"}, style={"spacing": {"blockGap": "0"}}, ariaLabel=A("Menu")),
-            d("search", label=A("Site search"), showLabel=False, placeholder=A("Search"), buttonText=A("Search")),
+            d("search", label=A("Search from the menu"), showLabel=False, placeholder=A("Search"), buttonText=A("Search")),
         ], "is-style-section-color gunnr-textured gunnr-sheet", gap=sp("50")),
         extra="Block Types: core/template-part/navigation-overlay")
 
