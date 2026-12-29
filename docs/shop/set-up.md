@@ -29,13 +29,12 @@ A product without a picture shows its name on a block of color. The name stops a
 
 ### If your shop already had products
 
-Gunnr uses larger thumbnails than other themes: 760 pixels wide in lists, and 1500 on the page of a product. WooCommerce made yours for the theme you had before, so they can look soft until you make them again:
+Gunnr uses larger thumbnails than most themes: 760 pixels wide in lists, and 1500 on the page of a product. When you activate Gunnr, WooCommerce makes yours again by itself, in the background. In a large shop that takes a while and slows the site down, so activate the theme at a quiet hour. Pictures can look soft until it is done.
 
-1. Pick a quiet hour, because the work takes a while in a large shop and slows the site down.
-2. Go to **WooCommerce**, **Status**, and open **Tools**.
-3. At **Regenerate shop thumbnails**, click **Regenerate**.
+In two cases WooCommerce does not start by itself:
 
-WooCommerce works in the background. You can leave the page.
+- **In a multisite network.** On the site of the shop, go to **WooCommerce**, **Status**, and open **Tools**. At **Regenerate shop thumbnails**, click **Regenerate**. You can leave the page.
+- **When Jetpack serves your pictures.** Jetpack makes each size when it is needed, so there is nothing to do, and the tool is not in the list.
 
 ## Prices
 

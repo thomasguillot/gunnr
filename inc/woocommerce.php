@@ -420,9 +420,9 @@ if ( ! function_exists( 'gunnr_render_filter_key' ) ) :
 	 *
 	 * The browser does the rest: the button says whether it is open, Escape or a
 	 * click elsewhere closes it, and the focus goes back to the button. One line of
-	 * script closes it when the focus moves on. On small
-	 * screens, where WooCommerce lists the filters in a panel, the stylesheet hides
-	 * the button and shows the filter in place.
+	 * script closes it when the focus moves on. On small screens, where WooCommerce
+	 * lists the filters in a panel, the stylesheet hides the button and shows the
+	 * filter in place.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -789,8 +789,8 @@ if ( ! function_exists( 'gunnr_shape_shop_groups' ) ) :
 	 * sale runs, and tells the stylesheet how long a price is, which makes it fit.
 	 *
 	 * A row without products goes with its heading. Related products go when the shop
-	 * owner has chosen upsells and the template shows them in the same place. Reviews go when they
-	 * are switched off, and their average as long as there are none.
+	 * owner has chosen upsells and the template shows them in the same place. Reviews go
+	 * when they are switched off, and their average as long as there are none.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -1270,8 +1270,9 @@ add_filter( 'woocommerce_store_api_cart_item_images', 'gunnr_whole_cart_pictures
 
 if ( ! function_exists( 'gunnr_dress_grid_item' ) ) :
 	/**
-	 * Does the same in the lists that WooCommerce puts into an empty cart, and shows
-	 * the name of a product without a picture.
+	 * Shows tall pictures whole in the lists that WooCommerce puts into an empty cart,
+	 * where its own thumbnail is cut to a square, and the name of a product without a
+	 * picture on a block of color.
 	 *
 	 * @since Gunnr 1.0.0
 	 *

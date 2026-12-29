@@ -123,6 +123,7 @@ These products show what a template does with:
 | Issue 48: First against second | Product, to Read, with its number, three ways to buy it, contents and an extract |
 | Eight grounds by bus | No picture and a long name |
 | A seat in Section 14 for one Saturday in March | No picture, a very long name and no stock |
+| Plain scarf, for a quiet afternoon | Two colors with a picture each, and none of its own |
 | A year of Gunnr | A subscription as a simple product, once and without renewal, and Product, to Read, without a number |
 
 ## What every front page needs

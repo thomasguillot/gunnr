@@ -48,6 +48,6 @@ A product that the page has already shown does not come again further down, but 
 
 A section with nothing to show stays hidden, with its heading. So a shop with five products has a short page.
 
-**Departments** in Front Page lists all categories, once there are more than 100 products. The parts below the table in Table show from the eleventh product on.
+**Departments** in Front Page lists your main categories, up to 24, once there are more than 100 products. The parts below the table in Table show from the eleventh product on.
 
 In the editor you see all of them, and some lists show other products than your site does.
