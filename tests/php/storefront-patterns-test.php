@@ -315,6 +315,71 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A product behind a password is not for everybody, so no pattern leads with it.
+	 *
+	 * @group shop
+	 */
+	public function test_a_product_with_a_password_is_never_picked() {
+		$open   = $this->create_product( array( 'date_created' => time() - DAY_IN_SECONDS ) );
+		$secret = $this->create_product(
+			array(
+				'name'          => 'Secret',
+				'featured'      => true,
+				'total_sales'   => 9,
+				'post_password' => 'pie',
+			)
+		);
+		$this->assertSame( 'pie', get_post( $secret )->post_password );
+
+		$this->assertSame( array( $open ), gunnr_shop_picks( 5 ) );
+		$this->assertSame( array(), gunnr_best_sellers( 5 ) );
+		$this->assertSame( $open, gunnr_newest_issue() );
+		$this->assertNotContains( 'Secret', $this->list_products( 'all' ) );
+		$this->assertNotContains( 'Secret', $this->list_products( 'rest' ) );
+	}
+
+	/**
+	 * A product can get a password after somebody has chosen it for a pattern.
+	 *
+	 * @group shop
+	 */
+	public function test_a_chosen_product_with_a_password_hides_its_band() {
+		$id      = $this->create_product();
+		$opening = '<!-- wp:group {"className":"gunnr-shop-part gunnr-one-product gunnr-opening"} --><div class="wp-block-group gunnr-shop-part gunnr-one-product gunnr-opening"><!-- wp:woocommerce/single-product {"productId":' . $id . '} --><div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:post-title {"level":1} /--></div><!-- /wp:woocommerce/single-product --></div><!-- /wp:group -->';
+		$page    = self::factory()->post->create_and_get(
+			array(
+				'post_type'    => 'page',
+				'post_content' => $opening,
+			)
+		);
+		$this->assertStringContainsString( '<h1', do_blocks( $opening ) );
+		$this->assertTrue( gunnr_page_brings_its_title( $page ) );
+
+		wp_update_post(
+			array(
+				'ID'            => $id,
+				'post_password' => 'pie',
+			)
+		);
+		$this->assertSame( '', do_blocks( $opening ) );
+		$this->assertFalse( gunnr_page_brings_its_title( $page ) );
+	}
+
+	/**
+	 * The number stands above a wall of categories that leaves these products out too.
+	 *
+	 * @group shop
+	 */
+	public function test_the_total_follows_the_setting_for_products_without_stock() {
+		$this->create_product();
+		$this->create_product( array( 'stock_status' => 'outofstock' ) );
+		$this->assertSame( 2, gunnr_shop_total() );
+
+		update_option( 'woocommerce_hide_out_of_stock_items', 'yes' );
+		$this->assertSame( 1, gunnr_shop_total() );
+	}
+
+	/**
 	 * What the pattern cannot list must not say how large the discount is.
 	 *
 	 * @group shop
@@ -408,5 +473,26 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 		$product->set_sale_price( 60 );
 		$product->save();
 		$this->assertSame( 40, gunnr_top_discount() );
+	}
+
+	/**
+	 * The table has a column for the stock, which WooCommerce leaves empty when nobody counts.
+	 *
+	 * @group shop
+	 */
+	public function test_the_table_says_that_a_product_is_in_stock() {
+		$print = function ( $props, $css_class ) {
+			$block = parse_blocks( '<!-- wp:woocommerce/product-stock-indicator {"className":"' . $css_class . '"} /-->' )[0];
+			$id    = $this->create_product( $props );
+			// The block reads the global product, which a list sets.
+			$GLOBALS['product'] = wc_get_product( $id );
+			$html               = ( new WP_Block( $block, array( 'postId' => $id ) ) )->render();
+			unset( $GLOBALS['product'] );
+			return wp_strip_all_tags( $html );
+		};
+
+		$this->assertSame( 'In stock', trim( $print( array(), 'gunnr-says-in-stock' ) ) );
+		$this->assertSame( '', trim( $print( array(), 'other' ) ) );
+		$this->assertStringContainsString( 'Out of stock', $print( array( 'stock_status' => 'outofstock' ), 'gunnr-says-in-stock' ) );
 	}
 }

@@ -36,7 +36,7 @@ These parts change with your shop. You do not have to touch them.
 - **The number and the blocks in Stands** come from your categories, the largest first. A category counts what is in the ones below it. A new category shows by itself.
 - **New in the shop** and **Just in** are the newest products.
 
-A product that the page has already shown does not come again further down, but for the tables, where the order counts. Products out of stock are left out, but for the table of ten and the rack of issues, which say so.
+A product that the page has already shown does not come again further down, but for the tables, where the order counts. Products out of stock are left out, but for the table of ten and the rack of issues, which say so. Products with a password never show.
 
 ## What stays as you added it
 

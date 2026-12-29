@@ -28,4 +28,4 @@ The front page shows the content of your home page below its first row. So add t
 
 ## When they hide
 
-A product that you delete or make private takes its panel along. **Sale** hides while nothing is on sale, and **Category Blocks** while no category has a product. All of them hide while WooCommerce is turned off, so your stories stay whole.
+A product that you delete, make private or protect with a password takes its panel along. **Sale** hides while nothing is on sale, and **Category Blocks** while no category has a product. All of them hide while WooCommerce is turned off, so your stories stay whole.

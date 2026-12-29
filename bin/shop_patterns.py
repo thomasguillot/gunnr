@@ -114,14 +114,14 @@ def write(b):
     def department(i):
         row = "$gunnr_rows[%d]" % i
         return when("isset( %s )" % row, group([h(3, '<a href="<?php echo esc_url( %s[\'url\'] ); ?>"><?php echo esc_html( %s[\'name\'] ); ?></a>' % (row, row), raw=True, size="xl"),
-                                                products(ranked(4), 3, 1, "gunnr-ranked", align=None, key=2 + i, taxQuery="@!gunnr_tax_%d!@" % i, **SELLING)], "gunnr-department gunnr-stocked", gap=sp("30")), nested=i > 0)
+                                                products(ranked(4), 3, 1, "gunnr-ranked", align=None, key=2 + i, gunnrShop="all", taxQuery="@!gunnr_tax_%d!@" % i, **SELLING)], "gunnr-department gunnr-stocked", gap=sp("30")), nested=i > 0)
 
     home("table", "Shop Home Page, Table", "The shop as a league table: the ten products that sell most with large numerals, their stock and price, then the first three of your largest categories and the newest products. It works without pictures.",
          "best sellers, ranking, numbered, table, list", [
              part([group([h(1, "The table", "is-style-poster"), p("The more a thing sells, the higher it stands. A new shop starts level.", "is-style-lead")], "gunnr-table-top", align="wide", layout=b.BETWEEN, gap="1rem 3rem")], cls("gunnr-opening", COLOR), pad="60", bottom="50"),
              stocked([group([p("Rank"), p("Product"), p("Stock"), p("Price")], "gunnr-table-head", align="wide"),
-                      products(table_row, 10, 1, "gunnr-table", key=1, **SELLING, **ANY_STOCK), p(EVERYTHING, "gunnr-more", raw=True, align="wide")], pad="30", bottom="70", gap="0"),
-             when("count( $gunnr_rows ) > 1", stocked([head("Top of each department", EVERYTHING), group([department(i) for i in range(3)], "gunnr-departments", align="wide", layout=grid(3, "16rem"), gap=sp("50"))], cls("gunnr-over-10", PAPER))),
+                      products(table_row, 10, 1, "gunnr-table", key=1, gunnrShop="all", **SELLING, **ANY_STOCK), p(EVERYTHING, "gunnr-more", raw=True, align="wide")], pad="30", bottom="70", gap="0"),
+             when("count( $gunnr_rows ) > 1", stocked([head("Top of each department", EVERYTHING), group([department(i) for i in range(3)], align="wide", layout=grid(3, "16rem"), gap=sp("50"))], cls("gunnr-over-10", PAPER))),
              stocked([head("New in the shop"), products(b.product_card(3), 4, 4, "gunnr-shelf", key=5, gunnrShop="rest", **NEWEST)], "gunnr-over-10"),
          ], setup=setup(rows(3), *(tax("tax_%d" % i, i) for i in range(3))))
 
@@ -188,8 +188,8 @@ def write(b):
     piece("sale", "Sale", "Your largest discount as a numeral as large as the page allows, beside three products on sale. It hides while nothing is on sale.",
           ["banner"], "sale, discount, offer, percent",
           stocked([group([
-              group([p("Up to", "is-style-label"), b.bound("gunnr/top-discount", "gunnr-figure gunnr-discount"), h(2, "On sale now", "is-style-section"), buttons([button("Go to the shop", href=SHOP_URL)])], "gunnr-sale-text", gap=sp("30")),
-              products(strip(), 3, 1, "gunnr-strips", align=None, key=1, woocommerceOnSale=True, **NEWEST),
+              group([p("Up to", "is-style-label"), b.bound("gunnr/top-discount", "gunnr-figure gunnr-discount"), h(2, "On sale now", "is-style-section"), buttons([button("Go to the shop", href=SHOP_URL)])], gap=sp("30")),
+              products(strip(), 3, 1, "gunnr-strips", align=None, key=1, gunnrShop="all", woocommerceOnSale=True, **NEWEST),
           ], "gunnr-sale", align="wide")], COLOR))
 
     piece("shipping", "Shipping and Returns", "The numbers are samples: replace them with yours before you publish. Three large numerals for what people ask before they buy: what shipping costs, when it leaves and how long they can change their mind.",

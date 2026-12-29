@@ -61,7 +61,8 @@ endif;
 
 if ( ! function_exists( 'gunnr_shop_total' ) ) :
 	/**
-	 * Counts the products that the shop lists.
+	 * Counts the products that the shop lists. It leaves out those without stock when
+	 * the shop does.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -70,27 +71,45 @@ if ( ! function_exists( 'gunnr_shop_total' ) ) :
 	function gunnr_shop_total() {
 		static $total = array();
 
-		$version = WC_Cache_Helper::get_transient_version( 'product_query' );
-		if ( ! isset( $total[ $version ] ) ) {
-			$total[ $version ] = (int) wc_get_products(
+		$hides = 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' );
+		$key   = WC_Cache_Helper::get_transient_version( 'product_query' ) . ( $hides ? '-in-stock' : '' );
+		if ( ! isset( $total[ $key ] ) ) {
+			$total[ $key ] = (int) wc_get_products(
 				array(
 					'status'     => 'publish',
 					'visibility' => 'catalog',
 					'limit'      => 1,
 					'paginate'   => true,
 					'return'     => 'ids',
-				)
+				) + ( $hides ? array( 'stock_status' => array( 'instock', 'onbackorder' ) ) : array() )
 			)->total;
 		}
 
-		return $total[ $version ];
+		return $total[ $key ];
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_can_show_product' ) ) :
+	/**
+	 * Says whether a pattern may show a product to everybody. One that is not published
+	 * or has a password is not.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param int $product Product ID.
+	 * @return bool
+	 */
+	function gunnr_can_show_product( $product ) {
+		$post = $product ? get_post( $product ) : null;
+
+		return $post && 'product' === $post->post_type && 'publish' === $post->post_status && '' === $post->post_password;
 	}
 endif;
 
 if ( ! function_exists( 'gunnr_shop_picks' ) ) :
 	/**
 	 * Picks products to lead with: the featured ones first, then the newest. Those out
-	 * of stock are left out.
+	 * of stock or with a password are left out.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -101,6 +120,7 @@ if ( ! function_exists( 'gunnr_shop_picks' ) ) :
 		$args  = array(
 			'status'       => 'publish',
 			'visibility'   => 'catalog',
+			'has_password' => false,
 			'stock_status' => array( 'instock', 'onbackorder' ),
 			'limit'        => $number,
 			'orderby'      => 'date',
@@ -138,6 +158,7 @@ if ( ! function_exists( 'gunnr_newest_issue' ) ) :
 			array(
 				'status'       => 'publish',
 				'visibility'   => 'catalog',
+				'has_password' => false,
 				'stock_status' => array( 'instock', 'onbackorder' ),
 				'limit'        => 50,
 				'orderby'      => 'date',
@@ -169,6 +190,7 @@ if ( ! function_exists( 'gunnr_best_sellers' ) ) :
 			array(
 				'status'       => 'publish',
 				'visibility'   => 'catalog',
+				'has_password' => false,
 				'stock_status' => array( 'instock', 'onbackorder' ),
 				'limit'        => $number,
 				'orderby'      => 'meta_value_num',
@@ -357,9 +379,10 @@ if ( ! function_exists( 'gunnr_shop_query_vars' ) ) :
 	 * Picks the products of a list by its place on the page, which is in the key
 	 * gunnrShop of its query.
 	 *
-	 * "lead" is the first pick. "sellers" are the best sellers, once three products have
-	 * been sold, and "others" takes their place until then. "rest" is what the block asks
-	 * for. All leave out what the page has shown.
+	 * "lead" is the first pick. "sellers" are the best sellers, once three different
+	 * products have been sold, and "others" takes their place until then. "rest" is what
+	 * the block asks for. These three leave out what the page has shown. "all" is what the
+	 * block asks for, shown before or not. No place has a product with a password.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -369,7 +392,12 @@ if ( ! function_exists( 'gunnr_shop_query_vars' ) ) :
 	 */
 	function gunnr_shop_query_vars( $query, $block ) {
 		$place = isset( $block->context['query']['gunnrShop'] ) ? $block->context['query']['gunnrShop'] : '';
-		if ( ! in_array( $place, array( 'lead', 'sellers', 'others', 'rest' ), true ) ) {
+		if ( ! in_array( $place, array( 'lead', 'sellers', 'others', 'rest', 'all' ), true ) ) {
+			return $query;
+		}
+
+		$query['has_password'] = false;
+		if ( 'all' === $place ) {
 			return $query;
 		}
 
@@ -422,7 +450,7 @@ if ( ! function_exists( 'gunnr_shape_shop_parts' ) ) :
 			}
 		}
 
-		if ( in_array( 'gunnr-one-product', $classes, true ) && ! str_contains( $block_content, 'data-block-name="woocommerce/single-product"' ) ) {
+		if ( in_array( 'gunnr-one-product', $classes, true ) && ( ! preg_match( '#data-block-name="woocommerce/single-product" data-product-id="(\d+)"#', $block_content, $shown ) || ! gunnr_can_show_product( (int) $shown[1] ) ) ) {
 			return '';
 		}
 		if ( in_array( 'gunnr-has-stands', $classes, true ) && ! str_contains( $block_content, 'wp-block-term ' ) ) {
@@ -719,9 +747,7 @@ if ( ! function_exists( 'gunnr_product_brings_title' ) ) :
 		}
 
 		if ( preg_match( '/<!-- wp:woocommerce\/single-product \{[^}]*"productId":(\d+)/', $opening, $chosen ) ) {
-			$product = wc_get_product( (int) $chosen[1] );
-
-			return $product && 'publish' === $product->get_status();
+			return gunnr_can_show_product( (int) $chosen[1] );
 		}
 
 		return str_contains( $opening, '"gunnrShop":"lead"' ) && (bool) gunnr_shop_picks( 1 );

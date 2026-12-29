@@ -159,11 +159,12 @@ The `gunnrShop` key does the same in the `query` of a Product Collection block:
 | Value | Products |
 | --- | --- |
 | `lead` | The newest featured product in stock, or the newest one |
-| `sellers` | The best sellers of all time, once three products have been sold. Until then none |
+| `sellers` | The best sellers of all time, once three different products have been sold. Until then none |
 | `others` | What the block asks for, until there are best sellers. After that none |
 | `rest` | What the block asks for |
+| `all` | What the block asks for, also what the page has shown |
 
-All but `lead` leave out what the page has shown.
+`sellers`, `others` and `rest` leave out what the page has shown. None of them shows a product with a password.
 
 Two more sources for block bindings are `gunnr/product-count`, the number of products in the shop, and `gunnr/top-discount`, its largest discount.
 
