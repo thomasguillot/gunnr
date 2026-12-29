@@ -229,6 +229,7 @@ if ( $live && file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
 if ( file_exists( gunnr_demo_folder() . '/shop/data.php' ) ) {
 	$keep = array_merge( $keep, gunnr_demo_shop_items() );
 	gunnr_demo_shop_link();
+	gunnr_demo_shop_parts();
 }
 gunnr_demo_clean( $data, $keep, $authors );
 gunnr_demo_style( $data['style'] );

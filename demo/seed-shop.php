@@ -120,6 +120,8 @@ gunnr_demo_settings(
 		'woocommerce_enable_reviews'                      => 'yes',
 		'woocommerce_review_rating_verification_required' => 'no',
 		'woocommerce_task_list_hidden'                    => 'yes',
+		// Otherwise the checkout offers the same parcel for free and for $6.
+		'woocommerce_shipping_hide_rates_when_free'       => 'yes',
 		'woocommerce_onboarding_profile'                  => array( 'skipped' => true ),
 		'woocommerce_catalog_columns'                     => 4,
 		'woocommerce_catalog_rows'                        => 5,
@@ -162,6 +164,18 @@ foreach ( array(
 			)
 		);
 	}
+}
+
+// The page Shop of the demo is one of the home pages of the theme, so the list of all products is called Everything.
+$catalog = get_post( wc_get_page_id( 'shop' ) );
+if ( $catalog && 'Shop' === $catalog->post_title && 'shop' === $catalog->post_name ) {
+	wp_update_post(
+		array(
+			'ID'         => $catalog->ID,
+			'post_title' => 'Everything',
+			'post_name'  => 'everything',
+		)
+	);
 }
 
 $shop_pages = array();
@@ -266,6 +280,9 @@ foreach ( $data['attributes'] as $slug => list( $name, $values ) ) {
 	}
 }
 
+// The shop shows them in this order, with the shirt on sale first.
+$place = array_flip( array_merge( array( 'the-1987-shirt' ), array_diff( array_keys( $data['products'] ), array( 'the-1987-shirt' ) ) ) );
+
 $products = array();
 foreach ( $data['products'] as $slug => $item ) {
 	$key     = 'shop-product-' . $slug;
@@ -308,6 +325,7 @@ foreach ( $data['products'] as $slug => $item ) {
 	$product->set_gallery_image_ids( array_slice( $pictures, 1 ) );
 	$product->set_featured( ! empty( $item['featured'] ) );
 	$product->set_date_created( time() - $item['days'] * DAY_IN_SECONDS );
+	$product->set_menu_order( $place[ $slug ] );
 	$product->set_reviews_allowed( true );
 	$product->set_virtual( ! empty( $item['virtual'] ) );
 	$product->set_total_sales( $item['sales'] );
@@ -457,7 +475,45 @@ WC_Cache_Helper::get_transient_version( 'product', true );
 wp_update_term_count_now( array_values( $categories ), 'product_cat' );
 _wc_recount_terms_by_product( array_values( $products ) );
 
+foreach ( $data['homes'] as $slug => list( $name, $patterns ) ) {
+	$text = implode( "\n\n", array_map( 'gunnr_demo_shop_pattern', $patterns ) );
+	if ( 'newsstand' === $slug ) {
+		// Books in place of the largest category.
+		$row   = gunnr_shop_rows( 1, gunnr_newest_issue() )[0];
+		$books = gunnr_shop_row( get_term( $categories['books'], 'product_cat' ) );
+		$text  = strtr(
+			$text,
+			$data['words'] + array(
+				$row['tax']                              => $books['tax'],
+				esc_url( $row['url'] )                   => esc_url( $books['url'] ),
+				esc_html( $row['more'] )                 => esc_html( $books['more'] ),
+				'>' . esc_html( $row['name'] ) . '</h2>' => '>' . esc_html( $books['name'] ) . '</h2>',
+				'href="#"'                               => 'href="' . esc_url( get_permalink( gunnr_demo_find( 'page-subscribe', 'page' ) ) ) . '"',
+			)
+		);
+	}
+	$home = gunnr_demo_post(
+		'shop-home-' . $slug,
+		array(
+			'post_type'      => 'page',
+			'post_title'     => $name,
+			'post_name'      => $slug,
+			'post_content'   => $text,
+			'comment_status' => 'closed',
+			'post_author'    => $author,
+		)
+	);
+	gunnr_demo_forget_revisions( array( $home ) );
+}
+
+$magazine = require gunnr_demo_folder() . '/data.php';
+$written  = array();
+foreach ( array_keys( $magazine['pages'] ) as $slug ) {
+	$written[ $slug ] = gunnr_demo_find( 'page-' . $slug, 'page' );
+}
+gunnr_demo_footer( $magazine, $written );
 gunnr_demo_shop_link();
+gunnr_demo_shop_parts();
 flush_rewrite_rules();
 wp_cache_flush();
 

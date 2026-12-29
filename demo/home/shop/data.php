@@ -118,7 +118,7 @@ return array(
 			'season'     => array( 'Older' ),
 			'images'     => array( 'retro-shirt', 'retro-shirt-collar', 'retro-shirt-sleeve', 'retro-shirt-hem' ),
 			'sales'      => 264,
-			'days'       => 2,
+			'days'       => 0,
 			'featured'   => true,
 			'summary'    => 'Port Ellery wore this on the day they last won the league, before the day they won it again. We borrowed one from a man on Tallow Street, counted the threads and gave it back.',
 			'text'       => array( 'The cotton is heavy and the collar is stiff for the first two matches. There is no sponsor on the front, because in 1987 nobody had asked.' ),
@@ -675,7 +675,6 @@ return array(
 			'read'       => true,
 			'sales'      => 180,
 			'days'       => 1,
-			'featured'   => true,
 			'summary'    => 'Four issues through your door, one for each part of the season.',
 			'text'       => array( 'The first one leaves Tallow Street the week you order. Tell us at checkout if you want to start with an earlier issue.', 'It ends after a year. We write to you two weeks before, and you decide.' ),
 		),
@@ -786,6 +785,31 @@ return array(
 		array( 'issue-48', 'Orla Feld', 5, '2026-12-20 17:22:00', 'I read the barber story twice, once to my barber.' ),
 		array( 'flask', 'Tobin Reyes-Hale', 4, '2026-12-05 07:45:00', 'Warm for five hours and fifty minutes.' ),
 	),
+	// Pages made from the shop patterns: title and patterns.
+	'homes'      => array(
+		'shop'          => array( 'Shop', array( 'front' ) ),
+		'the-table'     => array( 'The table', array( 'table' ) ),
+		'departments'   => array( 'Departments', array( 'stands' ) ),
+		'five-things'   => array( 'Five things', array( 'five-things' ) ),
+		'newsstand'     => array( 'Newsstand', array( 'newsstand' ) ),
+		'shop-sections' => array( 'Shop sections', array( 'product-band', 'product-panel', 'end-of-story', 'category-row', 'sale', 'shipping' ) ),
+	),
+	// Patterns in pages and stories of the magazine: where, which one, its products, and words of the block above it.
+	'parts'      => array(
+		array( 'page-home', 'page', 'product-band', array( 'annual-2026' ), '' ),
+		array( 'post-every-ground-by-bus', 'post', 'product-panel', array( 'flask' ), 'and then he passed the bag' ),
+		array( 'post-the-drummers-of-section-14', 'post', 'end-of-story', array( 'section-14-scarf', 'print-drummers', 'beanie' ), '' ),
+	),
+	// What issue 48 holds, and what the page Subscribe offers, in place of the words of the pattern.
+	'words'      => array(
+		'The first story, and why it comes first'   => 'First against second at Mill Reach',
+		'The one that people will talk about'       => 'The barber who closes after a defeat',
+		'What something costs, and who pays for it' => 'What a corner flag costs, and who pays',
+		'Letters, one of them angry'                => 'Letters, one of them from Lakemont',
+		'Everything we print'                       => 'Print, digital and the Annual',
+		'All of the above, and our book of the year before the shop has it.' => 'All of the above, and the Annual in July, before the shop has it.',
+	),
+	'footer'     => array( 'shop', 'shipping-and-returns' ),
 	'pages'      => array(
 		'shipping-and-returns' => 'Shipping and returns',
 		'shop-terms'           => 'Terms of the shop',

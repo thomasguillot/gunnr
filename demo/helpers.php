@@ -261,7 +261,7 @@ function gunnr_demo_shop_link() {
 		return;
 	}
 
-	$shop = wc_get_page_id( 'shop' );
+	$shop = gunnr_demo_find( 'shop-home-shop', 'page' );
 	$text = get_post_field( 'post_content', $menu );
 	if ( $shop < 1 || str_contains( $text, '"id":' . $shop . ',' ) ) {
 		return;
@@ -285,6 +285,70 @@ function gunnr_demo_shop_link() {
 			)
 		)
 	);
+}
+
+/**
+ * Writes the markup of a shop pattern with products of the demo in it.
+ *
+ * @param string $name     Name of the pattern, without shop-.
+ * @param int[]  $products Products in place of those that the pattern picks.
+ * @return string
+ */
+function gunnr_demo_shop_pattern( $name, $products = array() ) {
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/shop-' . $name );
+	$content = $pattern['content'];
+	if ( $products ) {
+		$content = preg_replace( '/"productId":\d+/', '"productId":' . $products[0], $content );
+		$content = str_replace( '"woocommerceHandPickedProducts":[]', '"woocommerceHandPickedProducts":' . wp_json_encode( array_map( 'strval', $products ) ), $content );
+	}
+
+	return trim( $content );
+}
+
+/**
+ * Puts products into pages and stories of the magazine, once it has a shop and
+ * WooCommerce is active. What is there from an earlier run goes first.
+ */
+function gunnr_demo_shop_parts() {
+	if ( ! class_exists( 'WooCommerce' ) || ! gunnr_demo_shop_items() ) {
+		return;
+	}
+
+	$data = require gunnr_demo_folder() . '/shop/data.php';
+	foreach ( $data['parts'] as list( $key, $type, $pattern, $slugs, $after ) ) {
+		$id       = gunnr_demo_find( $key, $type );
+		$products = array();
+		foreach ( $slugs as $slug ) {
+			$products[] = gunnr_demo_find( 'shop-product-' . $slug, 'product' );
+		}
+
+		$part  = "\n\n" . gunnr_demo_shop_pattern( $pattern, $products );
+		$text  = '';
+		$found = false;
+		foreach ( parse_blocks( get_post_field( 'post_content', $id, 'raw' ) ) as $block ) {
+			if ( null === $block['blockName'] || in_array( 'gunnr-shop-part', gunnr_block_classes( $block ), true ) ) {
+				continue;
+			}
+			$markup = serialize_block( $block );
+			$text  .= ( $text ? "\n\n" : '' ) . $markup;
+			if ( '' !== $after && str_contains( $markup, $after ) ) {
+				$text .= $part;
+				$found = true;
+			}
+		}
+		if ( ! $found && '' !== $after ) {
+			WP_CLI::error( $key . ' has no block with these words: ' . $after );
+		}
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $id,
+					'post_content' => $found ? $text : $text . $part,
+				)
+			)
+		);
+		gunnr_demo_forget_revisions( array( $id ) );
+	}
 }
 
 /**
@@ -471,6 +535,19 @@ function gunnr_demo_footer( $data, $pages ) {
 		$gaffr = require gunnr_demo_folder() . '/gaffr/data.php';
 		$slugs = array_merge( $slugs, $gaffr['footer'] );
 	}
+	if ( class_exists( 'WooCommerce' ) && file_exists( gunnr_demo_folder() . '/shop/data.php' ) ) {
+		$shop = require gunnr_demo_folder() . '/shop/data.php';
+		foreach ( $shop['footer'] as $slug ) {
+			$is_home = isset( $shop['homes'][ $slug ] );
+			$id      = gunnr_demo_find( ( $is_home ? 'shop-home-' : 'shop-page-' ) . $slug, 'page' );
+			if ( $id && 'publish' === get_post_status( $id ) ) {
+				$slugs[]                = $slug;
+				$pages[ $slug ]         = $id;
+				$data['pages'][ $slug ] = $is_home ? $shop['homes'][ $slug ][0] : $shop['pages'][ $slug ];
+			}
+		}
+	}
+
 	$links = array();
 	foreach ( $slugs as $slug ) {
 		$links[] = '<!-- wp:navigation-link ' . serialize_block_attributes(
