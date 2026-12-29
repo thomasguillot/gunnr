@@ -404,6 +404,134 @@ function gunnr_demo_post( $key, $args ) {
 }
 
 /**
+ * Creates or updates a post as gunnr_demo_post() does, and remembers what it wrote.
+ *
+ * @param string $key  Demo key.
+ * @param array  $args Arguments for wp_insert_post().
+ * @return int Post ID.
+ */
+function gunnr_demo_hashed_post( $key, $args ) {
+	$found = gunnr_demo_find( $key, $args['post_type'] );
+	if ( $found ) {
+		// Should the run stop between the text and its hash, the old hash must not make it look edited.
+		delete_post_meta( $found, '_gunnr_demo_hash' );
+	}
+	$id = gunnr_demo_post( $key, $args );
+	update_post_meta( $id, '_gunnr_demo_hash', md5( get_post_field( 'post_content', $id, 'raw' ) ) );
+
+	return $id;
+}
+
+/**
+ * Tells whether somebody has changed what gunnr_demo_hashed_post() wrote.
+ *
+ * Something in the trash does not count, because its owner has let go of it.
+ * Without a hash, a run has stopped while it wrote, so the text is the seed's.
+ *
+ * @param int $id Post ID, or 0.
+ * @return bool
+ */
+function gunnr_demo_is_edited( $id ) {
+	$hash = $id && 'trash' !== get_post_status( $id ) ? get_post_meta( $id, '_gunnr_demo_hash', true ) : '';
+
+	return $hash && md5( get_post_field( 'post_content', $id, 'raw' ) ) !== $hash;
+}
+
+/**
+ * Gives the magazine a footer with a menu of its own, or takes the one of another magazine away.
+ *
+ * It is the footer of the theme with a Navigation block in place of its list of
+ * all pages. Once somebody has edited the footer or its menu, both are left alone.
+ *
+ * @param array $data  What this magazine has.
+ * @param int[] $pages Page IDs by slug.
+ */
+function gunnr_demo_footer( $data, $pages ) {
+	$menu  = gunnr_demo_find( 'menu-footer', 'wp_navigation' );
+	$part  = gunnr_demo_find( 'part-footer', 'wp_template_part' );
+	$slugs = isset( $data['footer'] ) ? $data['footer'] : array();
+	if ( gunnr_demo_is_edited( $menu ) || gunnr_demo_is_edited( $part ) ) {
+		WP_CLI::warning( 'The footer of this site or its menu has been edited, so both stay as they are.' );
+		return;
+	}
+	if ( ! $slugs ) {
+		foreach ( array_filter( array( $menu, $part ) ) as $id ) {
+			wp_delete_post( $id, true );
+		}
+		return;
+	}
+
+	$current = get_block_template( 'gunnr//footer', 'wp_template_part' );
+	if ( $current && $current->wp_id && $current->wp_id !== $part ) {
+		WP_CLI::warning( 'The footer of this site has been edited, so it stays as it is.' );
+		return;
+	}
+
+	if ( gunnr_demo_has_gaffr() && file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
+		$gaffr = require gunnr_demo_folder() . '/gaffr/data.php';
+		$slugs = array_merge( $slugs, $gaffr['footer'] );
+	}
+	$links = array();
+	foreach ( $slugs as $slug ) {
+		$links[] = '<!-- wp:navigation-link ' . serialize_block_attributes(
+			array(
+				'label' => $data['pages'][ $slug ],
+				'type'  => 'page',
+				'id'    => $pages[ $slug ],
+				'url'   => get_permalink( $pages[ $slug ] ),
+				'kind'  => 'post-type',
+			)
+		) . ' /-->';
+	}
+
+	// The header shows the newest menu, so this one is old.
+	$menu = gunnr_demo_hashed_post(
+		'menu-footer',
+		array(
+			'post_type'    => 'wp_navigation',
+			'post_title'   => 'Footer',
+			'post_name'    => 'footer',
+			'post_date'    => '2026-01-01 12:00:00',
+			'post_content' => implode( "\n", $links ),
+		)
+	);
+
+	$block   = '<!-- wp:navigation ' . serialize_block_attributes(
+		array(
+			'ref'         => $menu,
+			'overlayMenu' => 'never',
+			'ariaLabel'   => 'Footer',
+			'fontFamily'  => 'sans',
+			'fontSize'    => 'base',
+			'style'       => array(
+				'typography' => array(
+					'fontWeight' => '500',
+					'lineHeight' => '1.5',
+				),
+				'spacing'    => array( 'blockGap' => '0.25rem 1.25rem' ),
+			),
+		)
+	) . ' /-->';
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/footer' );
+	$content = preg_replace( '#<!-- wp:page-list .*?/-->#', $block, $pattern['content'], -1, $count );
+	if ( 1 !== $count ) {
+		WP_CLI::error( 'The footer of the theme has no list of pages to replace.' );
+	}
+	$part = gunnr_demo_hashed_post(
+		'part-footer',
+		array(
+			'post_type'    => 'wp_template_part',
+			'post_title'   => 'Footer',
+			'post_name'    => 'footer',
+			'post_content' => $content,
+		)
+	);
+	wp_set_object_terms( $part, 'gunnr', 'wp_theme' );
+	wp_set_object_terms( $part, 'footer', 'wp_template_part_area' );
+	gunnr_demo_forget_revisions( array( $menu, $part ) );
+}
+
+/**
  * Finds a writer that the seed created.
  *
  * @param string $name Name of the writer in data.php.
@@ -676,7 +804,7 @@ function gunnr_demo_avatar( $plugin, $user_id, $file ) {
 }
 
 /**
- * Reads a content file, in its Gaffr version once seed-gaffr.php has run, and fills in its {{url:}}, {{image_url:}}, {{image_id:}} and {{image_alt:}} placeholders.
+ * Reads a content file, in its Gaffr version once seed-gaffr.php has run, and fills in its {{url:}}, {{image_url:}}, {{image_id:}}, {{image_alt:}}, {{author_id:}} and {{author_url:}} placeholders.
  *
  * Pages that list the live match say that it is on, instead of when it starts.
  *
@@ -705,6 +833,17 @@ function gunnr_demo_content( $path, $urls = array(), $images = array() ) {
 	}
 
 	$content = strtr( trim( file_get_contents( $file ) ), $replace );
+	$content = preg_replace_callback(
+		'#{{author_(id|url):([a-z]+)}}#',
+		static function ( $found ) {
+			$author = gunnr_demo_find_author( $found[2] );
+			if ( ! $author ) {
+				WP_CLI::error( 'No such writer: ' . $found[2] );
+			}
+			return 'id' === $found[1] ? $author->ID : wp_make_link_relative( get_author_posts_url( $author->ID ) );
+		},
+		$content
+	);
 	if ( str_starts_with( $path, 'pages/' ) && gunnr_demo_has_gaffr() && gunnr_demo_live_match() ) {
 		$content = preg_replace( '#(<td>Lakemont Athletic(?: v Port Ellery|, away)</td><td>)3:00[^<]*#', '$1Live now', $content );
 	}

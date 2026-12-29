@@ -4,7 +4,7 @@ These pages are also on the Gunnr site, with live examples and more pictures. Th
 
 **Start**: [Install Gunnr](install.md), [How the front page works](front-page.md), [Your first stories](first-stories.md)
 
-**Design**: [Styles](styles.md), [Patterns](patterns.md), [Templates](templates.md), [Headers and footers](headers-and-footers.md)
+**Design**: [Styles](styles.md), [Patterns](patterns.md), [Full pages](full-pages.md), [Templates](templates.md), [Headers and footers](headers-and-footers.md)
 
 **Shop**: [Set up the shop](shop/set-up.md), [Lists of products](shop/lists-of-products.md), [Product pages](shop/product-pages.md), [Cart, checkout and account](shop/cart-and-checkout.md), [Open the shop](shop/open-the-shop.md)
 

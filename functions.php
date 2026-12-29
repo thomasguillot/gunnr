@@ -20,6 +20,8 @@ if ( ! function_exists( 'gunnr_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'gunnr_setup' );
 
+require_once get_parent_theme_file_path( 'inc/pages.php' );
+
 if ( ! function_exists( 'gunnr_asset_version' ) ) :
 	/**
 	 * Returns a version for a stylesheet that changes when the file does.

@@ -2,7 +2,7 @@
 Theme Name: Gunnr
 Author: Thomas Guillot
 Author URI: https://profiles.wordpress.org/thomasguillot/
-Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings. It suits any subject: city news, food, music, travel or sport. With WooCommerce, it has a shop in the same look. Five styles set the colors, type, texture and corners.
+Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings, and for whole pages to subscribe or announce an event. It suits any subject: city news, food, music, travel or sport. With WooCommerce, it has a shop in the same look. Five styles set the colors, type, texture and corners.
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
@@ -1239,7 +1239,7 @@ textarea {
 	margin-block-start: 0.75rem;
 }
 
-.gunnr-story .has-drop-cap:not(:focus)::first-letter,
+:is(.gunnr-story, .gunnr-page-part) .has-drop-cap:not(:focus)::first-letter,
 .gunnr-long-story > p:first-of-type:not(:lang(ar), :lang(ary), :lang(azb), :lang(ckb), :lang(fa), :lang(haz), :lang(ks), :lang(ps), :lang(sd), :lang(skr), :lang(syr), :lang(ug), :lang(ur))::first-letter {
 	color: var(--wp--preset--color--link);
 	float: inline-start !important;

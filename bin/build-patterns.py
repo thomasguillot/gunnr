@@ -10,6 +10,8 @@ import os
 import re
 import sys
 
+import page_patterns
+
 
 def esc(s):
     return s.replace("\\", "\\\\").replace("'", "\\'")
@@ -155,8 +157,9 @@ def button(text, c="", href="#"):
     return '%s\n<div class="%s"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>\n<!-- /wp:button -->' % (comment("button", a), cls("wp-block-button", c), href, T(text))
 
 
-def buttons(items):
-    return '<!-- wp:buttons -->\n<div class="wp-block-buttons">%s</div>\n<!-- /wp:buttons -->' % "\n\n".join(items)
+def buttons(items, c=""):
+    b = Box("wp-block-buttons", c)
+    return "%s\n<div%s>%s</div>\n<!-- /wp:buttons -->" % (comment("buttons", b.attrs), b.html(), "\n\n".join(items))
 
 
 def ul(items, c=""):
@@ -165,16 +168,19 @@ def ul(items, c=""):
     return "%s\n<ul%s>%s</ul>\n<!-- /wp:list -->" % (comment("list", b.attrs), b.html(), lis)
 
 
-def table(head, rows, c="", caption=None):
-    a = {"hasFixedLayout": False, **({"className": c} if c else {})}
+def table(head, rows, c="", caption=None, align=None, row_headings=False):
+    """A cell that starts with a tag is markup already. The others are translated, unless they hold digits only."""
+    b = Box("wp-block-table", c, align=align)
+    a = {"hasFixedLayout": False, **b.attrs}
+    first = '<th scope="row">%s</th>' if row_headings else "<td>%s</td>"
 
     def t(x):
-        return x if re.fullmatch(r"[\d\s]*", x) else T(x)
+        return x if x.startswith("<") or re.fullmatch(r"[\d\s]*", x) else T(x)
 
     th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % t(x) for x in head) if head else ""
-    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % t(x) for x in r) for r in rows)
+    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join((first if i == 0 else "<td>%s</td>") % t(x) for i, x in enumerate(r)) for r in rows)
     cap = '<figcaption class="wp-element-caption">%s</figcaption>' % T(caption) if caption else ""
-    return '%s\n<figure class="%s"><table>%s%s</table>%s</figure>\n<!-- /wp:table -->' % (comment("table", a), cls("wp-block-table", c), th, tb, cap)
+    return '%s\n<figure class="%s"><table>%s%s</table>%s</figure>\n<!-- /wp:table -->' % (comment("table", a), b.cls, th, tb, cap)
 
 
 def quote(text, cite, c="is-style-loud", **o):
@@ -182,9 +188,9 @@ def quote(text, cite, c="is-style-loud", **o):
     return "%s\n<blockquote%s>%s<cite>%s</cite></blockquote>\n<!-- /wp:quote -->" % (comment("quote", b.attrs), b.html(), p(text), T(cite))
 
 
-def art(name, alt, ratio, **o):
+def art(name, alt, ratio, c="", **o):
     """One of the drawings in assets/images/, as an Image block."""
-    b = Box("wp-block-image", "", **o)
+    b = Box("wp-block-image", c, **o)
     k = b.cls + " size-full"
     a = {"aspectRatio": ratio, "scale": "cover", "sizeSlug": "full", "linkDestination": "none", **b.attrs}
     src = "<?php echo esc_url( get_theme_file_uri( 'assets/images/%s' ) ); ?>" % name
@@ -252,9 +258,13 @@ def head(text, link=None, condition=None):
     return group(inner, "gunnr-head", align="wide", layout=BETWEEN, gap="0.5rem 1.5rem")
 
 
-def section(inner, c="", pad="70", gap="50"):
+def space(slug):
+    return "0" if slug == "0" else sp(slug)
+
+
+def section(inner, c="", pad="70", gap="50", bottom=None):
     """A full-width band. Its margins are zero, so that bands with a background touch."""
-    return group(inner, c, align="full", layout=PAGE, margin=ZERO, pad={"top": sp(pad), "bottom": sp(pad)}, gap=sp(gap))
+    return group(inner, c, align="full", layout=PAGE, margin=ZERO, pad={"top": space(pad), "bottom": space(bottom or pad)}, gap=sp(gap))
 
 
 def pick(var, row):
@@ -393,7 +403,7 @@ pattern("photo-essay", "Photo Essay", "A wide picture and two smaller ones, with
 
 pattern("author-card", "Author Card", "A writer: initials, name, a short biography and a link to their stories.",
         MAG + ["team", "about"], "author, writer, biography, profile, staff",
-        group([p('<span aria-hidden="true">%s</span>' % T("NW"), "gunnr-initials", raw=True), group([h(3, "Name of the writer", size="xl"), p("Covers the city, the money behind it and the people who sweep up after. Has lived on the same street since 2009."), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
+        group([p('<span aria-hidden="true">%s</span>' % X("NW", "initials of: Name of the writer"), "gunnr-initials", raw=True), group([h(3, "Name of the writer", size="xl"), p("Covers the city, the money behind it and the people who sweep up after. Has lived on the same street since 2009."), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
               "gunnr-author", layout=ROW, gap=sp("40")), width=720)
 
 pattern("timeline", "Timeline", "Moments in order, each with its time. Any unit works: years, hours, chapters.",
@@ -418,7 +428,7 @@ pattern("review", "Review", "A verdict with a score, the case for and against, a
 
 
 def figure(number, text):
-    return group([p(number, "gunnr-figure", raw=not re.search("[a-z]", number)), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
+    return group([p(number, "gunnr-figure", raw=bool(re.fullmatch(r"[\d\s]*", number))), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
 
 
 pattern("key-figures", "Key Figures", "Three large numbers, each with a line that says what it counts.",
@@ -623,6 +633,8 @@ template("page", "Page", "page", "A page: its title at poster size, then its con
     d("post-content", align="full", layout=PAGE, c="gunnr-story", style={"spacing": {"padding": {"bottom": sp("80")}}})])
 
 template("page-no-title", "Page, No Title", "", "A page whose content brings its own heading.", [d("post-content", align="full", layout=PAGE)])
+
+page_patterns.write(sys.modules[__name__])
 
 # The shop. Everything below needs WooCommerce. Without it, functions.php hides these templates and patterns.
 

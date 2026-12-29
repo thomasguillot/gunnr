@@ -35,6 +35,12 @@ const SURFACES = [
 		pairs: true,
 	},
 	{
+		name: 'a panel',
+		text: preset( 'ink' ),
+		background: preset( 'surface' ),
+		colors: COLORS.slice( 0, 3 ),
+	},
+	{
 		name: 'a spot',
 		text: preset( 'spot-ink' ),
 		background: preset( 'spot' ),

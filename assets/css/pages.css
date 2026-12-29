@@ -1,0 +1,449 @@
+.is-style-poster.gunnr-size-title {
+	font-size: calc(var(--wp--preset--font-size--title) * var(--wp--custom--typography--display-scale));
+}
+
+.is-style-poster.gunnr-size-headline {
+	font-size: calc(var(--wp--preset--font-size--headline) * var(--wp--custom--typography--display-scale));
+}
+
+.gunnr-member {
+	align-items: center;
+	border-block-start: 1px solid var(--wp--preset--color--line);
+	display: grid;
+	gap: 1rem 2rem;
+	grid-template-columns: 9.5rem 8rem minmax(0, 1fr) 12rem;
+	padding-block: 1.5rem;
+}
+
+.gunnr-member:first-child {
+	border-block-start: 0;
+	padding-block-start: 0;
+}
+
+.gunnr-member.gunnr-member > *,
+.gunnr-talk.gunnr-talk > * {
+	margin-block: 0;
+}
+
+.gunnr-member > .gunnr-figure {
+	font-size: 7rem;
+}
+
+.gunnr-member > :is(.gunnr-initials, .wp-block-avatar, .wp-block-image) {
+	aspect-ratio: 1;
+	box-sizing: border-box;
+	height: auto;
+	width: 100%;
+}
+
+.gunnr-member > .gunnr-initials {
+	font-size: 3.5rem;
+}
+
+.gunnr-member :is(.wp-block-avatar, .wp-block-image) img {
+	aspect-ratio: 1;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+.gunnr-initials-small {
+	font-size: 1.25rem;
+	height: 2.75rem;
+	width: 2.75rem;
+}
+
+.gunnr-years .gunnr-figure {
+	font-size: 3.75rem;
+}
+
+.gunnr-page-part .gunnr-keys .gunnr-figure {
+	padding-block-end: 0.1em;
+}
+
+.gunnr-ticks > li {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--base);
+	font-weight: 500;
+	line-height: 1.4;
+	padding-inline-start: 2rem;
+	position: relative;
+}
+
+.gunnr-ticks > li::before {
+	border: solid currentcolor;
+	border-width: 0 2px 2px 0;
+	content: "";
+	height: 0.75rem;
+	inset-block-start: 0.7rem;
+	inset-inline-start: 0.375rem;
+	position: absolute;
+	rotate: 45deg;
+	width: 0.375rem;
+}
+
+.gunnr-offer-main > .gunnr-ticks {
+	max-width: 30rem;
+}
+
+.gunnr-page-part .is-style-loud {
+	margin-inline: 0;
+}
+
+.gunnr-letter p {
+	max-width: var(--wp--style--global--content-size);
+}
+
+.gunnr-price {
+	align-items: baseline;
+}
+
+.gunnr-page-part .gunnr-figure-text {
+	font-weight: 500;
+}
+
+.gunnr-offers {
+	container-type: inline-size;
+}
+
+.gunnr-offers > .gunnr-offer-main {
+	padding-inline-start: max(var(--wp--style--root--padding-left), (100cqi - var(--wp--style--global--wide-size)) / 2);
+}
+
+.gunnr-offers > .gunnr-offer-others {
+	align-content: center;
+	padding-inline-end: max(var(--wp--style--root--padding-right), (100cqi - var(--wp--style--global--wide-size)) / 2);
+}
+
+.is-style-number.gunnr-offer-price {
+	font-size: clamp(9rem, 31vw, 25rem);
+	line-height: 0.95;
+	margin-inline-start: -0.025em;
+	overflow-wrap: anywhere;
+}
+
+.gunnr-other-offer + .gunnr-other-offer {
+	border-block-start: 1px solid var(--wp--preset--color--line);
+	padding-block-start: var(--wp--preset--spacing--50);
+}
+
+.gunnr-wide-button .wp-block-button,
+.gunnr-wide-button .wp-block-button__link {
+	box-sizing: border-box;
+	text-align: center;
+	width: 100%;
+}
+
+.gunnr-issue {
+	border-radius: min(var(--wp--custom--shape--radius), 0.375rem);
+	container-type: inline-size;
+	min-height: 0;
+	padding: 0;
+}
+
+.gunnr-issue .wp-block-cover__image-background {
+	border-radius: 0;
+}
+
+.gunnr-issue .wp-block-cover__inner-container {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.gunnr-issue .wp-block-site-title {
+	background-color: var(--wp--custom--color--brand);
+	color: var(--wp--custom--color--brand-ink);
+	font-size: min(27cqi, 92cqi / (var(--gunnr-letters, 6) * var(--gunnr-advance)));
+	line-height: var(--wp--custom--typography--wordmark-leading);
+	padding: 0.13em 0.1em 0.06em;
+	text-align: center;
+	text-wrap: balance;
+}
+
+.gunnr-issue .is-style-number {
+	align-self: flex-end;
+	background-color: var(--wp--custom--color--brand-ink);
+	color: var(--wp--custom--color--brand);
+	font-size: 23cqi;
+	margin: 0 5cqi 5cqi;
+	padding: 0.1em 0.1em 0.06em;
+}
+
+.gunnr-compare :is(th, td):not(:first-child) {
+	text-align: center;
+}
+
+.gunnr-compare thead th:not(:first-child) {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--md);
+	font-weight: var(--wp--custom--typography--label-weight);
+	line-height: 1.1;
+}
+
+.gunnr-compare tbody th {
+	font-weight: 500;
+}
+
+.gunnr-compare td {
+	color: var(--wp--preset--color--muted);
+}
+
+.gunnr-compare strong {
+	color: var(--wp--preset--color--ink);
+	font-weight: 700;
+}
+
+:is(.gunnr-compare, .gunnr-rates, .gunnr-schedule) :is(th, td):first-child {
+	padding-inline-start: 0;
+}
+
+.gunnr-date {
+	align-items: flex-end;
+}
+
+.is-style-number.gunnr-day {
+	font-size: clamp(13rem, 46vw, 37rem);
+	line-height: 0.74;
+	margin-inline-start: -0.025em;
+}
+
+.gunnr-month-text {
+	flex: 1 1 20rem;
+}
+
+.gunnr-month {
+	font-family: var(--wp--custom--typography--display);
+	font-size: calc(var(--wp--preset--font-size--poster) * var(--wp--custom--typography--display-scale));
+	font-weight: var(--wp--custom--typography--display-weight);
+	letter-spacing: var(--wp--custom--typography--display-tracking);
+	line-height: var(--wp--custom--typography--display-leading);
+	text-transform: var(--wp--custom--typography--display-case);
+}
+
+.gunnr-seats {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.gunnr-panorama img {
+	border-radius: 0;
+}
+
+.gunnr-schedule td:first-child {
+	color: var(--wp--preset--color--link);
+	font-family: var(--wp--custom--typography--numeral);
+	font-size: 2rem;
+	font-weight: var(--wp--custom--typography--numeral-weight);
+	line-height: 1;
+	white-space: nowrap;
+	width: 7rem;
+}
+
+.gunnr-schedule :is(th, td) {
+	vertical-align: baseline;
+}
+
+.gunnr-schedule strong,
+.gunnr-rates tbody th {
+	font-family: var(--wp--custom--typography--head);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: var(--wp--custom--typography--head-weight);
+	letter-spacing: var(--wp--custom--typography--head-tracking);
+	line-height: 1.2;
+}
+
+.gunnr-event-opening .gunnr-lead-picture img {
+	width: 100%;
+}
+
+.gunnr-event-opening .is-style-lead {
+	max-width: 44rem;
+	padding-block-start: 1.25rem;
+}
+
+@media (min-width: 782px) {
+
+	.gunnr-program > .wp-block-column:first-child {
+		order: 1;
+	}
+
+	:is(.gunnr-program > .wp-block-column:first-child, .gunnr-letter > .wp-block-column:last-child) {
+		max-width: 24rem;
+	}
+}
+
+.gunnr-talk {
+	border-block-start: var(--gunnr-rule) solid var(--wp--preset--color--ink);
+	display: grid;
+	gap: 0.5rem 2rem;
+	grid-template-columns: 11rem minmax(0, 1fr);
+	padding-block: 1.25rem 2rem;
+}
+
+.gunnr-talk > .gunnr-figure {
+	font-size: 4.75rem;
+}
+
+.gunnr-desk {
+	align-items: baseline;
+	border-block-start: var(--gunnr-rule) solid var(--wp--preset--color--ink);
+	padding-block: 1.25rem 1.75rem;
+}
+
+.gunnr-desk .gunnr-more {
+	font-size: var(--wp--preset--font-size--xl);
+	overflow-wrap: anywhere;
+}
+
+.gunnr-address {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--md);
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.gunnr-rates :is(th, td):last-child {
+	padding-inline-end: 0;
+	text-align: end;
+}
+
+.gunnr-rates td:last-child {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--md);
+	font-weight: var(--wp--custom--typography--label-weight);
+	line-height: 1.2;
+}
+
+.gunnr-rates :is(th, td) {
+	vertical-align: baseline;
+}
+
+@media (min-width: 782px) {
+
+	.gunnr-sign-up > .wp-block-column:first-child {
+		padding-block-end: var(--wp--preset--spacing--60);
+	}
+}
+
+.gunnr-email {
+	border: 2px solid var(--wp--preset--color--ink);
+	border-block-end: 0;
+	border-start-end-radius: var(--wp--custom--shape--radius);
+	border-start-start-radius: var(--wp--custom--shape--radius);
+	overflow: hidden;
+}
+
+.gunnr-email-head {
+	border-block-end: 1px solid var(--wp--preset--color--line);
+	padding: 1rem 1.25rem;
+}
+
+.gunnr-email-head .wp-block-site-title {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--base);
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: 1.35;
+	text-transform: none;
+}
+
+.gunnr-email-head .gunnr-name-line {
+	display: inline;
+}
+
+.gunnr-email-body {
+	padding: 1.25rem 1.25rem 0;
+}
+
+.gunnr-email-body p {
+	font-size: var(--wp--preset--font-size--base);
+	line-height: 1.45;
+}
+
+.gunnr-email .is-style-numerals > li:last-child {
+	border-block-end: 0;
+}
+
+.gunnr-subject,
+.gunnr-email .is-style-numerals {
+	font-family: var(--wp--custom--typography--head);
+	font-size: var(--wp--preset--font-size--lg);
+	font-weight: var(--wp--custom--typography--head-weight);
+	letter-spacing: var(--wp--custom--typography--head-tracking);
+	line-height: 1.1;
+}
+
+.gunnr-older {
+	align-items: baseline;
+	border-block-start: 1px solid var(--wp--preset--color--line);
+	padding-block: 1rem;
+}
+
+.gunnr-older:first-child {
+	border-block-start: 0;
+	padding-block-start: 0;
+}
+
+.gunnr-older a:not(:hover) {
+	text-decoration: none;
+}
+
+.gunnr-older a {
+	color: inherit;
+}
+
+.gunnr-older > .wp-block-heading {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.gunnr-older > .is-style-small {
+	flex: none;
+	max-width: 40%;
+}
+
+:is(.gunnr-older > .is-style-small, .gunnr-member > .gunnr-more, .gunnr-talk .gunnr-figure-text) {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+
+	.gunnr-member {
+		grid-template-columns: 6rem minmax(0, 1fr);
+	}
+
+	.gunnr-member > .gunnr-figure {
+		align-self: end;
+		font-size: 5rem;
+		grid-area: 1 / 2;
+	}
+
+	.gunnr-member > :is(.gunnr-initials, .wp-block-avatar, .wp-block-image) {
+		grid-area: 1 / 1;
+	}
+
+	.gunnr-member > .gunnr-initials {
+		font-size: 2.75rem;
+	}
+
+	.gunnr-member > :is(.wp-block-group, .gunnr-more) {
+		grid-column: 1 / -1;
+	}
+
+	.gunnr-talk {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+
+	.gunnr-schedule td:first-child {
+		font-size: 1.75rem;
+		width: 5rem;
+	}
+}

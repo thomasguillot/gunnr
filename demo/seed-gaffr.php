@@ -87,6 +87,8 @@ foreach ( $ids as $folder => $found ) {
 
 gunnr_demo_forget_revisions( array_merge( array( $post_id ), array_values( $ids['pages'] ), array_values( $ids['posts'] ) ) );
 
+gunnr_demo_footer( $data, $ids['pages'] );
+
 $old = get_posts(
 	array(
 		'post_type'   => 'gaffr_entry',

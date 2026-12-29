@@ -14,7 +14,7 @@
 ?>
 <!-- wp:group {"className":"gunnr-author","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group gunnr-author"><!-- wp:paragraph {"className":"gunnr-initials"} -->
-<p class="gunnr-initials"><span aria-hidden="true"><?php esc_html_e( 'NW', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials"><span aria-hidden="true"><?php echo esc_html_x( 'NW', 'initials of: Name of the writer', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->

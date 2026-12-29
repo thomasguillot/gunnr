@@ -209,6 +209,8 @@ if ( $newest->ID !== $menu ) {
 	clean_post_cache( $menu );
 }
 
+gunnr_demo_footer( $data, $pages );
+
 // The live match is all Gaffr blocks, so without the plugin there is nothing to show.
 $live = gunnr_demo_live_match();
 foreach ( $live as $item ) {

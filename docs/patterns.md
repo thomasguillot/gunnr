@@ -7,7 +7,7 @@ This page is for editors. After it, you know what there is, where to find it and
 ## Use a pattern
 
 1. Open the block inserter, the plus button at the top of the editor.
-2. Choose **Patterns**, then **Gunnr** or **Gunnr Story Parts**.
+2. Choose **Patterns**, then **Gunnr**, **Gunnr Pages** or **Gunnr Story Parts**.
 3. Click a pattern to add it.
 
 What you add is yours. Change the text where it stands. To add, move or delete blocks, click in the pattern and choose **Edit pattern** in the sidebar. The **Settings** button at the top opens the sidebar. The patterns are made of WordPress’s own blocks, so they keep working if you change themes, though they lose their look.
@@ -19,6 +19,10 @@ These are in the **Gunnr** category. Most of them list stories, and fill themsel
 To choose the stories in a list, choose **Edit pattern**, select the Query Loop block and use its settings in the sidebar. **List View**, at the top, helps to find the block. When the list is the whole pattern, the block has the name of the pattern there.
 
 <!-- site: PatternShots category="gunnr" -->
+
+## Full pages
+
+These are in the **Gunnr Pages** category: about, subscribe, event, contact, advertise and newsletter, each as a whole page. [Full pages](full-pages.md) shows them, and says what to put where.
 
 ## For use in a story
 
