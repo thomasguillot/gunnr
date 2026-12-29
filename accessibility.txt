@@ -36,7 +36,7 @@ The shop patterns, on the pages of the demo shop, on its front page and in two s
 
 Every pattern in the inserter, both headers, both footers and the open menu on small screens, each on a page of its own with made-up stories and products: axe-core with its WCAG 2.0 to 2.2 rules for A and AA and its best practices, in Chrome, at 1280, 390 and 320 pixels, in all five styles. The same for the menu, the search in the header, the filters of a list on small screens, one filter beside the list and the cart in the header with a product in it, all open. No violations, and nothing scrolled sideways. axe-core cannot measure text on pictures and textures.
 
-Larger text in the settings of the browser, in Home, with text of 150 and 200 percent at 1280, 1024, 390, 360 and 320 pixels and a scrollbar that takes 17 pixels: the front page, stories, a long read, an interview, sections, the list of all stories, the search, the eight full pages, and every pattern on a page of its own. Nothing scrolled sideways but wide tables, inside their own box, and no text was left with room for a letter or two.
+Larger text in the settings of the browser, in Home, with text of 150 and 200 percent at 1280, 1024, 390, 360 and 320 pixels and a scrollbar that takes 17 pixels: the front page, stories, a long read, an interview, sections, the list of all stories, the search, the eight full pages, and every pattern on a page of its own. Nothing scrolled sideways but wide tables, inside their own box, no text was left with room for a letter or two, and no button broke inside a word. With text of 100 percent, no other word of up to 14 letters broke either.
 
 == Not tested ==
 

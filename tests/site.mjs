@@ -165,3 +165,66 @@ export function squeezed() {
 		} )
 		.map( ( element ) => element.textContent.trim().slice( 0, 30 ) );
 }
+
+/**
+ * Names words that break inside, not at a hyphen or a slash. A word of more than 14 letters
+ * may, and one in a button never. Runs in the browser.
+ *
+ * @param {string} where Selector of the elements to look at. Without it, all buttons.
+ * @return {string[]} Each word, with the text around it.
+ */
+export function brokenWords( where ) {
+	const BUTTONS = 'button, .button, .wp-element-button';
+	const found = [];
+	for ( const element of document.querySelectorAll( where ?? BUTTONS ) ) {
+		if ( ! element.checkVisibility() ) {
+			continue;
+		}
+		const texts = document.createTreeWalker(
+			element,
+			window.NodeFilter.SHOW_TEXT
+		);
+		while ( texts.nextNode() ) {
+			const { data, parentElement } = texts.currentNode;
+			if (
+				! parentElement.checkVisibility() ||
+				parentElement.closest(
+					'.screen-reader-text, script, style, option'
+				) ||
+				parentElement.clientWidth === 1 ||
+				// A name that is cut off with dots.
+				( window.getComputedStyle( parentElement ).webkitLineClamp !==
+					'none' &&
+					parentElement.scrollHeight >
+						parentElement.clientHeight + 4 ) ||
+				window.getComputedStyle( parentElement ).clipPath !== 'none'
+			) {
+				continue;
+			}
+			for ( const { 0: word, index } of data.matchAll(
+				/[^\s\p{Pd}/]+/gu
+			) ) {
+				const range = document.createRange();
+				range.setStart( texts.currentNode, index );
+				range.setEnd( texts.currentNode, index + word.length );
+				const lines = new Set(
+					[ ...range.getClientRects() ]
+						.filter( ( { width } ) => width > 1 )
+						.map( ( { top } ) => Math.round( top ) )
+				);
+				const hasDropCap =
+					data.slice( 0, index ).trim() === '' &&
+					window.getComputedStyle( parentElement, '::first-letter' )
+						.float !== 'none';
+				const mayBreak =
+					word.length > 14 && ! parentElement.closest( BUTTONS );
+				if ( lines.size > 1 && ! hasDropCap && ! mayBreak ) {
+					found.push(
+						`"${ word }" in "${ data.trim().slice( 0, 40 ) }"`
+					);
+				}
+			}
+		}
+	}
+	return [ ...new Set( found ) ];
+}

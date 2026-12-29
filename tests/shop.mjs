@@ -13,6 +13,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import {
 	SCROLLBAR,
+	brokenWords,
 	serve,
 	signIn,
 	squeezed,
@@ -21,6 +22,7 @@ import {
 } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'shop.php' );
+const styles = path.join( import.meta.dirname, 'page-patterns.php' );
 const WIDTHS = [ 320, 390, 782, 960, 1100, 1440 ];
 const problems = [];
 let checked = 0;
@@ -162,11 +164,14 @@ const urls = JSON.parse( wp( 'eval-file', fixtures ).split( '\n' ).pop() );
 const browser = withScrollbar( await chromium.launch( SCROLLBAR ) );
 try {
 	const page = await browser.newPage();
-	const fits = async ( name, widths = WIDTHS ) => {
+	const fits = async ( name, widths = WIDTHS, where = 'main, .button' ) => {
 		for ( const width of widths ) {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.waitForTimeout( 150 );
-			const found = await page.evaluate( tooWide );
+			const found = [
+				...( await page.evaluate( tooWide ) ),
+				...( await page.evaluate( brokenWords, where ) ),
+			];
 			check( `${ name } fits, ${ width } wide`, ! found.length, found );
 		}
 		await page.setViewportSize( { width: 1440, height: 900 } );
@@ -412,6 +417,7 @@ try {
 			await large.locator( item ).first().waitFor();
 			await large.waitForTimeout( 500 );
 			const found = [
+				...( await large.evaluate( brokenWords ) ),
 				...( await large.evaluate( squeezed ) ),
 				...( await large.evaluate( tooWide ) ),
 			];
@@ -433,6 +439,7 @@ try {
 		] ) {
 			await large.goto( urls[ name ], { waitUntil: 'networkidle' } );
 			const found = [
+				...( await large.evaluate( brokenWords ) ),
 				...( await large.evaluate( squeezed ) ),
 				...( await large.evaluate( tooWide ) ),
 			];
@@ -504,7 +511,12 @@ try {
 	await page.click( '.wc-block-components-checkout-place-order-button' );
 	await page.waitForURL( /order-received/, { timeout: 30000 } );
 	// Prices of seven figures with cents need all of 320 pixels, beside the scrollbar.
-	await fits( 'The confirmation', [ 337, ...WIDTHS.slice( 1 ) ] );
+	// They also leave no room for a name.
+	await fits(
+		'The confirmation',
+		[ 337, ...WIDTHS.slice( 1 ) ],
+		'button, .button, .wp-element-button'
+	);
 	await pictures( 'The confirmation' );
 
 	const member = await signIn( browser );
@@ -627,6 +639,71 @@ try {
 		await sized.close();
 	}
 
+	// Product in a Story: the picture goes above the text before a button or a name breaks.
+	for ( const style of [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ] ) {
+		wp( 'eval-file', styles, 'style', style );
+		for ( const text of [ 16, 32 ] ) {
+			const sized = withScrollbar(
+				await chromium.launch( {
+					...SCROLLBAR,
+					args: [ `--blink-settings=defaultFontSize=${ text }` ],
+				} )
+			);
+			const tab = await sized.newPage();
+			await tab.goto( urls.panels, { waitUntil: 'networkidle' } );
+			for ( const width of [ 320, 345, 360, 390, 480, 1280 ] ) {
+				await tab.setViewportSize( { width, height: 900 } );
+				await tab.waitForTimeout( 100 );
+				const outside = await tab.evaluate( ( least ) => {
+					const rows = [
+						...document.querySelectorAll( '.gunnr-panel-row' ),
+					];
+					// A box of three or four letters cannot hold a word.
+					rows.forEach( ( row ) =>
+						row.classList.toggle( 'wide', row.clientWidth >= least )
+					);
+					return rows.length === 8
+						? rows.flatMap( ( row ) =>
+								row.classList.contains( 'wide' )
+									? [ ...row.querySelectorAll( '*' ) ]
+											.filter(
+												( element ) =>
+													element.checkVisibility() &&
+													! element.closest(
+														'.screen-reader-text'
+													) &&
+													element.getBoundingClientRect()
+														.right >
+														row.getBoundingClientRect()
+															.right +
+															1
+											)
+											.map(
+												( { className } ) => className
+											)
+									: []
+							)
+						: [ 'not eight panels' ];
+				}, text * 5 );
+				const found = [
+					...outside,
+					...( await tab.evaluate(
+						brokenWords,
+						text === 16
+							? '.wide'
+							: '.wide :is(button, .button, .wp-element-button)'
+					) ),
+				];
+				check(
+					`Product in a Story is whole in ${ style }, ${ width } wide, text of ${ text } pixels`,
+					! found.length,
+					found
+				);
+			}
+			await sized.close();
+		}
+	}
+
 	// WooCommerce changes the label of the button when its animation ends, so that has to run.
 	const still = await browser.newPage( { reducedMotion: 'reduce' } );
 	await still.goto( urls.table, { waitUntil: 'networkidle' } );
@@ -669,6 +746,7 @@ try {
 	);
 } finally {
 	wp( 'eval-file', fixtures, 'remove' );
+	wp( 'eval-file', styles, 'style', 'home' );
 	await browser.close();
 	stop();
 }

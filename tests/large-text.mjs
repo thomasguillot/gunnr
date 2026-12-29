@@ -1,7 +1,8 @@
 /**
  * Looks at the magazine with larger text in the settings of the browser: the front
  * page, a story, a long read, a section, the search and a page made from each
- * pattern, with text of 150 and 200 percent. Nothing scrolls sideways, and no text
+ * pattern, with text of 100, 150 and 200 percent. Nothing scrolls sideways, no button breaks
+ * inside a word, with text of 100 percent no other word of up to 14 letters does, and no text
  * is left with room for a letter or two. The scrollbar takes room, as on Windows.
  *
  * Run bin/install-wordpress.sh first.
@@ -14,6 +15,7 @@ import { chromium } from 'playwright';
 import { makePages } from './patterns.mjs';
 import {
 	SCROLLBAR,
+	brokenWords,
 	SITE,
 	serve,
 	squeezed,
@@ -21,7 +23,7 @@ import {
 	wp,
 } from './site.mjs';
 
-const SIZES = [ 24, 32 ];
+const SIZES = [ 16, 24, 32 ];
 const WIDTHS = [ 1280, 1024, 390, 360, 320 ];
 
 const stop = await serve();
@@ -76,6 +78,10 @@ try {
 						document.documentElement.clientWidth
 				);
 				const texts = await page.evaluate( squeezed );
+				const broken = await page.evaluate(
+					brokenWords,
+					size === 16 ? 'main' : undefined
+				);
 				looked++;
 				const { innerWidth, clientWidth } = await page.evaluate(
 					() => ( {
@@ -85,6 +91,11 @@ try {
 				);
 				if ( innerWidth - clientWidth !== 17 ) {
 					problems.push( `${ name } has no scrollbar of 17 pixels` );
+				}
+				if ( broken.length ) {
+					problems.push(
+						`${ name }, text of ${ size } pixels, ${ width } wide breaks words: ${ broken.join( ', ' ) }`
+					);
 				}
 				if ( reaches > 0 || texts.length ) {
 					problems.push(

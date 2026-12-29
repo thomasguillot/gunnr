@@ -195,6 +195,23 @@ foreach ( array(
 	$gunnr_urls[ $gunnr_key ] = get_permalink( end( $gunnr_ids ) );
 }
 
+// Product in a Story, with each label of its button, alone and in a narrow column.
+$gunnr_panels = '';
+$gunnr_panel  = WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/shop-product-panel' )['content'];
+foreach ( array( 'plain', 'long', 'gone', 'sizes' ) as $gunnr_key ) {
+	$gunnr_panels .= preg_replace( '/"productId":\d+/', '"productId":' . get_page_by_path( "gunnr-test-$gunnr_key", OBJECT, 'product' )->ID, $gunnr_panel );
+}
+$gunnr_ids[]          = wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => 'panels',
+		'post_name'    => 'gunnr-test-panels',
+		'post_content' => wp_slash( $gunnr_panels . '<!-- wp:columns {"isStackedOnMobile":false} --><div class="wp-block-columns is-not-stacked-on-mobile"><!-- wp:column {"width":"60%"} --><div class="wp-block-column" style="flex-basis:60%">' . $gunnr_panels . '</div><!-- /wp:column --><!-- wp:column --><div class="wp-block-column"></div><!-- /wp:column --></div><!-- /wp:columns -->' ),
+	)
+);
+$gunnr_urls['panels'] = get_permalink( end( $gunnr_ids ) );
+
 update_option( 'gunnr_test_shop', $gunnr_ids );
 flush_rewrite_rules();
 $gunnr_urls += array(
