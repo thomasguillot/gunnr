@@ -394,6 +394,35 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Plugins for search engines render the content of a page before the page does.
+	 *
+	 * @group shop
+	 */
+	public function test_every_rendering_of_a_page_starts_with_all_products() {
+		$this->create_product( array( 'name' => 'Whistle' ) );
+		$show = function () {
+			return $this->list_products( 'rest' );
+		};
+		$seen = array();
+		add_filter(
+			'the_content',
+			static function ( $content ) use ( &$seen, $show ) {
+				$seen[] = $show();
+				$seen[] = $show();
+				return $content;
+			}
+		);
+		apply_filters( 'the_content', 'Once' );
+		apply_filters( 'the_content', 'Twice' );
+		$this->assertSame( array( array( 'Whistle' ), array(), array( 'Whistle' ), array() ), $seen );
+
+		$this->assertSame( array( 'Whistle' ), $show() );
+		$this->assertSame( array(), $show() );
+		$this->go_to( home_url( '/' ) );
+		$this->assertSame( array( 'Whistle' ), $show() );
+	}
+
+	/**
 	 * What the pattern cannot list must not say how large the discount is.
 	 *
 	 * @group shop

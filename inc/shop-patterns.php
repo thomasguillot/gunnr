@@ -340,19 +340,81 @@ if ( ! function_exists( 'gunnr_shown_products' ) ) :
 	/**
 	 * Remembers the products that the page has shown.
 	 *
+	 * The content of a page has a memory of its own, which starts with what the
+	 * template has shown and ends with the content. So a second rendering, for a
+	 * summary or a plugin, gets the same products.
+	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @param int[] $add Products to add.
+	 * @param int[]  $add    Products to add.
+	 * @param string $change "open" or "close" for the memory of a content, or "reset" for a new page.
 	 * @return int[] All of them.
 	 */
-	function gunnr_shown_products( $add = array() ) {
-		static $shown = array();
+	function gunnr_shown_products( $add = array(), $change = '' ) {
+		static $shown = array( array() );
 
-		$shown = array_values( array_unique( array_merge( $shown, $add ) ) );
+		if ( 'reset' === $change ) {
+			$shown = array( array() );
+		} elseif ( 'open' === $change ) {
+			$shown[] = end( $shown );
+		} elseif ( 'close' === $change && count( $shown ) > 1 ) {
+			array_pop( $shown );
+		}
 
-		return $shown;
+		$last           = array_key_last( $shown );
+		$shown[ $last ] = array_values( array_unique( array_merge( $shown[ $last ], $add ) ) );
+
+		return $shown[ $last ];
 	}
 endif;
+
+if ( ! function_exists( 'gunnr_forget_shown_products' ) ) :
+	/**
+	 * Starts again with a new page.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return void
+	 */
+	function gunnr_forget_shown_products() {
+		gunnr_shown_products( array(), 'reset' );
+	}
+endif;
+add_action( 'wp', 'gunnr_forget_shown_products' );
+
+if ( ! function_exists( 'gunnr_open_shown_products' ) ) :
+	/**
+	 * Opens the memory of a content.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $content Content.
+	 * @return string The content, unchanged.
+	 */
+	function gunnr_open_shown_products( $content ) {
+		gunnr_shown_products( array(), 'open' );
+
+		return $content;
+	}
+endif;
+add_filter( 'the_content', 'gunnr_open_shown_products', 0 );
+
+if ( ! function_exists( 'gunnr_close_shown_products' ) ) :
+	/**
+	 * Closes the memory of a content.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $content Content.
+	 * @return string The content, unchanged.
+	 */
+	function gunnr_close_shown_products( $content ) {
+		gunnr_shown_products( array(), 'close' );
+
+		return $content;
+	}
+endif;
+add_filter( 'the_content', 'gunnr_close_shown_products', PHP_INT_MAX );
 
 if ( ! function_exists( 'gunnr_note_shown_products' ) ) :
 	/**
