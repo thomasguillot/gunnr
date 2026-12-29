@@ -125,7 +125,7 @@ def write(b):
              stocked([head("New in the shop"), products(b.product_card(3), 4, 4, "gunnr-shelf", key=5, gunnrShop="rest", **NEWEST)], "gunnr-over-10"),
          ], setup=setup(rows(3), *(tax("tax_%d" % i, i) for i in range(3))))
 
-    home("stands", "Shop Home Page, Stands", "A wall of color blocks, one for each category, with its name at poster size and how many products it has. The number of all products and a search field come first. It works without pictures.",
+    home("stands", "Shop Home Page, Stands", "A wall of color blocks, one for each of your main categories, up to 24 and the largest first, with its name at poster size and how many products it has. The number of all products and a search field come first. It works without pictures.",
          "categories, departments, search, large shop, colors", [
              part([group([b.bound("gunnr/product-count", "gunnr-figure gunnr-total"), group([h(1, "Things in the shop", "is-style-section"), d("search", label=b.A("Search products"), showLabel=False, placeholder=b.A("What are you looking for?"), buttonText=b.A("Search"), query={"post_type": "product"})], gap=sp("30"))], "gunnr-total-row", align="wide")], "gunnr-opening", pad="60"),
              wall(24),
@@ -143,7 +143,7 @@ def write(b):
     def offer(what, text, amount, per):
         return group([group([h(3, what, size="xxl"), p(text)], gap="0.25rem"), group([p(amount, "gunnr-figure"), p(per, "gunnr-figure-text")], "gunnr-offer-price", gap="0"), buttons([button("Sign up")])], "gunnr-offer-line")
 
-    home("newsstand", "Shop Home Page, Newsstand", "For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. Type what is in the issue and what a subscription costs.",
+    home("newsstand", "Shop Home Page, Newsstand", "For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. The contents of the issue and the prices of the subscriptions are samples: replace them with yours.",
          "magazine, issues, subscriptions, covers, books, prints", [
              group([single("gunnr_issue", [
                  image("3/4", "gunnr-front-cover"),
@@ -192,7 +192,7 @@ def write(b):
               products(strip(), 3, 1, "gunnr-strips", align=None, key=1, woocommerceOnSale=True, **NEWEST),
           ], "gunnr-sale", align="wide")], COLOR))
 
-    piece("shipping", "Shipping and Returns", "Three large numerals for what people ask before they buy: what shipping costs, when it leaves and how long they can change their mind. Type your own.",
+    piece("shipping", "Shipping and Returns", "The numbers are samples: replace them with yours before you publish. Three large numerals for what people ask before they buy: what shipping costs, when it leaves and how long they can change their mind.",
           ["text"], "shipping, returns, delivery, terms, facts",
           part([head("Shipping and returns", '<a href="<?php echo esc_url( get_permalink( $gunnr_returns ) ); ?>">%s</a>' % T("More about it"), "$gunnr_returns"),
                 group([b.figure("$6", "to ship, and nothing from $80"), b.figure("2", "working days before it leaves us"), b.figure("30", "days to change your mind")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("40"))]), b.RETURNS)

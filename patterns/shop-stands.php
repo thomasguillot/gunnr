@@ -5,7 +5,7 @@
  * Categories: gunnr-shop
  * Keywords: categories, departments, search, large shop, colors, shop, home page
  * Viewport width: 1280
- * Description: A wall of color blocks, one for each category, with its name at poster size and how many products it has. The number of all products and a search field come first. It works without pictures.
+ * Description: A wall of color blocks, one for each of your main categories, up to 24 and the largest first, with its name at poster size and how many products it has. The number of all products and a search field come first. It works without pictures.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

@@ -5,7 +5,7 @@
  * Categories: gunnr-shop, text
  * Keywords: shipping, returns, delivery, terms, facts, shop, product
  * Viewport width: 1280
- * Description: Three large numerals for what people ask before they buy: what shipping costs, when it leaves and how long they can change their mind. Type your own.
+ * Description: The numbers are samples: replace them with yours before you publish. Three large numerals for what people ask before they buy: what shipping costs, when it leaves and how long they can change their mind.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

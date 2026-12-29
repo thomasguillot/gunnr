@@ -5,7 +5,7 @@
  * Categories: gunnr-shop
  * Keywords: magazine, issues, subscriptions, covers, books, prints, shop, home page
  * Viewport width: 1280
- * Description: For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. Type what is in the issue and what a subscription costs.
+ * Description: For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. The contents of the issue and the prices of the subscriptions are samples: replace them with yours.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

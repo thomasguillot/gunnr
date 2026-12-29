@@ -13,14 +13,14 @@ The patterns are in the block inserter under **Patterns**, **Gunnr Shop**.
 | Products at the End of a Story | Below the last sentence | Three products with small pictures |
 | Category Blocks | On a page | Your four largest categories, with the number of products |
 | Sale | On a page or the front page | Your largest discount, and three products on sale |
-| Shipping and Returns | On a page | What shipping costs, when it leaves, and how long people can change their mind |
+| Shipping and Returns | On a page | Sample numbers to replace: what shipping costs, when it leaves, and how long people can change their mind |
 
 ## Choose the products
 
 - **One Product, Full Width** and **Product in a Story** start with your newest product with a star. Select **Product** in **List View**, choose **Edit selected product** in the toolbar and pick another.
 - **Products at the End of a Story** shows the newest ones. To choose them yourself, select **Product Collection** and use **Hand-picked** in its settings.
-- **Sale** needs nothing. It finds the products and the discount by itself.
-- **Shipping and Returns** is text. Type your own numbers before you publish.
+- **Sale** needs nothing. It finds the products and the discount by itself, among those that everybody can see and buy.
+- **Shipping and Returns** has numbers that are samples. Replace all of them with yours before you publish.
 
 ## On the front page
 
