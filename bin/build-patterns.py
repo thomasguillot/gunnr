@@ -821,7 +821,7 @@ def page_main(inner, c="", bottom="80", pad="60"):
 template("shop-cart", "Cart", "page-cart", "The cart: the products with their prices, what it comes to in a panel, and what goes with them below.", [
     store_page("cart", [group(["\n" + "\n\n".join([
         group([NOTICES, d("post-title", level=1, c="is-style-poster", align="wide"), d("post-content", align="wide")], "gunnr-cart", pad={"top": sp("60"), "bottom": sp("70")}, gap=sp("50"), **BAND),
-        section([group([h(2, "Fits in the same box", "is-style-section")], "gunnr-head", align="wide", layout=BETWEEN), products(product_card(), 4, 4, "gunnr-shelf", "cross-sells", key=1)], "is-style-section-paper gunnr-stocked gunnr-cart-more"),
+        section([group([h(2, "Goes with it", "is-style-section")], "gunnr-head", align="wide", layout=BETWEEN), products(product_card(), 4, 4, "gunnr-shelf", "cross-sells", key=1)], "is-style-section-paper gunnr-stocked gunnr-cart-more"),
     ]) + "\n"], tag="main", layout=PAGE, margin=ZERO, gap="0")]),
 ], files=["page-cart"], main=False)
 

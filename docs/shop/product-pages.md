@@ -17,7 +17,7 @@ This page is for shop owners. After it, you know what each field of a product do
 | Upsells, under **Linked Products** | A row called **Goes with it** |
 | Reviews | Their average and the latest of them |
 
-Without upsells, the row is called **More like this** and WooCommerce chooses the products. Cross-sells show below the cart, as **Fits in the same box**.
+Without upsells, the row is called **More like this** and WooCommerce chooses the products. Cross-sells show below the cart, as **Goes with it**.
 
 Without reviews there is only the link to write one. To switch them off, go to **WooCommerce**, **Settings**, **Products**.
 

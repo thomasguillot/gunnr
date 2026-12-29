@@ -621,6 +621,33 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The template shows them across the page, so the list inside the Cart block would be the second one.
+	 *
+	 * @group shop
+	 */
+	public function test_the_cart_leaves_out_the_cross_sells_of_woocommerce_only() {
+		$this->use_template( '<!-- wp:pattern {"slug":"gunnr/hidden-shop-cart"} /-->' );
+		add_filter( 'woocommerce_is_cart', '__return_true' );
+		$list = static function ( $heading ) {
+			return array(
+				'blockName'   => 'woocommerce/product-collection',
+				'innerBlocks' => array( $heading ),
+			);
+		};
+		$ours = array(
+			'blockName' => 'core/pattern',
+			'attrs'     => array( 'slug' => 'woocommerce/cart-cross-sells-message' ),
+		);
+		$own  = array(
+			'blockName' => 'core/heading',
+			'attrs'     => array(),
+		);
+
+		$this->assertSame( '', gunnr_drop_cart_cross_sells( 'List', $list( $ours ) ) );
+		$this->assertSame( 'List', gunnr_drop_cart_cross_sells( 'List', $list( $own ) ) );
+	}
+
+	/**
 	 * A shop owner may have a product template from before the theme, or an edited one.
 	 *
 	 * @group shop

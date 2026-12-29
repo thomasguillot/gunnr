@@ -29,7 +29,7 @@
 <!-- wp:group {"align":"full","className":"is-style-section-paper gunnr-stocked gunnr-cart-more","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-section-paper gunnr-stocked gunnr-cart-more" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"align":"wide","className":"gunnr-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide gunnr-head"><!-- wp:heading {"className":"is-style-section"} -->
-<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Fits in the same box', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Goes with it', 'gunnr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
