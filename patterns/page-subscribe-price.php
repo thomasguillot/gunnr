@@ -8,19 +8,19 @@
  * Description: A page that sells a subscription: one offer with a very large price, two others beside it, then questions and a quote. The buttons are links: point them at a page or a product. A price of up to three characters looks best.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"gunnr-page-part gunnr-opening","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|0","bottom":"var:preset|spacing|0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-page-part gunnr-opening" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--0);padding-bottom:var(--wp--preset--spacing--0)"><!-- wp:columns {"align":"full","className":"gunnr-offers","style":{"spacing":{"blockGap":{"top":"0","left":"0"}}}} -->
+<!-- wp:group {"align":"full","className":"gunnr-page-part gunnr-opening","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"0","bottom":"0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull gunnr-page-part gunnr-opening" style="margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0"><!-- wp:columns {"align":"full","className":"gunnr-offers","style":{"spacing":{"blockGap":{"top":"0","left":"0"}}}} -->
 <div class="wp-block-columns alignfull gunnr-offers"><!-- wp:column {"width":"58.33%","className":"is-style-section-color gunnr-textured gunnr-offer-main","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 <div class="wp-block-column is-style-section-color gunnr-textured gunnr-offer-main" style="flex-basis:58.33%"><!-- wp:heading {"level":1,"className":"is-style-poster gunnr-size-headline"} -->
 <h1 class="wp-block-heading is-style-poster gunnr-size-headline"><?php esc_html_e( 'Every story, for a coffee a month', 'gunnr' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-number gunnr-offer-price"} -->
-<p class="is-style-number gunnr-offer-price">$5</p>
+<p class="is-style-number gunnr-offer-price"><?php esc_html_e( '$5', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-lead"} -->
@@ -56,7 +56,7 @@
 
 <!-- wp:group {"className":"gunnr-price","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group gunnr-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">$60</p>
+<p class="gunnr-figure"><?php esc_html_e( '$60', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -82,7 +82,7 @@
 
 <!-- wp:group {"className":"gunnr-price","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group gunnr-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">$90</p>
+<p class="gunnr-figure"><?php esc_html_e( '$90', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->

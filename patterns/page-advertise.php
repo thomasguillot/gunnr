@@ -8,7 +8,7 @@
  * Description: A page for advertisers: how many people read you, the places with their sizes and prices, and what you say no to.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>
@@ -42,7 +42,7 @@
 
 <!-- wp:group {"className":"gunnr-key","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-key"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">8,140</p>
+<p class="gunnr-figure"><?php esc_html_e( '8,140', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -52,7 +52,7 @@
 
 <!-- wp:group {"className":"gunnr-key","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-key"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">7,900</p>
+<p class="gunnr-figure"><?php esc_html_e( '7,900', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->

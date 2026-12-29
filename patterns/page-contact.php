@@ -8,7 +8,7 @@
  * Description: A page with one address for each reason to write, then where you are and when the door is open.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>

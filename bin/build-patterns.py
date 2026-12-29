@@ -157,8 +157,9 @@ def button(text, c="", href="#"):
     return '%s\n<div class="%s"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>\n<!-- /wp:button -->' % (comment("button", a), cls("wp-block-button", c), href, T(text))
 
 
-def buttons(items):
-    return '<!-- wp:buttons -->\n<div class="wp-block-buttons">%s</div>\n<!-- /wp:buttons -->' % "\n\n".join(items)
+def buttons(items, c=""):
+    b = Box("wp-block-buttons", c)
+    return "%s\n<div%s>%s</div>\n<!-- /wp:buttons -->" % (comment("buttons", b.attrs), b.html(), "\n\n".join(items))
 
 
 def ul(items, c=""):
@@ -167,16 +168,19 @@ def ul(items, c=""):
     return "%s\n<ul%s>%s</ul>\n<!-- /wp:list -->" % (comment("list", b.attrs), b.html(), lis)
 
 
-def table(head, rows, c="", caption=None):
-    a = {"hasFixedLayout": False, **({"className": c} if c else {})}
+def table(head, rows, c="", caption=None, align=None, row_headings=False):
+    """A cell that starts with a tag is markup already. The others are translated, unless they hold digits only."""
+    b = Box("wp-block-table", c, align=align)
+    a = {"hasFixedLayout": False, **b.attrs}
+    first = '<th scope="row">%s</th>' if row_headings else "<td>%s</td>"
 
     def t(x):
-        return x if re.fullmatch(r"[\d\s]*", x) else T(x)
+        return x if x.startswith("<") or re.fullmatch(r"[\d\s]*", x) else T(x)
 
     th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % t(x) for x in head) if head else ""
-    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % t(x) for x in r) for r in rows)
+    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join((first if i == 0 else "<td>%s</td>") % t(x) for i, x in enumerate(r)) for r in rows)
     cap = '<figcaption class="wp-element-caption">%s</figcaption>' % T(caption) if caption else ""
-    return '%s\n<figure class="%s"><table>%s%s</table>%s</figure>\n<!-- /wp:table -->' % (comment("table", a), cls("wp-block-table", c), th, tb, cap)
+    return '%s\n<figure class="%s"><table>%s%s</table>%s</figure>\n<!-- /wp:table -->' % (comment("table", a), b.cls, th, tb, cap)
 
 
 def quote(text, cite, c="is-style-loud", **o):
@@ -254,9 +258,13 @@ def head(text, link=None, condition=None):
     return group(inner, "gunnr-head", align="wide", layout=BETWEEN, gap="0.5rem 1.5rem")
 
 
-def section(inner, c="", pad="70", gap="50"):
+def space(slug):
+    return "0" if slug == "0" else sp(slug)
+
+
+def section(inner, c="", pad="70", gap="50", bottom=None):
     """A full-width band. Its margins are zero, so that bands with a background touch."""
-    return group(inner, c, align="full", layout=PAGE, margin=ZERO, pad={"top": sp(pad), "bottom": sp(pad)}, gap=sp(gap))
+    return group(inner, c, align="full", layout=PAGE, margin=ZERO, pad={"top": space(pad), "bottom": space(bottom or pad)}, gap=sp(gap))
 
 
 def pick(var, row):
@@ -273,7 +281,7 @@ def section_head(var):
 out = []
 
 
-def pattern(slug, name, description, categories, keywords, body, setup="", width=1280, inserter=True, extra="", since="1.0.0"):
+def pattern(slug, name, description, categories, keywords, body, setup="", width=1280, inserter=True, extra=""):
     lines = ["Title: " + name, "Slug: gunnr/" + slug]
     if categories:
         lines.append("Categories: " + ", ".join(categories))
@@ -283,8 +291,8 @@ def pattern(slug, name, description, categories, keywords, body, setup="", width
         lines.append(extra)
     lines.append("Viewport width: %d" % width if inserter else "Inserter: no")
     lines.append("Description: " + description)
-    out.append((slug, "<?php\n/**\n%s\n *\n * @package Gunnr\n * @since Gunnr %s\n */\n\n%s?>\n%s\n" % (
-        "\n".join(" * " + x for x in lines), since, setup + "\n\n" if setup else "", finish(body))))
+    out.append((slug, "<?php\n/**\n%s\n *\n * @package Gunnr\n * @since Gunnr 1.0.0\n */\n\n%s?>\n%s\n" % (
+        "\n".join(" * " + x for x in lines), setup + "\n\n" if setup else "", finish(body))))
 
 
 MAG = ["gunnr"]
@@ -420,7 +428,7 @@ pattern("review", "Review", "A verdict with a score, the case for and against, a
 
 
 def figure(number, text):
-    return group([p(number, "gunnr-figure", raw=not re.search("[a-z]", number)), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
+    return group([p(number, "gunnr-figure", raw=number.startswith("<") or not re.search("[a-z]", number)), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
 
 
 pattern("key-figures", "Key Figures", "Three large numbers, each with a line that says what it counts.",

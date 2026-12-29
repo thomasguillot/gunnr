@@ -8,7 +8,7 @@
  * Description: A page about your magazine: the team as a list with the year each one came, what you stand for, and how you got here.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>

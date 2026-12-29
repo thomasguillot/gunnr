@@ -4,14 +4,14 @@
  * stylesheet, and a template without the title of the page.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 if ( ! function_exists( 'gunnr_register_page_pattern_category' ) ) :
 	/**
 	 * Registers the pattern category of the full pages.
 	 *
-	 * @since Gunnr 1.1.0
+	 * @since Gunnr 1.0.0
 	 *
 	 * @return void
 	 */
@@ -31,7 +31,7 @@ if ( ! function_exists( 'gunnr_add_page_styles_to_editor' ) ) :
 	/**
 	 * Loads the stylesheet of the full pages in the editors.
 	 *
-	 * @since Gunnr 1.1.0
+	 * @since Gunnr 1.0.0
 	 *
 	 * @return void
 	 */
@@ -45,7 +45,7 @@ if ( ! function_exists( 'gunnr_enqueue_page_styles' ) ) :
 	/**
 	 * Enqueues the stylesheet of the full pages.
 	 *
-	 * @since Gunnr 1.1.0
+	 * @since Gunnr 1.0.0
 	 *
 	 * @return void
 	 */
@@ -67,7 +67,7 @@ if ( ! function_exists( 'gunnr_watch_page_parts' ) ) :
 	 * waits for its turn, because it would take the theme stylesheet along, ahead
 	 * of those of the blocks.
 	 *
-	 * @since Gunnr 1.1.0
+	 * @since Gunnr 1.0.0
 	 *
 	 * @param string $block_content Markup of the Group block.
 	 * @param array  $block         The parsed block.
@@ -92,7 +92,7 @@ if ( ! function_exists( 'gunnr_page_brings_its_title' ) ) :
 	 * Says whether a page starts with the opening of a full page pattern, and
 	 * that still has its level 1 heading.
 	 *
-	 * @since Gunnr 1.1.0
+	 * @since Gunnr 1.0.0
 	 *
 	 * @param WP_Post $page The page.
 	 * @return bool
@@ -121,7 +121,7 @@ if ( ! function_exists( 'gunnr_leave_out_page_title' ) ) :
 	 * It takes the place of the template Pages only. A template that somebody has
 	 * picked for the page, or made for its address, comes first.
 	 *
-	 * @since Gunnr 1.1.0
+	 * @since Gunnr 1.0.0
 	 *
 	 * @param string[] $templates Template candidates, the best match first.
 	 * @return string[]

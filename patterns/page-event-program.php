@@ -8,12 +8,12 @@
  * Description: A page for an event with several parts: the name on a block of color across a picture, then the program with large times beside a box with prices. The button is a link: point it at a page or a product.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"gunnr-page-part gunnr-opening gunnr-lead-band gunnr-event-opening","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|0","bottom":"var:preset|spacing|0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-page-part gunnr-opening gunnr-lead-band gunnr-event-opening" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--0);padding-bottom:var(--wp--preset--spacing--0)"><!-- wp:group {"align":"wide","className":"gunnr-lead-row gunnr-lead","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"align":"full","className":"gunnr-page-part gunnr-opening gunnr-lead-band gunnr-event-opening","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"0","bottom":"0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull gunnr-page-part gunnr-opening gunnr-lead-band gunnr-event-opening" style="margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0"><!-- wp:group {"align":"wide","className":"gunnr-lead-row gunnr-lead","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide gunnr-lead-row gunnr-lead"><!-- wp:image {"aspectRatio":"21/9","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"gunnr-lead-picture"} -->
 <figure class="wp-block-image gunnr-lead-picture size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/street.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of a red bus on a winding road between colored map pins', 'gunnr' ); ?>" style="aspect-ratio:21/9;object-fit:cover"/></figure>
 <!-- /wp:image -->
@@ -32,8 +32,8 @@
 
 <!-- wp:group {"align":"full","className":"gunnr-page-part","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull gunnr-page-part" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"align":"wide","className":"gunnr-program","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide gunnr-program"><!-- wp:column {"width":"24rem"} -->
-<div class="wp-block-column" style="flex-basis:24rem"><!-- wp:group {"className":"gunnr-panel","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
+<div class="wp-block-columns alignwide gunnr-program"><!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%"><!-- wp:group {"className":"gunnr-panel","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-panel"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Tickets', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
@@ -48,8 +48,8 @@
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
-<!-- wp:paragraph {"className":"gunnr-left"} -->
-<p class="gunnr-left"><?php esc_html_e( '46 of 140 seats left', 'gunnr' ); ?></p>
+<!-- wp:paragraph {"className":"gunnr-seats"} -->
+<p class="gunnr-seats"><?php esc_html_e( '46 of 140 seats left', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -66,7 +66,7 @@
 <div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">7:00</p>
+<p class="gunnr-figure"><?php esc_html_e( '7:00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
@@ -82,7 +82,7 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">7:30</p>
+<p class="gunnr-figure"><?php esc_html_e( '7:30', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
@@ -108,7 +108,7 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">8:15</p>
+<p class="gunnr-figure"><?php esc_html_e( '8:15', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
@@ -134,7 +134,7 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">9:00</p>
+<p class="gunnr-figure"><?php esc_html_e( '9:00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
@@ -160,7 +160,7 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">9:45</p>
+<p class="gunnr-figure"><?php esc_html_e( '9:45', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->

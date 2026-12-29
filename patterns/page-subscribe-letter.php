@@ -8,7 +8,7 @@
  * Description: A page that asks for support: a letter that says why, one price beside three covers, a table that compares, and three stories to read first. The button is a link: point it at a page or a product.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>
@@ -32,8 +32,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"24rem","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
-<div class="wp-block-column" style="flex-basis:24rem"><!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|20"}}}} -->
+<!-- wp:column {"width":"38%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
+<div class="wp-block-column" style="flex-basis:38%"><!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|20"}}}} -->
 <div class="wp-block-columns is-not-stacked-on-mobile"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/harbor.jpg' ) ); ?>","dimRatio":0,"isUserOverlayColor":true,"sizeSlug":"full","className":"gunnr-issue","style":{"dimensions":{"aspectRatio":"3/4"}},"layout":{"type":"default"}} -->
 <div class="wp-block-cover gunnr-issue"><img class="wp-block-cover__image-background size-full" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/harbor.jpg' ) ); ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:site-title {"level":0,"isLink":false} /-->
@@ -72,7 +72,7 @@
 
 <!-- wp:group {"className":"gunnr-price","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group gunnr-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">$60</p>
+<p class="gunnr-figure"><?php esc_html_e( '$60', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -102,7 +102,7 @@
 <!-- /wp:group -->
 
 <!-- wp:table {"hasFixedLayout":false,"align":"wide","className":"gunnr-compare"} -->
-<figure class="wp-block-table alignwide gunnr-compare"><table><thead><tr><th><?php esc_html_e( 'What', 'gunnr' ); ?></th><th><?php esc_html_e( 'Free', 'gunnr' ); ?></th><th><?php esc_html_e( 'Digital', 'gunnr' ); ?></th><th><?php esc_html_e( 'Print', 'gunnr' ); ?></th></tr></thead><tbody><tr><th scope="row"><?php esc_html_e( 'Three stories a month', 'gunnr' ); ?></th><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Every story', 'gunnr' ); ?></th><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Every issue as a file', 'gunnr' ); ?></th><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Four printed issues a year', 'gunnr' ); ?></th><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Price', 'gunnr' ); ?></th><td><strong>$0</strong></td><td><strong>$5</strong> <?php esc_html_e( 'a month', 'gunnr' ); ?></td><td><strong>$60</strong> <?php esc_html_e( 'a year', 'gunnr' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table alignwide gunnr-compare"><table><thead><tr><th><?php esc_html_e( 'What', 'gunnr' ); ?></th><th><?php esc_html_e( 'Free', 'gunnr' ); ?></th><th><?php esc_html_e( 'Digital', 'gunnr' ); ?></th><th><?php esc_html_e( 'Print', 'gunnr' ); ?></th></tr></thead><tbody><tr><th scope="row"><?php esc_html_e( 'Three stories a month', 'gunnr' ); ?></th><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Every story', 'gunnr' ); ?></th><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Every issue as a file', 'gunnr' ); ?></th><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Four printed issues a year', 'gunnr' ); ?></th><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><?php echo esc_html_x( 'No', 'in a table that compares', 'gunnr' ); ?></td><td><strong><?php echo esc_html_x( 'Yes', 'in a table that compares', 'gunnr' ); ?></strong></td></tr><tr><th scope="row"><?php esc_html_e( 'Price', 'gunnr' ); ?></th><td><strong><?php esc_html_e( '$0', 'gunnr' ); ?></strong></td><td><strong><?php esc_html_e( '$5', 'gunnr' ); ?></strong> <?php esc_html_e( 'a month', 'gunnr' ); ?></td><td><strong><?php esc_html_e( '$60', 'gunnr' ); ?></strong> <?php esc_html_e( 'a year', 'gunnr' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->
 

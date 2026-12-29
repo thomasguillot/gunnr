@@ -8,7 +8,7 @@
  * Description: A page for one event: the date as large as a poster, the facts, a ticket button, a picture and the program. The button is a link: point it at a page or a product.
  *
  * @package Gunnr
- * @since Gunnr 1.1.0
+ * @since Gunnr 1.0.0
  */
 
 ?>
@@ -86,14 +86,14 @@
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
-<!-- wp:paragraph {"className":"gunnr-left"} -->
-<p class="gunnr-left"><?php esc_html_e( '46 of 140 seats left', 'gunnr' ); ?></p>
+<!-- wp:paragraph {"className":"gunnr-seats"} -->
+<p class="gunnr-seats"><?php esc_html_e( '46 of 140 seats left', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","className":"gunnr-page-part gunnr-panorama","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|0","bottom":"var:preset|spacing|0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-page-part gunnr-panorama" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--0);padding-bottom:var(--wp--preset--spacing--0)"><!-- wp:image {"aspectRatio":"21/9","scale":"cover","sizeSlug":"full","linkDestination":"none","align":"full"} -->
+<!-- wp:group {"align":"full","className":"gunnr-page-part gunnr-panorama","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"0","bottom":"0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull gunnr-page-part gunnr-panorama" style="margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0"><!-- wp:image {"aspectRatio":"21/9","scale":"cover","sizeSlug":"full","linkDestination":"none","align":"full"} -->
 <figure class="wp-block-image alignfull size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/harbor.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Drawing of a ferry crossing a harbor at night', 'gunnr' ); ?>" style="aspect-ratio:21/9;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
@@ -106,6 +106,6 @@
 <!-- /wp:group -->
 
 <!-- wp:table {"hasFixedLayout":false,"align":"wide","className":"gunnr-schedule"} -->
-<figure class="wp-block-table alignwide gunnr-schedule"><table><thead><tr><th><?php esc_html_e( 'Time', 'gunnr' ); ?></th><th><?php esc_html_e( 'What', 'gunnr' ); ?></th></tr></thead><tbody><tr><td>7:00</td><td><strong><?php esc_html_e( 'Doors, and soup', 'gunnr' ); ?></strong><br><?php esc_html_e( 'The kitchen opens first, and closes when the pot is empty.', 'gunnr' ); ?></td></tr><tr><td>7:30</td><td><strong><?php esc_html_e( 'The night boat, by its captain', 'gunnr' ); ?></strong><br><?php esc_html_e( 'Seventeen years without a crossing, and what the harbor sounds like now.', 'gunnr' ); ?></td></tr><tr><td>8:15</td><td><strong><?php esc_html_e( 'How to read a city budget, with volunteers', 'gunnr' ); ?></strong><br><?php esc_html_e( 'We need three people who can add, and one who can argue.', 'gunnr' ); ?></td></tr><tr><td>9:00</td><td><strong><?php esc_html_e( 'Nineteen buses, one flask', 'gunnr' ); ?></strong><br><?php esc_html_e( 'Slides, a map and the longest line in town.', 'gunnr' ); ?></td></tr><tr><td>9:45</td><td><strong><?php esc_html_e( 'Questions, then everybody helps with the chairs', 'gunnr' ); ?></strong></td></tr></tbody></table></figure>
+<figure class="wp-block-table alignwide gunnr-schedule"><table><thead><tr><th><?php esc_html_e( 'Time', 'gunnr' ); ?></th><th><?php esc_html_e( 'What', 'gunnr' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( '7:00', 'gunnr' ); ?></td><td><strong><?php esc_html_e( 'Doors, and soup', 'gunnr' ); ?></strong><br><?php esc_html_e( 'The kitchen opens first, and closes when the pot is empty.', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '7:30', 'gunnr' ); ?></td><td><strong><?php esc_html_e( 'The night boat, by its captain', 'gunnr' ); ?></strong><br><?php esc_html_e( 'Seventeen years without a crossing, and what the harbor sounds like now.', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '8:15', 'gunnr' ); ?></td><td><strong><?php esc_html_e( 'How to read a city budget, with volunteers', 'gunnr' ); ?></strong><br><?php esc_html_e( 'We need three people who can add, and one who can argue.', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '9:00', 'gunnr' ); ?></td><td><strong><?php esc_html_e( 'Nineteen buses, one flask', 'gunnr' ); ?></strong><br><?php esc_html_e( 'Slides, a map and the longest line in town.', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '9:45', 'gunnr' ); ?></td><td><strong><?php esc_html_e( 'Questions, then everybody helps with the chairs', 'gunnr' ); ?></strong></td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->

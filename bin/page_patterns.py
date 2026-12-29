@@ -10,7 +10,7 @@ def write(b):
     COLOR, DEEP, INK, PAPER = "is-style-section-color gunnr-textured", "is-style-section-deep gunnr-textured", "is-style-section-ink", "is-style-section-paper"
 
     def page(slug, name, description, categories, keywords, parts):
-        b.pattern("page-" + slug, name, description, PAGES + categories, keywords + ", full page", "\n\n".join(parts), since="1.1.0")
+        b.pattern("page-" + slug, name, description, PAGES + categories, keywords + ", full page", "\n\n".join(parts))
 
     def part(inner, c="", **o):
         return section(inner, b.cls("gunnr-page-part", c), **o)
@@ -32,22 +32,14 @@ def write(b):
     def ticks(items):
         return b.ul([T(i) for i in items], "is-style-ruled gunnr-ticks")
 
-    def table(headings, rows, c, row_headings=False):
-        """A wide table with cells that are markup already, and a heading for each row if asked."""
-        th = "".join("<th>%s</th>" % T(x) for x in headings)
-        first = '<th scope="row">%s</th>' if row_headings else "<td>%s</td>"
-        tb = "".join("<tr>%s%s</tr>" % (first % r[0], "".join("<td>%s</td>" % x for x in r[1:])) for r in rows)
-        return '%s\n<figure class="wp-block-table alignwide %s"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></figure>\n<!-- /wp:table -->' % (
-            b.comment("table", {"hasFixedLayout": False, "align": "wide", "className": c}), c, th, tb)
+    def table(headings, rows, c, **o):
+        return b.table(headings, rows, c, align="wide", **o)
 
     def price(amount, per):
-        return group([p(amount, "gunnr-figure", raw=True), p(per, "gunnr-figure-text")], "gunnr-price", layout=b.WRAP, gap="0.5rem")
+        return group([p(amount, "gunnr-figure"), p(per, "gunnr-figure-text")], "gunnr-price", layout=b.WRAP, gap="0.5rem")
 
     def key(heading, text):
         return group([h(2, heading, size="xl"), p(text, "gunnr-figure-text")], "gunnr-key", gap="0.375rem")
-
-    def wide_button(text):
-        return '<!-- wp:buttons {"className":"gunnr-wide-button"} -->\n<div class="wp-block-buttons gunnr-wide-button">%s</div>\n<!-- /wp:buttons -->' % button(text)
 
     def details(question, reply, is_open=False):
         a = {"showContent": True} if is_open else {}
@@ -86,7 +78,7 @@ def write(b):
     page("subscribe-price", "Subscribe Page, One Price", "A page that sells a subscription: one offer with a very large price, two others beside it, then questions and a quote. The buttons are links: point them at a page or a product. A price of up to three characters looks best.",
          ["call-to-action"], "subscribe, subscription, membership, price, pricing, plans, support", [
              opening([columns([
-                 column([title(1, "Every story, for a coffee a month", "headline"), p("$5", "is-style-number gunnr-offer-price", raw=True),
+                 column([title(1, "Every story, for a coffee a month", "headline"), p("$5", "is-style-number gunnr-offer-price"),
                          p("a month, for everything on the site and every issue as a file. Stop when you like.", "is-style-lead"),
                          ticks(["Every story, on every day", "Every issue, to read or download", "No ads between the paragraphs"]),
                          buttons([button("Subscribe for $5 a month")])], width="58.33%", c=COLOR + " gunnr-offer-main", gap=sp("40")),
@@ -111,6 +103,9 @@ def write(b):
         inner = [b.d("site-title", level=0, isLink=False), p(number, "is-style-number", raw=True)]
         return column(['%s\n<div class="wp-block-cover gunnr-issue"><img class="wp-block-cover__image-background size-full" alt="" src="%s" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">%s</div></div>\n<!-- /wp:cover -->' % (b.comment("cover", a), src, "\n\n".join(inner))])
 
+    def amount(text):
+        return "<strong>%s</strong>" % T(text)
+
     yes, no = "<strong>%s</strong>" % X("Yes", "in a table that compares"), X("No", "in a table that compares")
     page("subscribe-letter", "Subscribe Page, Letter", "A page that asks for support: a letter that says why, one price beside three covers, a table that compares, and three stories to read first. The button is a link: point it at a page or a product.",
          ["call-to-action", "text"], "subscribe, subscription, membership, support, donate, letter, compare, pricing", [
@@ -121,15 +116,15 @@ def write(b):
                      p("Name of the editor", "is-style-small"),
                  ], gap=sp("40")),
                  column([columns([issue("harbor.jpg", "46"), issue("market.jpg", "47"), issue("street.jpg", "48")], stacked=False, gap=sp("20")),
-                         group([h(2, "Four issues, one year"), price("$60", "or $5 a month without paper"), wide_button("Subscribe"), p("Renews once a year. We write to you two weeks before.", "is-style-small")], "gunnr-panel", gap=sp("30"))], width="24rem", gap=sp("30")),
+                         group([h(2, "Four issues, one year"), price("$60", "or $5 a month without paper"), buttons([button("Subscribe")], "gunnr-wide-button"), p("Renews once a year. We write to you two weeks before.", "is-style-small")], "gunnr-panel", gap=sp("30"))], width="38%", gap=sp("30")),
              ], "gunnr-letter", align="wide", gap=sp("60"))]),
              part([head("What you get"), table(["What", "Free", "Digital", "Print"], [
-                 [T("Three stories a month"), yes, yes, yes],
-                 [T("Every story"), no, yes, yes],
-                 [T("Every issue as a file"), no, yes, yes],
-                 [T("Four printed issues a year"), no, no, yes],
-                 [T("Price"), "<strong>$0</strong>", "<strong>$5</strong> " + T("a month"), "<strong>$60</strong> " + T("a year")],
-             ], "gunnr-compare", True)], PAPER),
+                 ["Three stories a month", yes, yes, yes],
+                 ["Every story", no, yes, yes],
+                 ["Every issue as a file", no, yes, yes],
+                 ["Four printed issues a year", no, no, yes],
+                 ["Price", amount("$0"), amount("$5") + " " + T("a month"), amount("$60") + " " + T("a year")],
+             ], "gunnr-compare", row_headings=True)], PAPER),
              part([head("Read one first", link("All stories")), b.query([group([b.picture(), b.title(3, "xl")], "gunnr-card", gap="0.875rem")], 3, layout=grid(3, "15rem"), gap=sp("50"), align="wide", order_c="gunnr-fit")], "gunnr-filled"),
          ])
 
@@ -153,13 +148,13 @@ def write(b):
                  key("How much", "$12, or $8 with a subscription. Soup is included."),
                  key("Getting home", "The last bus leaves at 11:10 PM, and the driver will be in the audience."),
              ], align="wide", layout=grid(4, "8rem"), gap=sp("50")),
-                 group([buttons([button("Get a ticket for $12")]), p("46 of 140 seats left", "gunnr-left")], align="wide", layout=b.WRAP, gap=sp("30"))], pad="60"),
+                 group([buttons([button("Get a ticket for $12")]), p("46 of 140 seats left", "gunnr-seats")], align="wide", layout=b.WRAP, gap=sp("30"))], pad="60"),
              part([b.art("harbor.jpg", "Drawing of a ferry crossing a harbor at night", "21/9", align="full")], "gunnr-panorama", pad="0"),
              part([head("What happens"), table(["Time", "What"], [[time, "<strong>%s</strong>%s" % (T(what), "<br>" + T(text) if text else "")] for time, what, text, _ in program], "gunnr-schedule")]),
          ])
 
     def talk(time, what, text, who):
-        return group([p(time, "gunnr-figure", raw=True), group(
+        return group([p(time, "gunnr-figure"), group(
             [h(2, what)] + ([p(text)] if text else []) + ([group([initials(who[0], "gunnr-initials-small"), p(who[1], "gunnr-figure-text")], layout=b.ROW, gap="0.625rem")] if who else []), gap="0.5rem")], "gunnr-talk", gap="0")
 
     page("event-program", "Event Page, Program", "A page for an event with several parts: the name on a block of color across a picture, then the program with large times beside a box with prices. The button is a link: point it at a page or a product.",
@@ -170,9 +165,9 @@ def write(b):
                  p("Three talks about the city, by the people who take the bus across it. Friday, January 8, at the Old Customs House.", "is-style-lead"),
              ], "gunnr-lead-row gunnr-lead", align="wide", gap="0")], "gunnr-opening gunnr-lead-band gunnr-event-opening", pad="0"),
              part([columns([
-                 column([group([h(2, "Tickets"), b.table(None, [["One seat", "$12"], ["With a subscription", "$8"], ["Four seats", "$40"]], "is-style-facts"), wide_button("Get a ticket"),
-                                p("46 of 140 seats left", "gunnr-left"), p("Old Customs House, 3 Pier Street. There is a ramp on the river side.", "gunnr-figure-text"),
-                                p("Put the block of your ticket plugin in place of the button, if you have one.", "is-style-small")], "gunnr-panel", gap=sp("30"))], width="24rem"),
+                 column([group([h(2, "Tickets"), b.table(None, [["One seat", "$12"], ["With a subscription", "$8"], ["Four seats", "$40"]], "is-style-facts"), buttons([button("Get a ticket")], "gunnr-wide-button"),
+                                p("46 of 140 seats left", "gunnr-seats"), p("Old Customs House, 3 Pier Street. There is a ramp on the river side.", "gunnr-figure-text"),
+                                p("Put the block of your ticket plugin in place of the button, if you have one.", "is-style-small")], "gunnr-panel", gap=sp("30"))], width="38%"),
                  column([group([talk(*item) for item in program], gap="0")]),
              ], "gunnr-program", align="wide", gap=sp("60"))], pad="60"),
          ])
@@ -194,14 +189,14 @@ def write(b):
     page("advertise", "Advertise Page", "A page for advertisers: how many people read you, the places with their sizes and prices, and what you say no to.",
          ["services"], "advertise, advertising, ads, sponsors, rates, media kit, audience", [
              opening([halves([title(1, "Stand next to the story")], [p("Not in it. No sponsor sees a story before our readers do, and that is why our readers are here.", "is-style-lead")], c="gunnr-end")], DEEP),
-             part([group([b.figure("61k", "people read the site in a month"), b.figure("8,140", "pay for it"), b.figure("7,900", "open the Friday email, on a Friday")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("50"))]),
-             part([head("Places and prices"), table(["Place", "Size", "Price"], [[T(x) for x in row] for row in [
+             part([group([b.figure("61k", "people read the site in a month"), b.figure(T("8,140"), "pay for it"), b.figure(T("7,900"), "open the Friday email, on a Friday")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("50"))]),
+             part([head("Places and prices"), table(["Place", "Size", "Price"], [
                  ["Under the lead story", "970 by 250, and 320 by 100 on a phone", "$900 a week"],
                  ["Between two sections", "970 by 250, and 300 by 250 on a phone", "$600 a week"],
                  ["The Friday email", "One picture and 40 words", "$450 an issue"],
                  ["Inside back cover", "8.5 by 11 inches, in color", "$1,400 an issue"],
                  ["Beside the letters", "Half a page, in black and white", "$500 an issue"],
-             ]], "gunnr-rates", True)], PAPER),
+             ], "gunnr-rates", row_headings=True)], PAPER),
              part([halves([h(2, "What we say no to", "is-style-section")], [
                  p("Betting, anything that moves while people read, and stories written by the person who pays for them.", "is-style-lead"),
                  buttons([button("Write to us", href="mailto:ads@example.com"), button("Get the rates as a file", "is-style-outline")])], widths=("42%", "58%"))]),
@@ -220,7 +215,7 @@ def write(b):
                      group([p("Good morning. It rained on the market, the market did not mind, and here is what else happened this week."),
                             b.ul([T("The night boat is back"), T("A shop that sells only string"), T("The last hand-painted sign in town")], "is-style-numerals")], "gunnr-email-body", gap=sp("30")),
                  ], "gunnr-email", gap="0")], width="42%", c="gunnr-end"),
-             ], "gunnr-sign-up", align="wide", gap=sp("60"))], COLOR + " gunnr-sign-up-band"),
+             ], "gunnr-sign-up", align="wide", gap=sp("60"))], COLOR, bottom="0"),
              part([halves([head("What is in it"), ticks(["Five stories worth your weekend", "One picture, explained in a paragraph", "What to do, with times you can trust", "A letter from a reader who disagrees"])],
                           [head("Older ones", link("All emails")), group([older("Eleven hundred umbrellas", "December 11"), older("What a short menu is for", "December 4"), older("The bridge, again", "November 20")], gap="0")], gap="40")]),
          ])
