@@ -1,7 +1,7 @@
 /**
  * Walks through a shop in a browser: long names, products without a picture and
  * without stock at every width, the filters with the keyboard, and a purchase
- * from the size to the confirmation.
+ * from the size to the confirmation, also with larger text in the browser.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -11,7 +11,7 @@
 /* eslint-disable no-console -- command-line script. */
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { serve, wp } from './site.mjs';
+import { serve, squeezed, wp } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'shop.php' );
 const WIDTHS = [ 320, 390, 782, 960, 1100, 1440 ];
@@ -71,6 +71,31 @@ function showsFocus() {
 	return false;
 }
 
+// Runs in the page. The pictures of the cart: whether tall ones are whole, and whether
+// products without one have the drawing in its place.
+function cartPictures() {
+	const boxes = [
+		...document.querySelectorAll(
+			'.wc-block-cart-item__image a, .wc-block-components-order-summary-item__image, .gunnr-order-picture'
+		),
+	].filter( ( box ) => box.checkVisibility() );
+	return boxes.map( ( box ) => {
+		const image = box.querySelector(
+			'img:not([src*="woocommerce-placeholder"])'
+		);
+		if ( ! image ) {
+			return window.getComputedStyle( box, '::after' ).maskImage ===
+				'none'
+				? 'empty'
+				: 'drawing';
+		}
+		const whole =
+			window.getComputedStyle( image ).objectFit === 'contain' &&
+			image.naturalHeight > image.naturalWidth * 1.2;
+		return whole ? 'whole' : 'cut';
+	} );
+}
+
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const urls = JSON.parse( wp( 'eval-file', fixtures ).split( '\n' ).pop() );
@@ -97,11 +122,25 @@ try {
 		'gone',
 		'toread',
 		'sizes',
+		'cover',
+		'colors',
 		'account',
 	] ) {
 		await open( urls[ name ] );
 		await fits( `The page "${ name }"` );
 	}
+
+	await open( urls.colors );
+	check(
+		'A product with pictures on its variations only has a gallery',
+		await page.evaluate( () => {
+			const image = document.querySelector(
+				'.wc-block-product-gallery-large-image img'
+			);
+			return !! image && /gunnr-test-/.test( image.currentSrc );
+		} ),
+		'none'
+	);
 
 	// The filters, with the keyboard alone.
 	await open( urls.shop );
@@ -138,6 +177,25 @@ try {
 				element.matches( ':focus' )
 			) ),
 		'open'
+	);
+	await page.keyboard.press( 'Enter' );
+	const inside = [];
+	for ( let presses = 0; presses < 40; presses++ ) {
+		await page.keyboard.press( 'Tab' );
+		const [ within, isOpen ] = await page.evaluate( () => [
+			!! document.querySelector( '.gunnr-filter-panel :focus' ),
+			!! document.querySelector( '.gunnr-filter-panel:popover-open' ),
+		] );
+		inside.push( [ within, isOpen ] );
+		if ( ! within ) {
+			break;
+		}
+	}
+	check(
+		'The filter stays open inside, and closes when the focus moves on',
+		inside.length > 1 &&
+			inside.every( ( [ within, isOpen ] ) => within === isOpen ),
+		inside
 	);
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.click( '.wc-block-product-filters__open-overlay:visible' );
@@ -185,26 +243,76 @@ try {
 	await buy();
 	await open( urls.long );
 	await buy();
+	await open( urls.cover );
+	await buy();
+	const pictures = async ( place ) => {
+		await page
+			.locator( '.wc-block-components-skeleton__element:visible' )
+			.first()
+			.waitFor( { state: 'hidden', timeout: 10000 } );
+		const found = await page.evaluate( cartPictures );
+		check(
+			`${ place } shows covers whole and a drawing for no picture`,
+			found.toSorted().join() === 'drawing,drawing,whole',
+			found
+		);
+	};
 
 	await page.click( '.wc-block-mini-cart__button' );
 	const close = page.locator( '.wc-block-components-drawer__close' );
 	await close.waitFor();
 	await page.waitForTimeout( 500 );
 	check(
-		'The mini cart holds both products',
+		'The mini cart holds all products',
 		( await page
 			.locator( '.wc-block-mini-cart__drawer .wc-block-cart-items__row' )
-			.count() ) === 2,
-		'not two'
+			.count() ) === 3,
+		'not three'
 	);
+	await pictures( 'The mini cart' );
 	await close.click();
 
 	await open( urls.cart );
 	await page.locator( '.wc-block-cart-items__row' ).first().waitFor();
 	await fits( 'The cart' );
+	await pictures( 'The cart' );
 	await open( urls.checkout );
 	await page.locator( '#email' ).waitFor();
 	await fits( 'The checkout' );
+	await pictures( 'The checkout' );
+
+	const session = await page.context().storageState();
+	for ( const [ text, width ] of [
+		[ 32, 1280 ],
+		[ 32, 390 ],
+		[ 24, 1024 ],
+	] ) {
+		const enlarged = await chromium.launch( {
+			args: [ `--blink-settings=defaultFontSize=${ text }` ],
+		} );
+		const large = await enlarged.newPage( {
+			storageState: session,
+			viewport: { width, height: 900 },
+		} );
+		for ( const [ name, item ] of [
+			[ 'cart', '.wc-block-cart-items__row' ],
+			[ 'checkout', '#email' ],
+		] ) {
+			await large.goto( urls[ name ], { waitUntil: 'networkidle' } );
+			await large.locator( item ).first().waitFor();
+			await large.waitForTimeout( 500 );
+			const found = [
+				...( await large.evaluate( squeezed ) ),
+				...( await large.evaluate( tooWide ) ),
+			];
+			check(
+				`The ${ name } fits with text of ${ text } pixels, ${ width } wide`,
+				! found.length,
+				found
+			);
+		}
+		await enlarged.close();
+	}
 	for ( const [ id, value ] of Object.entries( {
 		email: 'reader@example.test',
 		'billing-first_name': 'Petra',
@@ -219,11 +327,7 @@ try {
 	await page.click( '.wc-block-components-checkout-place-order-button' );
 	await page.waitForURL( /order-received/, { timeout: 30000 } );
 	await fits( 'The confirmation' );
-	check(
-		'The confirmation shows what was bought',
-		( await page.locator( '.gunnr-order-picture' ).count() ) === 2,
-		'not two'
-	);
+	await pictures( 'The confirmation' );
 
 	const plain = await browser.newPage( { javaScriptEnabled: false } );
 	await plain.goto( urls.shop );

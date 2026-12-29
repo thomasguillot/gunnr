@@ -83,6 +83,73 @@ foreach ( array(
 }
 WC_Product_Variable::sync( $gunnr_product->get_id() );
 
+/**
+ * Draws a picture for a product.
+ *
+ * @param string $name   Name.
+ * @param int    $width  Width in pixels.
+ * @param int    $height Height in pixels.
+ * @return int Attachment ID.
+ */
+function gunnr_test_picture( $name, $width, $height ) {
+	ob_start();
+	imagepng( imagecreatetruecolor( $width, $height ) );
+	$file = wp_upload_bits( "gunnr-test-$name.png", null, ob_get_clean() );
+	$id   = wp_insert_attachment(
+		array(
+			'post_title'     => $name,
+			'post_mime_type' => 'image/png',
+		),
+		$file['file']
+	);
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file['file'] ) );
+
+	return $id;
+}
+
+$gunnr_product = new WC_Product_Simple();
+$gunnr_product->set_props(
+	array(
+		'name'          => 'Issue with a cover',
+		'slug'          => 'gunnr-test-cover',
+		'regular_price' => 12,
+		'image_id'      => gunnr_test_picture( 'cover', 900, 1200 ),
+		'virtual'       => true,
+	)
+);
+$gunnr_urls['cover'] = get_permalink( $gunnr_product->save() );
+array_push( $gunnr_ids, $gunnr_product->get_id(), $gunnr_product->get_image_id() );
+
+// Its pictures are on the variations only.
+$gunnr_colors = new WC_Product_Attribute();
+$gunnr_colors->set_name( 'Color' );
+$gunnr_colors->set_options( array( 'Red', 'Blue' ) );
+$gunnr_colors->set_variation( true );
+$gunnr_product = new WC_Product_Variable();
+$gunnr_product->set_props(
+	array(
+		'name'       => 'Scarf in two colors',
+		'slug'       => 'gunnr-test-colors',
+		'attributes' => array( $gunnr_colors ),
+	)
+);
+$gunnr_urls['colors'] = get_permalink( $gunnr_product->save() );
+$gunnr_ids[]          = $gunnr_product->get_id();
+foreach ( array( 'Red', 'Blue' ) as $gunnr_color ) {
+	$gunnr_variation = new WC_Product_Variation();
+	$gunnr_variation->set_props(
+		array(
+			'parent_id'     => $gunnr_product->get_id(),
+			'attributes'    => array( 'color' => $gunnr_color ),
+			'regular_price' => 18,
+			'image_id'      => gunnr_test_picture( $gunnr_color, 900, 900 ),
+		)
+	);
+	array_push( $gunnr_ids, $gunnr_variation->save(), $gunnr_variation->get_image_id() );
+}
+WC_Product_Variable::sync( $gunnr_product->get_id() );
+
 WC_Install::create_pages();
 update_option( 'woocommerce_coming_soon', 'no' );
 update_option( 'woocommerce_default_country', 'US:OR' );

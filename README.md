@@ -106,8 +106,8 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 
 - Loads the stylesheets, and keeps WooCommerce from adding a second cart to the headers.
 - Shows the product catalog in place of the front page when WooCommerce's shop is the home page.
-- Leaves the cart, the checkout and the account out of lists of pages. Below the checkout, `gunnr_checkout_page_ids()` says which pages stay.
-- Puts a filter behind a button, for the block style `is-style-key`.
+- Leaves the cart, the checkout and the account out of lists of pages when the header leads to them. Below the checkout, `gunnr_checkout_page_ids()` says which pages stay.
+- Puts a filter behind a button, for the block style `is-style-key`, and closes it when the focus moves on.
 - Shows the name of a product without a picture on a block of color, and sets long names and long prices smaller.
 - Shows the pictures of variations when the product has none of its own.
 - Leaves out rows without products, and related products when there are upsells.

@@ -406,7 +406,8 @@ if ( ! function_exists( 'gunnr_render_filter_key' ) ) :
 	 * Puts a filter in the style Key in a popover, opened by a button with its heading.
 	 *
 	 * The browser does the rest: the button says whether it is open, Escape or a
-	 * click elsewhere closes it, and the focus goes back to the button. On small
+	 * click elsewhere closes it, and the focus goes back to the button. One line of
+	 * script closes it when the focus moves on. On small
 	 * screens, where WooCommerce lists the filters in a panel, the stylesheet hides
 	 * the button and shows the filter in place.
 	 *
@@ -422,11 +423,26 @@ if ( ! function_exists( 'gunnr_render_filter_key' ) ) :
 		}
 
 		$id = wp_unique_prefixed_id( 'gunnr-filter-' );
+		add_action( 'wp_footer', 'gunnr_close_filters_behind_focus' );
 
 		return $parts[1]
 			. '<button type="button" class="gunnr-filter-key" popovertarget="' . esc_attr( $id ) . '">' . esc_html( wp_strip_all_tags( $parts[3] ) ) . '</button>'
 			. '<div class="gunnr-filter-panel" id="' . esc_attr( $id ) . '" popover>' . $parts[2] . '</div>'
 			. $parts[4];
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_close_filters_behind_focus' ) ) :
+	/**
+	 * Closes an open filter when the focus moves on, because the browser leaves it open
+	 * over the products. Without the script, Escape still closes it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return void
+	 */
+	function gunnr_close_filters_behind_focus() {
+		wp_print_inline_script_tag( 'document.addEventListener("focusin",(event)=>{const open=document.querySelector(".gunnr-filter-panel:popover-open");if(open&&!open.parentElement.contains(event.target)){open.hidePopover();}});' );
 	}
 endif;
 
