@@ -117,9 +117,14 @@ Copyright 2016 The Faustina Project Authors (https://github.com/Omnibus-Type/Fau
 License: SIL Open Font License, Version 1.1 (see assets/fonts/faustina/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/faustina (version 6.0.0)
 
+Two icons: the arrow that points down, from chevron-down, and the eye beside a password, from eye
+Copyright 2026 Lucide Icons and Contributors. Both are from Feather, Copyright 2013-present Cole Bemis
+License: ISC License, and MIT License for the part from Feather (https://github.com/lucide-icons/lucide/blob/main/LICENSE)
+Source: https://lucide.dev. The width and the shape of the lines are adapted. They are in assets/css/woocommerce.css and assets/css/woocommerce-account.css.
+
 The file structure follows Ipsum, the WordPress 7.2 default theme
 Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png were drawn for this theme and are distributed under the same license. The screenshot shows the Home style, with Gunnr as the site title and the stories of the soccer demo. That magazine, and the people and places named in it and in the patterns, are made up.
+The pictures in assets/images/ and in screenshot.png, and the check mark and the box in assets/css/woocommerce.css, were drawn for this theme and are distributed under the same license. The screenshot shows the Home style, with Gunnr as the site title and the stories of the soccer demo. That magazine, and the people and places named in it and in the patterns, are made up.
