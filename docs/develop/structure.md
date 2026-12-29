@@ -91,4 +91,4 @@ In `bin/build-patterns.py`, `product_card()`, `products()` and `shelf()` write a
 
 While you work on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. Otherwise WordPress keeps the old ones in its cache.
 
-`demo/` holds a site to work on. [Contribute](../CONTRIBUTING.md) says how to start it and which checks to run.
+`demo/` holds a site to work on. [Install, build and check](../../AGENTS.md#install-build-and-check) says how to start it and which checks to run. [Add a pattern](add-a-pattern.md) goes through all of it once.

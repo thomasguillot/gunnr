@@ -10,7 +10,7 @@ These pages are also on the Gunnr site, with live examples and more pictures. Th
 
 **With Gaffr**: [Match day](match-day.md)
 
-**Develop**: [How the theme is built](develop/structure.md), [Add a style](develop/add-a-style.md), [Change a typeface](develop/change-a-typeface.md), [Make a child theme](develop/child-theme.md), [Accessibility](accessibility.md)
+**Develop**: [How the theme is built](develop/structure.md), [Add a pattern](develop/add-a-pattern.md), [Add a style](develop/add-a-style.md), [Change a typeface](develop/change-a-typeface.md), [Make a child theme](develop/child-theme.md), [Accessibility](accessibility.md)
 
 **Project**: [Contribute](CONTRIBUTING.md), [Changelog](changelog.md)
 

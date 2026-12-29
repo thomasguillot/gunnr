@@ -28,18 +28,20 @@ The shop, with WooCommerce 11.4.1 and the products of the demo: two designs for 
 
 * With axe-core (all its rules, best practices included), in Chrome, at 1280 and 390 pixels, in all five styles where nothing else is said. What it found is under Known limits.
 * By keyboard, in Chrome, in Home and Third, at 1280 pixels: every stop on these pages has an outline. Filters open with Enter, close with Escape and give the focus back to their button. A size is chosen with the space bar.
-* With larger text in the settings of the browser, in Home: the cart, the checkout and the shop patterns with text of 200 percent at 1280 and 390 pixels, and of 150 percent at 1024 pixels. Nothing scrolled sideways, and no text was left with room for a letter or two.
+* With larger text in the settings of the browser, in Home: lists of products, products, the cart, the mini cart, the checkout, the page to log in and the shop patterns, with text of 200 percent at 1280, 1024 and 390 pixels, and of 150 percent at 1024 pixels. All but the shop patterns also with 150 percent at 1280 pixels. Nothing scrolled sideways, and no text was left with room for a letter or two.
 * The open filter closes when the focus moves on to the products.
 * Reflow, in Home, at six widths from 320 to 1440 pixels, with a product name of 140 letters and a price of seven figures. A purchase from the size to the confirmation at 320, 390, 782 and 1440 pixels. Nothing scrolled sideways.
 
 The shop patterns, on the pages of the demo shop, on its front page and in two stories: axe-core with all its rules, in Chrome, at 1280 and 390 pixels, in all five styles, found no violations. By keyboard, in Home and Third, at 1280 pixels, every stop shows an outline, for as many as 140 stops on a page. Each home page has one level 1 heading. Nothing sticks out at 11 widths from 320 to 1440 pixels, in shops with 0, 1, 5, 60 and 240 products without pictures, with names of 100 letters and prices of seven figures.
+
+Every pattern in the inserter, both headers, both footers and the open menu on small screens, each on a page of its own with made-up stories and products: axe-core with its WCAG 2.0 to 2.2 rules for A and AA and its best practices, in Chrome, at 1280, 390 and 320 pixels, in all five styles. No violations, and nothing scrolled sideways. axe-core cannot measure text on pictures and textures.
 
 == Not tested ==
 
 * Screen readers.
 * Browsers other than Chrome, except for the search field in the header, and real touch devices.
 * Windows High Contrast and other forced-colors modes. There are styles for them, but only the top of the front page was looked at, as Chrome simulates the mode.
-* Text spacing, and zoom beyond what the narrow widths cover. Larger text in the settings of the browser was tested in the shop and in the header only.
+* Text spacing, and zoom beyond what the narrow widths cover. Larger text in the settings of the browser was tested in the shop and in the header only. With text of 200 percent, some lists of the front page leave very little room for words at 1024 pixels, and the About page scrolls sideways.
 * Palettes and type options mixed across styles. A palette was measured in its own style only.
 
 == Known limits ==

@@ -86,7 +86,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `inc/no-woocommerce.php` | Hides the templates, parts and patterns of the shop. Loaded only without WooCommerce |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
-| `tests/` | See Development |
+| `tests/` | The tests. See [Install, build and check](AGENTS.md#install-build-and-check) |
 | `demo/` | Three demo magazines |
 
 `functions.php`, from top to bottom:
@@ -185,37 +185,9 @@ While working on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.ph
 
 ## Development
 
-The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3.10 or later, ShellCheck, WP-CLI and rsync.
+[AGENTS.md](AGENTS.md) has the rules for a change and how to open a pull request.
 
-```sh
-npm install
-composer install
-pip install -r requirements-dev.txt   # Ruff
-npx playwright install chromium
-
-npm run build                         # write the generated files again
-npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
-npm run test:js                       # the scripts for releases and for these checks
-npm run test:generated                # generated files match the scripts in bin/
-npm run test:schemas                  # theme.json, styles and blueprints are valid
-npm run test:contrast                 # text and focus colors of every style, in both color schemes
-npm run release:archive               # release/gunnr.zip, with a list of its files
-```
-
-The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/gunnr-tests`; set `GUNNR_TESTS_DIR` to use another folder, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
-
-```sh
-docker run --rm -d --name gunnr-db --tmpfs /var/lib/mysql -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
-npm run release:archive && bin/install-wordpress.sh
-
-npm run test:php                      # PHPUnit, without and with WooCommerce
-npm run test:theme-check              # the checks of the WordPress.org theme directory
-npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
-npm run test:pages                    # pages with a long name, no picture, joined letters or a checkout, and the full pages in every style
-npm run test:shop                     # the shop: long names at every width, the filters by keyboard, a purchase, and the shop patterns with 0 to 240 products
-```
-
-`DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
+The theme runs without a build step. The tools in this repository write some of its files and check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
 
 CI runs the same commands on every pull request and on `main`, those that need WordPress on PHP 8.3 and 8.6. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
 
@@ -234,7 +206,7 @@ git merge origin/main
 git push
 ```
 
-1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` or a `BREAKING CHANGE:` footer a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
 3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
 

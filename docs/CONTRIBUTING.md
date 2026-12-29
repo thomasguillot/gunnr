@@ -22,38 +22,9 @@ Every page has a file in `docs/`. Choose **Improve this page on GitHub** at the 
 
 Before a larger change, open an issue. It saves you work that may not fit.
 
-[AGENTS.md](../AGENTS.md) has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, and how to take a picture.
+[AGENTS.md](../AGENTS.md) has everything in one place, for people and for coding agents: [how to install, build and check](../AGENTS.md#install-build-and-check) the theme and how to start a site with the demo, which files are written by scripts, what changes together, how to take a picture, and how to write a commit and open a pull request.
 
-1. Copy the repository and link the folder into `wp-content/themes/gunnr`.
-2. Start a site with the demo. This needs only Node:
-
-   ```sh
-   npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
-   ```
-
-3. Make your change. `theme.json`, the styles, patterns and templates are written by scripts, so change those: see [How the theme is built](develop/structure.md).
-4. Run the checks that need no WordPress:
-
-   ```sh
-   npm install && composer install
-   pip install -r requirements-dev.txt
-   npx playwright install chromium
-   npm run build
-   npm run lint
-   npm run test:generated
-   npm run test:schemas
-   npm run test:contrast
-   ```
-
-5. Open a pull request against `main`. Say what changes for people who use the theme, and add pictures from before and after if they can see it.
-
-The same checks run on every pull request, with more that need WordPress. The [README](../README.md#development) lists the tools and explains the rest, releases included.
-
-A change to what people see changes its page in `docs/` too, in the same pull request.
-
-## Commit messages
-
-They follow [Conventional Commits](https://www.conventionalcommits.org/), because the version number and the changelog come from them: `fix:` for a fix, `feat:` for something new, `docs:` for documentation.
+Three pages here help with larger changes: [How the theme is built](develop/structure.md), [Add a pattern](develop/add-a-pattern.md) and [Add a style](develop/add-a-style.md).
 
 ## License
 

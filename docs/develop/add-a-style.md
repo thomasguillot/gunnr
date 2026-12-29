@@ -48,7 +48,7 @@ Then add its headlines and reading text to `TYPE`. Start from a copy of another 
 
 ## 5. Build and check
 
-The checks need the tools from [Change the theme](../CONTRIBUTING.md#change-the-theme), step 4.
+The checks need the tools from [Install, build and check](../../AGENTS.md#install-build-and-check).
 
 ```sh
 python3 bin/build-theme-json.py

@@ -1,6 +1,6 @@
 # Instructions for contributors and their tools
 
-Read this before you change Gunnr, also when a coding agent does the work. [Contribute](docs/CONTRIBUTING.md) is the short version for people, and the [README](README.md) explains the theme in depth.
+Read this before you change Gunnr, also when a coding agent does the work. [Contribute](docs/CONTRIBUTING.md) says how to report a problem and correct the docs. The [README](README.md) has the structure of the theme, the releases and the exceptions to the coding standards.
 
 ## What it is
 
@@ -42,13 +42,13 @@ Gunnr is a WordPress block theme for magazines and blogs, with an optional shop.
 
 ## Install, build and check
 
-Needs Node 22.22 or later (CI has the version in `.nvmrc`), PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI, rsync and zip.
+Needs Node 22.23 or later (CI uses the version in `.nvmrc`), PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI, rsync and zip.
 
 Keep the checkout in a folder called `gunnr`. WordPress and the PHP tests use the name of the folder.
 
 ```sh
 npm ci && composer install
-python3 -m venv ~/.venvs/gunnr && . ~/.venvs/gunnr/bin/activate   # a place for Ruff
+python3 -m venv .venv && . .venv/bin/activate   # a place for Ruff, which Git ignores
 pip install -r requirements-dev.txt
 npx playwright install chromium
 ```
@@ -77,7 +77,8 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, and the full pages in every style |
-| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, the filters by keyboard, a purchase, and the shop patterns with 0 to 240 products |
+| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, the filters by keyboard, a purchase, the shop patterns with 0 to 240 products, and larger text in the browser |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in all five styles, at 1280, 390 and 320 pixels. Takes about four minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 
 - The tests empty the tables of that database. Never point them at one that matters.
@@ -85,6 +86,8 @@ npm run release:archive && bin/install-wordpress.sh
 - Set `GUNNR_TESTS_DIR` to use another folder than `/tmp/gunnr-tests`, for the script and for the tests. The site is always on port 8889, so it has to be free.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
 - `test:pages` and `test:shop` read the output of WP-CLI, so notices of PHP in it make the test fail. WP-CLI 2.12 prints some with PHP 8.6.
+- For `test:axe`, a pattern that the inserter does not offer, such as `hidden-404`, needs the address of a page that shows it. The test clicks only the menu button, so open the cart in the header and the filters, and check them by hand. It has to see an address signed out, so use the test site, with an address that starts with `/`.
+- When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
 When you are done: `docker rm -f -v gunnr-db`. The database is kept in memory, so it leaves nothing behind.
 
@@ -94,7 +97,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9481 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Third, which is dark.
+The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. It signs you in. After you sign out, the way back is `/wp-login.php`, as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Third, which is dark.
 
 ## Rules for a change
 
@@ -140,15 +143,15 @@ In one pull request:
 | What people see or do | Its page in `docs/`, and the pictures it makes untrue |
 | Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. The website makes the file when it is built after the release, from `style.css` and the pages, so never edit it. Its other facts are in [the repository of the website](https://github.com/thomasguillot/gunnr-site), and change there in a pull request of their own: the tagline in `family.json`, and what else is needed, the license and the group and order of the pages in `site.config.mjs` |
 | Which stories a list shows | [The front page](docs/front-page.md), and the lists in the README |
-| A style, palette or typeface | [Styles](docs/styles.md), and the steps under [Add a style](README.md#add-a-style) |
-| A pattern | [Patterns](docs/patterns.md), [Full pages](docs/full-pages.md) or the pages in `docs/shop/`, and the lists in `README.md` and `readme.txt` |
-| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
+| A style, palette or typeface | [Styles](docs/styles.md). For a new style, follow [Add a style](docs/develop/add-a-style.md) |
+| A pattern | [Patterns](docs/patterns.md), [Full pages](docs/full-pages.md) or the pages in `docs/shop/`, and the lists in `README.md` and `readme.txt`. For a new one, follow [Add a pattern](docs/develop/add-a-pattern.md) |
+| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. A template needs the address of a page that uses it, such as `npm run test:axe -- /sample-page/`. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
 | A typeface, picture or library | Its credit and license in `readme.txt` |
 | The look of the front page | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |
-| A tool or a command | `README.md`, and this file |
+| A tool or a command | This file |
 
 - Every fact has one home. Link to it instead of writing it again.
 - Docs say how things are now, not what changed.
@@ -218,7 +221,7 @@ The docs name a picture in a comment that GitHub hides. Leave these in:
 
 ### Take a picture
 
-The scripts are in [the repository of the website](https://github.com/thomasguillot/gunnr-site). They start a throwaway WordPress with your change, take the picture and stop it. Needs Node 22.23 or later, and no account.
+The scripts are in [the repository of the website](https://github.com/thomasguillot/gunnr-site). They start a throwaway WordPress with your change, take the picture and stop it. They need no account.
 
 Commit your change first, because the scripts read a commit and not your files. Then, in the folder of this repository:
 
@@ -290,15 +293,17 @@ No picture of Gunnr is taken by hand. WordPress.org shows no other picture of a 
 | --- | --- |
 | `fix:`, `perf:` | A patch |
 | `feat:` | A minor version |
-| `feat!:`, or `BREAKING CHANGE:` in the footer | A major version |
+| `feat!:` | A major version |
 | `docs:`, `test:`, `refactor:`, `style:`, `build:`, `ci:`, `chore:` | Nothing |
 | Any type with the scope `demo` or `site` | Nothing |
 
+- A commit has a subject line only, without a body or trailers.
 - The subject has at most 72 characters, starts with a small letter and has no period at the end.
 - The subject of a `fix` or `feat` is a line in the public changelog. Write it for the people who use the theme: what they notice, not what you did.
 - One change in one commit, with its tests and docs.
-- Open the pull request against `main`. Say what changes for people, and list what you did not test. The branch can have any name.
-- When people can see the change, attach a picture from before and one from after to the pull request. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
+- Before you open the pull request, run `npm run lint`, `npm run release:archive` and `npm test`, in this order. CI runs all of them. `npm test` runs no linter, and it tests the copy of the theme in `release/`.
+- Open the pull request against `main` and fill in [its template](.github/PULL_REQUEST_TEMPLATE.md), also when you open it from the command line. The branch can have any name.
+- When people can see the change, attach a picture from before and one from after to the pull request. For something new, attach only the one from after. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
 
 [Releasing](README.md#releasing) is for the maintainers.
 
