@@ -1,6 +1,6 @@
 # Gunnr
 
-A WordPress block theme for magazines and blogs, with strong headlines and confident color. The lead headline sits on a block of color across its picture, numbered lists carry large numerals, and each section opens under a rule. It suits any subject: city news, culture, food, travel, music or sport. No build step: the folder is the theme.
+A WordPress block theme for magazines and blogs, with strong headlines and confident color. The lead headline sits on a block of color across its picture, numbered lists carry large numerals, and each section opens under a rule. It suits any subject: city news, culture, food, travel, music or sport. With WooCommerce, it has a shop in the same look. No build step: the folder is the theme.
 
 ## Install
 
@@ -75,8 +75,10 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
 | `style.css` | What `theme.json` cannot express |
 | `assets/css/gaffr.css` | Dresses the Gaffr plugin's blocks. Loaded only with the plugin |
-| `assets/css/woocommerce.css` | Keeps the labels of WooCommerce's cart and checkout readable in the styles with a dark page. Loaded only with those blocks |
+| `assets/css/woocommerce*.css` | The shop: its lists, products and mini cart, the cart and checkout, and the account. Loaded only with WooCommerce |
 | `functions.php` | See below |
+| `inc/woocommerce.php` | What the shop needs. Loaded only with WooCommerce |
+| `inc/no-woocommerce.php` | Hides the templates, parts and patterns of the shop. Loaded only without WooCommerce |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
 | `tests/` | See Development |
@@ -93,9 +95,22 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 - Names search landmarks, and keeps the header's search field open in Safari.
 - Lets the keyboard reach tables that scroll sideways.
 - Marks no page as the current one in menus while something else is shown.
-- Shows the product catalog in place of the front page when WooCommerce's shop is the home page.
+- Loads the shop, or hides it.
 
-Most classes that start with `gunnr-` are for the stylesheet. These are read by `functions.php`, so renaming one loses what it does:
+`inc/woocommerce.php`, from top to bottom:
+
+- Loads the stylesheets, and keeps WooCommerce from adding a second cart to the headers.
+- Shows the product catalog in place of the front page when WooCommerce's shop is the home page.
+- Leaves the cart, the checkout and the account out of lists of pages.
+- Puts a filter behind a button, for the block style `is-style-key`.
+- Shows the name of a product without a picture on a block of color, and sets long names and long prices smaller.
+- Leaves out rows without products, and related products when there are upsells.
+- Shows the categories below the one on the page, or its neighbors.
+- Registers two sources for block bindings: `gunnr/issue-number` is the attribute Issue of a product, and `gunnr/average-rating` its average rating.
+- Lists the prices of the choices of a product to read, strikes out choices without stock, and keeps hidden attributes out of the table of facts.
+- Puts pictures in the list of an order.
+
+Most classes that start with `gunnr-` are for the stylesheet. These are read by `functions.php` and `inc/woocommerce.php`, so renaming one loses what it does:
 
 | Class | On | What it does |
 | --- | --- | --- |
@@ -103,6 +118,11 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-no-stories` | A Group block with a No Results block | Leaves the group out once there is a story |
 | `gunnr-sections` | A Term Template block | Leaves out a default category that nobody has renamed |
 | `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
+| `gunnr-stocked` | A Group block with a list of products | Leaves the group out, heading included, when there is no product |
+| `gunnr-related` | A Group block | Leaves the group out when the product has upsells |
+| `gunnr-reviews`, `gunnr-average` | A Group block | Leaves the group out when reviews are switched off, or while there are none |
+| `gunnr-price`, `gunnr-price-note` | A Group block with a price | Sets a long price smaller, and says when a sale ends |
+| `gunnr-family` | A Terms Query block | Shows the categories that belong to the one on the page |
 
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.
 
@@ -159,6 +179,7 @@ npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
 npm run test:pages                    # pages with a long name, no picture, joined letters or a checkout
+npm run test:shop                     # the shop: long names at every width, the filters by keyboard, and a purchase
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
@@ -209,6 +230,12 @@ Two headers and two footers are under Replace in their template parts. The site 
 
 All of them are core blocks.
 
+The templates of the shop are made of patterns too, which the inserter does not offer. Two show under Design for a list of products: the standard one, and one with the filters beside the list. Tables have a style for the contents of an issue or a book, Contents.
+
+## Shop
+
+With WooCommerce active, Gunnr has templates for lists of products, product search, a product, a product to read, the cart, the checkout, the confirmation, the account and a shop that is not open yet. The account and the cart are in both headers. Tested with WooCommerce 11.4.1. [Set up the shop](docs/shop/set-up.md) says how to use it, and [How the shop works](docs/develop/structure.md#how-the-shop-works) how it is built.
+
 ## Gaffr
 
 [Gaffr](https://github.com/thomasguillot/gaffr) is a separate plugin with live blog and match blocks: scores, lineups, standings and more. Gunnr does not need it; a sports title may want it. With it active:
@@ -224,11 +251,13 @@ Open Gunnr in WordPress Playground, as one of three made-up magazines:
 - [Away](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/away/blueprint.json), food and the city
 - [Third](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/third/blueprint.json), music and film
 
+[Home with its shop](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) adds WooCommerce and 49 products.
+
 They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens Home, the first of them.
 
 ## Demo sites
 
-`demo/` seeds one of three made-up magazines, about soccer, about food and the city, and about music and film. They show the same layouts at work on different subjects. A second seed adds a live match to the soccer magazine for sites with Gaffr. See [demo/README.md](demo/README.md).
+`demo/` seeds one of three made-up magazines, about soccer, about food and the city, and about music and film. They show the same layouts at work on different subjects. One more seed adds a shop to the soccer magazine for sites with WooCommerce, and another a live match for sites with Gaffr. See [demo/README.md](demo/README.md).
 
 ## Credits
 

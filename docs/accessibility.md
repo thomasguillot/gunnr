@@ -13,10 +13,11 @@ The aim is WCAG 2.2, level AA. The full report, with the pages, screen sizes and
 - A table that is too wide scrolls in its own box, with the keyboard as well.
 - Things move only if the visitor has not asked for less motion.
 - The menu on small screens keeps the focus inside, and closes with Escape.
+- In the shop, filters open and close with the keyboard, and a choice that is out of stock says so to screen readers too.
 
 ## What was tested
 
-With axe-core on the front page, stories, sections, search and pages. By keyboard on the front page, a section, the list of stories and a long read. Contrast on the same pages, in every style. Page widths from 320 to 1440 pixels.
+With axe-core on the front page, stories, sections, search and pages. By keyboard on the front page, a section, the list of stories and a long read. Contrast on the same pages, in every style. Page widths from 320 to 1440 pixels. The shop, from a list of products to the checkout, with axe-core and by keyboard.
 
 ## What was not tested
 

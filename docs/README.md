@@ -6,6 +6,8 @@ These pages are also on the Gunnr site, with live examples and more pictures. Th
 
 **Design**: [Styles](styles.md), [Patterns](patterns.md), [Templates](templates.md), [Headers and footers](headers-and-footers.md)
 
+**Shop**: [Set up the shop](shop/set-up.md), [Lists of products](shop/lists-of-products.md), [Product pages](shop/product-pages.md), [Cart, checkout and account](shop/cart-and-checkout.md), [Open the shop](shop/open-the-shop.md)
+
 **With Gaffr**: [Match day](match-day.md)
 
 **Develop**: [How the theme is built](develop/structure.md), [Add a style](develop/add-a-style.md), [Change a typeface](develop/change-a-typeface.md), [Make a child theme](develop/child-theme.md), [Accessibility](accessibility.md)

@@ -22,6 +22,12 @@ By keyboard, in Chrome, in all five styles at 1280 pixels: every stop on the fro
 
 Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, in all five styles, and in Home from right to left with the direction switched in the browser. Nothing scrolled sideways except wide tables, inside their own box. The same held with a site title of 30 letters, in two words or more and in one, and with headlines made of two very long words, at 320 to 1440 pixels.
 
+The shop, with WooCommerce 11.4.1 and the products of the demo: two designs for a list of products, a category, search, three products (one with sizes, one with the template Product, to Read, and one without a picture), the open filters, the mini cart, the cart with and without products, the checkout with and without errors, and the page to log in. The confirmation of an order and all pages of the account were tested in Home and Third.
+
+* With axe-core (all its rules, best practices included), in Chrome, at 1280 and 390 pixels, in all five styles where nothing else is said. What it found is under Known limits.
+* By keyboard, in Chrome, in Home and Third, at 1280 pixels: every stop on these pages has an outline. Filters open with Enter, close with Escape and give the focus back to their button. A size is chosen with the space bar.
+* Reflow, in Home, at six widths from 320 to 1440 pixels, with a product name of 140 letters and a price of seven figures. A purchase from the size to the confirmation at 320, 390, 782 and 1440 pixels. Nothing scrolled sideways.
+
 == Not tested ==
 
 * Screen readers.
@@ -37,6 +43,7 @@ Reflow: 20 pages and the page of patterns at 14 widths from 320 to 1440 pixels, 
 * The first letter of a story with a drop cap is a visual effect only. The text is whole for screen readers.
 * The comment form's "Leave a Reply" heading is a level 3 heading printed by WordPress.
 * Tables from the Table block mark their column headers only when the header row is on.
+* In the shop, some markup is WooCommerce's. The stars in the filter for ratings have a name on an element that does not take one; the checkbox beside them has the same name. Fields with an error in the checkout point to their message in a way that axe-core does not accept; the message is below the field.
 * Content written in the editor can break any of this: heading levels, link text, alternative text and colors chosen per block are the author's.
 
 == Features ==

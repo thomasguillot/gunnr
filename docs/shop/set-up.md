@@ -1,0 +1,35 @@
+# Set up the shop
+
+Sell issues, shirts or tickets on the same site as your stories.
+
+This page is for site owners. After it, your site has a shop in the style of your magazine, with a cart in the header.
+
+The shop needs [WooCommerce](https://wordpress.org/plugins/woocommerce/), a free plugin. Gunnr is tested with WooCommerce 11.4.1. Without it, none of this loads, and your magazine is the same as before.
+
+## Steps
+
+1. Go to **Plugins**, **Add Plugin**, search for WooCommerce, choose **Install Now**, then **Activate**.
+2. Follow or skip WooCommerce’s own setup, and add your products.
+3. Open your site. The header now has an account link and the cart.
+4. Add the shop to your menu, as in [Edit the menu](../headers-and-footers.md#edit-the-menu). Without a menu, the header lists your pages, and the shop is one of them.
+
+The theme has no settings for the shop. The cart, the checkout and the account stay out of a list of your pages, because the header leads to them. In the editor you still see them there.
+
+WooCommerce hides a new shop from visitors until you say so. See [Open the shop](open-the-shop.md).
+
+## Pictures
+
+Cards are upright, 4 wide by 5 high, and the first two on a page lie flat, 3 by 2. Keep what matters in the middle. A picture 1500 pixels wide or more stays sharp on a product page.
+
+A picture much taller than wide, such as a cover, shows whole where the card lies flat.
+
+A product without a picture shows its name on a block of color. The name stops at its first comma, colon or dash, so “Forty cones, stacked” becomes “Forty cones” there.
+
+## Prices
+
+Round prices show without decimals: $48, not $48.00. The cart and the checkout always show both.
+
+## Next
+
+- [Lists of products](lists-of-products.md)
+- [Product pages](product-pages.md)

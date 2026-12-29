@@ -4,7 +4,7 @@ Read this before you change Gunnr, also when a coding agent does the work. [Cont
 
 ## What it is
 
-Gunnr is a WordPress block theme for magazines and blogs. It has no build step: this folder is the theme.
+Gunnr is a WordPress block theme for magazines and blogs, with an optional shop. It has no build step: this folder is the theme.
 
 | Word on the screen | In code | What it is |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Gunnr is a WordPress block theme for magazines and blogs. It has no build step: 
 - Say story for a post and section for a category, in docs and in the demo.
 - Say style. Kit is where the names come from, and not a word on the screen.
 - Say soccer in stories, and both soccer and football in descriptions. Say field, kickoff and halftime.
+- Say product, shop and cart for WooCommerce. The magazine never needs the shop.
 - Gunnr works alone. [Gaffr](https://github.com/thomasguillot/gaffr) is a separate plugin. Never write that one needs the other.
 
 ## Where things live
@@ -27,8 +28,9 @@ Gunnr is a WordPress block theme for magazines and blogs. It has no build step: 
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
 | `style.css`, `assets/` | What `theme.json` cannot say, and the typefaces. By hand |
 | `functions.php` | Loads files, and picks the stories of each list. By hand |
+| `inc/` | The shop, and what hides it without WooCommerce. By hand |
 | `docs/` | The documentation, which the website shows |
-| `demo/` | Three demo sites, each with a style. [Its README](demo/README.md) has the facts of their stories |
+| `demo/` | Three demo sites, each with a style, and a shop for one of them. [Its README](demo/README.md) has the facts of their stories |
 | `tests/` | The tests |
 | `readme.txt`, `accessibility.txt` | For WordPress.org. They ship with the theme |
 
@@ -75,13 +77,14 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout |
+| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, the filters by keyboard, and a purchase |
 | `npm test` | All tests, also those above |
 
 - The tests empty the tables of that database. Never point them at one that matters.
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `GUNNR_TESTS_DIR` to use another folder than `/tmp/gunnr-tests`, for the script and for the tests. The site is always on port 8889, so it has to be free.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
-- `test:pages` reads the output of WP-CLI, so notices of PHP in it make the test fail. WP-CLI 2.12 prints some with PHP 8.6.
+- `test:pages` and `test:shop` read the output of WP-CLI, so notices of PHP in it make the test fail. WP-CLI 2.12 prints some with PHP 8.6.
 
 When you are done: `docker rm -f -v gunnr-db`. The database is kept in memory, so it leaves nothing behind.
 
@@ -91,7 +94,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9481 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Third, which is dark.
+The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Third, which is dark.
 
 ## Rules for a change
 
@@ -100,6 +103,7 @@ The start says "WordPress latest", but the blueprint picks 7.2. It takes about t
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/develop/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
 - **Colors.** Name a preset, such as `var(--wp--preset--color--accent)`, never a value. Then every style follows.
+- **The shop.** `inc/woocommerce.php` runs only with WooCommerce. Try every change with it and without it.
 - **Accessibility.** WCAG 2.2 AA. Text has a contrast of 4.5:1 in every style. Everything works with the keyboard, shows its focus, fits at 320 pixels, and keeps still for people who ask for less motion.
 - **PHP.** Every function starts with `gunnr_` and is only defined if it does not exist yet, because a child theme may replace it. Escape everything that is printed, and clean everything that comes from a request.
 - **Text.** Every text that a visitor or an editor reads can be translated, with the text domain `gunnr`. That includes the texts in patterns.
@@ -111,7 +115,8 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 - the slugs of patterns, `gunnr/lead-story`, and of templates and parts
 - the slugs of colors, sizes, typefaces, spaces and duotones
 - the slugs of block styles, which are classes in posts: `is-style-section-ink`
-- the `gunnr` key in the query of a Query Loop, and the classes that `functions.php` reads. The [README](README.md#structure) lists both
+- the names of block bindings: `gunnr/issue-number`
+- the `gunnr` key in the query of a Query Loop, and the classes that `functions.php` and `inc/woocommerce.php` read. The [README](README.md#structure) lists both
 
 File names in `styles/` may change. The slug inside may not.
 

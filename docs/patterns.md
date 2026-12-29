@@ -26,6 +26,8 @@ These are in the **Gunnr Story Parts** category. Replace the text with yours.
 
 <!-- site: PatternShots category="gunnr-story-parts" -->
 
+For the contents of an issue or a book, add a Table block with the page numbers in the first column, and pick **Contents** under **Styles** in the sidebar.
+
 Listings, facts and timelines are Table blocks. To add rows, choose **Edit pattern**, click in the table and use **Edit table** in the toolbar.
 
 ## Color a pattern

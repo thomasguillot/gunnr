@@ -1,0 +1,21 @@
+# Cart, checkout and account
+
+What people see from the cart to the receipt, and what you can change.
+
+This page is for shop owners. After it, you can change these pages without breaking an order.
+
+| Page | What is special about it |
+| --- | --- |
+| The cart in the header | Opens beside the page. **Checkout** goes straight on, **Cart** opens the page |
+| **Cart** | What is in it, the total, and a row of cross-sells |
+| **Checkout** | A header of its own, with your name and a way back to the cart. No menu, no search |
+| **Order Confirmation** | What was ordered, where it goes, and your newest story to read |
+| **My Account** | The menu beside the page, or above it on a phone |
+
+## Change them
+
+The design is in the templates **Page: Cart**, **Page: Checkout**, **Order Confirmation** and **Page My Account**, under **Appearance**, **Editor**, **Templates**. The steps of the checkout and the fields in it are on the page itself: go to **Pages** and edit **Checkout**. Select a block to see its settings.
+
+The header of the checkout is the template part **Header, Checkout**, and the panel of the cart is **Mini-Cart**.
+
+The checkout shows the ways to pay and to ship that you turn on under **WooCommerce**, **Settings**. Buy something yourself before you open the shop.

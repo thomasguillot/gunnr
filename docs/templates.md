@@ -32,6 +32,20 @@ You do not choose these. They follow the kind of page.
 
 Open the post or page, choose **Template** in the sidebar and pick one.
 
+## The ones of the shop
+
+They are there while [WooCommerce](shop/set-up.md) is active.
+
+| Template | Where it shows |
+| --- | --- |
+| Product Catalog | The shop page. See [Lists of products](shop/lists-of-products.md) |
+| Products by Category, by Tag, by Brand, by Attribute | The products of one of them |
+| Product Search Results | What a search for products found |
+| Single Product | A product. See [Product pages](shop/product-pages.md) |
+| Product, to Read | A product for which you pick it, such as an issue or a book |
+| Page: Cart, Page: Checkout, Order Confirmation, Page My Account | See [Cart, checkout and account](shop/cart-and-checkout.md) |
+| Page: Coming soon | In place of a shop that is [not open yet](shop/open-the-shop.md) |
+
 ## Change a template
 
 1. Go to **Appearance**, **Editor**, **Templates** and open the template. Click the page to edit it.

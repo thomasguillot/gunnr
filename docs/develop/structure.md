@@ -28,6 +28,7 @@ They need Python 3.10 or later and nothing else. `npm run build` runs both.
 - **The blocks on a page:** the pattern behind its template. A template is one line that points to a pattern, and those patterns start with `hidden-`.
 - **Something `theme.json` cannot express:** `style.css`.
 - **Which stories a list shows:** `functions.php`.
+- **The shop:** `inc/woocommerce.php` and the three stylesheets in `assets/css/` that start with `woocommerce`. See [below](#how-the-shop-works).
 - **The blocks of Gaffr:** `assets/css/gaffr.css`, which only loads with that plugin. Their type, and that of the results of Gaffr Racing, is in `gaffr()` in `bin/build-theme-json.py`.
 
 The [README](../../README.md#structure) has the full list, with every function, the classes that `functions.php` reads and the places a story list can have.
@@ -43,6 +44,28 @@ Shapes and type are custom properties too, such as `--wp--custom--shape--radius`
 A Query Loop block can say which place it has, in the `gunnr` key of its `query`: `lead`, `latest`, `fresh`, `picks` and so on. The theme then adds what WordPress cannot do itself: leave out stories that the page has already shown, and put sticky stories first without going over the number asked for. What an editor sets in the block still counts.
 
 A row that finds no story is left out, heading included.
+
+## How the shop works
+
+`functions.php` loads one of two files at its end. With WooCommerce it is `inc/woocommerce.php`. Without it, `inc/no-woocommerce.php` takes the templates, parts and patterns of the shop out of the lists, so a page called Cart is an ordinary page.
+
+| Stylesheet | Loads on |
+| --- | --- |
+| `woocommerce.css` | Every page while WooCommerce is active, because the cart is in the header |
+| `woocommerce-checkout.css` | The cart, the checkout and the confirmation |
+| `woocommerce-account.css` | The account, and the three above |
+
+They use the custom properties of the style, so none of them has a rule for one style.
+
+Some things are done in an unusual way, for a reason:
+
+- **Double classes and `:root` in selectors.** The stylesheets of WooCommerce are as specific, and some load later.
+- **Filters open with the Popover API.** The block style Key (`is-style-key`) of a filter prints a button and a popover, and the browser does the rest, without JavaScript of the theme. CSS places the popover below its button with anchor positioning. A browser without that shows it in the middle of the window. Up to 960 pixels WooCommerce lists the filters in a panel instead, so the buttons are hidden there.
+- **The name on a block of color** takes the place of the placeholder that WooCommerce shows. In a list it is in the link of the picture. On the page of a product it is the title itself.
+- **Prices and descriptions beside the choices** in Product, to Read are a list of their own, with the buttons of WooCommerce laid over it. WooCommerce draws those buttons again in the browser and keeps only their name.
+- **Cross-sells** are in the Cart template, so that they can be the full width of the page. The list that WooCommerce puts inside the Cart block is left out.
+
+In `bin/build-patterns.py`, `product_card()`, `products()` and `shelf()` write a card, a list and a row of products with its heading. Use them for any new pattern with products.
 
 ## Work on it
 
