@@ -525,7 +525,7 @@
 :root .gunnr-spread .gunnr-spread-picture {
 	border-radius: 0;
 	grid-row: 1;
-	min-height: min(58vw, 46rem);
+	min-height: min(52vw, 42rem);
 	position: relative;
 	width: 100%;
 }
@@ -547,10 +547,35 @@
 
 .gunnr-spread-text {
 	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
 	grid-row: 1;
 	min-width: 0;
 	padding-block: var(--wp--preset--spacing--60);
 	padding-inline: 2rem max(var(--gunnr-edge), 50vw - 40rem);
+}
+
+:root .gunnr-spread-text > * {
+	margin-block: 0;
+}
+
+:root .gunnr-spread-text > * + * {
+	margin-block-start: 1.25rem;
+}
+
+:root .gunnr-spread-text > .gunnr-highlight + * {
+	margin-block-start: auto;
+	padding-block-start: 1.5rem;
+}
+
+:root .gunnr-spread-text .gunnr-product-price {
+	container-type: inline-size;
+	width: 100%;
+}
+
+:root .gunnr-spread-text .gunnr-product-price .wc-block-components-product-price.wc-block-components-product-price {
+	font-size: min(max(17vw, 5.5rem), 13.5rem, 200cqi / var(--gunnr-price-length, 6));
+	line-height: 0.85;
 }
 
 .gunnr-spread-text .gunnr-highlight {
@@ -626,12 +651,13 @@
 	flex: 1;
 }
 
-.gunnr-panel-buy {
+:root .gunnr-panel-text > .gunnr-panel-buy {
 	align-items: flex-end;
+	margin-block-start: 1rem;
 }
 
 :root .gunnr-panel-buy .gunnr-product-price .wc-block-components-product-price {
-	font-size: clamp(3rem, 5vw, 4.5rem);
+	font-size: clamp(3rem, 5.5vw, 5rem);
 }
 
 .gunnr-newsstand-front {
@@ -799,9 +825,13 @@
 		padding-inline: var(--gunnr-edge);
 	}
 
-	.gunnr-spread .gunnr-highlight {
+	:root .gunnr-spread .gunnr-spread-text > .gunnr-highlight {
 		margin-block-start: -2.25rem;
 		margin-inline: 0;
+	}
+
+	:root .gunnr-spread-text .gunnr-product-price .wc-block-components-product-price.wc-block-components-product-price {
+		font-size: min(36vw, 13.5rem, 200cqi / var(--gunnr-price-length, 6));
 	}
 
 	.gunnr-newsstand-front,

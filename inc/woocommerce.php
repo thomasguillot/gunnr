@@ -571,10 +571,32 @@ add_filter( 'woocommerce_related_products', 'gunnr_related_products_without_upse
 // The templates of the theme show upsells as cards, so the plain list of WooCommerce is left out.
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
 
+if ( ! function_exists( 'gunnr_price_length' ) ) :
+	/**
+	 * Counts the characters of a price as people see it: without the price before the
+	 * sale, the words for screen readers and a text about taxes.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $html Markup with a Product Price block.
+	 * @return int At least 1.
+	 */
+	function gunnr_price_length( $html ) {
+		if ( ! preg_match( '#<div class="wc-block-components-product-price[^>]*>(.*?)</div>#s', $html, $price ) ) {
+			return 1;
+		}
+
+		$shown = preg_replace( '#<del\b.*?</del>|<small\b.*?</small>|<span class="screen-reader-text">.*?</span>#s', '', $price[1] );
+		$text  = html_entity_decode( wp_strip_all_tags( (string) $shown ), ENT_QUOTES, 'UTF-8' );
+
+		return max( 1, mb_strlen( trim( (string) preg_replace( '/\s+/u', ' ', $text ) ) ) );
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_shape_shop_groups' ) ) :
 	/**
 	 * Leaves out groups of a shop page that have nothing to show, says until when a
-	 * sale runs, and names long prices, which the stylesheet makes smaller.
+	 * sale runs, and tells the stylesheet how long a price is, which makes it fit.
 	 *
 	 * A row without products goes with its heading. Related products go when the shop
 	 * owner has chosen upsells, which show in the same place. Reviews go when they
@@ -590,7 +612,15 @@ if ( ! function_exists( 'gunnr_shape_shop_groups' ) ) :
 	function gunnr_shape_shop_groups( $block_content, $block, $instance ) {
 		$classes = gunnr_block_classes( $block );
 		if ( in_array( 'gunnr-product-price', $classes, true ) && preg_match_all( '/\d(?:[\d.,\x{a0}\x{202f} ]*\d)?/u', html_entity_decode( wp_strip_all_tags( $block_content ), ENT_QUOTES, 'UTF-8' ), $prices ) ) {
-			return max( array_map( 'mb_strlen', $prices[0] ) ) > 6 ? preg_replace( '/gunnr-product-price\b/', 'gunnr-product-price gunnr-long-price', $block_content, 1 ) : $block_content;
+			$tags = new WP_HTML_Tag_Processor( $block_content );
+			if ( $tags->next_tag() ) {
+				$tags->set_attribute( 'style', rtrim( (string) $tags->get_attribute( 'style' ), '; ' ) . ';--gunnr-price-length:' . gunnr_price_length( $block_content ) );
+				if ( max( array_map( 'mb_strlen', $prices[0] ) ) > 6 ) {
+					$tags->add_class( 'gunnr-long-price' );
+				}
+			}
+
+			return $tags->get_updated_html();
 		}
 
 		if ( in_array( 'gunnr-stocked', $classes, true ) && ! str_contains( $block_content, 'wc-block-product ' ) ) {

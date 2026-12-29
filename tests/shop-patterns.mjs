@@ -1,7 +1,7 @@
 /**
  * Looks at a page made from each shop pattern, in shops with 0, 1, 5, 60 and 240
  * products: it has one main heading, shows no section without content, and nothing
- * sticks out from 320 to 1440 pixels. The products have very long names, high prices
+ * sticks out from 320 to 1440 pixels, and the largest prices stay on one line. The products have very long names, high prices
  * and no pictures, and some are on sale or out of stock.
  *
  * Run bin/install-wordpress.sh first.
@@ -60,6 +60,28 @@ function sticksOut() {
 		: '';
 }
 
+// Runs in the browser. Large prices that take two lines, or more room than there is.
+function brokenPrices() {
+	return [
+		...document.querySelectorAll(
+			'.gunnr-spread .wc-block-components-product-price'
+		),
+	]
+		.filter( ( price ) => {
+			const parts = [ ...price.children ].filter(
+				( part ) => ! part.matches( 'del, .screen-reader-text' )
+			);
+			const tops = parts.map( ( part ) =>
+				Math.round( part.getBoundingClientRect().top )
+			);
+			return (
+				Math.max( ...tops ) - Math.min( ...tops ) > 2 ||
+				price.scrollWidth > price.clientWidth + 1
+			);
+		} )
+		.map( ( price ) => price.textContent.trim().replace( /\s+/g, ' ' ) );
+}
+
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const browser = await chromium.launch();
@@ -92,7 +114,12 @@ try {
 				}
 				for ( const width of WIDTHS ) {
 					await page.setViewportSize( { width, height: 900 } );
-					const found = await page.evaluate( sticksOut );
+					const found = [
+						await page.evaluate( sticksOut ),
+						...( await page.evaluate( brokenPrices ) ),
+					]
+						.filter( Boolean )
+						.join( ', ' );
 					looked++;
 					if ( found ) {
 						problems.push(

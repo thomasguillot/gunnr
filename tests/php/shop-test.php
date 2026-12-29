@@ -295,6 +295,28 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The stylesheet fits a price to its place by the number of characters that people see.
+	 *
+	 * @group shop
+	 */
+	public function test_a_price_says_how_long_it_is() {
+		$print = function ( $props ) {
+			return $this->print_on_product( $this->create_product( $props ), '<!-- wp:group {"className":"gunnr-product-price"} --><div class="wp-block-group gunnr-product-price"><!-- wp:woocommerce/product-price /--></div><!-- /wp:group -->' );
+		};
+
+		$this->assertStringContainsString( '--gunnr-price-length:3', $print( array( 'regular_price' => 48 ) ) );
+		$this->assertStringContainsString(
+			'--gunnr-price-length:9',
+			$print(
+				array(
+					'regular_price' => '10250.75',
+					'sale_price'    => '1250.75',
+				)
+			)
+		);
+	}
+
+	/**
 	 * The numeral says again what the name says, so it is for the eyes only.
 	 *
 	 * @group shop

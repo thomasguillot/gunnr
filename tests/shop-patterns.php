@@ -34,11 +34,12 @@ foreach ( array_slice( $labels, 0, max( 1, min( count( $labels ), intdiv( $numbe
 }
 
 for ( $index = 0; $index < $number; $index++ ) {
-	$product = new WC_Product_Simple();
+	// The second one has a range of prices.
+	$product = 1 === $index ? new WC_Product_Grouped() : new WC_Product_Simple();
 	$product->set_props(
 		array(
 			'name'              => 0 === $index % 3 ? "$long, number $index" : "Thing $index",
-			'regular_price'     => 1 === $index % 7 ? '1234567.89' : 10 + $index,
+			'regular_price'     => 0 === $index ? '1250.50' : ( 1 === $index % 7 ? '1234567.89' : 10 + $index ),
 			'sale_price'        => 1 === $index % 4 ? 8 + intdiv( $index, 2 ) : '',
 			'short_description' => 'One line about it, and a little more than that.',
 			'stock_status'      => 4 === $index % 6 ? 'outofstock' : 'instock',
@@ -49,6 +50,11 @@ for ( $index = 0; $index < $number; $index++ ) {
 		)
 	);
 	$made[] = $product->save();
+}
+if ( $number > 3 ) {
+	$group = wc_get_product( $made[1] );
+	$group->set_children( array( $made[2], $made[3] ) );
+	$group->save();
 }
 wc_update_product_lookup_tables();
 wc_delete_product_transients();
