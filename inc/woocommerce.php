@@ -539,33 +539,6 @@ if ( ! function_exists( 'gunnr_dress_product_image' ) ) :
 endif;
 add_filter( 'render_block_woocommerce/product-image', 'gunnr_dress_product_image', 10, 3 );
 
-if ( ! function_exists( 'gunnr_first_variation_image' ) ) :
-	/**
-	 * Gives a product without a picture that of its first variation with one, so that
-	 * its gallery does not start with the placeholder.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param int|string $image   Attachment ID.
-	 * @param WC_Product $product The product.
-	 * @return int|string
-	 */
-	function gunnr_first_variation_image( $image, $product ) {
-		if ( $image || ! $product instanceof WC_Product_Variable ) {
-			return $image;
-		}
-
-		foreach ( $product->get_visible_children() as $id ) {
-			$found = (int) get_post_thumbnail_id( $id );
-			if ( $found ) {
-				return $found;
-			}
-		}
-
-		return $image;
-	}
-endif;
-
 if ( ! function_exists( 'gunnr_open_gallery' ) ) :
 	/**
 	 * Leaves the pictures inside a gallery as they are, because WooCommerce puts a
@@ -579,13 +552,71 @@ if ( ! function_exists( 'gunnr_open_gallery' ) ) :
 	function gunnr_open_gallery( $block ) {
 		if ( 'woocommerce/product-gallery' === $block['blockName'] ) {
 			remove_filter( 'render_block_woocommerce/product-image', 'gunnr_dress_product_image' );
-			add_filter( 'woocommerce_product_get_image_id', 'gunnr_first_variation_image', 10, 2 );
 		}
 
 		return $block;
 	}
 endif;
 add_filter( 'render_block_data', 'gunnr_open_gallery' );
+
+if ( ! function_exists( 'gunnr_start_with_a_variation' ) ) :
+	/**
+	 * Starts the gallery of a product without a picture with that of a variation, in
+	 * place of the placeholder.
+	 *
+	 * The placeholder stays in the markup, hidden, because the script of WooCommerce
+	 * shows it once somebody picks a variation without a picture.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $gallery Markup of the Product Gallery block.
+	 * @param int    $product Product ID.
+	 * @return string
+	 */
+	function gunnr_start_with_a_variation( $gallery, $product ) {
+		$tags    = new WP_HTML_Tag_Processor( $gallery );
+		$context = $tags->next_tag( array( 'class_name' => 'wc-block-product-gallery' ) ) ? json_decode( (string) $tags->get_attribute( 'data-wp-context' ), true ) : null;
+		if ( ! isset( $context['imageData'] ) || array( 0 ) !== $context['imageData'] || ! preg_match( '#<img\b[^>]*data-image-id="([1-9]\d*)"#', $gallery, $first ) ) {
+			return $gallery;
+		}
+
+		$image                      = (int) $first[1];
+		$context['imageData']       = array( $image );
+		$context['selectedImageId'] = $image;
+		$tags->set_attribute( 'data-wp-context', wp_json_encode( $context, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP ) );
+		wp_interactivity_config(
+			'woocommerce',
+			array(
+				'products' => array(
+					$product => array(
+						'image_id'  => $image,
+						'image_ids' => array( $image ),
+					),
+				),
+			)
+		);
+
+		while ( $tags->next_tag() ) {
+			if ( $tags->has_class( 'wc-block-product-gallery-large-image__wrapper' ) || $tags->has_class( 'wc-block-product-gallery-thumbnails__thumbnail' ) ) {
+				$tags->set_bookmark( 'frame' );
+			} elseif ( 'IMG' === $tags->get_tag() && '0' === $tags->get_attribute( 'data-image-id' ) ) {
+				$tags->set_attribute( 'loading', 'lazy' );
+				$tags->remove_attribute( 'fetchpriority' );
+				if ( $tags->has_bookmark( 'frame' ) ) {
+					$tags->set_bookmark( 'placeholder' );
+					$tags->seek( 'frame' );
+					$tags->set_attribute( 'hidden', true );
+					$tags->seek( 'placeholder' );
+				}
+			} elseif ( 'IMG' === $tags->get_tag() && (string) $image === $tags->get_attribute( 'data-image-id' ) && $tags->has_class( 'wc-block-woocommerce-product-gallery-large-image__image' ) ) {
+				$tags->set_attribute( 'loading', 'eager' );
+				$tags->set_attribute( 'fetchpriority', 'high' );
+			}
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
 
 if ( ! function_exists( 'gunnr_drop_empty_gallery' ) ) :
 	/**
@@ -598,17 +629,23 @@ if ( ! function_exists( 'gunnr_drop_empty_gallery' ) ) :
 	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @param string $block_content Markup of the Product Gallery block.
+	 * @param string   $block_content Markup of the Product Gallery block.
+	 * @param array    $block         The parsed block.
+	 * @param WP_Block $instance      The block instance.
 	 * @return string
 	 */
-	function gunnr_drop_empty_gallery( $block_content ) {
+	function gunnr_drop_empty_gallery( $block_content, $block, $instance ) {
 		add_filter( 'render_block_woocommerce/product-image', 'gunnr_dress_product_image', 10, 3 );
-		remove_filter( 'woocommerce_product_get_image_id', 'gunnr_first_variation_image' );
+		if ( ! preg_match( '#<video\b|data-image-id="[1-9]#', $block_content ) ) {
+			return '';
+		}
 
-		return preg_match( '#<video\b|data-image-id="[1-9]#', $block_content ) ? $block_content : '';
+		$product = gunnr_block_product( $instance );
+
+		return $product instanceof WC_Product_Variable ? gunnr_start_with_a_variation( $block_content, $product->get_id() ) : $block_content;
 	}
 endif;
-add_filter( 'render_block_woocommerce/product-gallery', 'gunnr_drop_empty_gallery' );
+add_filter( 'render_block_woocommerce/product-gallery', 'gunnr_drop_empty_gallery', 10, 3 );
 
 if ( ! function_exists( 'gunnr_size_product_name' ) ) :
 	/**

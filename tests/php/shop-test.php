@@ -565,7 +565,8 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		$html = $this->print_on_product( $this->create_product_with_pictures_on_variations(), $markup );
 		$this->assertStringContainsString( 'wc-block-product-gallery-large-image', $html );
 		$this->assertStringContainsString( 'canola', $html );
-		$this->assertStringNotContainsString( 'data-image-id="0"', $html );
+		$this->assertMatchesRegularExpression( '#"imageData":\[[1-9]#', html_entity_decode( $html, ENT_QUOTES ) );
+		$this->assertMatchesRegularExpression( '#<li\s[^>]*\bhidden[^>]*>(?:(?!<li\b).)*data-image-id="0"#s', $html );
 
 		$html = $this->print_on_product( $this->create_product(), $markup );
 		$this->assertStringNotContainsString( 'wc-block-product-gallery-large-image', $html );

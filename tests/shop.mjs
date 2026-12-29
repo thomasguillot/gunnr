@@ -96,6 +96,27 @@ function cartPictures() {
 	} );
 }
 
+// Runs in the page. The file of the picture that the gallery shows, or "drawing".
+function shownPicture() {
+	const list = document.querySelector(
+		'.wc-block-product-gallery-large-image__container'
+	);
+	const middle = list.getBoundingClientRect().left + list.clientWidth / 2;
+	const image = [ ...list.querySelectorAll( 'img' ) ].find( ( candidate ) => {
+		const { left, right, width } = candidate.getBoundingClientRect();
+		return width && left < middle && right > middle;
+	} );
+	if ( ! image ) {
+		return 'none';
+	}
+	const drawing =
+		window.getComputedStyle( image.parentElement, '::after' ).maskImage !==
+			'none' && window.getComputedStyle( image ).opacity === '0';
+	return drawing
+		? 'drawing'
+		: image.currentSrc.replace( /.*gunnr-test-(\w+?)(-\d.*)?\.png/, '$1' );
+}
+
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const urls = JSON.parse( wp( 'eval-file', fixtures ).split( '\n' ).pop() );
@@ -131,15 +152,18 @@ try {
 	}
 
 	await open( urls.colors );
+	const seen = [ await page.evaluate( shownPicture ) ];
+	for ( const color of [ 'Blue', 'Green', 'Red', 'Green' ] ) {
+		await page.click(
+			`.wc-block-product-filter-chips__item[value="${ color }"]`
+		);
+		await page.waitForTimeout( 800 );
+		seen.push( await page.evaluate( shownPicture ) );
+	}
 	check(
-		'A product with pictures on its variations only has a gallery',
-		await page.evaluate( () => {
-			const image = document.querySelector(
-				'.wc-block-product-gallery-large-image img'
-			);
-			return !! image && /gunnr-test-/.test( image.currentSrc );
-		} ),
-		'none'
+		'The gallery starts with the first variation, and a variation without a picture shows none of another',
+		seen.join() === 'Red,Blue,drawing,Red,drawing',
+		seen
 	);
 
 	// The filters, with the keyboard alone.

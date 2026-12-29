@@ -121,32 +121,35 @@ $gunnr_product->set_props(
 $gunnr_urls['cover'] = get_permalink( $gunnr_product->save() );
 array_push( $gunnr_ids, $gunnr_product->get_id(), $gunnr_product->get_image_id() );
 
-// Its pictures are on the variations only.
+// Its pictures are on the variations only, and Green has none.
 $gunnr_colors = new WC_Product_Attribute();
 $gunnr_colors->set_name( 'Color' );
-$gunnr_colors->set_options( array( 'Red', 'Blue' ) );
+$gunnr_colors->set_options( array( 'Red', 'Blue', 'Green' ) );
 $gunnr_colors->set_variation( true );
 $gunnr_product = new WC_Product_Variable();
 $gunnr_product->set_props(
 	array(
-		'name'       => 'Scarf in two colors',
+		'name'       => 'Scarf in three colors',
 		'slug'       => 'gunnr-test-colors',
 		'attributes' => array( $gunnr_colors ),
 	)
 );
 $gunnr_urls['colors'] = get_permalink( $gunnr_product->save() );
 $gunnr_ids[]          = $gunnr_product->get_id();
-foreach ( array( 'Red', 'Blue' ) as $gunnr_color ) {
+foreach ( array( 'Red', 'Blue', 'Green' ) as $gunnr_color ) {
 	$gunnr_variation = new WC_Product_Variation();
 	$gunnr_variation->set_props(
 		array(
 			'parent_id'     => $gunnr_product->get_id(),
 			'attributes'    => array( 'color' => $gunnr_color ),
 			'regular_price' => 18,
-			'image_id'      => gunnr_test_picture( $gunnr_color, 900, 900 ),
+			'image_id'      => 'Green' === $gunnr_color ? 0 : gunnr_test_picture( $gunnr_color, 900, 900 ),
 		)
 	);
-	array_push( $gunnr_ids, $gunnr_variation->save(), $gunnr_variation->get_image_id() );
+	$gunnr_ids[] = $gunnr_variation->save();
+	if ( $gunnr_variation->get_image_id() ) {
+		$gunnr_ids[] = $gunnr_variation->get_image_id();
+	}
 }
 WC_Product_Variable::sync( $gunnr_product->get_id() );
 
@@ -184,5 +187,7 @@ $gunnr_urls += array(
 	'cart'     => wc_get_cart_url(),
 	'checkout' => wc_get_checkout_url(),
 	'account'  => wc_get_page_permalink( 'myaccount' ),
+	'address'  => wc_get_endpoint_url( 'edit-address', '', wc_get_page_permalink( 'myaccount' ) ),
+	'form'     => wc_get_endpoint_url( 'edit-address', 'billing', wc_get_page_permalink( 'myaccount' ) ),
 );
 echo wp_json_encode( $gunnr_urls );
