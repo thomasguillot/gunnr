@@ -16,9 +16,7 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	public static function set_up_before_class() {
 		parent::set_up_before_class();
 		require_once dirname( __DIR__, 2 ) . '/demo/helpers.php';
-		if ( ! class_exists( 'WP_CLI' ) ) {
-			require_once __DIR__ . '/class-wp-cli.php';
-		}
+		require_once __DIR__ . '/class-wp-cli.php';
 	}
 
 	/**
@@ -212,8 +210,9 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	 * Make a page and give the site a footer that lists it.
 	 *
 	 * @param string[] $slugs Pages in the footer.
+	 * @param string   $label What the menu calls the page.
 	 */
-	private function seed_footer( $slugs ) {
+	private function seed_footer( $slugs, $label = 'About' ) {
 		$page = gunnr_demo_post(
 			'page-about',
 			array(
@@ -224,7 +223,7 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 		);
 		gunnr_demo_footer(
 			array(
-				'pages'  => array( 'about' => 'About' ),
+				'pages'  => array( 'about' => $label ),
 				'footer' => $slugs,
 			),
 			array( 'about' => $page )
@@ -288,6 +287,60 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 		$this->seed_footer( array() );
 		$this->assertSame( $edited, $read(), 'Seeding another magazine has changed it.' );
 		$this->assertCount( 2, WP_CLI::$warnings, 'The seed has not said so.' );
+	}
+
+	/**
+	 * The trash is the way back to the footer of the demo.
+	 */
+	public function test_an_edited_menu_in_the_trash_is_written_again() {
+		gunnr_demo_folder( 'away' );
+		$this->seed_footer( array( 'about' ) );
+		$menu   = get_posts( array( 'post_type' => 'wp_navigation' ) )[0];
+		$seeded = $menu->post_content;
+		wp_update_post(
+			array(
+				'ID'           => $menu->ID,
+				'post_content' => '<!-- wp:paragraph --><p>Ours.</p><!-- /wp:paragraph -->',
+			)
+		);
+		wp_trash_post( $menu->ID );
+
+		WP_CLI::$warnings = array();
+		$this->seed_footer( array( 'about' ) );
+		$this->assertSame( array(), WP_CLI::$warnings );
+		$menus = get_posts( array( 'post_type' => 'wp_navigation' ) );
+		$this->assertCount( 1, $menus );
+		$this->assertSame( $seeded, $menus[0]->post_content );
+	}
+
+	/**
+	 * The next run has to go on where one has stopped.
+	 *
+	 * @testWith ["wp_navigation"]
+	 *           ["wp_template_part"]
+	 *
+	 * @param string $type What the run has just written when it stops.
+	 */
+	public function test_a_run_that_stops_does_not_take_its_own_footer_for_an_edited_one( $type ) {
+		gunnr_demo_folder( 'away' );
+		$this->seed_footer( array( 'about' ) );
+		$stop = static function () {
+			throw new RuntimeException( 'Stopped.' );
+		};
+		add_action( 'save_post_' . $type, $stop );
+		$stopped = false;
+		try {
+			$this->seed_footer( array( 'about' ), 'About us' );
+		} catch ( RuntimeException $exception ) {
+			$stopped = true;
+		}
+		remove_action( 'save_post_' . $type, $stop );
+		$this->assertTrue( $stopped );
+
+		WP_CLI::$warnings = array();
+		$this->seed_footer( array( 'about' ), 'The team' );
+		$this->assertSame( array(), WP_CLI::$warnings );
+		$this->assertStringContainsString( 'The team', get_posts( array( 'post_type' => 'wp_navigation' ) )[0]->post_content );
 	}
 
 	/**

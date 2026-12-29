@@ -334,15 +334,35 @@ function gunnr_demo_post( $key, $args ) {
 }
 
 /**
- * Tells whether something is no longer as the seed wrote it.
+ * Creates or updates a post as gunnr_demo_post() does, and remembers what it wrote.
  *
- * Without a hash, a run has stopped before it was done, so the next one goes on.
+ * @param string $key  Demo key.
+ * @param array  $args Arguments for wp_insert_post().
+ * @return int Post ID.
+ */
+function gunnr_demo_hashed_post( $key, $args ) {
+	$found = gunnr_demo_find( $key, $args['post_type'] );
+	if ( $found ) {
+		// Should the run stop between the text and its hash, the old hash must not make it look edited.
+		delete_post_meta( $found, '_gunnr_demo_hash' );
+	}
+	$id = gunnr_demo_post( $key, $args );
+	update_post_meta( $id, '_gunnr_demo_hash', md5( get_post_field( 'post_content', $id, 'raw' ) ) );
+
+	return $id;
+}
+
+/**
+ * Tells whether somebody has changed what gunnr_demo_hashed_post() wrote.
+ *
+ * Something in the trash does not count, because its owner has let go of it.
+ * Without a hash, a run has stopped while it wrote, so the text is the seed's.
  *
  * @param int $id Post ID, or 0.
  * @return bool
  */
 function gunnr_demo_is_edited( $id ) {
-	$hash = $id ? get_post_meta( $id, '_gunnr_demo_hash', true ) : '';
+	$hash = $id && 'trash' !== get_post_status( $id ) ? get_post_meta( $id, '_gunnr_demo_hash', true ) : '';
 
 	return $hash && md5( get_post_field( 'post_content', $id, 'raw' ) ) !== $hash;
 }
@@ -395,7 +415,7 @@ function gunnr_demo_footer( $data, $pages ) {
 	}
 
 	// The header shows the newest menu, so this one is old.
-	$menu = gunnr_demo_post(
+	$menu = gunnr_demo_hashed_post(
 		'menu-footer',
 		array(
 			'post_type'    => 'wp_navigation',
@@ -427,7 +447,7 @@ function gunnr_demo_footer( $data, $pages ) {
 	if ( 1 !== $count ) {
 		WP_CLI::error( 'The footer of the theme has no list of pages to replace.' );
 	}
-	$part = gunnr_demo_post(
+	$part = gunnr_demo_hashed_post(
 		'part-footer',
 		array(
 			'post_type'    => 'wp_template_part',
@@ -438,9 +458,6 @@ function gunnr_demo_footer( $data, $pages ) {
 	);
 	wp_set_object_terms( $part, 'gunnr', 'wp_theme' );
 	wp_set_object_terms( $part, 'footer', 'wp_template_part_area' );
-	foreach ( array( $menu, $part ) as $id ) {
-		update_post_meta( $id, '_gunnr_demo_hash', md5( get_post_field( 'post_content', $id, 'raw' ) ) );
-	}
 	gunnr_demo_forget_revisions( array( $menu, $part ) );
 }
 
