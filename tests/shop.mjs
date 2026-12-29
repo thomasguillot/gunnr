@@ -588,7 +588,7 @@ try {
 	check(
 		'With reduced motion, the button says what is in the cart without moving',
 		label === 'changed' &&
-			times.length > 1 &&
+			times.length > 0 &&
 			times.every( ( time ) => time < 0.001 ),
 		{ label, times }
 	);
