@@ -592,4 +592,31 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		$html = $this->print_on_product( $this->create_product(), '<!-- wp:woocommerce/product-image /-->' );
 		$this->assertStringContainsString( 'gunnr-no-picture', $html );
 	}
+
+	/**
+	 * The table has a heading row for screen readers, which is no fact.
+	 *
+	 * @group shop
+	 */
+	public function test_a_table_without_facts_is_left_out() {
+		$product = $this->create_variable_product( array( 'Print' => array( 12, '', 'instock' ) ) );
+
+		$this->assertSame( '', trim( $this->print_on_product( $product, '<!-- wp:woocommerce/product-specifications /-->' ) ) );
+	}
+
+	/**
+	 * An attribute keeps its mark for variations when a variable product becomes a simple one.
+	 *
+	 * @group shop
+	 */
+	public function test_a_simple_product_shows_what_was_once_a_choice() {
+		$fact = new WC_Product_Attribute();
+		$fact->set_name( 'Color' );
+		$fact->set_options( array( 'Red' ) );
+		$fact->set_visible( true );
+		$fact->set_variation( true );
+
+		$html = $this->print_on_product( $this->create_product( array( 'attributes' => array( $fact ) ) ), '<!-- wp:woocommerce/product-specifications /-->' );
+		$this->assertStringContainsString( 'Color', $html );
+	}
 }

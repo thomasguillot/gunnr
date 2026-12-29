@@ -1028,7 +1028,7 @@ if ( ! function_exists( 'gunnr_drop_hidden_facts' ) ) :
 		$product = gunnr_block_product( $instance );
 		$hidden  = array();
 		foreach ( $product ? $product->get_attributes() : array() as $attribute ) {
-			if ( $attribute instanceof WC_Product_Attribute && ( ! $attribute->get_visible() || $attribute->get_variation() ) ) {
+			if ( $attribute instanceof WC_Product_Attribute && ( ! $attribute->get_visible() || ( $attribute->get_variation() && $product instanceof WC_Product_Variable ) ) ) {
 				$hidden[] = wc_attribute_label( $attribute->get_name(), $product );
 			}
 		}
@@ -1044,7 +1044,8 @@ if ( ! function_exists( 'gunnr_drop_hidden_facts' ) ) :
 			$block_content
 		);
 
-		return str_contains( $left, '<tr' ) ? $left : '';
+		// The heading row for screen readers is no fact.
+		return preg_match( '#<tbody>\s*<tr\b#', $left ) ? $left : '';
 	}
 endif;
 add_filter( 'render_block_woocommerce/product-specifications', 'gunnr_drop_hidden_facts', 10, 3 );
