@@ -42,7 +42,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-initials"} -->
-<p class="gunnr-initials"><span aria-hidden="true"><?php esc_html_e( 'NE', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials"><span aria-hidden="true"><?php echo esc_html_x( 'NE', 'initials of: Name of the editor', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.375rem"}},"layout":{"type":"default"}} -->
@@ -66,7 +66,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-initials"} -->
-<p class="gunnr-initials"><span aria-hidden="true"><?php esc_html_e( 'NR', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials"><span aria-hidden="true"><?php echo esc_html_x( 'NR', 'initials of: Name of the reporter', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.375rem"}},"layout":{"type":"default"}} -->
@@ -90,7 +90,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-initials"} -->
-<p class="gunnr-initials"><span aria-hidden="true"><?php esc_html_e( 'NC', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials"><span aria-hidden="true"><?php echo esc_html_x( 'NC', 'initials of: Name of the critic', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.375rem"}},"layout":{"type":"default"}} -->
@@ -114,7 +114,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-initials"} -->
-<p class="gunnr-initials"><span aria-hidden="true"><?php esc_html_e( 'NP', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials"><span aria-hidden="true"><?php echo esc_html_x( 'NP', 'initials of: Name of the photographer', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.375rem"}},"layout":{"type":"default"}} -->

@@ -25,7 +25,7 @@
 
 <!-- wp:group {"className":"gunnr-key","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-key"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure">$2.50</p>
+<p class="gunnr-figure"><?php esc_html_e( '$2.50', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->

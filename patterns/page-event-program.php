@@ -96,7 +96,7 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-initials gunnr-initials-small"} -->
-<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php esc_html_e( 'NC', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NC', 'initials of: Name of the captain', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -122,7 +122,7 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-initials gunnr-initials-small"} -->
-<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php esc_html_e( 'NR', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NR', 'initials of: Name of the reporter', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -148,7 +148,7 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-initials gunnr-initials-small"} -->
-<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php esc_html_e( 'NP', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NP', 'initials of: Name of the photographer', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->

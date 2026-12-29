@@ -45,11 +45,11 @@ def write(b):
         a = {"showContent": True} if is_open else {}
         return "%s\n<details class=\"wp-block-details\"%s><summary>%s</summary>%s</details>\n<!-- /wp:details -->" % (b.comment("details", a), " open" if is_open else "", T(question), p(reply))
 
-    def initials(text, c=""):
-        return p('<span aria-hidden="true">%s</span>' % T(text), b.cls("gunnr-initials", c), raw=True)
+    def initials(text, name, c=""):
+        return p('<span aria-hidden="true">%s</span>' % X(text, "initials of: " + name), b.cls("gunnr-initials", c), raw=True)
 
     def member(year, letters, name, text, more):
-        return group([p(year, "gunnr-figure", raw=True), initials(letters), group([h(3, name, size="xxl"), p(text)], gap="0.375rem"), p(link(more), "gunnr-more", raw=True)], "gunnr-member", gap="0")
+        return group([p(year, "gunnr-figure", raw=True), initials(letters, name), group([h(3, name, size="xxl"), p(text)], gap="0.375rem"), p(link(more), "gunnr-more", raw=True)], "gunnr-member", gap="0")
 
     page("about", "About Page", "A page about your magazine: the team as a list with the year each one came, what you stand for, and how you got here.",
          ["about", "team"], "about, team, staff, writers, masthead, history", [
@@ -118,7 +118,7 @@ def write(b):
                  column([columns([issue("harbor.jpg", "46"), issue("market.jpg", "47"), issue("street.jpg", "48")], stacked=False, gap=sp("20")),
                          group([h(2, "Four issues, one year"), price("$60", "or $5 a month without paper"), buttons([button("Subscribe")], "gunnr-wide-button"), p("Renews once a year. We write to you two weeks before.", "is-style-small")], "gunnr-panel", gap=sp("30"))], width="38%", gap=sp("30")),
              ], "gunnr-letter", align="wide", gap=sp("60"))]),
-             part([head("What you get"), table(["What", "Free", "Digital", "Print"], [
+             part([head("What you get"), table([X(x, "heading in a table that compares subscriptions") for x in ("What", "Free", "Digital", "Print")], [
                  ["Three stories a month", yes, yes, yes],
                  ["Every story", no, yes, yes],
                  ["Every issue as a file", no, yes, yes],
@@ -150,12 +150,12 @@ def write(b):
              ], align="wide", layout=grid(4, "8rem"), gap=sp("50")),
                  group([buttons([button("Get a ticket for $12")]), p("46 of 140 seats left", "gunnr-seats")], align="wide", layout=b.WRAP, gap=sp("30"))], pad="60"),
              part([b.art("harbor.jpg", "Drawing of a ferry crossing a harbor at night", "21/9", align="full")], "gunnr-panorama", pad="0"),
-             part([head("What happens"), table(["Time", "What"], [[time, "<strong>%s</strong>%s" % (T(what), "<br>" + T(text) if text else "")] for time, what, text, _ in program], "gunnr-schedule")]),
+             part([head("What happens"), table(["Time", X("What", "heading in the program of an event")], [[time, "<strong>%s</strong>%s" % (T(what), "<br>" + T(text) if text else "")] for time, what, text, _ in program], "gunnr-schedule")]),
          ])
 
     def talk(time, what, text, who):
         return group([p(time, "gunnr-figure"), group(
-            [h(2, what)] + ([p(text)] if text else []) + ([group([initials(who[0], "gunnr-initials-small"), p(who[1], "gunnr-figure-text")], layout=b.ROW, gap="0.625rem")] if who else []), gap="0.5rem")], "gunnr-talk", gap="0")
+            [h(2, what)] + ([p(text)] if text else []) + ([group([initials(*who, "gunnr-initials-small"), p(who[1], "gunnr-figure-text")], layout=b.ROW, gap="0.625rem")] if who else []), gap="0.5rem")], "gunnr-talk", gap="0")
 
     page("event-program", "Event Page, Program", "A page for an event with several parts: the name on a block of color across a picture, then the program with large times beside a box with prices. The button is a link: point it at a page or a product.",
          ["banner"], "event, program, schedule, tickets, conference, festival, talks, workshop", [
@@ -189,7 +189,7 @@ def write(b):
     page("advertise", "Advertise Page", "A page for advertisers: how many people read you, the places with their sizes and prices, and what you say no to.",
          ["services"], "advertise, advertising, ads, sponsors, rates, media kit, audience", [
              opening([halves([title(1, "Stand next to the story")], [p("Not in it. No sponsor sees a story before our readers do, and that is why our readers are here.", "is-style-lead")], c="gunnr-end")], DEEP),
-             part([group([b.figure("61k", "people read the site in a month"), b.figure(T("8,140"), "pay for it"), b.figure(T("7,900"), "open the Friday email, on a Friday")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("50"))]),
+             part([group([b.figure("61k", "people read the site in a month"), b.figure("8,140", "pay for it"), b.figure("7,900", "open the Friday email, on a Friday")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("50"))]),
              part([head("Places and prices"), table(["Place", "Size", "Price"], [
                  ["Under the lead story", "970 by 250, and 320 by 100 on a phone", "$900 a week"],
                  ["Between two sections", "970 by 250, and 300 by 250 on a phone", "$600 a week"],

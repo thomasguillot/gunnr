@@ -428,7 +428,7 @@ pattern("review", "Review", "A verdict with a score, the case for and against, a
 
 
 def figure(number, text):
-    return group([p(number, "gunnr-figure", raw=number.startswith("<") or not re.search("[a-z]", number)), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
+    return group([p(number, "gunnr-figure", raw=bool(re.fullmatch(r"[\d\s]*", number))), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
 
 
 pattern("key-figures", "Key Figures", "Three large numbers, each with a line that says what it counts.",
