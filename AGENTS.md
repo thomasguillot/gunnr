@@ -53,6 +53,8 @@ pip install -r requirements-dev.txt
 npx playwright install chromium
 ```
 
+In a new shell, run `. .venv/bin/activate` again before `npm run lint`. Without it, the linter does not find Ruff.
+
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Writes the generated files again. Needs Python only |
@@ -98,6 +100,8 @@ npx @wp-playground/cli@latest server --port=9481 --blueprint=demo/blueprint-loca
 ```
 
 The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. It signs you in. After you sign out, the way back is `/wp-login.php`, as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Third, which is dark.
+
+To look at it from right to left, open the console of the browser on the page and run `document.documentElement.dir = "rtl"`. The text stays in English, and the layout turns around: nothing may stay on the wrong side or leave the window. The stylesheets of WordPress and WooCommerce for right to left load only with such a language, so choose one under **Settings**, **General**, **Site Language** to check a block of theirs.
 
 ## Rules for a change
 
@@ -146,7 +150,7 @@ In one pull request:
 | Which stories a list shows | [The front page](docs/front-page.md), and the lists in the README |
 | A style, palette or typeface | [Styles](docs/styles.md). For a new style, follow [Add a style](docs/develop/add-a-style.md) |
 | A pattern | [Patterns](docs/patterns.md), [Full pages](docs/full-pages.md) or the pages in `docs/shop/`, and the lists in `README.md` and `readme.txt`. For a new one, follow [Add a pattern](docs/develop/add-a-pattern.md) |
-| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. A template needs the address of a page that uses it, such as `npm run test:axe -- /sample-page/`. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
+| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. A template needs the address of a page that uses it, such as `npm run test:axe -- /sample-page/`. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request. [Add a pattern](docs/develop/add-a-pattern.md#6-document-it) says where a new entry goes |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
