@@ -19,9 +19,9 @@ if ( ! function_exists( 'gunnr_unregister_shop_patterns' ) ) :
 	 */
 	function gunnr_unregister_shop_patterns() {
 		$registry = WP_Block_Patterns_Registry::get_instance();
-		foreach ( glob( get_parent_theme_file_path( 'patterns/{shop-*,hidden-shop-*,checkout-header,mini-cart}.php' ), GLOB_BRACE ) as $file ) {
+		foreach ( glob( get_parent_theme_file_path( 'patterns/*.php' ) ) as $file ) {
 			$slug = 'gunnr/' . basename( $file, '.php' );
-			if ( $registry->is_registered( $slug ) ) {
+			if ( preg_match( '#/(?:(?:hidden-)?shop-.*|checkout-header|mini-cart)$#', $slug ) && $registry->is_registered( $slug ) ) {
 				$registry->unregister( $slug );
 			}
 		}
