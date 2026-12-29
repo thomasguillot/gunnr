@@ -380,52 +380,52 @@ pattern("related", "Related Stories", "Three stories from the same section as th
 pattern("section-heading", "Section Heading", "A heading under a rule, and a link at the other end.",
         MAG + ["text"], "heading, title, section, rule, label", head("Around town", '<a href="#">%s</a>' % T("All stories")))
 
-pattern("newsletter", "Newsletter Band", "A sign-up band in the main color of the style. The button is a link: put the sign-up form of your newsletter plugin in its place. Replace the text in brackets.",
+pattern("newsletter", "Newsletter Band", "A sign-up band in the main color of the style. The button is a link: put the sign-up form of your newsletter plugin in its place. The texts are samples: replace them with yours.",
         MAG + ["call-to-action", "banner"], "newsletter, email, subscribe, sign up, band",
         section([columns([
-            column([h(2, "One email, every [Friday]", "is-style-poster")], width="58%"),
-            column([p("[What is in it, in a line or two.] Leave whenever you like.", "is-style-lead"), buttons([button("Get the newsletter"), button("Read the last one", "is-style-outline")]), p("Replace these buttons with the form of your newsletter plugin.", "is-style-small")], width="42%", c="gunnr-end", gap=sp("30")),
+            column([h(2, "One email, every Friday", "is-style-poster")], width="58%"),
+            column([p("The week’s best stories, the ones we argued about and what to do this weekend. Leave whenever you like.", "is-style-lead"), buttons([button("Get the newsletter"), button("Read the last one", "is-style-outline")]), p("Replace these buttons with the form of your newsletter plugin.", "is-style-small")], width="42%", c="gunnr-end", gap=sp("30")),
         ], align="wide", gap=sp("60"))], "is-style-section-color gunnr-textured"))
 
-pattern("pull-quote", "Pull Quote", "A loud quote between two rules, with its speaker. Replace the text in brackets.",
+pattern("pull-quote", "Pull Quote", "A loud quote between two rules, with its speaker. The texts are samples: replace them with yours.",
         MAG + ["testimonials", "text"], "quote, pull quote, citation, interview",
-        quote("[What somebody said, in a sentence that can stand alone.]", "[Name], [when they said it]", align="wide"))
+        quote("We stopped asking who was missing and started asking who was here.", "The director, after opening night", align="wide"))
 
-pattern("photo-essay", "Photo Essay", "A wide picture and two smaller ones, with a caption column that reads as a story. Replace the pictures and the text in brackets.",
+pattern("photo-essay", "Photo Essay", "A wide picture and two smaller ones, with a caption column that reads as a story. The texts and pictures are samples: replace them with yours.",
         MAG + ["gallery"], "photos, gallery, essay, pictures, captions",
         section([
-            group([p("Photo essay", "is-style-label"), h(2, "[A morning at the harbor]", "is-style-poster")], align="wide", gap=sp("30")),
+            group([p("Photo essay", "is-style-label"), h(2, "A morning at the harbor", "is-style-poster")], align="wide", gap=sp("30")),
             art("harbor.jpg", "Drawing of a ferry crossing a harbor at night", "21/9", align="wide"),
             columns([
-                column([p("[What the pictures show, and what happened just before.]", "is-style-lead"), p("Replace the pictures with your own and keep the captions short: where, when, who.", "is-style-small")], width="33.33%", gap=sp("30")),
+                column([p("The first boat leaves at six. By then the fish has been sold and the coffee has been made twice.", "is-style-lead"), p("Replace the pictures with your own and keep the captions short: where, when, who.", "is-style-small")], width="33.33%", gap=sp("30")),
                 column([art("market.jpg", "Drawing of the roof trusses of a market hall over striped stalls", "4/3")], width="33.33%"),
                 column([art("street.jpg", "Drawing of a red bus on a winding road between colored map pins", "4/3")], width="33.33%"),
             ], align="wide", gap=sp("40")),
         ], "is-style-section-ink"))
 
-pattern("author-card", "Author Card", "A writer: initials, name, a short biography and a link to their stories. Replace the text in brackets.",
+pattern("author-card", "Author Card", "A writer: initials, name, a short biography and a link to their stories. The texts are samples: replace them with yours.",
         MAG + ["team", "about"], "author, writer, biography, profile, staff",
-        group([p('<span aria-hidden="true">%s</span>' % X("NW", "initials of: [Name of the writer]"), "gunnr-initials", raw=True), group([h(3, "[Name of the writer]", size="xl"), p("[What the writer covers, and since when. One thing about them that no other biography has.]"), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
+        group([p('<span aria-hidden="true">%s</span>' % X("NW", "initials of: Name of the writer"), "gunnr-initials", raw=True), group([h(3, "Name of the writer", size="xl"), p("Covers the city, the money behind it and the people who sweep up after. Has lived on the same street since 2009."), p('<a href="#">%s</a>' % T("All stories by this writer"), "is-style-small", raw=True)], gap=sp("20"))],
               "gunnr-author", layout=ROW, gap=sp("40")), width=720)
 
-pattern("timeline", "Timeline", "Moments in order, each with its time. Any unit works: years, hours, chapters. Replace the zeros and the text in brackets.",
+pattern("timeline", "Timeline", "Moments in order, each with its time. Any unit works: years, hours, chapters. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "timeline, events, history, dates, chronology",
-        group([head("How it happened"), table(None, [["0000", "[What happened first, and who was there.]"], ["0000", "[What changed it, and for whom.]"], ["0000", "[What came to an end.]"], ["0000", "[Where things stand now.]"]], "is-style-timeline")], gap=sp("40")), width=720)
+        group([head("How it happened"), table(None, [["1931", "The first ferry crosses the harbor, with eleven passengers and a goat."], ["1968", "The bridge opens. The night boat keeps running for the people who live by it."], ["2009", "The last night boat ties up in October."], ["2026", "The city finds the money, and the captain finds her old keys."]], "is-style-timeline")], gap=sp("40")), width=720)
 
-pattern("fact-box", "Fact Box", "What a reader needs in a few lines: where, when, how much. Replace the text in brackets.",
+pattern("fact-box", "Fact Box", "What a reader needs in a few lines: where, when, how much. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "facts, info, details, practical, address, recipe, sidebar",
-        group([h(2, "Good to know", "is-style-label"), table(None, [["Where", "[Place, and which door]"], ["Open", "[Days], [from when until when]"], ["Price", "[Price], or [price] for children"], ["Getting there", "[Bus], or [minutes] on foot"]], "is-style-facts")],
+        group([h(2, "Good to know", "is-style-label"), table(None, [["Where", "Lantern Yard, east gate"], ["Open", "Thursday to Sunday, 8 AM to 2 PM"], ["Price", "Free, and $4 for a bag of pears"], ["Getting there", "Bus 9, or ten minutes on foot from the harbor"]], "is-style-facts")],
               "gunnr-panel", gap=sp("30")), width=720)
 
-pattern("review", "Review", "A verdict with a score, the case for and against, and the details of the thing reviewed. Replace the score and the text in brackets.",
+pattern("review", "Review", "A verdict with a score, the case for and against, and the details of the thing reviewed. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "review, rating, score, stars, verdict, film, book, restaurant, album",
         group([
-            group([p('0 <span class="gunnr-out-of">%s</span>' % T("out of [number]"), "is-style-number", raw=True), group([h(2, "The verdict", "is-style-label"), p("[Your verdict in two sentences: whom it is for, and who can stay at home.]", "is-style-lead")], gap=sp("30"))], "gunnr-verdict", gap=sp("40")),
+            group([p('4 <span class="gunnr-out-of">%s</span>' % T("out of 5"), "is-style-number", raw=True), group([h(2, "The verdict", "is-style-label"), p("A quiet film that trusts you to keep up. It is at its best when nobody is talking.", "is-style-lead")], gap=sp("30"))], "gunnr-verdict", gap=sp("40")),
             columns([
-                column([h(3, X("For", "heading of the points in favor in a review"), raw=True, size="lg"), ul([T("[What works]"), T("[What surprised you]"), T("[What stays with you]")], "is-style-ruled")], gap=sp("20")),
-                column([h(3, X("Against", "heading of the points against in a review"), raw=True, size="lg"), ul([T("[What does not work]"), T("[What is missing]")], "is-style-ruled")], gap=sp("20")),
+                column([h(3, X("For", "heading of the points in favor in a review"), raw=True, size="lg"), ul([T("The light, in every scene"), T("Two leads who listen to each other"), T("An ending that does not explain itself")], "is-style-ruled")], gap=sp("20")),
+                column([h(3, X("Against", "heading of the points against in a review"), raw=True, size="lg"), ul([T("A slow first half hour"), T("One storm too many")], "is-style-ruled")], gap=sp("20")),
             ], gap=sp("40")),
-            table(None, [["Director", "[Name of the director]"], ["Length", "[Number] minutes"], ["In theaters", "[Date]"]], "is-style-facts"),
+            table(None, [["Director", "Name of the director"], ["Length", "104 minutes"], ["In theaters", "Friday"]], "is-style-facts"),
         ], "gunnr-panel gunnr-review", gap=sp("40")), width=720)
 
 
@@ -433,26 +433,26 @@ def figure(number, text):
     return group([p(number, "gunnr-figure", raw=bool(re.fullmatch(r"[\d\s]*", number))), p(text, "gunnr-figure-text")], "gunnr-key", gap=sp("20"))
 
 
-pattern("key-figures", "Key Figures", "Three large numbers, each with a line that says what it counts. Replace the zeros and the text in brackets.",
+pattern("key-figures", "Key Figures", "Three large numbers, each with a line that says what it counts. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "numbers, figures, statistics, data, facts",
-        group([figure("00", "years since [the last time]"), figure("$0.00", "for [one of them], the same as [another]"), figure("000", "[people], and room for [more]")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("40")))
+        group([figure("17", "years since the last night boat"), figure("$2.50", "for a crossing, the same as the bus"), figure("240", "passengers, and room for 30 bicycles")], "gunnr-keys", align="wide", layout=grid(3, "13rem"), gap=sp("40")))
 
 
 def answer(question, reply):
     return group([h(3, question, size="lg"), p(reply)], "gunnr-answer", gap=sp("20"))
 
 
-pattern("question-and-answer", "Questions and Answers", "An interview as questions and answers, with the questions in bold type. Replace the text in brackets.",
+pattern("question-and-answer", "Questions and Answers", "An interview as questions and answers, with the questions in bold type. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "interview, questions, answers, conversation, faq",
         group([
-            answer("[What did you miss most?]", "[An answer in their own words, with something that you can see or hear.]"),
-            answer("[And least?]", "[A short one.]"),
-            answer("[What should somebody know who comes for the first time?]", "[An answer that readers can use, in two or three sentences.]"),
+            answer("What did you miss most?", "The quiet after the engine stops. You hear the ropes, then the gulls, then somebody asking whether this is the right pier."),
+            answer("And least?", "February."),
+            answer("What should a first-time passenger know?", "Stand on the left going out and on the right coming back. The city looks better than it does from anywhere else, and it is out of the wind."),
         ], "gunnr-answers", gap="0"), width=720)
 
-pattern("listings", "Listings", "What is on and when, as a table with dates, events and places. Replace the text in brackets.",
+pattern("listings", "Listings", "What is on and when, as a table with dates, events and places. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "listings, events, calendar, schedule, what is on, agenda, program",
-        group([head("What’s on"), table(["Date", "Event", "Where"], [["[Date]", "[Late opening at a museum]", "[Street]"], ["[Date]", "[Winter market, with soup]", "[Square]"], ["[Date]", "[A concert for two pianos]", "[Hall]"], ["[Date]", "[A walk, how long, and whether dogs may come]", "[Where it starts]"]], "is-style-listings")], align="wide", gap=sp("30")))
+        group([head("What’s on"), table(["Date", "Event", "Where"], [["Fri, Jan 8", "Late opening at the print museum", "Tallow Street"], ["Sat, Jan 9", "Winter market, with soup", "Lantern Yard"], ["Sat, Jan 9", "A concert for two pianos and a kettle", "Old Customs House"], ["Sun, Jan 10", "Harbor walk, three miles, dogs welcome", "Pier 4"]], "is-style-listings")], align="wide", gap=sp("30")))
 
 WORDMARK = group([d("site-logo", width=56, shouldSyncIcon=False), d("site-title", level=0)], "gunnr-wordmark", layout=ROW, gap="0.5rem")
 SEARCH = d("search", label=A("Site search"), showLabel=False, placeholder=A("Search"), buttonText=A("Search"), buttonPosition="button-only", buttonUseIcon=True, c="gunnr-header-search")

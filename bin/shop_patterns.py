@@ -143,18 +143,18 @@ def write(b):
     def offer(what, text, amount, per):
         return group([group([h(3, what, size="xxl"), p(text)], gap="0.25rem"), group([p(amount, "gunnr-figure"), p(per, "gunnr-figure-text")], "gunnr-offer-price", gap="0"), buttons([button("Sign up")])], "gunnr-offer-line")
 
-    home("newsstand", "Shop Home Page, Newsstand", "For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. Replace the zeros and the text in brackets.",
+    home("newsstand", "Shop Home Page, Newsstand", "For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. The texts are samples: replace them with yours, above all what is in brackets.",
          "magazine, issues, subscriptions, covers, books, prints", [
              group([single("gunnr_issue", [
                  image("3/4", "gunnr-front-cover"),
                  group([d("post-title", level=1, isLink=True, c="is-style-poster", **b.NAME),
-                        b.table(None, [["00", "[The first story, and why it comes first]"], ["00", "[The one that people will talk about]"], ["00", "[What something costs, and who pays for it]"], ["00", "[Letters, one of them angry]"]], "is-style-contents"),
+                        b.table(None, [["12", "The first story, and why it comes first"], ["34", "The one that people will talk about"], ["58", "What something costs, and who pays for it"], ["72", "Letters, one of them angry"]], "is-style-contents"),
                         group([PRICE, BUY, buttons([button("Subscribe", "is-style-outline", href="#subscribe")])], "gunnr-buy-line gunnr-lead-buy", layout=b.WRAP, gap="0.75rem 1.25rem")], "gunnr-front-text", gap=sp("40")),
              ], "gunnr-newsstand-front")], cls("gunnr-shop-part gunnr-one-product gunnr-opening", COLOR), align="full", layout=b.PAGE, margin=b.ZERO, pad={"top": sp("50"), "bottom": sp("50")}),
              part([head("Subscribe").replace('<h2 class="', '<h2 id="subscribe" class="'), group([
-                 offer("Digital", "[What it opens, such as every story on the site.]", "$00", "a month"),
-                 offer("Print and digital", "[How many issues a year], and all of the above.", "$00", "a year"),
-                 offer("Everything we print", "All of the above, and [what nobody else gets].", "$00", "a year"),
+                 offer("Digital", "[Every story] on the site, and [every issue] as a file.", "$5", "a month"),
+                 offer("Print and digital", "[Four] issues a year through your door, and all of the above.", "$60", "a year"),
+                 offer("Everything we print", "All of the above, and [our book of the year before the shop has it].", "$90", "a year"),
              ], align="wide", gap="0")]),
              when("$gunnr_row", stocked([row_head("$gunnr_row"), products(b.product_card(3, "md", "3/4"), 6, 6, "gunnr-shelf gunnr-rack", key=1, gunnrShop="rest", taxQuery="@!gunnr_row_tax!@", **NEWEST, **ANY_STOCK)], PAPER)),
              when("$gunnr_rows", part([columns([

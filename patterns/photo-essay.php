@@ -5,7 +5,7 @@
  * Categories: gunnr, gallery
  * Keywords: photos, gallery, essay, pictures, captions
  * Viewport width: 1280
- * Description: A wide picture and two smaller ones, with a caption column that reads as a story. Replace the pictures and the text in brackets.
+ * Description: A wide picture and two smaller ones, with a caption column that reads as a story. The texts and pictures are samples: replace them with yours.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -19,7 +19,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"className":"is-style-poster"} -->
-<h2 class="wp-block-heading is-style-poster"><?php esc_html_e( '[A morning at the harbor]', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading is-style-poster"><?php esc_html_e( 'A morning at the harbor', 'gunnr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
@@ -30,7 +30,7 @@
 <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( '[What the pictures show, and what happened just before.]', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'The first boat leaves at six. By then the fish has been sold and the coffee has been made twice.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-small"} -->

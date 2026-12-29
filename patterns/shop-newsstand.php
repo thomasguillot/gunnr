@@ -5,7 +5,7 @@
  * Categories: gunnr-shop
  * Keywords: magazine, issues, subscriptions, covers, books, prints, shop, home page
  * Viewport width: 1280
- * Description: For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. Replace the zeros and the text in brackets.
+ * Description: For a magazine that sells itself: the newest issue on the main color of the style, subscriptions with large prices, a rack of older issues, and rows for two other categories. The texts are samples: replace them with yours, above all what is in brackets.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -27,7 +27,7 @@ $gunnr_second_tax = isset( $gunnr_rows[1] ) ? $gunnr_rows[1]['tax'] : '{}';
 <div class="wp-block-group gunnr-front-text"><!-- wp:post-title {"level":1,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title","className":"is-style-poster"} /-->
 
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-contents"} -->
-<figure class="wp-block-table is-style-contents"><table><tbody><tr><td>00</td><td><?php esc_html_e( '[The first story, and why it comes first]', 'gunnr' ); ?></td></tr><tr><td>00</td><td><?php esc_html_e( '[The one that people will talk about]', 'gunnr' ); ?></td></tr><tr><td>00</td><td><?php esc_html_e( '[What something costs, and who pays for it]', 'gunnr' ); ?></td></tr><tr><td>00</td><td><?php esc_html_e( '[Letters, one of them angry]', 'gunnr' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-contents"><table><tbody><tr><td>12</td><td><?php esc_html_e( 'The first story, and why it comes first', 'gunnr' ); ?></td></tr><tr><td>34</td><td><?php esc_html_e( 'The one that people will talk about', 'gunnr' ); ?></td></tr><tr><td>58</td><td><?php esc_html_e( 'What something costs, and who pays for it', 'gunnr' ); ?></td></tr><tr><td>72</td><td><?php esc_html_e( 'Letters, one of them angry', 'gunnr' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:group {"className":"gunnr-buy-line gunnr-lead-buy","style":{"spacing":{"blockGap":"0.75rem 1.25rem"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
@@ -60,13 +60,13 @@ $gunnr_second_tax = isset( $gunnr_rows[1] ) ? $gunnr_rows[1]['tax'] : '{}';
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[What it opens, such as every story on the site.]', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[Every story] on the site, and [every issue] as a file.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"gunnr-offer-price","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-offer-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '$00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '$5', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -88,13 +88,13 @@ $gunnr_second_tax = isset( $gunnr_rows[1] ) ? $gunnr_rows[1]['tax'] : '{}';
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[How many issues a year], and all of the above.', 'gunnr' ); ?></p>
+<p><?php esc_html_e( '[Four] issues a year through your door, and all of the above.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"gunnr-offer-price","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-offer-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '$00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '$60', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -116,13 +116,13 @@ $gunnr_second_tax = isset( $gunnr_rows[1] ) ? $gunnr_rows[1]['tax'] : '{}';
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'All of the above, and [what nobody else gets].', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'All of the above, and [our book of the year before the shop has it].', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"gunnr-offer-price","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-offer-price"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '$00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '$90', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->

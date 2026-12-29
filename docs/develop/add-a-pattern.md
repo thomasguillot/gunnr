@@ -24,9 +24,9 @@ Ask where somebody will look for it: in a story, on a page, or for a whole page.
 Copy the pattern that is most like yours. `key-figures` is a short one. Bus Times goes below it in `bin/build-patterns.py`:
 
 ```python
-pattern("bus-times", "Bus Times", "When the last buses leave, as a table with the line, the time and the stop. Replace the zeros and the text in brackets.",
+pattern("bus-times", "Bus Times", "When the last buses leave, as a table with the line, the time and the stop. The texts are samples: replace them with yours.",
         PARTS_OF + ["text"], "bus, timetable, departures, way home",
-        group([head("The last bus home"), table(["Line", "Time", "Stop"], [["00", "0:00", "[Stop]"], ["00", "0:00", "[Stop]"]], "is-style-listings")], align="wide", gap=sp("30")))
+        group([head("The last bus home"), table(["Line", "Time", "Stop"], [["4", "10:52 PM", "Tallow Street"], ["11", "11:20 PM", "Pier 4"]], "is-style-listings")], align="wide", gap=sp("30")))
 ```
 
 - **Slug.** It is saved in the posts of sites, so it never changes. `page()` puts `page-` in front of it, and `home()` and `piece()` put `shop-`.
@@ -36,7 +36,7 @@ pattern("bus-times", "Bus Times", "When the last buses leave, as a table with th
 - **Lists.** `query()` with `card()` lists stories, and `products()` with `product_card()` lists products. The [README](../../README.md#structure) says what `key` and `gunnrShop` do.
 - **Color.** Use a section style, such as `is-style-section-deep`, and no color of your own.
 - **Heading.** `head()` writes a level 2 heading, and what is under it uses level 3. Only the first section of a whole page has a level 1 heading.
-- **Sample text.** Write it for any magazine, not for one about soccer. Put in brackets what a site could publish by accident as its own promise or news: prices, terms, times, places, and what somebody said. Say what goes there, such as `[Where to, how long it takes and what it costs.]`, in about as many words as the real text has. Numbers are zeros, such as `$00`. The description ends with what to replace.
+- **Sample text.** Write it for any magazine, not for one about soccer. Invent every name, and search the web for a new one first. Make it good: people choose a pattern by its look, so headlines, numbers, prices and quotes read like real ones. The description ends with a few words that say to replace them. Put brackets only around words that would bind a site when somebody publishes them by accident, such as `Stop when you like` beside a price. [Decisions](../../AGENTS.md#decisions) lists them. Never put brackets in a headline or a button.
 - **Version.** The build writes `@since Gunnr 1.0.0` into the file. Leave that, and say in the pull request that the pattern is new. A maintainer sets the version of the release, with `since="1.2.0"` in the call.
 
 Then write the files:

@@ -5,7 +5,7 @@
  * Categories: gunnr-pages, services
  * Keywords: advertise, advertising, ads, sponsors, rates, media kit, audience, full page
  * Viewport width: 1280
- * Description: A page for advertisers: how many people read you, the places with their sizes and prices, and what you say no to. Replace the zeros and the text in brackets.
+ * Description: A page for advertisers: how many people read you, the places with their sizes and prices, and what you say no to. The texts are samples: replace them with yours.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -22,7 +22,7 @@
 
 <!-- wp:column {"width":"42%","className":"gunnr-end","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column gunnr-end" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( 'Not in it. [Who sees a story before your readers do, and who does not.]', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'Not in it. No sponsor sees a story before our readers do, and that is why our readers are here.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -32,7 +32,7 @@
 <div class="wp-block-group alignfull gunnr-page-part" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"align":"wide","className":"gunnr-keys","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"13rem"}} -->
 <div class="wp-block-group alignwide gunnr-keys"><!-- wp:group {"className":"gunnr-key","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-key"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '00k', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '61k', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -42,7 +42,7 @@
 
 <!-- wp:group {"className":"gunnr-key","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-key"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0,000', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '8,140', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
@@ -52,11 +52,11 @@
 
 <!-- wp:group {"className":"gunnr-key","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-key"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0,000', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '7,900', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
-<p class="gunnr-figure-text"><?php esc_html_e( 'open the newsletter', 'gunnr' ); ?></p>
+<p class="gunnr-figure-text"><?php esc_html_e( 'open the Friday email, on a Friday', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -70,7 +70,7 @@
 <!-- /wp:group -->
 
 <!-- wp:table {"hasFixedLayout":false,"align":"wide","className":"gunnr-rates"} -->
-<figure class="wp-block-table alignwide gunnr-rates"><table><thead><tr><th><?php esc_html_e( 'Place', 'gunnr' ); ?></th><th><?php esc_html_e( 'Size', 'gunnr' ); ?></th><th><?php esc_html_e( 'Price', 'gunnr' ); ?></th></tr></thead><tbody><tr><th scope="row"><?php esc_html_e( 'Under the lead story', 'gunnr' ); ?></th><td><?php esc_html_e( '[Size], and [size] on a phone', 'gunnr' ); ?></td><td><?php esc_html_e( '$000 a week', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'Between two sections', 'gunnr' ); ?></th><td><?php esc_html_e( '[Size], and [size] on a phone', 'gunnr' ); ?></td><td><?php esc_html_e( '$000 a week', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'The newsletter', 'gunnr' ); ?></th><td><?php esc_html_e( '[One picture, and how many words]', 'gunnr' ); ?></td><td><?php esc_html_e( '$000 an issue', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'Inside back cover', 'gunnr' ); ?></th><td><?php esc_html_e( '[Size], in color', 'gunnr' ); ?></td><td><?php esc_html_e( '$0,000 an issue', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'Beside the letters', 'gunnr' ); ?></th><td><?php esc_html_e( '[Size], in black and white', 'gunnr' ); ?></td><td><?php esc_html_e( '$000 an issue', 'gunnr' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table alignwide gunnr-rates"><table><thead><tr><th><?php esc_html_e( 'Place', 'gunnr' ); ?></th><th><?php esc_html_e( 'Size', 'gunnr' ); ?></th><th><?php esc_html_e( 'Price', 'gunnr' ); ?></th></tr></thead><tbody><tr><th scope="row"><?php esc_html_e( 'Under the lead story', 'gunnr' ); ?></th><td><?php esc_html_e( '970 by 250, and 320 by 100 on a phone', 'gunnr' ); ?></td><td><?php esc_html_e( '$900 a week', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'Between two sections', 'gunnr' ); ?></th><td><?php esc_html_e( '970 by 250, and 300 by 250 on a phone', 'gunnr' ); ?></td><td><?php esc_html_e( '$600 a week', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'The Friday email', 'gunnr' ); ?></th><td><?php esc_html_e( 'One picture and 40 words', 'gunnr' ); ?></td><td><?php esc_html_e( '$450 an issue', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'Inside back cover', 'gunnr' ); ?></th><td><?php esc_html_e( '8.5 by 11 inches, in color', 'gunnr' ); ?></td><td><?php esc_html_e( '$1,400 an issue', 'gunnr' ); ?></td></tr><tr><th scope="row"><?php esc_html_e( 'Beside the letters', 'gunnr' ); ?></th><td><?php esc_html_e( 'Half a page, in black and white', 'gunnr' ); ?></td><td><?php esc_html_e( '$500 an issue', 'gunnr' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->
 
@@ -84,7 +84,7 @@
 
 <!-- wp:column {"width":"58%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column" style="flex-basis:58%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( '[What you never take money for, such as stories written by the person who pays for them.]', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'Betting, anything that moves while people read, and stories written by the person who pays for them.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

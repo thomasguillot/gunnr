@@ -5,7 +5,7 @@
  * Categories: gunnr-pages, banner
  * Keywords: event, program, schedule, tickets, conference, festival, talks, workshop, full page
  * Viewport width: 1280
- * Description: A page for an event with several parts: the name on a block of color across a picture, then the program with large times beside a box with prices. The button is a link: point it at a page or a product. Replace the zeros and the text in brackets.
+ * Description: A page for an event with several parts: the name on a block of color across a picture, then the program with large times beside a box with prices. The button is a link: point it at a page or a product. The texts are samples: replace them with yours, above all what is in brackets.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -20,12 +20,12 @@
 
 <!-- wp:group {"className":"gunnr-highlight","layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-highlight"><!-- wp:heading {"level":1,"className":"is-style-highlight"} -->
-<h1 class="wp-block-heading is-style-highlight"><?php esc_html_e( '[Three talks and a pot of soup]', 'gunnr' ); ?></h1>
+<h1 class="wp-block-heading is-style-highlight"><?php esc_html_e( 'Three talks and a pot of soup', 'gunnr' ); ?></h1>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( '[What it is about, and who speaks.] [Day and date], at [place].', 'gunnr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'Three talks about the city, by the people who take the bus across it. Friday, January 8, at the Old Customs House.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -39,7 +39,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-facts"} -->
-<figure class="wp-block-table is-style-facts"><table><tbody><tr><td><?php esc_html_e( 'One seat', 'gunnr' ); ?></td><td><?php esc_html_e( '$00', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'With a subscription', 'gunnr' ); ?></td><td><?php esc_html_e( '$00', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'Four seats', 'gunnr' ); ?></td><td><?php esc_html_e( '$00', 'gunnr' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-facts"><table><tbody><tr><td><?php esc_html_e( 'One seat', 'gunnr' ); ?></td><td><?php esc_html_e( '$12', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'With a subscription', 'gunnr' ); ?></td><td><?php esc_html_e( '$8', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'Four seats', 'gunnr' ); ?></td><td><?php esc_html_e( '$40', 'gunnr' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:buttons {"className":"gunnr-wide-button"} -->
@@ -49,11 +49,11 @@
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph {"className":"gunnr-seats"} -->
-<p class="gunnr-seats"><?php esc_html_e( '[Number] of [number] seats left', 'gunnr' ); ?></p>
+<p class="gunnr-seats"><?php esc_html_e( '46 of 140 seats left', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
-<p class="gunnr-figure-text"><?php esc_html_e( '[Place, street and number]. [How to get in with a wheelchair.]', 'gunnr' ); ?></p>
+<p class="gunnr-figure-text"><?php esc_html_e( 'Old Customs House, [3 Pier Street]. There is a ramp on the river side.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-small"} -->
@@ -66,41 +66,41 @@
 <div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0:00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '7:00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( '[Doors, and soup]', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Doors, and soup', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[What is open, and until when.]', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'The kitchen opens first, and closes when the pot is empty.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0:00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '7:30', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( '[The first talk]', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'The night boat, by its captain', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[What it is about, in a line.]', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'Seventeen years without a crossing, and what the harbor sounds like now.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-initials gunnr-initials-small"} -->
-<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NS', 'initials of: [Name of the first speaker]', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NC', 'initials of: Name of the captain', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
-<p class="gunnr-figure-text"><?php esc_html_e( '[Name of the first speaker]', 'gunnr' ); ?></p>
+<p class="gunnr-figure-text"><?php esc_html_e( 'Name of the captain', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -108,25 +108,25 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0:00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '8:15', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( '[The second talk, with volunteers]', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'How to read a city budget, with volunteers', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[What it is about, and whom you need.]', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'We need three people who can add, and one who can argue.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-initials gunnr-initials-small"} -->
-<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NS', 'initials of: [Name of the second speaker]', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NR', 'initials of: Name of the reporter', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
-<p class="gunnr-figure-text"><?php esc_html_e( '[Name of the second speaker]', 'gunnr' ); ?></p>
+<p class="gunnr-figure-text"><?php esc_html_e( 'Name of the reporter', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -134,25 +134,25 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0:00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '9:00', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( '[The third talk]', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Nineteen buses, one flask', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[What it is about, and what there is to see.]', 'gunnr' ); ?></p>
+<p><?php esc_html_e( 'Slides, a map and the longest line in town.', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"gunnr-initials gunnr-initials-small"} -->
-<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NS', 'initials of: [Name of the third speaker]', 'gunnr' ); ?></span></p>
+<p class="gunnr-initials gunnr-initials-small"><span aria-hidden="true"><?php echo esc_html_x( 'NP', 'initials of: Name of the photographer', 'gunnr' ); ?></span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"gunnr-figure-text"} -->
-<p class="gunnr-figure-text"><?php esc_html_e( '[Name of the third speaker]', 'gunnr' ); ?></p>
+<p class="gunnr-figure-text"><?php esc_html_e( 'Name of the photographer', 'gunnr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -160,12 +160,12 @@
 
 <!-- wp:group {"className":"gunnr-talk","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-talk"><!-- wp:paragraph {"className":"gunnr-figure"} -->
-<p class="gunnr-figure"><?php esc_html_e( '0:00', 'gunnr' ); ?></p>
+<p class="gunnr-figure"><?php esc_html_e( '9:45', 'gunnr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( '[Questions, and the end]', 'gunnr' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Questions, then everybody helps with the chairs', 'gunnr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

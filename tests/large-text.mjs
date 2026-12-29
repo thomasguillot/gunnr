@@ -50,6 +50,14 @@ try {
 			if ( response.status() !== 200 ) {
 				problems.push( `${ name } answered ${ response.status() }` );
 			}
+			// The sample has one digit, and 30 is the widest date.
+			await page.evaluate( () => {
+				for ( const day of window.document.querySelectorAll(
+					'.gunnr-day'
+				) ) {
+					day.textContent = '30';
+				}
+			} );
 			for ( const width of WIDTHS ) {
 				await page.setViewportSize( { width, height: 900 } );
 				const reaches = await page.evaluate(

@@ -5,7 +5,7 @@
  * Categories: gunnr-story-parts, text
  * Keywords: listings, events, calendar, schedule, what is on, agenda, program
  * Viewport width: 1280
- * Description: What is on and when, as a table with dates, events and places. Replace the text in brackets.
+ * Description: What is on and when, as a table with dates, events and places. The texts are samples: replace them with yours.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -20,6 +20,6 @@
 <!-- /wp:group -->
 
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-listings"} -->
-<figure class="wp-block-table is-style-listings"><table><thead><tr><th><?php esc_html_e( 'Date', 'gunnr' ); ?></th><th><?php esc_html_e( 'Event', 'gunnr' ); ?></th><th><?php esc_html_e( 'Where', 'gunnr' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( '[Date]', 'gunnr' ); ?></td><td><?php esc_html_e( '[Late opening at a museum]', 'gunnr' ); ?></td><td><?php esc_html_e( '[Street]', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '[Date]', 'gunnr' ); ?></td><td><?php esc_html_e( '[Winter market, with soup]', 'gunnr' ); ?></td><td><?php esc_html_e( '[Square]', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '[Date]', 'gunnr' ); ?></td><td><?php esc_html_e( '[A concert for two pianos]', 'gunnr' ); ?></td><td><?php esc_html_e( '[Hall]', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( '[Date]', 'gunnr' ); ?></td><td><?php esc_html_e( '[A walk, how long, and whether dogs may come]', 'gunnr' ); ?></td><td><?php esc_html_e( '[Where it starts]', 'gunnr' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-listings"><table><thead><tr><th><?php esc_html_e( 'Date', 'gunnr' ); ?></th><th><?php esc_html_e( 'Event', 'gunnr' ); ?></th><th><?php esc_html_e( 'Where', 'gunnr' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'Fri, Jan 8', 'gunnr' ); ?></td><td><?php esc_html_e( 'Late opening at the print museum', 'gunnr' ); ?></td><td><?php esc_html_e( 'Tallow Street', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'Sat, Jan 9', 'gunnr' ); ?></td><td><?php esc_html_e( 'Winter market, with soup', 'gunnr' ); ?></td><td><?php esc_html_e( 'Lantern Yard', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'Sat, Jan 9', 'gunnr' ); ?></td><td><?php esc_html_e( 'A concert for two pianos and a kettle', 'gunnr' ); ?></td><td><?php esc_html_e( 'Old Customs House', 'gunnr' ); ?></td></tr><tr><td><?php esc_html_e( 'Sun, Jan 10', 'gunnr' ); ?></td><td><?php esc_html_e( 'Harbor walk, three miles, dogs welcome', 'gunnr' ); ?></td><td><?php esc_html_e( 'Pier 4', 'gunnr' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->
