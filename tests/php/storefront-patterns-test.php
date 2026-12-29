@@ -519,6 +519,24 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Somebody can look at the shop while WooCommerce still writes the change.
+	 *
+	 * @testWith ["save_post_product"]
+	 *           ["woocommerce_product_set_stock_status"]
+	 *           ["woocommerce_variation_set_stock_status"]
+	 *
+	 * @group shop
+	 *
+	 * @param string $change Action after the change.
+	 */
+	public function test_the_discount_is_dropped_again_at_the_end_of_the_request( $change ) {
+		remove_action( 'shutdown', 'gunnr_forget_top_discount' );
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- the actions of WordPress and WooCommerce above.
+		do_action( $change, 1, get_post( self::factory()->post->create() ), true );
+		$this->assertNotFalse( has_action( 'shutdown', 'gunnr_forget_top_discount' ) );
+	}
+
+	/**
 	 * The table has a column for the stock, which WooCommerce leaves empty when nobody counts.
 	 *
 	 * @group shop

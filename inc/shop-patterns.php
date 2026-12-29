@@ -706,12 +706,18 @@ if ( ! function_exists( 'gunnr_forget_top_discount' ) ) :
 	 * Looks for the largest discount again after somebody has saved a product, or its
 	 * stock status has changed. A sale that leaves some in stock changes neither.
 	 *
+	 * WooCommerce updates its table after most of these changes, and a visit in between
+	 * would keep the old answer. So it is dropped again at the end of the request.
+	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @return void
 	 */
 	function gunnr_forget_top_discount() {
 		delete_transient( 'gunnr_top_discount' );
+		if ( ! doing_action( 'shutdown' ) ) {
+			add_action( 'shutdown', 'gunnr_forget_top_discount' );
+		}
 	}
 endif;
 add_action( 'save_post_product', 'gunnr_forget_top_discount' );
@@ -743,9 +749,6 @@ if ( ! function_exists( 'gunnr_watch_prices' ) ) :
 	/**
 	 * Looks for it again after a price has changed. An order changes the stock only.
 	 *
-	 * WooCommerce notes the price in its table after this, so the answer is dropped a
-	 * second time at the end of the request.
-	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @param int|int[] $meta_id   ID of the entry.
@@ -756,7 +759,6 @@ if ( ! function_exists( 'gunnr_watch_prices' ) ) :
 	function gunnr_watch_prices( $meta_id, $object_id, $meta_key ) {
 		if ( in_array( $meta_key, array( '_price', '_regular_price' ), true ) ) {
 			gunnr_forget_top_discount();
-			add_action( 'shutdown', 'gunnr_forget_top_discount' );
 		}
 	}
 endif;
