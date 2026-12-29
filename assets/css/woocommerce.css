@@ -2581,7 +2581,7 @@ main:has(> .gunnr-to-read) {
 @media (max-width: 18em) {
 
 	:root .gunnr-rack.gunnr-rack .wc-block-product-template.wc-block-product-template {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(max(4rem, 40%), 1fr));
 	}
 
 	:root .wp-block-woocommerce-mini-cart-contents.wp-block-woocommerce-mini-cart-contents h2.wc-block-mini-cart__title {
@@ -2625,5 +2625,25 @@ main:has(> .gunnr-to-read) {
 
 	:root .gunnr-shop-columns {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:root .wp-block-woocommerce-product-collection:not(.gunnr-rack, .gunnr-table) .wc-block-product-template.wc-block-product-template {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gunnr-shop-bar > * {
+		max-width: 100%;
+		min-width: 0;
+	}
+
+	.gunnr-shop-bar > .wc-block-catalog-sorting {
+		flex-basis: 100%;
+	}
+
+	:root .wc-block-product-filters__open-overlay {
+		height: auto;
+		max-width: 100%;
+		min-height: 2.75rem;
+		white-space: normal;
 	}
 }

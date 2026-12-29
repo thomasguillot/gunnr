@@ -941,8 +941,13 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.gunnr-panel-row {
+	.gunnr-panel-row,
+	.gunnr-offer-line {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gunnr-offer-price {
+		text-align: start;
 	}
 
 	:root .gunnr-discount.gunnr-discount {

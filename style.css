@@ -1869,6 +1869,21 @@ textarea {
 	.is-style-facts :is(th, td):last-child {
 		overflow-wrap: break-word;
 	}
+
+	.is-style-contents td {
+		font-size: 1.25rem;
+	}
+
+	.is-style-contents td:first-child {
+		font-size: 1.5rem;
+		padding-inline-end: 0.5rem;
+		width: 2.5rem;
+	}
+
+	.wp-block-post-comments-form input[type="submit"] {
+		max-width: 100%;
+		white-space: normal;
+	}
 }
 
 @media (width > 37.5em) {
