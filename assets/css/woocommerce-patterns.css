@@ -581,6 +581,19 @@
 	line-height: 0.85;
 }
 
+:root .gunnr-spread-text .gunnr-product-price:has(del) :is(.wp-block-woocommerce-product-price, .wc-block-components-product-price) {
+	display: contents;
+}
+
+:root .gunnr-spread-text .gunnr-product-price .wc-block-components-product-price del {
+	padding-inline-end: 5rem;
+}
+
+:root .gunnr-spread-text .gunnr-product-price:has(del) > .gunnr-product-price-note {
+	margin-inline-start: -5rem;
+	order: 3;
+}
+
 .gunnr-spread-text .gunnr-highlight {
 	isolation: isolate;
 	margin-inline-start: clamp(-14rem, -15vw, -4rem);
