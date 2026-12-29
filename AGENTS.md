@@ -12,7 +12,7 @@ Gunnr is a WordPress block theme for magazines and blogs, with an optional shop.
 | Palette, typeset | `styles/colors/`, `styles/typography/` | The colors or the lettering of a style alone |
 | Color, Deep, Ink, Paper | `section-*` | Section styles of the Group block |
 | Print | `print` | The duotone that a style puts on story pictures |
-| Gunnr, Gunnr Pages, Gunnr Story Parts | `gunnr`, `gunnr-pages`, `gunnr-story-parts` | The groups of patterns |
+| Gunnr, Gunnr Pages, Gunnr Story Parts, Gunnr Shop | `gunnr`, `gunnr-pages`, `gunnr-story-parts`, `gunnr-shop` | The groups of patterns. The last one is there with WooCommerce only |
 
 - Say story for a post and section for a category, in docs and in the demo.
 - Say style. Kit is where the names come from, and not a word on the screen.
@@ -25,7 +25,7 @@ Gunnr is a WordPress block theme for magazines and blogs, with an optional shop.
 | Path | What it holds |
 | --- | --- |
 | `bin/build-theme-json.py` | Writes `theme.json` and everything in `styles/` |
-| `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/`. The full pages are in `bin/page_patterns.py` |
+| `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/`. The full pages are in `bin/page_patterns.py`, the shop patterns in `bin/shop_patterns.py` |
 | `style.css`, `assets/` | What `theme.json` cannot say, and the typefaces. By hand |
 | `functions.php` | Loads files, and picks the stories of each list. By hand |
 | `inc/` | What the full pages and the shop need, and what hides the shop without WooCommerce. By hand |
@@ -77,7 +77,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, and the full pages in every style |
-| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, the filters by keyboard, and a purchase |
+| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, the filters by keyboard, a purchase, and the shop patterns with 0 to 240 products |
 | `npm test` | All tests, also those above |
 
 - The tests empty the tables of that database. Never point them at one that matters.
@@ -116,9 +116,20 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 - the slugs of colors, sizes, typefaces, spaces and duotones
 - the slugs of block styles, which are classes in posts: `is-style-section-ink`
 - the names of block bindings: `gunnr/issue-number`
-- the `gunnr` key in the query of a Query Loop, and the classes that `functions.php` and the files in `inc/` read. The [README](README.md#structure) lists both
+- the `gunnr` key in the query of a Query Loop, `gunnrShop` in that of a Product Collection, and the classes that `functions.php` and the files in `inc/` read. The [README](README.md#structure) lists them
 
 File names in `styles/` may change. The slug inside may not.
+
+## Decisions
+
+These are on purpose. Open an issue before you change one.
+
+- **Five styles, named after kits.** Each is a whole look. There are no pairs for day and night: Third and Fourth are dark, and the section style Ink turns the colors of any style around.
+- **The shop patterns are in Gunnr Shop only**, and in no other group of Gunnr. A magazine without a shop does not see them.
+- **Full pages and shop home pages bring their main heading.** The title of the page then hides by itself, and nobody has to pick a template.
+- **One template for the lists of all shops.** The second one, with the filters beside the list, is for hundreds of products. People pick it in the editor, and it never shows by itself.
+- **Products to read have a template of their own**, Product, to Read. It is for issues, books and subscriptions, and no product gets it by itself.
+- **Texts in patterns are true for any site.** What only the shop can know, such as a number, a discount or a best seller, comes from the shop. Best sellers are those of all time, so never write of this week or this month.
 
 ## What changes together
 
@@ -130,7 +141,7 @@ In one pull request:
 | Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. The website makes the file when it is built after the release, from `style.css` and the pages, so never edit it. Its other facts are in [the repository of the website](https://github.com/thomasguillot/gunnr-site), and change there in a pull request of their own: the tagline in `family.json`, and what else is needed, the license and the group and order of the pages in `site.config.mjs` |
 | Which stories a list shows | [The front page](docs/front-page.md), and the lists in the README |
 | A style, palette or typeface | [Styles](docs/styles.md), and the steps under [Add a style](README.md#add-a-style) |
-| A pattern | [Patterns](docs/patterns.md) or [Full pages](docs/full-pages.md), and the lists in `README.md` and `readme.txt` |
+| A pattern | [Patterns](docs/patterns.md), [Full pages](docs/full-pages.md) or the pages in `docs/shop/`, and the lists in `README.md` and `readme.txt` |
 | A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |

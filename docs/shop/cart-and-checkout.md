@@ -8,7 +8,7 @@ This page is for shop owners. After it, you can change these pages without break
 | --- | --- |
 | The cart in the header | Opens beside the page. **Checkout** goes straight on, **Cart** opens the page |
 | **Cart** | What is in it, the total, and a row of cross-sells |
-| **Checkout** | A header of its own, with your name and a way back to the cart. No menu, no search |
+| **Checkout** | A header of its own, with your name and a way back to the cart. No menu, no search. Below it only the pages that a buyer needs |
 | **Order Confirmation** | What was ordered, where it goes, and your newest story to read |
 | **My Account** | The menu beside the page, or above it on a phone |
 
@@ -17,5 +17,7 @@ This page is for shop owners. After it, you can change these pages without break
 The design is in the templates **Page: Cart**, **Page: Checkout**, **Order Confirmation** and **Page My Account**, under **Appearance**, **Editor**, **Templates**. The steps of the checkout and the fields in it are on the page itself: go to **Pages** and edit **Checkout**. Select a block to see its settings.
 
 The header of the checkout is the template part **Header, Checkout**, and the panel of the cart is **Mini-Cart**.
+
+The line at the bottom of the checkout lists your pages for returns, terms and privacy, as you have picked them in the settings of WooCommerce and WordPress, and the page with the address `contact`.
 
 The checkout shows the ways to pay and to ship that you turn on under **WooCommerce**, **Settings**. Buy something yourself before you open the shop.

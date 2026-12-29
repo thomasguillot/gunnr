@@ -11,7 +11,7 @@ There is no bundler. The folder is the theme, and you can edit the CSS and the P
 | Script | Writes |
 | --- | --- |
 | `bin/build-theme-json.py` | `theme.json` and everything in `styles/` |
-| `bin/build-patterns.py` | `patterns/`, `templates/` and `parts/`. The full pages are in `bin/page_patterns.py`, which it runs |
+| `bin/build-patterns.py` | `patterns/`, `templates/` and `parts/`. The full pages are in `bin/page_patterns.py` and the shop patterns in `bin/shop_patterns.py`, which it runs |
 
 Do not edit those files by hand. The next run overwrites them, and deletes files it did not write. Change the script, then run it from the theme folder:
 
@@ -29,7 +29,7 @@ They need Python 3.10 or later and nothing else. `npm run build` runs both.
 - **Something `theme.json` cannot express:** `style.css`.
 - **Which stories a list shows:** `functions.php`.
 - **The full pages:** `bin/page_patterns.py` for the blocks, `assets/css/pages.css` for what `theme.json` cannot say, and `inc/pages.php`.
-- **The shop:** `inc/woocommerce.php` and the three stylesheets in `assets/css/` that start with `woocommerce`. See [below](#how-the-shop-works).
+- **The shop:** `inc/woocommerce.php`, `inc/shop-patterns.php` for its patterns, and the four stylesheets in `assets/css/` that start with `woocommerce`. See [below](#how-the-shop-works).
 - **The blocks of Gaffr:** `assets/css/gaffr.css`, which only loads with that plugin. Their type, and that of the results of Gaffr Racing, is in `gaffr()` in `bin/build-theme-json.py`.
 
 The [README](../../README.md#structure) has the full list, with every function, the classes that `functions.php` reads and the places a story list can have.
@@ -63,6 +63,7 @@ In Event Page, Program the prices come before the program, because a phone shows
 | `woocommerce.css` | Every page while WooCommerce is active, because the cart is in the header |
 | `woocommerce-checkout.css` | The cart, the checkout and the confirmation |
 | `woocommerce-account.css` | The account, and the three above |
+| `woocommerce-patterns.css` | Pages and stories with a shop pattern |
 
 They use the custom properties of the style, so none of them has a rule for one style.
 
@@ -73,6 +74,14 @@ Some things are done in an unusual way, for a reason:
 - **The name on a block of color** takes the place of the placeholder that WooCommerce shows. In a list it is in the link of the picture. On the page of a product it is the title itself.
 - **Prices and descriptions beside the choices** in Product, to Read are a list of their own, with the buttons of WooCommerce laid over it. WooCommerce draws those buttons again in the browser and keeps only their name.
 - **Cross-sells** are in the Cart template, so that they can be the full width of the page. The list that WooCommerce puts inside the Cart block is left out.
+
+Every section of a shop pattern has the class `gunnr-shop-part`. `inc/shop-patterns.php` asks for the stylesheet when one is printed, and `inc/no-woocommerce.php` leaves the section out, because WordPress prints what is inside a block that it does not know.
+
+- **Which products.** A list can say which place it has, in the key `gunnrShop` of its `query`, as the lists of stories do with `gunnr`. The [README](../../README.md#structure) has the places.
+- **Which categories.** The rows of a home page take theirs when somebody adds the pattern, and name the categories below them, because neither the editor nor WooCommerce looks for those. The blocks of color ask for them on every visit.
+- **The main heading.** Three home pages start with the name of a product as level 1 heading. A filter tells `inc/pages.php` so, as long as there is a product.
+- **One product.** It is chosen when somebody adds the pattern, because the Product block needs an ID.
+- **Rules with `div:has()` and `[style*="none"]`** are for the editor. It puts a product into two more elements, and a hidden copy of the first category into the list.
 
 In `bin/build-patterns.py`, `product_card()`, `products()` and `shelf()` write a card, a list and a row of products with its heading. Use them for any new pattern with products.
 

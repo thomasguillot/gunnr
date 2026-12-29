@@ -31,5 +31,6 @@ Round prices show without decimals: $48, not $48.00. The cart and the checkout a
 
 ## Next
 
+- [Shop home pages](shop-home-pages.md)
 - [Lists of products](lists-of-products.md)
 - [Product pages](product-pages.md)

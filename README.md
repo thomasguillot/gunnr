@@ -74,13 +74,15 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `bin/build-theme-json.py` | Writes `theme.json` and everything in `styles/` |
 | `bin/build-patterns.py` | Writes `patterns/`, `templates/` and `parts/` |
 | `bin/page_patterns.py` | The full pages, for `bin/build-patterns.py` |
+| `bin/shop_patterns.py` | The shop patterns, for `bin/build-patterns.py` |
 | `style.css` | What `theme.json` cannot express |
 | `assets/css/gaffr.css` | Dresses the Gaffr plugin's blocks. Loaded only with the plugin |
-| `assets/css/woocommerce*.css` | The shop: its lists, products and mini cart, the cart and checkout, and the account. Loaded only with WooCommerce |
+| `assets/css/woocommerce*.css` | The shop: its lists, products and mini cart, the cart and checkout, the account, and the shop patterns. Loaded only with WooCommerce |
 | `assets/css/pages.css` | What the full pages need. Loaded only with one of their sections |
 | `functions.php` | See below |
 | `inc/pages.php` | The group of the full pages in the inserter, their stylesheet, and the template without a title for a page that brings its own |
 | `inc/woocommerce.php` | What the shop needs. Loaded only with WooCommerce |
+| `inc/shop-patterns.php` | The group of the shop patterns in the inserter, their stylesheet, and the products and categories in them. Loaded only with WooCommerce |
 | `inc/no-woocommerce.php` | Hides the templates, parts and patterns of the shop. Loaded only without WooCommerce |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
@@ -104,7 +106,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 
 - Loads the stylesheets, and keeps WooCommerce from adding a second cart to the headers.
 - Shows the product catalog in place of the front page when WooCommerce's shop is the home page.
-- Leaves the cart, the checkout and the account out of lists of pages.
+- Leaves the cart, the checkout and the account out of lists of pages. Below the checkout, `gunnr_checkout_page_ids()` says which pages stay.
 - Puts a filter behind a button, for the block style `is-style-key`.
 - Shows the name of a product without a picture on a block of color, and sets long names and long prices smaller.
 - Leaves out rows without products, and related products when there are upsells.
@@ -129,6 +131,15 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-product-price`, `gunnr-product-price-note` | A Group block with a price | Sets a long price smaller, and says when a sale ends |
 | `gunnr-family` | A Terms Query block | Shows the categories that belong to the one on the page |
 
+| `gunnr-shop-part` | A Group block | Loads the stylesheet of the shop patterns. Without WooCommerce, leaves the group out |
+| `gunnr-one-product` | A Group block with a Product block | Leaves the group out when the product is gone |
+| `gunnr-has-stands` | A Group block with a list of categories | Leaves the group out when there is no category |
+| `gunnr-over-10`, `gunnr-over-100` | A Group block | Leaves the group out until the shop has more products than that. Any number works |
+| `gunnr-stands` | A Terms Query block | Shows the largest product categories, and counts the products of the ones below |
+| `gunnr-says-in-stock` | A Product Stock Indicator block | Says In stock where WooCommerce says nothing |
+
+The classes about products are read by `inc/woocommerce.php` and `inc/shop-patterns.php`.
+
 The `gunnr` key in the `query` of a Query Loop block says which place on the page the list has. Without it, the block works as any other.
 
 | Value | Stories |
@@ -141,6 +152,19 @@ The `gunnr` key in the `query` of a Query Loop block says which place on the pag
 | `related` | Stories from the categories of the story being read |
 
 All but `more` and `related` leave out what the page has shown with a picture or a portrait, outside the `latest` list. On the front page, `fresh` needs at least five stories on the site, and `picks` seven.
+
+The `gunnrShop` key does the same in the `query` of a Product Collection block:
+
+| Value | Products |
+| --- | --- |
+| `lead` | The newest featured product in stock, or the newest one |
+| `sellers` | The best sellers of all time, once three products have been sold. Until then none |
+| `others` | What the block asks for, until there are best sellers. After that none |
+| `rest` | What the block asks for |
+
+All but `lead` leave out what the page has shown.
+
+Two more sources for block bindings are `gunnr/product-count`, the number of products in the shop, and `gunnr/top-discount`, its largest discount.
 
 Both scripts need Python 3.10 or later and nothing else. Run them from the theme folder, and do not edit their output by hand: the next run overwrites it and deletes files it did not write.
 
@@ -184,7 +208,7 @@ npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
 npm run test:pages                    # pages with a long name, no picture, joined letters or a checkout, and the full pages in every style
-npm run test:shop                     # the shop: long names at every width, the filters by keyboard, and a purchase
+npm run test:shop                     # the shop: long names at every width, the filters by keyboard, a purchase, and the shop patterns with 0 to 240 products
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
@@ -235,7 +259,9 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 
 Two headers and two footers are under Replace in their template parts. The site title is sized by its length in the headers and the footer: up to twelve letters stay on one line, a longer name takes two. The newsletter patterns hold buttons, not a form: put the block of your newsletter plugin in their place.
 
-All of them are core blocks.
+**Gunnr Shop**, with WooCommerce only. Shop home pages: front page, table, stands, five things, newsstand. For stories and pages: one product across the page, a product in a story, products at the end of a story, category blocks, sale, shipping and returns.
+
+All of them are core blocks, and those of WooCommerce in Gunnr Shop.
 
 The templates of the shop are made of patterns too, which the inserter does not offer. Two show under Design for a list of products: the standard one, and one with the filters beside the list. Tables have a style for the contents of an issue or a book, Contents.
 

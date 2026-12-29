@@ -95,9 +95,23 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-shop.php --allow-root"
 ```
 
-It adds 49 products in 12 categories, eight reviews, shipping rates, three ways to pay that need no account (bank transfer, check and cash), the coupon `TALLOW10`, and the pages Shipping and returns and Terms of the shop. Shop joins the menu, and visitors can buy at once. Products have the mark of the demo like everything else, so running it again restores them and creates no duplicates. Orders and customers are left alone.
+It adds 49 products in 12 categories, eight reviews, shipping rates, three ways to pay that need no account (bank transfer, check and cash), the coupon `TALLOW10`, and the pages Shipping and returns and Terms of the shop. Visitors can buy at once.
 
-It changes settings of WooCommerce: the address and currency of the shop, taxes, reviews, accounts and the payment methods.
+The page Shop is made from the pattern Shop Home Page, Front Page, and joins the menu and the footer. The page of WooCommerce with all products is called Everything, at `/everything/`. No menu lists the pages from the other patterns:
+
+| Page | Pattern |
+| --- | --- |
+| `/the-table/` | Shop Home Page, Table |
+| `/departments/` | Shop Home Page, Stands |
+| `/five-things/` | Shop Home Page, Five Things |
+| `/newsstand/` | Shop Home Page, Newsstand, with the contents of issue 48 and the prices of Subscribe |
+| `/shop-sections/` | The six for stories and pages, below each other |
+
+The front page also gets the annual across the page, the story about eight grounds by bus the flask, and the one about the drummers three products at its end. Without WooCommerce, or before the shop is seeded, none of them shows.
+
+Free shipping from $80 hides the other ways to ship, a setting of WooCommerce. All of this has the mark of the demo like everything else, so running it again restores them and creates no duplicates. Orders and customers are left alone.
+
+It changes settings of WooCommerce: the address and currency of the shop, shipping, taxes, reviews, accounts and the payment methods.
 
 Once it has run, `seed.php` keeps the shop, so the two can be run again in either order. Seeding another magazine moves the products to the trash. Of the two commands under [Seed a site](#seed-a-site), the first one deactivates WooCommerce: run only the second to seed again.
 

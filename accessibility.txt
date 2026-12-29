@@ -30,6 +30,8 @@ The shop, with WooCommerce 11.4.1 and the products of the demo: two designs for 
 * By keyboard, in Chrome, in Home and Third, at 1280 pixels: every stop on these pages has an outline. Filters open with Enter, close with Escape and give the focus back to their button. A size is chosen with the space bar.
 * Reflow, in Home, at six widths from 320 to 1440 pixels, with a product name of 140 letters and a price of seven figures. A purchase from the size to the confirmation at 320, 390, 782 and 1440 pixels. Nothing scrolled sideways.
 
+The shop patterns, on the pages of the demo shop, on its front page and in two stories: axe-core with all its rules, in Chrome, at 1280 and 390 pixels, in all five styles, found no violations. By keyboard, in Home and Third, at 1280 pixels, every stop shows an outline, for as many as 140 stops on a page. Each home page has one level 1 heading. Nothing sticks out at 11 widths from 320 to 1440 pixels, in shops with 0, 1, 5, 60 and 240 products without pictures, with names of 100 letters and prices of seven figures.
+
 == Not tested ==
 
 * Screen readers.

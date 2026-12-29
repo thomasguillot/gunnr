@@ -28,6 +28,8 @@ This page is for editors. After it, you can make one of these pages, name it, an
 
 Each of these patterns starts with a large heading of its own. While the pattern is at the top of the page and has that heading, visitors do not see the title of the page above it. The page then uses the template **Page, No Title** without you picking it. The editor still shows the title, because that is where you name the page.
 
+The [shop home pages](shop/shop-home-pages.md) do the same.
+
 - When you put something above the pattern, the title of the page shows again. Then set the first heading of the pattern to level 2, so that the page has one main heading.
 - When you set that heading to another level, the title shows again too.
 - A template that you pick for the page yourself stays.

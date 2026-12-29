@@ -27,7 +27,7 @@ Every style but Home prints the pictures in story lists in its own tones, with t
 
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
-Patterns: two lead stories, three section rows, a long read band, opinion columns, more stories with editor's picks, a latest five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. Full pages: about, two to subscribe, two for an event, contact, advertise and newsletter. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. There are two headers and two footers.
+Patterns: two lead stories, three section rows, a long read band, opinion columns, more stories with editor's picks, a latest five, a grid and a compact list, related stories, a section heading, a newsletter band, a pull quote, a photo essay and an author card. Full pages: about, two to subscribe, two for an event, contact, advertise and newsletter. For use inside a story: a fact box, a review, key figures, questions and answers, a timeline and listings. With WooCommerce: five home pages for a shop, one product across the page, a product in a story, three products at its end, category blocks, a sale, and shipping and returns. There are two headers and two footers.
 
 Section styles for the Group block: Color, Deep, Ink and Paper.
 
@@ -71,7 +71,7 @@ The styles use modern CSS color functions. WordPress removes those when the pers
 
 = Can I sell things with it? =
 
-Yes, with the WooCommerce plugin. Lists of products, products, cart, checkout and account then take the look of your style, and the cart is in the header. A product to read, such as an issue or a book, can take the template Product, to Read. Without WooCommerce, none of this loads.
+Yes, with the WooCommerce plugin. Lists of products, products, cart, checkout and account then take the look of your style, and the cart is in the header. A product to read, such as an issue or a book, can take the template Product, to Read. The patterns under Gunnr Shop make a home page for the shop, and put products into stories. Without WooCommerce, none of this loads.
 
 = Which browsers does it need? =
 
@@ -87,7 +87,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * Section styles for the Group block: Color, Deep, Ink and Paper.
 * Seventeen magazine patterns and six for use inside a story, two headers and two footers.
 * Templates for the front page, sections, authors, search, the not-found page, stories, Long Read, pages, and Page, No Title.
-* A shop, for sites with WooCommerce: two designs for lists of products, two templates for a product, and the cart, checkout and account in the look of the style.
+* A shop, for sites with WooCommerce: two designs for lists of products, two templates for a product, five home pages for the shop, products for stories and pages, and the cart, checkout and account in the look of the style.
 * Right-to-left support, and an accessibility pass: accessibility.txt says what was tested.
 
 == Copyright ==
