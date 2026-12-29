@@ -169,15 +169,31 @@ class Gunnr_Page_Patterns_Test extends WP_UnitTestCase {
 
 	/**
 	 * The other pages do without the stylesheet, and it comes after the one of the theme.
+	 *
+	 * @testWith [true]
+	 *           [false]
+	 *
+	 * @param bool $rendered_first Whether the template is rendered before the stylesheets are collected, as in a block theme.
 	 */
-	public function test_the_stylesheet_comes_with_a_section_of_a_full_page() {
+	public function test_the_stylesheet_comes_with_a_section_of_a_full_page( $rendered_first ) {
+		global $wp_styles, $wp_actions;
+		$wp_styles = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Another test may have filled it.
+		unset( $wp_actions['wp_enqueue_scripts'] );
+
 		do_blocks( '<!-- wp:group --><div class="wp-block-group"></div><!-- /wp:group -->' );
 		do_action( 'wp_enqueue_scripts' );
 		$this->assertFalse( wp_style_is( 'gunnr-pages' ) );
 
-		do_blocks( self::OPENING );
-		$this->assertTrue( wp_style_is( 'gunnr-pages' ) );
-		$queue = wp_styles()->queue;
-		$this->assertGreaterThan( array_search( 'gunnr-style', $queue, true ), array_search( 'gunnr-pages', $queue, true ) );
+		$wp_styles = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- As on a new page.
+		unset( $wp_actions['wp_enqueue_scripts'] );
+		if ( $rendered_first ) {
+			do_blocks( self::OPENING );
+			do_action( 'wp_enqueue_scripts' );
+		} else {
+			do_action( 'wp_enqueue_scripts' );
+			do_blocks( self::OPENING );
+		}
+		$ours = array_values( array_intersect( wp_styles()->queue, array( 'gunnr-style', 'gunnr-pages' ) ) );
+		$this->assertSame( array( 'gunnr-style', 'gunnr-pages' ), $ours );
 	}
 }
