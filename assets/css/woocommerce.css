@@ -1066,13 +1066,23 @@
 		width: auto;
 	}
 
+	:root .wc-block-product-filters__overlay {
+		transition: background-color var(--wp--custom--motion--leave) var(--wp--custom--motion--ease-out), visibility 0s var(--wp--custom--motion--leave);
+	}
+
 	:root .wc-block-product-filters.is-overlay-opened .wc-block-product-filters__overlay {
 		background-color: rgb(0 0 0 / 0.55);
+		transition: background-color var(--wp--custom--motion--large) var(--wp--custom--motion--ease-out), visibility 0s;
+	}
+
+	:root .wc-block-product-filters.is-overlay-opened .wc-block-product-filters__overlay-dialog {
+		transition: transform var(--wp--custom--motion--large) var(--wp--custom--motion--ease-drawer);
 	}
 
 	:root .wc-block-product-filters__overlay-dialog {
 		background-color: var(--wp--preset--color--base);
 		color: var(--wp--preset--color--ink);
+		transition: transform var(--wp--custom--motion--leave) var(--wp--custom--motion--ease-out);
 		width: min(100% - 2.5rem, 26rem);
 	}
 
@@ -2187,6 +2197,10 @@ main:has(> .gunnr-to-read) {
 	min-height: 100dvh;
 }
 
+:root .wc-block-components-button.wc-block-components-button {
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease, border-color var(--wp--custom--motion--hover) ease, scale var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
+}
+
 :root .wc-block-components-drawer__screen-overlay {
 	background-color: rgb(0 0 0 / 0.55);
 }
@@ -2537,7 +2551,8 @@ main:has(> .gunnr-to-read) {
 
 	:root :is(.wc-block-components-drawer, .wc-block-components-drawer__screen-overlay, .wc-block-product-filters__overlay, .wc-block-product-filters__overlay-dialog, .wc-block-components-skeleton__element, .wc-block-components-button, .wc-block-woocommerce-product-gallery-large-image__image),
 	:root .wc-block-components-skeleton__element::after,
-	:root .wc-block-components-spinner::after {
+	:root .wc-block-components-spinner::after,
+	:root :is(.wc-block-slide-out, .wc-block-slide-in) {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;

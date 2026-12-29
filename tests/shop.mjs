@@ -119,6 +119,38 @@ function shownPicture() {
 
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
+const FILTER =
+	'.wc-block-product-filters__overlay-content > [class*="wp-block-woocommerce-product-filter-"]';
+
+// Runs in the page. Says why somebody could not see or press what is in a filter.
+function hiddenFilter( filter ) {
+	const panel = filter.querySelector( '.gunnr-filter-panel' ) ?? filter;
+	const control = [
+		...filter.querySelectorAll( 'input, button:not(.gunnr-filter-key)' ),
+	]
+		.map( ( element ) => element.closest( 'label' ) ?? element )
+		.find( ( element ) => element.checkVisibility() );
+	if ( ! control ) {
+		return [ 'nothing to press' ];
+	}
+	control.scrollIntoView( { block: 'center', behavior: 'instant' } );
+	let opacity = 1;
+	for ( let element = control; element; element = element.parentElement ) {
+		opacity *= window.getComputedStyle( element ).opacity;
+	}
+	const { width, height } = panel.getBoundingClientRect();
+	const place = control.getBoundingClientRect();
+	const top = document.elementFromPoint(
+		place.left + place.width / 2,
+		place.top + place.height / 2
+	);
+	return [
+		...( opacity < 1 ? [ `opacity ${ opacity }` ] : [] ),
+		...( width < 100 || height < 24 ? [ `${ width } x ${ height }` ] : [] ),
+		...( panel.contains( top ) ? [] : [ 'covered or outside' ] ),
+	];
+}
+
 const urls = JSON.parse( wp( 'eval-file', fixtures ).split( '\n' ).pop() );
 const browser = await chromium.launch();
 try {
@@ -445,6 +477,120 @@ try {
 		'The titles of the addresses start at the edge',
 		starts.length === 2 && starts.every( ( start ) => start < 1 ),
 		starts
+	);
+
+	// Every filter in both designs, in the panel of small screens and beside the list.
+	for ( const [ text, motions ] of [
+		[ 16, [ 'no-preference', 'reduce' ] ],
+		[ 32, [ 'reduce' ] ],
+	] ) {
+		const sized = await chromium.launch( {
+			args: [ `--blink-settings=defaultFontSize=${ text }` ],
+		} );
+		for ( const reducedMotion of motions ) {
+			const tab = await sized.newPage( { reducedMotion } );
+			for ( const design of [ 'shop', 'rail' ] ) {
+				for ( const width of [ 390, 600, 781, 960, 961, 1440 ] ) {
+					await tab.setViewportSize( { width, height: 900 } );
+					await tab.goto( urls[ design ], {
+						waitUntil: 'networkidle',
+					} );
+					const opener = tab.locator(
+						'.wc-block-product-filters__open-overlay'
+					);
+					if ( await opener.isVisible() ) {
+						await opener.click();
+						await tab.waitForTimeout( 600 );
+					}
+					const filters = tab
+						.locator( FILTER )
+						.filter( { visible: true } );
+					const count = await filters.count();
+					const hidden = [];
+					for ( let index = 0; index < count; index++ ) {
+						const filter = filters.nth( index );
+						const itsKey = filter.locator( '.gunnr-filter-key' );
+						const opens = await itsKey.isVisible();
+						if ( opens ) {
+							await itsKey.click();
+							await tab.waitForTimeout( 400 );
+						}
+						const why = await filter.evaluate( hiddenFilter );
+						if ( why.length ) {
+							hidden.push( [ index, ...why ] );
+						}
+						if ( opens ) {
+							await tab.keyboard.press( 'Escape' );
+						}
+					}
+					const place = `in the design "${ design }", ${ width } wide, text of ${ text } pixels, motion ${ reducedMotion }`;
+					check(
+						`Every filter can be seen ${ place }`,
+						count > 1 && ! hidden.length,
+						{ count, hidden }
+					);
+
+					const choice = filters
+						.filter( {
+							has: tab.locator( 'input[type="checkbox"]' ),
+						} )
+						.first();
+					const itsKey = choice.locator( '.gunnr-filter-key' );
+					if ( await itsKey.isVisible() ) {
+						await itsKey.click();
+					}
+					const before = tab.url();
+					const used = await choice
+						.locator( 'label' )
+						.first()
+						.click( { timeout: 5000 } )
+						.then( () =>
+							tab.waitForURL( ( { href } ) => href !== before, {
+								timeout: 15000,
+							} )
+						)
+						.then(
+							() => '',
+							( error ) => error.message.split( '\n' )[ 0 ]
+						);
+					check( `A filter works ${ place }`, ! used, used );
+				}
+			}
+		}
+		await sized.close();
+	}
+
+	// WooCommerce changes the label of the button when its animation ends, so that has to run.
+	const still = await browser.newPage( { reducedMotion: 'reduce' } );
+	await still.goto( urls.table, { waitUntil: 'networkidle' } );
+	await still.evaluate( () => {
+		window.gunnrTimes = [];
+		document.addEventListener( 'animationstart', ( { target } ) =>
+			window.gunnrTimes.push(
+				parseFloat(
+					window.getComputedStyle( target ).animationDuration
+				)
+			)
+		);
+	} );
+	const add = still
+		.locator( '.wc-block-product', { hasText: 'Brass whistle' } )
+		.locator( 'button.wc-block-components-product-button__button' );
+	await add.click();
+	const label = await add
+		.locator( ':text( "1 in cart" )' )
+		.waitFor( { timeout: 10000 } )
+		.then(
+			() => 'changed',
+			() => 'the same'
+		);
+	const times = await still.evaluate( () => window.gunnrTimes );
+	check(
+		'With reduced motion, the button says what is in the cart without moving',
+		label === 'changed' &&
+			times.length > 1 &&
+			times.every( ( time ) => time < 0.001 ),
+		{ label, times }
 	);
 
 	const plain = await browser.newPage( { javaScriptEnabled: false } );
