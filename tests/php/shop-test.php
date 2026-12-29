@@ -1,0 +1,459 @@
+<?php
+/**
+ * Tests the shop, and that a site without WooCommerce sees nothing of it.
+ *
+ * @package Gunnr
+ */
+
+/**
+ * Shop tests.
+ */
+class Gunnr_Shop_Test extends WP_UnitTestCase {
+
+	/**
+	 * Leave out the tests that need a store.
+	 */
+	public function set_up() {
+		parent::set_up();
+		if ( in_array( 'shop', $this->getGroups(), true ) && ! class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs WooCommerce.' );
+		}
+	}
+
+	/**
+	 * Create a product.
+	 *
+	 * @param array  $props    Properties besides the name and the price.
+	 * @param string $template Template picked for it.
+	 * @return WC_Product
+	 */
+	private function create_product( $props = array(), $template = '' ) {
+		$product = new WC_Product_Simple();
+		$product->set_props(
+			$props + array(
+				'name'          => 'Brass whistle',
+				'regular_price' => 12,
+			)
+		);
+		$product->save();
+		update_post_meta( $product->get_id(), '_wp_page_template', $template );
+
+		return $product;
+	}
+
+	/**
+	 * Create a product with one thing to choose.
+	 *
+	 * @param array[] $choices  Price, description and stock status by choice.
+	 * @param string  $template Template picked for it.
+	 * @return WC_Product
+	 */
+	private function create_variable_product( $choices, $template = '' ) {
+		$attribute = new WC_Product_Attribute();
+		$attribute->set_name( 'Edition' );
+		$attribute->set_options( array_keys( $choices ) );
+		$attribute->set_visible( true );
+		$attribute->set_variation( true );
+
+		$product = new WC_Product_Variable();
+		$product->set_props(
+			array(
+				'name'       => 'Issue 12',
+				'attributes' => array( $attribute ),
+			)
+		);
+		$product->save();
+		update_post_meta( $product->get_id(), '_wp_page_template', $template );
+		foreach ( $choices as $name => list( $price, $note, $stock ) ) {
+			$variation = new WC_Product_Variation();
+			$variation->set_props(
+				array(
+					'parent_id'     => $product->get_id(),
+					'attributes'    => array( 'edition' => $name ),
+					'regular_price' => $price,
+					'description'   => $note,
+					'stock_status'  => $stock,
+				)
+			);
+			$variation->save();
+		}
+		WC_Product_Variable::sync( $product->get_id() );
+
+		return wc_get_product( $product->get_id() );
+	}
+
+	/**
+	 * Print a block on the page of a product.
+	 *
+	 * @param WC_Product $visited The product.
+	 * @param string     $markup  Block markup.
+	 * @return string
+	 */
+	private function print_on_product( $visited, $markup ) {
+		$this->go_to( get_permalink( $visited->get_id() ) );
+		the_post();
+		global $product;
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride -- WooCommerce sets it on the page of a product.
+		$product = $visited;
+
+		return do_blocks( $markup );
+	}
+
+	/**
+	 * A page called Cart is an ordinary page, and the inserter offers no unknown block.
+	 */
+	public function test_a_site_without_woocommerce_has_no_shop() {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+
+		$templates = wp_list_pluck( get_block_templates(), 'slug' );
+		$parts     = wp_list_pluck( get_block_templates( array(), 'wp_template_part' ), 'slug' );
+		$this->assertContains( 'single', $templates );
+		foreach ( array( 'page-cart', 'page-checkout', 'archive-product', 'single-product', 'single-product-to-read', 'order-confirmation', 'coming-soon' ) as $slug ) {
+			$this->assertNotContains( $slug, $templates );
+		}
+		$this->assertNotContains( 'checkout-header', $parts );
+		$this->assertNotContains( 'mini-cart', $parts );
+
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			if ( str_starts_with( $pattern['name'], 'gunnr/' ) ) {
+				$this->assertStringNotContainsString( 'wp:woocommerce/', $pattern['content'], $pattern['name'] );
+			}
+		}
+	}
+
+	/**
+	 * WooCommerce adds both after the menu of a header that has none.
+	 *
+	 * @group shop
+	 */
+	public function test_the_headers_have_one_account_link_and_one_cart() {
+		foreach ( array( 'header', 'header-masthead' ) as $slug ) {
+			$html = do_blocks( '<!-- wp:pattern {"slug":"gunnr/' . $slug . '"} /-->' );
+			$this->assertSame( 1, substr_count( $html, 'wc-block-customer-account__link' ), $slug );
+			$this->assertSame( 1, substr_count( $html, 'data-block-name="woocommerce/mini-cart"' ), $slug );
+		}
+
+		$checkout = do_blocks( '<!-- wp:pattern {"slug":"gunnr/checkout-header"} /-->' );
+		$this->assertStringContainsString( 'Back to the cart', $checkout );
+		$this->assertStringNotContainsString( 'wc-block-mini-cart__button', $checkout );
+	}
+
+	/**
+	 * Data for test_every_shop_page_has_its_template().
+	 *
+	 * @return array[]
+	 */
+	public function data_shop_templates() {
+		return array_map(
+			static function ( $slug ) {
+				return array( $slug );
+			},
+			array( 'archive-product', 'taxonomy-product_cat', 'taxonomy-product_tag', 'taxonomy-product_brand', 'taxonomy-product_attribute', 'product-search-results', 'single-product', 'single-product-to-read', 'page-cart', 'page-checkout', 'page-my-account', 'order-confirmation', 'coming-soon' )
+		);
+	}
+
+	/**
+	 * No page falls back to the look of WooCommerce.
+	 *
+	 * @group shop
+	 * @dataProvider data_shop_templates
+	 *
+	 * @param string $slug Template.
+	 */
+	public function test_every_shop_page_has_its_template( $slug ) {
+		$template = get_block_template( get_stylesheet() . '//' . $slug );
+
+		$this->assertNotNull( $template );
+		$this->assertSame( 'theme', $template->source );
+	}
+
+	/**
+	 * People pick it for one product, in the panel of the product.
+	 *
+	 * @group shop
+	 */
+	public function test_the_second_product_template_is_offered_for_products_only() {
+		$this->assertContains( 'Product, to Read', wp_get_theme()->get_page_templates( null, 'product' ) );
+		$this->assertNotContains( 'Product, to Read', wp_get_theme()->get_page_templates( null, 'post' ) );
+	}
+
+	/**
+	 * The Site Editor offers a pattern as the design of a template when it names its type.
+	 *
+	 * @group shop
+	 */
+	public function test_both_catalogs_are_offered_as_the_design_of_a_catalog() {
+		foreach ( array( 'gunnr/hidden-shop-catalog', 'gunnr/hidden-shop-catalog-rail' ) as $name ) {
+			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $name );
+			$this->assertContains( 'archive-product', $pattern['templateTypes'] );
+			$this->assertContains( 'taxonomy-product_cat', $pattern['templateTypes'] );
+		}
+	}
+
+	/**
+	 * Data for test_names_are_shortened_for_the_place_of_a_picture().
+	 *
+	 * @return array[]
+	 */
+	public function data_names() {
+		return array(
+			'a colon'     => array( 'Eight grounds by bus: the folded map', 'Eight grounds by bus' ),
+			'a comma'     => array( 'Shirt printing, your name', 'Shirt printing' ),
+			'a dash'      => array( 'Tote bag – large', 'Tote bag' ),
+			'a compound'  => array( 'Stand-up comb', 'Stand-up comb' ),
+			'a short one' => array( 'No. 5, red', 'No. 5' ),
+			'too short'   => array( 'A, B and C', 'A, B and C' ),
+		);
+	}
+
+	/**
+	 * What comes before the first comma or colon says what a thing is.
+	 *
+	 * @group shop
+	 * @dataProvider data_names
+	 *
+	 * @param string $name     Name of the product.
+	 * @param string $expected What the block shows.
+	 */
+	public function test_names_are_shortened_for_the_place_of_a_picture( $name, $expected ) {
+		$this->assertSame( $expected, gunnr_short_name( $name ) );
+	}
+
+	/**
+	 * The link of a missing picture keeps a text, and a cover is told from a wide photo.
+	 *
+	 * @group shop
+	 */
+	public function test_a_product_without_a_picture_shows_its_name() {
+		$print = static function ( $product ) {
+			return ( new WP_Block( parse_blocks( '<!-- wp:woocommerce/product-image {"aspectRatio":"4/5"} /-->' )[0], array( 'postId' => $product->get_id() ) ) )->render();
+		};
+
+		$html = $print( $this->create_product( array( 'name' => 'Whistle & cord, brass' ) ) );
+		$this->assertStringContainsString( '<span>Whistle &amp; cord</span>', $html );
+		$this->assertStringContainsString( 'aspect-ratio:4/5', $html );
+		$this->assertStringNotContainsString( '<img', $html );
+
+		$picture = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/2004-07-22-DSC_0008.jpg' );
+		$html    = $print( $this->create_product( array( 'image_id' => $picture ) ) );
+		$this->assertStringContainsString( '<img', $html );
+		$this->assertStringContainsString( 'gunnr-tall-picture', $html );
+		$this->assertStringNotContainsString( 'gunnr-no-picture', $html );
+	}
+
+	/**
+	 * A row that found nothing would be a heading over an empty space.
+	 *
+	 * @group shop
+	 */
+	public function test_upsells_take_the_place_of_related_products() {
+		$category = self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) );
+		$other    = $this->create_product(
+			array(
+				'name'         => 'Other whistle',
+				'category_ids' => array( $category ),
+			)
+		);
+		$product  = $this->create_product( array( 'category_ids' => array( $category ) ) );
+		$html     = $this->print_on_product( $product, '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product"} /-->' );
+		$this->assertStringContainsString( 'More like this', $html );
+		$this->assertStringNotContainsString( 'Goes with it', $html );
+
+		$product->set_upsell_ids( array( $other->get_id() ) );
+		$product->save();
+		$html = $this->print_on_product( $product, '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product"} /-->' );
+		$this->assertStringNotContainsString( 'More like this', $html );
+		$this->assertStringContainsString( 'Goes with it', $html );
+	}
+
+	/**
+	 * Prices are large numerals, so round ones go without decimals, and a sale says when it ends.
+	 *
+	 * @group shop
+	 */
+	public function test_a_sale_says_when_it_ends() {
+		$product = $this->create_product(
+			array(
+				'regular_price'     => '64',
+				'sale_price'        => '48.50',
+				'date_on_sale_from' => '2020-01-01',
+				'date_on_sale_to'   => '2099-01-06',
+			)
+		);
+
+		$this->assertStringContainsString( '64<', $product->get_price_html() );
+		$this->assertStringContainsString( '48.50<', $product->get_price_html() );
+		$this->assertStringContainsString( 'Until January 6', $this->print_on_product( $product, '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product"} /-->' ) );
+	}
+
+	/**
+	 * The numeral says again what the name says, so it is for the eyes only.
+	 *
+	 * @group shop
+	 */
+	public function test_the_number_of_an_issue_comes_from_its_attribute() {
+		$markup    = '<!-- wp:pattern {"slug":"gunnr/hidden-shop-product-to-read"} /-->';
+		$attribute = new WC_Product_Attribute();
+		$attribute->set_name( 'Issue' );
+		$attribute->set_options( array( '48' ) );
+
+		$html = $this->print_on_product( $this->create_product( array( 'attributes' => array( $attribute ) ), 'single-product-to-read' ), $markup );
+		$this->assertMatchesRegularExpression( '#<p aria-hidden="true"[^>]*gunnr-issue-number[^>]*>48</p>#', $html );
+
+		$html = $this->print_on_product( $this->create_product( array(), 'single-product-to-read' ), $markup );
+		$this->assertStringNotContainsString( 'gunnr-issue-number', $html );
+	}
+
+	/**
+	 * The buttons of WooCommerce hold a name only.
+	 *
+	 * @group shop
+	 */
+	public function test_the_ways_to_buy_an_issue_are_listed_with_their_prices() {
+		$choices = array(
+			'Print'   => array( 12, 'In three days', 'instock' ),
+			'Digital' => array( 6, 'A file', 'outofstock' ),
+		);
+		$markup  = '<!-- wp:woocommerce/add-to-cart-with-options /-->';
+
+		$html = $this->print_on_product( $this->create_variable_product( $choices, 'single-product-to-read' ), $markup );
+		preg_match( '#<ul class="gunnr-ways-list">(.*?)</ul>#s', $html, $list );
+		$text = wp_strip_all_tags( str_replace( '</span>', ' ', $list[1] ?? '' ) );
+		$this->assertStringContainsString( 'In three days', $text );
+		$this->assertStringContainsString( '12', $text );
+		$this->assertStringContainsString( 'Digital Out of stock', $text );
+
+		$html = $this->print_on_product( $this->create_variable_product( $choices ), $markup );
+		$this->assertStringNotContainsString( 'gunnr-ways-list', $html );
+		$this->assertStringContainsString( 'Out of stock: Digital', $html );
+	}
+
+	/**
+	 * WooCommerce shows every attribute in the table, whatever its settings say.
+	 *
+	 * @group shop
+	 */
+	public function test_the_facts_leave_out_what_a_shopper_picks() {
+		$product = $this->create_variable_product( array( 'Print' => array( 12, '', 'instock' ) ) );
+		$fact    = new WC_Product_Attribute();
+		$fact->set_name( 'Paper' );
+		$fact->set_options( array( 'Thick' ) );
+		$fact->set_visible( true );
+		$product->set_attributes( array_merge( array_values( $product->get_attributes() ), array( $fact ) ) );
+		$product->save();
+
+		$html = $this->print_on_product( $product, '<!-- wp:woocommerce/product-specifications /-->' );
+		$this->assertStringContainsString( 'Paper', $html );
+		$this->assertStringNotContainsString( 'Edition', $html );
+	}
+
+	/**
+	 * The band of a category leads to the ones below it, or back to its neighbors.
+	 *
+	 * @group shop
+	 */
+	public function test_a_category_shows_its_family() {
+		$create  = static function ( $name, $above = 0 ) {
+			return self::factory()->term->create(
+				array(
+					'taxonomy' => 'product_cat',
+					'name'     => $name,
+					'parent'   => $above,
+				)
+			);
+		};
+		$shirts  = $create( 'Shirts' );
+		$season  = $create( 'This season', $shirts );
+		$earlier = $create( 'From other years', $shirts );
+		$books   = $create( 'Books' );
+		foreach ( array( $season, $earlier, $books ) as $category ) {
+			$this->create_product( array( 'category_ids' => array( $category ) ) );
+		}
+		$family = '<!-- wp:terms-query {"termQuery":{"perPage":12,"taxonomy":"product_cat","order":"asc","orderBy":"name","include":[],"hideEmpty":true,"showNested":false,"inherit":false},"className":"gunnr-family"} --><div class="wp-block-terms-query gunnr-family"><!-- wp:term-template --><!-- wp:term-name {"isLink":true} /--><!-- /wp:term-template --></div><!-- /wp:terms-query -->';
+
+		foreach ( array( $shirts, $season ) as $category ) {
+			$this->go_to( get_term_link( $category ) );
+			$html = do_blocks( $family );
+			$this->assertStringContainsString( 'All 2', $html );
+			$this->assertStringContainsString( 'This season', $html );
+			$this->assertStringContainsString( 'From other years', $html );
+			$this->assertStringNotContainsString( 'Books', $html );
+			$this->assertSame( 1, substr_count( $html, 'aria-current="page"' ) );
+		}
+	}
+
+	/**
+	 * The header leads to these pages. A Navigation block without a menu lists all pages too.
+	 *
+	 * @group shop
+	 */
+	public function test_page_lists_leave_out_the_cart_checkout_and_account() {
+		foreach ( array( 'cart', 'checkout', 'myaccount' ) as $name ) {
+			$page = self::factory()->post->create(
+				array(
+					'post_type'  => 'page',
+					'post_title' => "Utility $name",
+				)
+			);
+			update_option( "woocommerce_{$name}_page_id", $page );
+		}
+		self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_title'  => 'Opening hours',
+				'post_parent' => $page,
+			)
+		);
+
+		foreach ( array( '<!-- wp:page-list /-->', '<!-- wp:navigation /-->' ) as $block ) {
+			$html = do_blocks( $block );
+			$this->assertStringContainsString( 'Opening hours', $html );
+			$this->assertStringNotContainsString( 'Utility', $html );
+		}
+	}
+
+	/**
+	 * Data for test_pages_load_the_shop_stylesheets_they_use().
+	 *
+	 * @return array[]
+	 */
+	public function data_pages_and_stylesheets() {
+		$all = array( 'gunnr-woocommerce', 'gunnr-woocommerce-checkout', 'gunnr-woocommerce-account' );
+		return array(
+			'an ordinary page'          => array( '', 'Hello', array( 'gunnr-woocommerce' ) ),
+			'the cart'                  => array( 'woocommerce_is_cart', '', $all ),
+			'the checkout'              => array( 'woocommerce_is_checkout', '', $all ),
+			'the account'               => array( 'woocommerce_is_account_page', '', array( 'gunnr-woocommerce', 'gunnr-woocommerce-account' ) ),
+			'a second page with a cart' => array( '', '<!-- wp:woocommerce/cart /-->', $all ),
+		);
+	}
+
+	/**
+	 * The later ones build on the first.
+	 *
+	 * @group shop
+	 * @dataProvider data_pages_and_stylesheets
+	 *
+	 * @param string   $filter   WooCommerce filter that says which page this is, or nothing.
+	 * @param string   $content  Content of the page.
+	 * @param string[] $expected Stylesheets, in order.
+	 */
+	public function test_pages_load_the_shop_stylesheets_they_use( $filter, $content, $expected ) {
+		$page = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => $content,
+			)
+		);
+		if ( $filter ) {
+			add_filter( $filter, '__return_true' );
+		}
+		$this->go_to( get_permalink( $page ) );
+
+		unset( $GLOBALS['wp_styles'] );
+		gunnr_enqueue_woocommerce_styles();
+		$this->assertSame( $expected, wp_styles()->queue );
+	}
+}

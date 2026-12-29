@@ -33,20 +33,43 @@ function spaceUnderHeader() {
 	return Math.min( ...texts ) - header.bottom;
 }
 
-// Runs in the browser. How light the labels are in the empty fields of the checkout, from 0 to 255.
-function lightestLabel() {
+// Runs in the browser. The lowest contrast of a label in the empty fields of the checkout.
+function weakestLabel() {
 	const context = document.createElement( 'canvas' ).getContext( '2d' );
-	const labels = document.querySelectorAll(
-		'.wc-block-components-text-input label, .wc-blocks-components-select__label'
+	const luminance = ( color ) => {
+		context.fillStyle = color;
+		context.fillRect( 0, 0, 1, 1 );
+		const [ r, g, b ] = [ ...context.getImageData( 0, 0, 1, 1 ).data ].map(
+			( value ) => {
+				const c = value / 255;
+				return c <= 0.04045
+					? c / 12.92
+					: ( ( c + 0.055 ) / 1.055 ) ** 2.4;
+			}
+		);
+		return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	};
+	const fields = document.querySelectorAll(
+		'.wc-block-components-text-input, .wc-blocks-components-select__container'
 	);
-	return Math.max(
-		...[ ...labels ].map( ( label ) => {
-			context.fillStyle = window.getComputedStyle( label ).color;
-			context.fillRect( 0, 0, 1, 1 );
-			return Math.max(
-				...context.getImageData( 0, 0, 1, 1 ).data.slice( 0, 3 )
-			);
-		} )
+	return Math.min(
+		...[ ...fields ]
+			.filter( ( field ) => field.checkVisibility() )
+			.map( ( field ) => {
+				const [ dark, light ] = [
+					luminance(
+						window.getComputedStyle(
+							field.querySelector( 'label' )
+						).color
+					),
+					luminance(
+						window.getComputedStyle(
+							field.querySelector( 'input, select' )
+						).backgroundColor
+					),
+				].sort( ( a, b ) => a - b );
+				return ( light + 0.05 ) / ( dark + 0.05 );
+			} )
 	);
 }
 
@@ -477,7 +500,7 @@ try {
 
 	await page.goto( urls.product );
 	const sale = await page
-		.locator( '.woocommerce span.onsale' )
+		.locator( '.gunnr-price .wc-block-components-product-sale-badge' )
 		.evaluate( ( badge ) => {
 			const context = document
 				.createElement( 'canvas' )
@@ -517,12 +540,17 @@ try {
 	await page.goto( urls.checkout );
 	await page.waitForSelector( '.wc-block-components-text-input label' );
 	for ( const scheme of [ 'light', 'dark' ] ) {
-		const label = await page.evaluate(
-			`document.documentElement.style.setProperty( '--wp--custom--color-scheme', '${ scheme }' ); ( ${ lightestLabel } )()`
-		);
+		await page.evaluate( ( value ) => {
+			document.documentElement.style.setProperty(
+				'--wp--custom--color-scheme',
+				value
+			);
+		}, scheme );
+		await page.waitForTimeout( 500 );
+		const label = await page.evaluate( weakestLabel );
 		check(
-			`Checkout labels are dark on their white fields, ${ scheme }`,
-			label < 90,
+			`Checkout labels can be read in their fields, ${ scheme }`,
+			label >= 4.5,
 			label
 		);
 	}

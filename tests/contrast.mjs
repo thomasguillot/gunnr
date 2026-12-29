@@ -187,10 +187,27 @@ if ( shares.length ) {
 		background: `color-mix(in oklab, ${ custom( 'brand-ink' ) } ${ Math.max( ...shares ) }%, ${ custom( 'brand' ) })`,
 		colors: [ [ custom( 'brand-ink' ), TEXT ] ],
 	} );
+	SURFACES.push( {
+		name: 'a product without a picture',
+		text: custom( 'deep-ink' ),
+		background: `color-mix(in oklab, ${ custom( 'deep-ink' ) } ${ Math.max( ...shares ) }%, ${ custom( 'deep' ) })`,
+		colors: [ [ custom( 'deep-ink' ), TEXT ] ],
+	} );
 }
 
 const blocks = list( 'blocks' ).map( read );
 const pairs = [
+	// The chosen size or filter in a shop, and the mark in a ticked box.
+	{
+		name: 'a chosen button',
+		text: preset( 'base' ),
+		background: preset( 'ink' ),
+	},
+	{
+		name: 'a sale label',
+		text: preset( 'accent-ink' ),
+		background: preset( 'accent' ),
+	},
 	...ownPairs( 'button', theme.styles.elements.button ),
 	...Object.entries(
 		theme.styles.blocks[ 'core/button' ]?.variations ?? {}

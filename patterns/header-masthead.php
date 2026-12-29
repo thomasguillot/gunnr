@@ -16,7 +16,13 @@
 <div class="wp-block-group alignfull gunnr-header-masthead"><!-- wp:group {"align":"wide","className":"gunnr-masthead-top","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide gunnr-masthead-top"><!-- wp:site-tagline /-->
 
-<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'gunnr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonPosition":"button-only","buttonUseIcon":true,"className":"gunnr-header-search"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'gunnr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'gunnr' ) ); ?>,"buttonPosition":"button-only","buttonUseIcon":true,"className":"gunnr-header-search"} /-->
+
+<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+<!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
+
+<!-- wp:woocommerce/mini-cart {"miniCartIcon":"bag","cartAndCheckoutRenderStyle":"removed"} /-->
+<?php endif; ?></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","className":"is-style-section-color gunnr-textured gunnr-masthead","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->

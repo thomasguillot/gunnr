@@ -1273,6 +1273,13 @@
 			"postTypes": [
 				"page"
 			]
+		},
+		{
+			"name": "single-product-to-read",
+			"title": "Product, to Read",
+			"postTypes": [
+				"product"
+			]
 		}
 	],
 	"templateParts": [
@@ -1285,6 +1292,11 @@
 			"area": "header",
 			"name": "header-masthead",
 			"title": "Header, Masthead"
+		},
+		{
+			"area": "header",
+			"name": "checkout-header",
+			"title": "Header, Checkout"
 		},
 		{
 			"area": "footer",

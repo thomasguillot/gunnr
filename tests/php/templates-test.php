@@ -106,19 +106,6 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * WooCommerce's fields are white in every style, and its labels are not dark in all of them.
-	 *
-	 * @group shop
-	 */
-	public function test_the_checkout_brings_the_colors_for_its_labels() {
-		do_blocks( '<!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph -->' );
-		$this->assertFalse( wp_style_is( 'gunnr-woocommerce' ) );
-
-		do_blocks( '<!-- wp:woocommerce/checkout --><div class="wp-block-woocommerce-checkout"></div><!-- /wp:woocommerce/checkout -->' );
-		$this->assertTrue( wp_style_is( 'gunnr-woocommerce' ) );
-	}
-
-	/**
 	 * The style browser lists the styles by their file names, after the default.
 	 */
 	public function test_the_styles_come_in_the_order_of_the_kits() {

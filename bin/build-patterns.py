@@ -445,6 +445,9 @@ pattern("listings", "Listings", "What is on and when, as a table with dates, eve
 WORDMARK = group([d("site-logo", width=56, shouldSyncIcon=False), d("site-title", level=0)], "gunnr-wordmark", layout=ROW, gap="0.5rem")
 SEARCH = d("search", label=A("Site search"), showLabel=False, placeholder=A("Search"), buttonText=A("Search"), buttonPosition="button-only", buttonUseIcon=True, c="gunnr-header-search")
 PAGES = d("page-list", c="gunnr-pages")
+ACCOUNT_AND_CART = when("class_exists( 'WooCommerce' )", "\n\n".join([
+    d("woocommerce/customer-account", displayStyle="icon_only", iconStyle="line", iconClass="wc-block-customer-account__account-icon"),
+    d("woocommerce/mini-cart", miniCartIcon="bag", cartAndCheckoutRenderStyle="removed")]))
 
 
 def nav(label, **o):
@@ -452,12 +455,12 @@ def nav(label, **o):
 
 
 pattern("header", "Header", "The site title on a block of color, the menu and a search button that opens a field.",
-        ["header"], "", group([group([WORDMARK, group([nav("Menu", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH], "gunnr-tools", layout=APART, gap=sp("40"))], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
+        ["header"], "", group([group([WORDMARK, group([nav("Menu", layout={"type": "flex", "justifyContent": "left"}, style={"spacing": {"blockGap": "1.5rem"}}), SEARCH, ACCOUNT_AND_CART], "gunnr-tools", layout=APART, gap=sp("40"))], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header", align="full", layout=PAGE),
         extra="Block Types: core/template-part/header")
 
 pattern("header-masthead", "Header, Masthead", "The site title across the page like a front cover, with the tagline above and the menu on a line below.",
         ["header"], "", group([
-            group([d("site-tagline"), SEARCH], "gunnr-masthead-top", align="wide", layout=APART),
+            group([d("site-tagline"), SEARCH, ACCOUNT_AND_CART], "gunnr-masthead-top", align="wide", layout=APART),
             group([d("site-title", level=0, c="gunnr-masthead-title")], "is-style-section-color gunnr-textured gunnr-masthead", align="full", pad={"top": "0", "bottom": "0"}),
             group([nav("Menu", layout={"type": "flex", "justifyContent": "center"}, style={"spacing": {"blockGap": "2rem"}})], "gunnr-masthead-nav", align="wide"),
         ], "gunnr-header-masthead", align="full", layout=PAGE, gap="0"),
@@ -519,10 +522,13 @@ EMPTY = section(['%s\n<div class="wp-block-query alignwide">%s</div>\n<!-- /wp:q
 SLOT = "<?php if ( 'page' === get_option( 'show_on_front' ) ) : ?>\n%s\n<?php endif; ?>" % d("post-content", align="full", layout=PAGE, c="gunnr-front-content")
 
 
-def template(slug, name, types, description, inner, setup=""):
-    body = "\n\n".join([HEADER, group(["\n" + "\n\n".join(inner) + "\n"], tag="main", layout=PAGE, margin=ZERO, gap="0"), FOOTER])
-    pattern("hidden-" + slug, name, description, [], "", body, setup=setup, inserter=False, extra="Template Types: " + types if types else "")
-    templates[slug] = '<!-- wp:pattern {"slug":"gunnr/hidden-%s"} /-->\n' % slug
+def template(slug, name, types, description, inner, setup="", files=None, header=HEADER, footer=FOOTER, main=True, frame=True):
+    """A pattern with a whole page, and the templates that hold it. Without "frame" the header and footer are in the template itself."""
+    parts = [group(["\n" + "\n\n".join(inner) + "\n"], tag="main", layout=PAGE, margin=ZERO, gap="0")] if main else inner
+    pattern("hidden-" + slug, name, description, [], "", "\n\n".join([header, *parts, footer] if frame else parts), setup=setup, inserter=False, extra="Template Types: " + types if types else "")
+    for f in [slug] if files is None else files:
+        it = '<!-- wp:pattern {"slug":"gunnr/hidden-%s"} /-->\n' % slug
+        templates[f] = it if frame else "\n".join([header + "\n", it, footer + "\n"])
 
 
 template("front-page", "Front Page", "front-page, home", "The lead story and the five newest, then rows for the sections, a long read, the opinion columns, more stories and the editor’s picks.",
@@ -618,13 +624,260 @@ template("page", "Page", "page", "A page: its title at poster size, then its con
 
 template("page-no-title", "Page, No Title", "", "A page whose content brings its own heading.", [d("post-content", align="full", layout=PAGE)])
 
+# The shop. Everything below needs WooCommerce. Without it, functions.php hides these templates and patterns.
+
+def woo(name, inner=(), c="", save="", **attrs):
+    """A block of WooCommerce that saves a div around its inner blocks. "save" is a class that the block adds itself."""
+    b = Box("wp-block-woocommerce-" + name, c)
+    k = cls("wp-block-woocommerce-" + name, "align" + attrs["align"] if attrs.get("align") else "", save, c)
+    return '%s\n<div class="%s">%s</div>\n<!-- /wp:woocommerce/%s -->' % (comment("woocommerce/" + name, {**attrs, **b.attrs}), k, "\n\n".join(inner), name)
+
+
+def bare(name, inner, **attrs):
+    """A block of WooCommerce that saves its inner blocks and nothing else."""
+    return "%s\n%s\n<!-- /wp:woocommerce/%s -->" % (comment("woocommerce/" + name, attrs), "\n\n".join(inner), name)
+
+
+def w(name, **attrs):
+    return d("woocommerce/" + name, **attrs)
+
+
+def bound(source, c):
+    """A paragraph whose text comes from a block binding of the theme."""
+    return p("", c, raw=True).replace("<!-- wp:paragraph {", '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"%s"}}},' % source)
+
+
+NOTICES = group([w("store-notices")], "gunnr-notices", align="wide")
+NAME = {"__woocommerceNamespace": "woocommerce/product-title"}
+
+
+def product_card(level=3, size="lg", ratio="4/5"):
+    """One product in a list: its picture with the sale label, its name, its price, and whether it is gone."""
+    return group([
+        bare("product-image", [w("product-sale-badge", align="left")], showSaleBadge=False, imageSizing="thumbnail", aspectRatio=ratio),
+        group([title(level, size, **NAME), w("product-price"), w("product-stock-indicator")], "gunnr-card-text", gap="0.375rem"),
+    ], "gunnr-product-card", gap="0.875rem")
+
+
+def products(card, per, cols, c="", collection=None, inherit=False, head=(), after=(), align="wide", key=0, **query):
+    """A list of products. "collection" is the last part of the name of one of WooCommerce's own lists, such as best-sellers."""
+    q = {"perPage": per, "pages": 0 if inherit else 1, "offset": 0, "postType": "product", "order": "asc", "orderBy": "title", "search": "", "exclude": [],
+         "inherit": inherit, "taxQuery": {}, "isProductCollectionBlock": True, "featured": False, "woocommerceOnSale": False,
+         "woocommerceStockStatus": ["instock", "outofstock", "onbackorder"] if inherit else ["instock", "onbackorder"],
+         "woocommerceAttributes": [], "woocommerceHandPickedProducts": [], "filterable": inherit, "relatedBy": {"categories": True, "tags": True}, **query}
+    a = {"queryId": key, "query": q, "tagName": "div", "displayLayout": {"type": "flex", "columns": cols, "shrinkColumns": True},
+         "dimensions": {"widthType": "fill"}, **({"collection": "woocommerce/product-collection/" + collection} if collection else {}),
+         "queryContextIncludes": ["collection"], **({"align": align} if align else {})}
+    return woo("product-collection", [*head, bare("product-template", [card]), *after], c, **a)
+
+
+def filter_block(name, heading, view, c="", level=3, raw=False, **attrs):
+    return woo("product-filter-" + name, [h(level, heading, raw=raw), woo("product-filter-" + view, save="wc-block-product-filter-" + view)], c, **attrs)
+
+
+def attribute_filters(c):
+    """A filter for each of the first six attributes: short values as chips, the others as a list."""
+    a = {"attributeId": "@!gunnr_id!@", "showCounts": True}
+    name = "<?php echo esc_html( $gunnr_attribute->attribute_label ); ?>"
+
+    def one(view):
+        return filter_block("attribute", name, view, c, raw=True, **a, **({"displayStyle": "woocommerce/product-filter-chips"} if view == "chips" else {}))
+
+    return ("<?php\nforeach ( $gunnr_attributes as $gunnr_attribute ) :\n\t$gunnr_id = (int) $gunnr_attribute->attribute_id;\n"
+            "\tif ( gunnr_has_short_values( $gunnr_attribute ) ) :\n\t\t?>\n%s\n<?php else : ?>\n%s\n<?php endif; ?>\n<?php endforeach; ?>" % (one("chips"), one("checkbox-list")))
+
+
+ATTRIBUTES = "$gunnr_attributes = function_exists( 'gunnr_has_short_values' ) ? array_slice( wc_get_attribute_taxonomies(), 0, 6 ) : array();"
+
+
+def filters(c, item="", kind=True):
+    return woo("product-filters", [h(2, "Filters", c="gunnr-filters-title")]
+               + ([filter_block("taxonomy", "Category", "checkbox-list", item, taxonomy="product_cat", showCounts=True)] if kind else [])
+               + [attribute_filters(item), filter_block("price", "Price", "price-slider", item), filter_block("rating", "Rating", "checkbox-list", item, showCounts=True),
+                  filter_block("status", "Availability", "checkbox-list", item, showCounts=True)], c, save="wc-block-product-filters", overlayMode="mobile")
+
+
+CHOSEN = woo("product-filters", [woo("product-filter-active", [
+    woo("product-filter-removable-chips", save="wc-block-product-filter-removable-chips"),
+    bare("product-filter-clear-button", ['<!-- wp:buttons -->\n<div class="wp-block-buttons"><!-- wp:button {"className":"wc-block-product-filter-clear-button gunnr-clear"} -->\n<div class="wp-block-button wc-block-product-filter-clear-button gunnr-clear"><a class="wp-block-button__link wp-element-button">%s</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->' % T("Clear all")]),
+])], "gunnr-chosen", save="wc-block-product-filters is-filter-drawer-disabled", overlayMode="off")
+
+NO_PRODUCTS = bare("product-collection-no-results", [group([p("Nothing here.", "is-style-lead"), p("Try another word or fewer filters.")], "gunnr-no-products", gap=sp("20"))])
+
+
+def catalog(c, cols, card):
+    return products(card, 20, cols, c, inherit=True, after=[PAGING, NO_PRODUCTS])
+
+
+FAMILY = '%s\n<div class="wp-block-terms-query gunnr-family">%s</div>\n<!-- /wp:terms-query -->' % (
+    comment("terms-query", {"termQuery": {"perPage": 12, "taxonomy": "product_cat", "order": "asc", "orderBy": "name", "include": [], "hideEmpty": True, "showNested": False, "inherit": False}, "className": "gunnr-family"}),
+    wrap("term-template", [d("term-name", isLink=True)]))
+CATALOG = "archive-product, taxonomy-product_cat, taxonomy-product_tag, taxonomy-product_brand, taxonomy-product_attribute"
+
+template("shop-catalog", "Product Catalog", CATALOG, "The shop, a category, a tag, a brand or an attribute: its name at poster size on the main color of the style, the categories below it, and its products with the first two large. Filters open from buttons.", [
+    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description"), FAMILY], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-textured gunnr-section-front", pad="60"),
+    group([NOTICES, group([w("product-results-count"), filters("gunnr-filter-keys", "is-style-key", kind=False), w("catalog-sorting")], "gunnr-shop-bar", align="wide"), CHOSEN,
+           catalog("gunnr-shop-front", 3, product_card(2))], "gunnr-shop", pad={"top": "0", "bottom": sp("80")}, gap="0", **BAND)],
+    setup=ATTRIBUTES, files=[x.strip() for x in CATALOG.split(",")])
+
+template("shop-catalog-rail", "Product Catalog, with Filter Rail", CATALOG, "The same pages for hundreds of products: the filters beside the list, and four products in a row.", [
+    group([NOTICES, w("breadcrumbs"), group([d("query-title", type="archive", showPrefix=False, level=1), w("product-results-count")], "gunnr-shop-title", align="wide", layout=WRAP, gap="0.25rem 1rem"), d("term-description", align="wide"),
+           columns([column([filters("gunnr-filter-rail")], "16rem", "gunnr-shop-rail"),
+                    column([group([CHOSEN, w("catalog-sorting")], "gunnr-shop-bar"), catalog("gunnr-shop-grid", 4, product_card(2, "md")).replace(" alignwide", "").replace(',"align":"wide"', "")])],
+                   "gunnr-shop-columns", align="wide", gap=sp("60"))], "gunnr-shop", pad={"top": sp("50"), "bottom": sp("80")}, gap=sp("30"), **BAND)],
+    setup=ATTRIBUTES, files=[])
+
+template("shop-search", "Product Search Results", "product-search-results", "Product search: the words searched for, a large search field and the products found.", [
+    group([NOTICES, group([d("query-title", type="search", level=1), d("search", label=A("Search products"), showLabel=False, placeholder=A("Search products"), buttonText=A("Search"), query={"post_type": "product"})], "gunnr-shop-search", align="wide", gap=sp("40")),
+           group([w("product-results-count"), filters("gunnr-filter-keys", "is-style-key"), w("catalog-sorting")], "gunnr-shop-bar", align="wide"), CHOSEN,
+           catalog("gunnr-shop-grid", 4, product_card(2, "lg"))], "gunnr-shop", pad={"top": sp("60"), "bottom": sp("80")}, gap="0", **BAND)],
+    setup=ATTRIBUTES, files=["product-search-results"])
+
+GALLERY = woo("product-gallery", [
+    w("product-gallery-thumbnails", thumbnailSize="25%"),
+    woo("product-gallery-large-image", [w("product-image", showProductLink=False, showSaleBadge=False, aspectRatio="3/2")], save="wc-block-product-gallery-large-image__inner-blocks"),
+], save="wc-block-product-gallery", hoverZoom=False)
+SUMMARY = {"excerptLength": 100, "__woocommerceNamespace": "woocommerce/product-summary"}
+ALL_LIKE_IT = d("post-terms", term="product_cat", c="gunnr-more")
+RETURNS = ("$gunnr_returns = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'refund_returns' ) : 0;\n"
+           "$gunnr_returns = $gunnr_returns > 0 && 'publish' === get_post_status( $gunnr_returns ) ? get_post( $gunnr_returns ) : null;")
+
+pattern("hidden-shop-returns", "Shipping and Returns Line", "One line under a rule, with the start of the page about returns and a link to it. A shop without such a page has none.", [], "",
+        when("$gunnr_returns", group([group([
+            p("<?php echo esc_html( get_the_title( $gunnr_returns ) ); ?>", "gunnr-ship-title", raw=True),
+            p('<?php echo esc_html( wp_trim_words( preg_match( \'#<p[^>]*>(.+?)</p>#s\', $gunnr_returns->post_content, $gunnr_first ) ? $gunnr_first[1] : $gunnr_returns->post_content, 28 ) ); ?> <a href="<?php echo esc_url( get_permalink( $gunnr_returns ) ); ?>"><?php esc_html_e( \'More about it\', \'gunnr\' ); ?></a>', raw=True),
+        ], "gunnr-ship-row", align="wide", layout=BETWEEN, gap="0.5rem 2rem")], "gunnr-ship", align="full", layout=PAGE, margin=ZERO)), setup=RETURNS, inserter=False)
+
+
+def shelf(text, collection, c, card, cols, per, key, tone="", **query):
+    """A row of products under a section heading. The heading goes with the products when there are none."""
+    line = group([h(2, text, "is-style-section"), ALL_LIKE_IT], "gunnr-head", align="wide", layout=BETWEEN, gap="0.5rem 1.5rem")
+    return section([line, products(card, per, cols, cls("gunnr-shelf", c), collection, key=key, **query)], cls(tone, "gunnr-stocked", "gunnr-" + collection))
+
+
+REVIEWS = section([columns([
+    column([h(2, "What people say", "is-style-section"), group([bound("gunnr/average-rating", "gunnr-average-number"), p("out of 5", "gunnr-out-of-five")], "gunnr-average", layout=ROW, gap="0.75rem")], "42%"),
+    column([woo("product-reviews", [
+        bare("product-review-template", [group([w("product-review-rating"), w("product-review-content"), group([w("product-review-author-name"), w("product-review-date")], "gunnr-review-by", layout=WRAP, gap="0 0.75rem")], "gunnr-shop-review", gap="0.5rem")]),
+        bare("product-reviews-pagination", [w("product-reviews-pagination-previous"), w("product-reviews-pagination-numbers"), w("product-reviews-pagination-next")]),
+        '<!-- wp:details {"className":"gunnr-write-review"} -->\n<details class="wp-block-details gunnr-write-review"><summary>%s</summary>%s</details>\n<!-- /wp:details -->' % (T("Write a review"), w("product-review-form")),
+    ])], "58%"),
+], align="wide", gap=sp("60"))], "gunnr-reviews")
+
+MORE_TABS = '%s\n<div class="wp-block-woocommerce-product-details alignwide"><!-- wp:accordion -->\n<div role="group" class="wp-block-accordion"><!-- wp:accordion-item -->\n<div class="wp-block-accordion-item"><!-- wp:accordion-heading {"level":2} -->\n<h2 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">%s</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h2>\n<!-- /wp:accordion-heading -->\n\n<!-- wp:accordion-panel -->\n<div role="region" class="wp-block-accordion-panel"></div>\n<!-- /wp:accordion-panel --></div>\n<!-- /wp:accordion-item --></div>\n<!-- /wp:accordion --></div>\n<!-- /wp:woocommerce/product-details -->' % (
+    comment("woocommerce/product-details", {"align": "wide", "metadata": {"name": A("Tabs added by plugins")}}), T("More details"))
+PRICE = group([w("product-price"), group([w("product-sale-badge")], "gunnr-price-note")], "gunnr-price", layout=WRAP, gap="0.5rem 1.25rem")
+
+template("shop-product", "Single Product", "single-product", "A product: its name on a block of color across its picture, the price as a large numeral, sizes as buttons and the facts beside it. Then the reviews and what goes with it.", [
+    group([NOTICES, group([
+        group([GALLERY, group([d("post-title", level=1, c="is-style-highlight", **NAME)], "gunnr-highlight gunnr-product-name"),
+               group([d("post-excerpt", c="is-style-lead", **SUMMARY), w("product-description")], "gunnr-product-text gunnr-story", gap=sp("30"))], "gunnr-product-story", gap="0"),
+        group([PRICE, w("product-rating"), w("add-to-cart-with-options"), w("product-specifications")], "gunnr-product-buy", gap=sp("40")),
+    ], "gunnr-product-row", align="wide"), MORE_TABS], "gunnr-product", pad={"bottom": sp("70")}, gap="0", **BAND),
+    shelf("Goes with it", "upsells", "", product_card(), 4, 4, 1, "is-style-section-paper"),
+    shelf("More like this", "related", "", product_card(), 4, 4, 2, "is-style-section-paper"),
+    REVIEWS, ref("hidden-shop-returns")], files=["single-product"], frame=False)
+
+NUMBER = bound("gunnr/issue-number", "is-style-number gunnr-issue-number")
+
+template("shop-product-to-read", "Product, to Read", "", "An issue, a book or a subscription: its number as large as the page allows, the cover hanging over the edge of the color, the contents, and the ways to buy it as a list.", [
+    section([NOTICES, group([
+        group([NUMBER, d("post-title", level=1, **NAME), d("post-excerpt", c="is-style-lead", **SUMMARY)], "gunnr-cover-text", gap=sp("30")),
+        w("product-image", showProductLink=False, showSaleBadge=False, c="gunnr-cover"),
+    ], "gunnr-cover-row", align="wide")], "is-style-section-color gunnr-textured gunnr-cover-band", pad="60"),
+    group([group([PRICE, w("add-to-cart-with-options"), w("product-rating")], "gunnr-product-buy", gap=sp("30")),
+           w("product-description")], "gunnr-to-read gunnr-story", align="full"),
+    REVIEWS,
+    shelf("Other issues", "related", "gunnr-rack", product_card(3, "md", "3/4"), 6, 6, 1, order="desc", orderBy="date"),
+    ref("hidden-shop-returns")], files=["single-product-to-read"], frame=False)
+
+pattern("checkout-header", "Header, Checkout", "The site title and a link back to the cart, with nothing else to click.", [], "",
+        group([group([WORDMARK, w("cart-link", cartIcon="bag", content=A("Back to the cart"))], "gunnr-bar-row", align="wide", layout=APART, gap=sp("40"))], "gunnr-header gunnr-checkout-header", align="full", layout=PAGE), inserter=False)
+
+
+def store_page(name, inner):
+    return bare("page-content-wrapper", inner, page=name)
+
+
+def page_main(inner, c="", bottom="80", pad="60"):
+    return group(["\n" + "\n\n".join(inner) + "\n"], c, tag="main", layout=PAGE, margin=ZERO, pad={"top": sp(pad), "bottom": sp(bottom)}, gap=sp("50"))
+
+
+template("shop-cart", "Cart", "page-cart", "The cart: the products with their prices, what it comes to in a panel, and what goes with them below.", [
+    store_page("cart", [group(["\n" + "\n\n".join([
+        group([NOTICES, d("post-title", level=1, c="is-style-poster", align="wide"), d("post-content", align="wide")], "gunnr-cart", pad={"top": sp("60"), "bottom": sp("70")}, gap=sp("50"), **BAND),
+        section([group([h(2, "Fits in the same box", "is-style-section")], "gunnr-head", align="wide", layout=BETWEEN), products(product_card(), 4, 4, "gunnr-shelf", "cross-sells", key=1)], "is-style-section-paper gunnr-stocked gunnr-cart-more"),
+    ]) + "\n"], tag="main", layout=PAGE, margin=ZERO, gap="0")]),
+], files=["page-cart"], main=False)
+
+template("shop-checkout", "Checkout", "page-checkout", "The checkout: a header without a menu, the steps one under the other and the order in a panel beside them.", [
+    store_page("checkout", [page_main([NOTICES, d("post-title", level=1, c="gunnr-checkout-title", align="wide"), d("post-content", align="wide")], "gunnr-checkout", pad="50")]),
+], files=["page-checkout"], main=False, header=d("template-part", slug="checkout-header", tagName="header"), footer=d("template-part", slug="footer-simple", tagName="footer"))
+
+template("shop-account", "My Account", "page-my-account", "The account: its title, then the menu beside the orders, addresses and details.", [
+    page_main([d("post-title", level=1, c="is-style-poster", align="wide"), d("post-content", align="wide", layout=FLOW)], "gunnr-account"),
+], files=["page-my-account"], main=False)
+
+
+def order_part(name, text, inner=()):
+    return bare("order-confirmation-%s-wrapper" % name, [h(2, text), *inner])
+
+
+LOCKED = {"lock": {"remove": True}}
+WAIT = query([group([p("While you wait", "is-style-label"), title(2, "xl"), excerpt(20)], gap=sp("20"))], 1, c="gunnr-panel gunnr-wait")
+CREATE_ACCOUNT = woo("order-confirmation-create-account", [
+    h(2, '<?php /* translators: %s: Site title. */ echo esc_html( sprintf( __( \'Create an account with %s\', \'gunnr\' ), wp_specialchars_decode( get_bloginfo( \'name\' ), ENT_QUOTES ) ) ); ?>', raw=True),
+    ul([T("See where your order is"), T("Fill in your address once")])], "gunnr-panel").replace('class="wp-block-woocommerce-order-confirmation-create-account', 'class="wp-block-woocommerce-order-confirmation-create-account alignwide', 1)
+
+template("shop-order", "Order Confirmation", "order-confirmation", "What a shopper sees after paying: the thanks and the order on the main color of the style, what was bought, where it goes and a story to read.", [
+    section([w("order-confirmation-status", fontSize="lg"), w("order-confirmation-summary")], "is-style-section-color gunnr-textured gunnr-order-band", pad="60"),
+    group([columns([
+        column([bare("order-confirmation-totals-wrapper", [head("What you ordered").replace(' alignwide', '').replace('"align":"wide",', ''), w("order-confirmation-totals", **LOCKED)]),
+                order_part("downloads", "Downloads", [w("order-confirmation-downloads", **LOCKED)]),
+                order_part("additional-fields", "Also in your order", [w("order-confirmation-additional-fields")]),
+                w("order-confirmation-additional-information")]),
+        column([order_part("shipping", "Goes to", [w("order-confirmation-shipping-address", **LOCKED)]),
+                order_part("billing", "Paid by", [w("order-confirmation-billing-address", **LOCKED)]),
+                CREATE_ACCOUNT, WAIT], "25rem"),
+    ], "gunnr-order-columns", align="wide", gap=sp("60"))], "gunnr-order", pad={"top": sp("50"), "bottom": sp("80")}, **BAND)],
+    files=["order-confirmation"])
+
+CLOSED = "$gunnr_shop_only = 'yes' === get_option( 'woocommerce_store_pages_only', 'no' );"
+pattern("hidden-shop-coming-soon", "Coming Soon", "What visitors see before a shop opens: its name at poster size on the main color of the style and a way to log in. When only the shop is closed, the header and the footer stay.", [], "",
+        woo("coming-soon", ["\n".join([
+            when("$gunnr_shop_only", HEADER),
+            group([group([
+                p("Coming soon", "is-style-label"),
+                h(1, "<?php echo $gunnr_shop_only ? esc_html__( 'The shop opens soon', 'gunnr' ) : esc_html( get_bloginfo( 'name' ) ); ?>", "is-style-poster", raw=True),
+                p("We are still stacking the shelves. Come back in a while.", "is-style-lead"),
+                buttons([button("Log in", "is-style-outline", href="<?php echo esc_url( wp_login_url() ); ?>")]),
+            ], "gunnr-soon-text", align="wide", gap=sp("40"))], "is-style-section-color gunnr-textured gunnr-soon", tag="main", align="full", layout=PAGE, margin=ZERO),
+            when("$gunnr_shop_only", FOOTER)])], "gunnr-coming-soon"),
+        setup=CLOSED, inserter=False, extra="Template Types: coming-soon")
+templates["coming-soon"] = '<!-- wp:pattern {"slug":"gunnr/hidden-shop-coming-soon"} /-->\n'
+
+
+def cart_block(name, inner=()):
+    return woo(name, inner)
+
+
+pattern("mini-cart", "Mini Cart", "The cart that opens beside the page: its title on the main color of the style, the products, the subtotal and two buttons.", [], "",
+        cart_block("mini-cart-contents", [
+            cart_block("filled-mini-cart-contents-block", [
+                cart_block("mini-cart-title-block", [cart_block("mini-cart-title-label-block"), cart_block("mini-cart-title-items-counter-block")]),
+                cart_block("mini-cart-items-block", [cart_block("mini-cart-products-table-block")]),
+                cart_block("mini-cart-footer-block", [cart_block("mini-cart-cart-button-block"), cart_block("mini-cart-checkout-button-block")])]),
+            cart_block("empty-mini-cart-contents-block", [h(2, "Nothing in here yet", "is-style-section"), p("What you pick shows up here."), cart_block("mini-cart-shopping-button-block")])]), inserter=False)
+
+SHOP_PARTS = ("checkout-header", "mini-cart")
+
 PARTS = ("header", "header-masthead", "footer", "footer-simple", "navigation-overlay")
 
 if __name__ == "__main__":
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     files = {os.path.join("patterns", slug + ".php"): body for slug, body in out}
     files.update({os.path.join("templates", slug + ".html"): body for slug, body in templates.items()})
-    files.update({os.path.join("parts", slug + ".html"): '<!-- wp:pattern {"slug":"gunnr/%s"} /-->\n' % slug for slug in PARTS})
+    files.update({os.path.join("parts", slug + ".html"): '<!-- wp:pattern {"slug":"gunnr/%s"} /-->\n' % slug for slug in PARTS + SHOP_PARTS})
     for folder in ("patterns", "templates", "parts"):
         os.makedirs(os.path.join(root, folder), exist_ok=True)
         for f in os.listdir(os.path.join(root, folder)):

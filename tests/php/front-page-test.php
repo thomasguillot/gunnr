@@ -43,9 +43,14 @@ class Gunnr_Front_Page_Test extends WP_UnitTestCase {
 	 */
 	private function pattern( $slug ) {
 		foreach ( wp_get_theme()->get_block_patterns() as $pattern ) {
-			unregister_block_pattern( $pattern['slug'] );
+			if ( WP_Block_Patterns_Registry::get_instance()->is_registered( $pattern['slug'] ) ) {
+				unregister_block_pattern( $pattern['slug'] );
+			}
 		}
 		_register_theme_block_patterns();
+		if ( function_exists( 'gunnr_unregister_shop_patterns' ) ) {
+			gunnr_unregister_shop_patterns();
+		}
 
 		return WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/$slug" )['content'];
 	}

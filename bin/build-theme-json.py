@@ -460,10 +460,12 @@ theme = {
     "customTemplates": [
         {"name": "single-long-read", "title": "Long Read", "postTypes": ["post"]},
         {"name": "page-no-title", "title": "Page, No Title", "postTypes": ["page"]},
+        {"name": "single-product-to-read", "title": "Product, to Read", "postTypes": ["product"]},
     ],
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
         {"area": "header", "name": "header-masthead", "title": "Header, Masthead"},
+        {"area": "header", "name": "checkout-header", "title": "Header, Checkout"},
         {"area": "footer", "name": "footer", "title": "Footer"},
         {"area": "footer", "name": "footer-simple", "title": "Footer, Simple"},
         {"area": "navigation-overlay", "name": "navigation-overlay", "title": "Navigation Overlay"},
@@ -565,6 +567,7 @@ variation("list-numerals", "Numerals", "numerals", ["core/list"], {"typography":
 variation("table-facts", "Facts", "facts", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
 variation("table-listings", "Listings", "listings", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.25"}})
 variation("table-timeline", "Timeline", "timeline", ["core/table"], {"typography": {"fontFamily": ff("sans"), "fontSize": "1.0625rem", "lineHeight": "1.4"}})
+variation("table-contents", "Contents", "contents", ["core/table"], {"typography": {**HEAD, "fontSize": f"calc({fs('xl')} * {T('head-scale')})"}})
 variation("quote-loud", "Loud", "loud", ["core/quote", "core/pullquote"], {**LOUD, "typography": display("xxxl", fontStyle="normal")})
 variation("separator-short", "Short Bar", "short", ["core/separator"], {"color": {"text": c("accent")}})
 variation("image-offset", "Offset Color", "offset", ["core/image", "core/post-featured-image"], {"border": {"radius": "0"}})

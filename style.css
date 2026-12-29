@@ -2,7 +2,7 @@
 Theme Name: Gunnr
 Author: Thomas Guillot
 Author URI: https://profiles.wordpress.org/thomasguillot/
-Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings. It suits any subject: city news, food, music, travel or sport. Five styles set the colors, type, texture and corners.
+Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings. It suits any subject: city news, food, music, travel or sport. With WooCommerce, it has a shop in the same look. Five styles set the colors, type, texture and corners.
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
@@ -262,11 +262,6 @@ textarea {
 .is-style-kicker a {
 	position: relative;
 	z-index: 1;
-}
-
-body .woocommerce span.onsale {
-	background-color: var(--wp--preset--color--accent);
-	color: var(--wp--preset--color--accent-ink);
 }
 
 .wp-block-avatar {
@@ -1591,6 +1586,36 @@ body .woocommerce span.onsale {
 .is-style-listings :is(th, td):last-child {
 	padding-inline-end: 0;
 	text-align: end;
+}
+
+.is-style-contents td {
+	border-block: 1px solid var(--wp--preset--color--line);
+	padding-block: 0.7rem;
+	vertical-align: baseline;
+}
+
+.is-style-contents td:first-child {
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--custom--typography--numeral);
+	font-size: 2rem;
+	font-weight: var(--wp--custom--typography--numeral-weight);
+	letter-spacing: var(--wp--custom--typography--numeral-tracking);
+	line-height: 0.8;
+	padding-inline: 0 1rem;
+	width: 3.5rem;
+}
+
+.is-style-contents td:last-child {
+	padding-inline-end: 0;
+}
+
+.is-style-contents em {
+	color: var(--wp--preset--color--muted);
+	display: inline-block;
+	font: 500 var(--wp--preset--font-size--sm)/1.35 var(--wp--preset--font-family--sans);
+	letter-spacing: 0;
+	margin-block-start: 0.25rem;
+	text-transform: none;
 }
 
 .gunnr-panel {
