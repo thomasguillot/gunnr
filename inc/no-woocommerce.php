@@ -59,6 +59,9 @@ if ( ! function_exists( 'gunnr_shop_words' ) ) :
 			'Stock'                                     => __( 'Stock', 'gunnr' ),
 			'The more a thing sells, the higher it stands. A new shop starts level.' => __( 'The more a thing sells, the higher it stands. A new shop starts level.', 'gunnr' ),
 			'The table'                                 => __( 'The table', 'gunnr' ),
+			'Search products'                           => __( 'Search products', 'gunnr' ),
+			'What are you looking for?'                 => __( 'What are you looking for?', 'gunnr' ),
+			'Search'                                    => __( 'Search', 'gunnr' ),
 			'Things in the shop'                        => __( 'Things in the shop', 'gunnr' ),
 			'Top of each department'                    => __( 'Top of each department', 'gunnr' ),
 			'Up to'                                     => __( 'Up to', 'gunnr' ),
@@ -170,7 +173,7 @@ if ( ! function_exists( 'gunnr_shows_product' ) ) :
 	 */
 	function gunnr_shows_product( $block, $in_list ) {
 		$name = (string) $block['blockName'];
-		if ( str_starts_with( $name, 'woocommerce/' ) || ( $in_list && preg_match( '#^core/(?:post-|term-|query-|comments?(?:-|$)|read-more$|avatar$)#', $name ) ) ) {
+		if ( str_starts_with( $name, 'woocommerce/' ) || ( $in_list && preg_match( '#^core/(?:post-|term-|query-|comments?(?:-|$)|read-more$)#', $name ) ) || ( $in_list && 'core/avatar' === $name && empty( $block['attrs']['userId'] ) ) ) {
 			return true;
 		}
 		$bindings = $block['attrs']['metadata']['bindings'] ?? array();
@@ -197,8 +200,11 @@ if ( ! function_exists( 'gunnr_is_from_site_owner' ) ) :
 	 */
 	function gunnr_is_from_site_owner( $block, $words = array() ) {
 		$texts = array( '', 'core/heading', 'core/paragraph', 'core/button', 'core/buttons', 'core/list', 'core/list-item', 'core/quote', 'core/table', 'core/image', 'core/html', 'core/group', 'core/columns', 'core/column', 'core/cover' );
-		if ( in_array( $block['blockName'], array( 'core/spacer', 'core/separator' ), true ) || ( $words && 'core/search' === $block['blockName'] && 'product' === ( $block['attrs']['query']['post_type'] ?? '' ) ) ) {
+		if ( in_array( $block['blockName'], array( 'core/spacer', 'core/separator' ), true ) ) {
 			return false;
+		}
+		if ( $words && 'core/search' === $block['blockName'] && 'product' === ( $block['attrs']['query']['post_type'] ?? '' ) ) {
+			return (bool) array_diff( array_filter( array_intersect_key( $block['attrs'], array_flip( array( 'label', 'placeholder', 'buttonText' ) ) ), 'is_string' ), $words );
 		}
 		if ( ! empty( $block['attrs']['metadata']['bindings'] ) || ! empty( $block['attrs']['style']['background']['backgroundImage'] ) || ! gunnr_markup_shows_only( $block['innerHTML'], $words ) ) {
 			return true;
@@ -241,7 +247,7 @@ if ( ! function_exists( 'gunnr_without_shop' ) ) :
 		);
 		$name    = (string) $block['blockName'];
 		$is_list = 'core/terms-query' === $name && gunnr_has_shop_blocks( $block );
-		$pattern = $in_list ? gunnr_pattern_blocks( $block ) : null;
+		$pattern = gunnr_pattern_blocks( $block );
 
 		// These choose their own stories or terms, so what is in them is not about a product.
 		if ( in_array( $name, array( 'core/query', 'core/terms-query' ), true ) && ! $is_list ) {
@@ -249,8 +255,11 @@ if ( ! function_exists( 'gunnr_without_shop' ) ) :
 		}
 		if ( $pattern ) {
 			list( $key, $blocks ) = $pattern;
-			if ( in_array( $key, $seen, true ) ) {
+			if ( ! $blocks || in_array( $key, $seen, true ) ) {
 				return null;
+			}
+			if ( ! $in_list ) {
+				return $block;
 			}
 			$left = array();
 			foreach ( $blocks as $inner_block ) {
@@ -274,9 +283,6 @@ if ( ! function_exists( 'gunnr_without_shop' ) ) :
 		}
 		$is_loose = $is_list || gunnr_shows_product( $block, $in_list );
 		if ( ! $block['innerBlocks'] ) {
-			if ( 'core/pattern' === $name && ! WP_Block_Patterns_Registry::get_instance()->is_registered( $block['attrs']['slug'] ?? '' ) ) {
-				return null;
-			}
 			if ( $is_loose ) {
 				return str_starts_with( $name, 'woocommerce/' ) && ! gunnr_markup_shows_only( $block['innerHTML'] ) ? $block : null;
 			}
@@ -335,7 +341,7 @@ endif;
 
 if ( ! function_exists( 'gunnr_pattern_blocks' ) ) :
 	/**
-	 * Reads the blocks of a synced or a registered pattern.
+	 * Reads the blocks of a synced or a registered pattern, as far as WordPress prints it.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -346,7 +352,7 @@ if ( ! function_exists( 'gunnr_pattern_blocks' ) ) :
 		if ( 'core/block' === $block['blockName'] ) {
 			$id     = (int) ( $block['attrs']['ref'] ?? 0 );
 			$synced = $id ? get_post( $id ) : null;
-			return array( "block-$id", $synced && 'wp_block' === $synced->post_type ? parse_blocks( $synced->post_content ) : array() );
+			return array( "block-$id", $synced && 'wp_block' === $synced->post_type && 'publish' === $synced->post_status && ! $synced->post_password ? parse_blocks( $synced->post_content ) : array() );
 		}
 		if ( 'core/pattern' === $block['blockName'] ) {
 			$slug       = (string) ( $block['attrs']['slug'] ?? '' );

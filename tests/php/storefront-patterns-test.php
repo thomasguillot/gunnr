@@ -311,6 +311,59 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * What somebody sets for a block is in its attributes, and not in its markup.
+	 *
+	 * @testWith ["<!-- wp:group {\"style\":{\"background\":{\"backgroundImage\":{\"url\":\"https://example.com/mine.jpg\"}},\"dimensions\":{\"minHeight\":\"300px\"}}} --><div class=\"wp-block-group\" style=\"min-height:300px\"></div><!-- /wp:group -->", "mine.jpg"]
+	 *           ["<!-- wp:embed {\"url\":\"https://example.com/film\"} --><figure class=\"wp-block-embed\"><div class=\"wp-block-embed__wrapper\">\nhttps://example.com/film\n</div></figure><!-- /wp:embed -->", "example.com/film"]
+	 *           ["<!-- wp:social-links --><ul class=\"wp-block-social-links\"><!-- wp:social-link {\"url\":\"https://example.com/me\",\"service\":\"chain\"} /--></ul><!-- /wp:social-links -->", "example.com/me"]
+	 *           ["<!-- wp:search {\"label\":\"Find a story\"} /-->", "Find a story"]
+	 *           ["<!-- wp:search {\"label\":\"Find a scarf\",\"query\":{\"post_type\":\"product\"}} /-->", "Find a scarf"]
+	 *           ["<!-- wp:avatar {\"userId\":1} /-->", "wp-block-avatar"]
+	 *
+	 * @param string $content  Markup of the block.
+	 * @param string $expected A part of what it prints.
+	 */
+	public function test_what_somebody_has_set_stays_without_woocommerce( $content, $expected ) {
+		$band = str_replace( '<!-- /wp:woocommerce/single-product -->', '%s<!-- /wp:woocommerce/single-product -->', $this->read_pattern( 'shop-product-band' ) );
+		foreach ( array(
+			'a section' => $band,
+			'a list'    => '<!-- wp:woocommerce/single-product {"productId":7} --><div class="wp-block-woocommerce-single-product">%s</div><!-- /wp:woocommerce/single-product -->',
+		) as $place => $markup ) {
+			$this->assertSame( '', $this->print_page( str_replace( '%s', '', $markup ) ), $place );
+			$this->assertStringContainsString( $expected, $this->print_page( str_replace( '%s', $content, $markup ) ), $place );
+		}
+	}
+
+	/**
+	 * WordPress prints a synced pattern only when it is published and has no password.
+	 *
+	 * @testWith ["draft", ""]
+	 *           ["private", ""]
+	 *           ["trash", ""]
+	 *           ["publish", "secret"]
+	 *
+	 * @param string $status   Status of the pattern.
+	 * @param string $password Its password.
+	 */
+	public function test_a_pattern_that_is_not_public_leaves_nothing_without_woocommerce( $status, $password ) {
+		$id      = self::factory()->post->create(
+			array(
+				'post_type'     => 'wp_block',
+				'post_status'   => $status,
+				'post_password' => $password,
+				'post_content'  => '<!-- wp:paragraph --><p>Not yet</p><!-- /wp:paragraph -->',
+			)
+		);
+		$pattern = '<!-- wp:block {"ref":' . $id . '} /-->';
+		foreach ( array( '<!-- /wp:woocommerce/single-product -->', '#</div>\s*<!-- /wp:group -->\s*$#' ) as $end ) {
+			$content = $this->read_pattern( 'shop-product-band' );
+			$changed = '#' === $end[0] ? preg_replace( $end, $pattern . '$0', $content ) : str_replace( $end, $pattern . $end, $content );
+			$this->assertNotSame( $content, $changed );
+			$this->assertSame( '', $this->print_page( $changed ) );
+		}
+	}
+
+	/**
 	 * A pattern in a list keeps what is typed in it, also in place of one of its texts.
 	 */
 	public function test_patterns_in_a_list_keep_their_words_without_woocommerce() {
