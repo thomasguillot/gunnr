@@ -761,4 +761,52 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'DSC_0008', $give( $tall ) );
 		$this->assertSame( 'square', $give( $wide ) );
 	}
+
+	/**
+	 * The editor saves the settings of a template part in braces of their own.
+	 *
+	 * @group shop
+	 */
+	public function test_a_header_with_settings_is_read_too() {
+		$this->use_template( '<!-- wp:group --><div class="wp-block-group"><!-- wp:template-part {"slug":"header","tagName":"header","style":{"spacing":{"margin":{"top":"0"}}}} /--></div><!-- /wp:group -->' );
+		$this->assertStringContainsString( 'wp:woocommerce/mini-cart', gunnr_template_markup() );
+	}
+
+	/**
+	 * WooCommerce cuts its own thumbnail to a square there.
+	 *
+	 * @group shop
+	 */
+	public function test_an_empty_cart_shows_covers_whole_and_names_without_a_picture() {
+		$dress = function ( $width, $height ) {
+			$image = 0;
+			if ( $width ) {
+				$image = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+				$size  = array(
+					'width'  => $width,
+					'height' => $height,
+				);
+				wp_update_attachment_metadata( $image, $size + (array) wp_get_attachment_metadata( $image ) );
+			}
+			$product = $this->create_product(
+				array(
+					'name'     => 'Tea towel, folded',
+					'image_id' => $image,
+				)
+			);
+
+			return gunnr_dress_grid_item( '<li><a><i>Square</i>Name</a></li>', (object) array( 'image' => '<i>Square</i>' ), $product );
+		};
+
+		$this->assertSame( '<li><a><i>Square</i>Name</a></li>', $dress( 800, 600 ) );
+
+		$tall = $dress( 600, 800 );
+		$this->assertStringNotContainsString( 'Square', $tall );
+		$this->assertStringContainsString( '<img', $tall );
+		$this->assertStringContainsString( 'Name</a></li>', $tall );
+
+		$none = $dress( 0, 0 );
+		$this->assertStringContainsString( 'gunnr-no-picture', $none );
+		$this->assertStringContainsString( '<span>Tea towel</span>', $none );
+	}
 }

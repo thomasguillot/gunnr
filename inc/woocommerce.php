@@ -181,7 +181,8 @@ add_filter( 'page_template_hierarchy', 'gunnr_shop_front_page_editor_template' )
 
 if ( ! function_exists( 'gunnr_template_markup' ) ) :
 	/**
-	 * Returns the markup of the template in use, with its patterns and template parts.
+	 * Returns the markup of the template in use, followed by that of the patterns and
+	 * template parts in it.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -191,26 +192,38 @@ if ( ! function_exists( 'gunnr_template_markup' ) ) :
 		global $_wp_current_template_content;
 		static $known = array();
 
-		$markup = $_wp_current_template_content ? (string) $_wp_current_template_content : '<!-- wp:template-part {"slug":"header"} /-->';
-		$key    = md5( $markup );
-		if ( ! isset( $known[ $key ] ) ) {
-			// A template of the theme names a pattern, which names a part, which names a pattern.
-			for ( $depth = 0; $depth < 4; $depth++ ) {
-				$markup = (string) preg_replace_callback(
-					'#<!-- wp:(pattern|template-part) \{[^}]*"slug":"([^"]+)"[^}]*\} /-->#',
-					static function ( $found ) {
-						if ( 'pattern' === $found[1] ) {
-							$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $found[2] );
-							return $pattern ? $pattern['content'] : '';
-						}
-						$part = get_block_template( get_stylesheet() . '//' . $found[2], 'wp_template_part' );
-						return $part ? $part->content : '';
-					},
-					$markup
-				);
-			}
-			$known[ $key ] = $markup;
+		$template = $_wp_current_template_content ? (string) $_wp_current_template_content : '<!-- wp:template-part {"slug":"header"} /-->';
+		$key      = md5( $template );
+		if ( isset( $known[ $key ] ) ) {
+			return $known[ $key ];
 		}
+
+		$found  = array( $template );
+		$opened = array();
+		$blocks = parse_blocks( $template );
+		while ( $blocks ) {
+			$block  = array_shift( $blocks );
+			$blocks = array_merge( $blocks, $block['innerBlocks'] );
+			$slug   = isset( $block['attrs']['slug'] ) ? $block['attrs']['slug'] : '';
+			$name   = $block['blockName'] . ' ' . $slug;
+			if ( ! $slug || isset( $opened[ $name ] ) ) {
+				continue;
+			}
+
+			$content = '';
+			if ( 'core/pattern' === $block['blockName'] ) {
+				$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+				$content = $pattern ? $pattern['content'] : '';
+			} elseif ( 'core/template-part' === $block['blockName'] ) {
+				$theme   = isset( $block['attrs']['theme'] ) ? $block['attrs']['theme'] : get_stylesheet();
+				$part    = get_block_template( $theme . '//' . $slug, 'wp_template_part' );
+				$content = $part ? $part->content : '';
+			}
+			$opened[ $name ] = true;
+			$found[]         = $content;
+			$blocks          = array_merge( $blocks, parse_blocks( $content ) );
+		}
+		$known[ $key ] = implode( "\n", $found );
 
 		return $known[ $key ];
 	}
