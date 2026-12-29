@@ -11,7 +11,7 @@
 /* eslint-disable no-console -- command-line script. */
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { serve, squeezed, wp } from './site.mjs';
+import { serve, signIn, squeezed, wp } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'shop.php' );
 const WIDTHS = [ 320, 390, 782, 960, 1100, 1440 ];
@@ -352,6 +352,42 @@ try {
 	await page.waitForURL( /order-received/, { timeout: 30000 } );
 	await fits( 'The confirmation' );
 	await pictures( 'The confirmation' );
+
+	const member = await signIn( browser );
+	await member.goto( urls.form, { waitUntil: 'networkidle' } );
+	const cut = await member.evaluate( () =>
+		[ ...document.querySelectorAll( '.select2-selection--single' ) ]
+			.filter( ( field ) => {
+				const text = document.createRange();
+				text.selectNodeContents(
+					field.querySelector( '.select2-selection__rendered' )
+				);
+				return (
+					text.getBoundingClientRect().bottom >
+					field.getBoundingClientRect().bottom
+				);
+			} )
+			.map( ( field ) => field.textContent )
+	);
+	check(
+		'Country and state can be read in the address form',
+		( await member.locator( '.select2-selection--single' ).count() ) > 0 &&
+			! cut.length,
+		cut
+	);
+	await member.goto( urls.address, { waitUntil: 'networkidle' } );
+	const starts = await member.evaluate( () =>
+		[ ...document.querySelectorAll( '.addresses .title' ) ].map(
+			( title ) =>
+				title.querySelector( 'h2, h3' ).getBoundingClientRect().left -
+				title.getBoundingClientRect().left
+		)
+	);
+	check(
+		'The titles of the addresses start at the edge',
+		starts.length === 2 && starts.every( ( start ) => start < 1 ),
+		starts
+	);
 
 	const plain = await browser.newPage( { javaScriptEnabled: false } );
 	await plain.goto( urls.shop );

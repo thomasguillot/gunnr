@@ -219,6 +219,11 @@
 	justify-content: space-between;
 }
 
+:root .woocommerce .addresses .title::before,
+:root .woocommerce .addresses .title::after {
+	content: none;
+}
+
 :root .woocommerce .addresses .title :is(h2, h3) {
 	float: none;
 	font-size: calc(var(--wp--preset--font-size--lg) * var(--wp--custom--typography--head-scale));
@@ -267,13 +272,13 @@
 	min-height: 6rem;
 }
 
-:root .woocommerce .select2-container .select2-selection--single .select2-selection__rendered {
+:root .woocommerce form .form-row .select2-container .select2-selection--single .select2-selection__rendered {
 	color: inherit;
 	line-height: 1.35;
 	padding: 0;
 }
 
-:root .woocommerce .select2-container .select2-selection--single .select2-selection__arrow {
+:root .woocommerce form .form-row .select2-container .select2-selection--single .select2-selection__arrow {
 	height: 100%;
 }
 
