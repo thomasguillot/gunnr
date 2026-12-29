@@ -17,10 +17,10 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
+import { makePages, putPart, removePart } from './patterns.mjs';
 import { SITE, SLUG, serve, wp } from './site.mjs';
 
 const AXE = createRequire( import.meta.url ).resolve( 'axe-core' );
-const fixtures = path.join( import.meta.dirname, 'axe.php' );
 const styles = path.join( import.meta.dirname, 'page-patterns.php' );
 // The rules that accessibility.txt names.
 const TAGS = [
@@ -56,8 +56,6 @@ const EXPECTED = [
 	},
 ];
 
-// The last line, because PHP or WP-CLI may print notices before it.
-const lastLine = ( output ) => output.trim().split( '\n' ).pop();
 const isAddress = ( name ) => name.startsWith( '/' ) || name.includes( '://' );
 
 // Runs in the browser. Asks axe-core, and measures how far the page scrolls sideways.
@@ -84,17 +82,6 @@ async function inspect( tags ) {
 
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
-let added = false;
-const remove = () => {
-	if ( added ) {
-		added = false;
-		wp( 'eval-file', fixtures, 'clean' );
-		wp( 'eval-file', styles, 'style', 'home' );
-	}
-};
-// Also runs when Ctrl+C ends the script, which skips the finally block below.
-process.once( 'exit', remove );
-
 const started = Date.now();
 const args = process.argv.slice( 2 );
 const names = args
@@ -103,14 +90,13 @@ const names = args
 const found = new Map();
 let browser;
 let looked = 0;
+let remove;
 try {
-	// WordPress registers the cached patterns before the code of an eval runs, so
-	// the list has to come from a run of its own.
-	wp( 'eval', 'wp_get_theme()->delete_pattern_cache();' );
-	added = true;
-	const patterns = JSON.parse(
-		lastLine( wp( 'eval-file', fixtures, 'setup', ...names ) )
+	const made = await makePages( names, () =>
+		wp( 'eval-file', styles, 'style', 'home' )
 	);
+	const { patterns } = made;
+	remove = made.remove;
 	const unknown = names.filter(
 		( name ) => ! patterns.some( ( pattern ) => pattern.name === name )
 	);
@@ -232,9 +218,9 @@ try {
 	} );
 	// A part shows on every page, so these go one at a time.
 	for ( const pattern of parts ) {
-		wp( 'eval-file', fixtures, 'part', pattern.name, pattern.area );
+		putPart( pattern );
 		await inEveryStyle( ( style ) => visit( pattern, style ) );
-		wp( 'eval-file', fixtures, 'clean', 'part' );
+		removePart();
 	}
 
 	let count = 0;
@@ -291,6 +277,6 @@ try {
 	process.exitCode = count ? 1 : 0;
 } finally {
 	await browser?.close();
-	remove();
+	remove?.();
 	stop();
 }

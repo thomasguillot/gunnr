@@ -10,11 +10,10 @@
  */
 
 /* eslint-disable no-console -- command-line script. */
-import path from 'node:path';
 import { chromium } from 'playwright';
+import { makePages } from './patterns.mjs';
 import { SITE, serve, squeezed, wp } from './site.mjs';
 
-const fixtures = path.join( import.meta.dirname, 'axe.php' );
 const SIZES = [ 24, 32 ];
 const WIDTHS = [ 1280, 1024, 390 ];
 
@@ -23,22 +22,26 @@ wp( 'plugin', 'activate', 'woocommerce' );
 const problems = [];
 let looked = 0;
 let browser;
+let remove;
 try {
-	const patterns = JSON.parse(
-		wp( 'eval-file', fixtures, 'setup' ).split( '\n' ).pop()
-	).filter( ( { area } ) => ! area );
+	const made = await makePages();
+	remove = made.remove;
+	const patterns = made.patterns.filter( ( { area } ) => ! area );
 	const pages = {
 		'The front page': SITE,
-		'A story': `${ SITE }/story-0-about-the-harbor/`,
-		'A long read': `${ SITE }/story-4-about-the-harbor/`,
-		'A section': `${ SITE }/category/news/`,
+		'A story': `${ SITE }/axe-test-story-0/`,
+		'A long read': `${ SITE }/axe-test-story-4/`,
+		'A section': `${ SITE }/category/axe-test-news/`,
 		'The search': `${ SITE }/?s=harbor`,
 		...Object.fromEntries(
 			patterns.map( ( { name, url } ) => [ name, url ] )
 		),
 	};
 	for ( const size of SIZES ) {
+		// Playwright would end the script itself, before the pages are removed.
 		browser = await chromium.launch( {
+			handleSIGINT: false,
+			handleSIGTERM: false,
 			args: [ `--blink-settings=defaultFontSize=${ size }` ],
 		} );
 		const page = await browser.newPage();
@@ -69,7 +72,7 @@ try {
 	}
 } finally {
 	await browser?.close();
-	wp( 'eval-file', fixtures, 'clean' );
+	remove?.();
 	stop();
 }
 

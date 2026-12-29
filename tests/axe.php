@@ -1,18 +1,21 @@
 <?php
 /**
- * Prepares the site for tests/axe.mjs and tests/large-text.mjs: stories, products, a menu and a page for each pattern.
+ * Prepares the site for tests/patterns.mjs: stories, products, a menu and a page for each pattern.
+ *
+ * What it makes has a slug or a title that starts with axe-test-, because these are saved
+ * with the post itself. So a run that was killed leaves nothing that the next one misses.
  *
  * Usage: wp eval-file tests/axe.php setup [pattern...], and it prints the patterns as JSON
+ *        wp eval-file tests/axe.php page <pattern...>, and it prints the addresses as JSON
  *        wp eval-file tests/axe.php part <pattern> <area>, which puts it in place of a template part
  *        wp eval-file tests/axe.php clean [part], which removes everything, or the part only
  *
  * @package Gunnr
  */
 
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.DB.SlowDBQuery -- wp eval-file runs this inside a function, on a site for tests.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.DB.DirectDatabaseQuery -- wp eval-file runs this inside a function, on a site for tests.
 
 $command = array_shift( $args );
-$mark    = '_gunnr_axe';
 $before  = array( 'permalink_structure', 'woocommerce_coming_soon' );
 wp_set_current_user( 1 );
 
@@ -23,9 +26,8 @@ if ( 'part' === $command ) {
 			'post_type'    => 'wp_template_part',
 			'post_status'  => 'publish',
 			'post_name'    => $area,
-			'post_title'   => $area,
+			'post_title'   => "axe-test-$area",
 			'post_content' => wp_slash( WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/$name" )['content'] ),
-			'meta_input'   => array( $mark => 'part' ),
 		)
 	);
 	wp_set_object_terms( $made, get_stylesheet(), 'wp_theme' );
@@ -33,34 +35,65 @@ if ( 'part' === $command ) {
 	return;
 }
 
-// Setting up starts with this too, for what a run that was stopped has left behind.
-$found = array(
-	'post_type'   => array( 'page', 'post', 'product', 'attachment', 'wp_navigation', 'wp_template_part' ),
-	'post_status' => 'any',
-	'meta_key'    => $mark,
-	'numberposts' => -1,
-	'fields'      => 'ids',
-);
-if ( array( 'part' ) === $args ) {
-	$found['meta_value'] = 'part';
+if ( 'page' === $command ) {
+	$addresses = array();
+	foreach ( $args as $name ) {
+		$pattern            = WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/$name" );
+		$addresses[ $name ] = get_permalink(
+			wp_insert_post(
+				array(
+					'post_type'     => 'page',
+					'post_status'   => 'publish',
+					'post_name'     => "axe-test-$name",
+					'post_title'    => $pattern['title'],
+					'post_content'  => wp_slash( $pattern['content'] ),
+					'page_template' => 'page-no-title',
+				)
+			)
+		);
+	}
+	echo wp_json_encode( $addresses );
+	return;
 }
-foreach ( get_posts( $found ) as $made ) {
-	wp_delete_post( $made, true );
+
+// Setting up starts with this too, for what a run that was stopped has left behind.
+global $wpdb;
+$found = $wpdb->get_results( "SELECT ID, post_type FROM {$wpdb->posts} WHERE post_name LIKE 'axe-test-%' OR post_title LIKE 'axe-test-%'" );
+foreach ( $found as $made ) {
+	if ( array( 'part' ) !== $args || 'wp_template_part' === $made->post_type ) {
+		wp_delete_post( $made->ID, true );
+	}
 }
 if ( array( 'part' ) === $args ) {
 	return;
 }
-foreach ( array( 'category', 'product_cat' ) as $kind ) {
-	$terms = taxonomy_exists( $kind ) ? get_terms(
-		array(
-			'taxonomy'   => $kind,
-			'hide_empty' => false,
-			'meta_key'   => $mark,
-			'fields'     => 'ids',
-		)
-	) : array();
-	foreach ( $terms as $made ) {
-		wp_delete_term( $made, $kind );
+array_map( 'wp_delete_file', glob( wp_upload_dir()['path'] . '/axe-test-*' ) );
+
+// The theme knows two sections by their slugs.
+$sections    = array(
+	'axe-test-news'    => 'News',
+	'axe-test-culture' => 'Culture',
+	'axe-test-city'    => 'City',
+	'opinion'          => 'Opinion',
+	'long-reads'       => 'Long Reads',
+);
+$departments = array(
+	'axe-test-hats'   => 'Hats',
+	'axe-test-books'  => 'Books',
+	'axe-test-prints' => 'Prints',
+	'axe-test-mugs'   => 'Mugs',
+);
+foreach ( array(
+	'category'    => $sections,
+	'product_cat' => $departments,
+) as $kind => $terms ) {
+	foreach ( array_keys( $terms ) as $slug ) {
+		$made = taxonomy_exists( $kind ) ? get_term_by( 'slug', $slug, $kind ) : null;
+		if ( $made ) {
+			wp_delete_term( $made->term_id, $kind );
+		}
+		// A term is saved before its taxonomy.
+		$wpdb->query( $wpdb->prepare( "DELETE term FROM {$wpdb->terms} AS term LEFT JOIN {$wpdb->term_taxonomy} AS kind ON kind.term_id = term.term_id WHERE kind.term_id IS NULL AND term.slug = %s", $slug ) );
 	}
 }
 $options = get_option( 'gunnr_test_axe', array() );
@@ -85,15 +118,13 @@ function gunnr_axe_picture( $name ) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	ob_start();
 	imagepng( imagecreatetruecolor( 1600, 1067 ) );
-	$file = wp_upload_bits( "gunnr-axe-$name.png", null, ob_get_clean() );
+	$file = wp_upload_bits( "axe-test-$name.png", null, ob_get_clean() );
 	$id   = wp_insert_attachment(
 		array(
+			'post_name'      => "axe-test-$name",
 			'post_title'     => $name,
 			'post_mime_type' => 'image/png',
-			'meta_input'     => array(
-				'_gunnr_axe'               => 1,
-				'_wp_attachment_image_alt' => 'A dark picture',
-			),
+			'meta_input'     => array( '_wp_attachment_image_alt' => 'A dark picture' ),
 		),
 		$file['file']
 	);
@@ -103,21 +134,19 @@ function gunnr_axe_picture( $name ) {
 }
 
 /**
- * Creates a category.
+ * Creates categories.
  *
- * @param string $name     Name.
- * @param string $taxonomy Taxonomy.
- * @return int Term ID.
+ * @param string[] $terms    Names by slug.
+ * @param string   $taxonomy Taxonomy.
+ * @return int[] Term IDs.
  */
-function gunnr_axe_term( $name, $taxonomy ) {
-	$known = term_exists( $name, $taxonomy );
-	if ( $known ) {
-		return (int) $known['term_id'];
+function gunnr_axe_terms( $terms, $taxonomy ) {
+	$made = array();
+	foreach ( $terms as $slug => $name ) {
+		$made[] = (int) wp_insert_term( $name, $taxonomy, array( 'slug' => $slug ) )['term_id'];
 	}
-	$id = wp_insert_term( $name, $taxonomy )['term_id'];
-	update_term_meta( $id, '_gunnr_axe', 1 );
 
-	return $id;
+	return $made;
 }
 
 $options = array();
@@ -138,25 +167,25 @@ wp_insert_post(
 	array(
 		'post_type'    => 'wp_navigation',
 		'post_status'  => 'publish',
+		'post_name'    => 'axe-test-menu',
 		'post_title'   => 'Menu',
 		'post_content' => wp_slash( $links ),
-		'meta_input'   => array( $mark => 1 ),
 	)
 );
 
 $pictures = array( gunnr_axe_picture( 'one' ), gunnr_axe_picture( 'two' ) );
-$sections = array( 'News', 'Culture', 'City', 'Opinion', 'Long Reads' );
+$sections = gunnr_axe_terms( $sections, 'category' );
 for ( $index = 0; $index < 30; $index++ ) {
 	$made = wp_insert_post(
 		array(
 			'post_status'   => 'publish',
+			'post_name'     => "axe-test-story-$index",
 			'post_title'    => "Story $index about the harbor",
 			'post_excerpt'  => 'What happened, and who was there.',
 			'post_content'  => '<!-- wp:paragraph --><p>The bus was late again.</p><!-- /wp:paragraph -->',
-			'post_category' => array( gunnr_axe_term( $sections[ $index % 5 ], 'category' ) ),
+			'post_category' => array( $sections[ $index % 5 ] ),
 			'post_date'     => wp_date( 'Y-m-d H:i:s', time() - ( $index + 1 ) * HOUR_IN_SECONDS ),
 			'page_template' => 4 === $index % 5 ? 'single-long-read' : '',
-			'meta_input'    => array( $mark => 1 ),
 		)
 	);
 	set_post_thumbnail( $made, $pictures[ $index % 2 ] );
@@ -166,22 +195,22 @@ for ( $index = 0; $index < 30; $index++ ) {
 }
 
 if ( class_exists( 'WooCommerce' ) ) {
-	$departments = array( 'Hats', 'Books', 'Prints', 'Mugs' );
+	$departments = gunnr_axe_terms( $departments, 'product_cat' );
 	for ( $index = 0; $index < 14; $index++ ) {
 		$product = new WC_Product_Simple();
 		$product->set_props(
 			array(
 				'name'              => "Thing $index",
+				'slug'              => "axe-test-thing-$index",
 				'regular_price'     => 32,
 				'sale_price'        => 0 === $index % 4 ? 24 : '',
 				'featured'          => 0 === $index,
 				'image_id'          => 0 === $index % 3 ? 0 : $pictures[ $index % 2 ],
 				'short_description' => 'One line about it.',
 				'total_sales'       => $index,
-				'category_ids'      => array( gunnr_axe_term( $departments[ $index % 4 ], 'product_cat' ) ),
+				'category_ids'      => array( $departments[ $index % 4 ] ),
 			)
 		);
-		$product->add_meta_data( $mark, 1 );
 		$product->save();
 	}
 }
@@ -202,20 +231,6 @@ foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $p
 		'name'  => $name,
 		'area'  => $area,
 		'opens' => str_contains( $pattern['content'], 'gunnr-opening' ),
-		'url'   => $area ? home_url( '/' ) : get_permalink(
-			wp_insert_post(
-				array(
-					'post_type'    => 'page',
-					'post_status'  => 'publish',
-					'post_title'   => $pattern['title'],
-					'post_content' => wp_slash( $pattern['content'] ),
-					'meta_input'   => array(
-						$mark               => 1,
-						'_wp_page_template' => 'page-no-title',
-					),
-				)
-			)
-		),
 	);
 }
 echo wp_json_encode( $list );
