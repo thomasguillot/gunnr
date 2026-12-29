@@ -28,18 +28,19 @@ This page is for editors. After it, you can make one of these pages, name it, an
 
 Each of these patterns starts with a large heading of its own. While the pattern is at the top of the page and has that heading, visitors do not see the title of the page above it. The page then uses the template **Page, No Title** without you picking it. The editor still shows the title, because that is where you name the page.
 
-- When you put something above the pattern, or set its first heading to another level, the title of the page shows again.
+- When you put something above the pattern, the title of the page shows again. Then set the first heading of the pattern to level 2, so that the page has one main heading.
+- When you set that heading to another level, the title shows again too.
 - A template that you pick for the page yourself stays.
 - For any other page that brings its own heading, [pick **Page, No Title**](templates.md#the-ones-you-pick).
 - Do not make one of these your home page. The home page shows [your stories](front-page.md), with the content of the page below the first row.
 
 ## Links to a page, a product or a form
 
-The buttons lead nowhere until you give them an address. Click a button, then the link in its toolbar.
+The buttons and the links in the text, such as **All stories**, lead nowhere until you give them an address. Click a button or a link, then the link in the toolbar.
 
 - **Subscribe and tickets.** Link to a page that says how to pay, or to a product of your shop. The theme needs no shop.
 - **Newsletter.** Put the sign-up form of your newsletter plugin in place of the button, and delete the line below it that says so.
-- **Tickets with a plugin.** Put its block in place of the button in **Event Page, Program**.
+- **Tickets with a plugin.** Put its block in place of the button in **Event Page, Program**, and delete the line in the box that says so.
 - **Contact.** The addresses open an email. To have a form as well, add the block of your form plugin between the two sections.
 - **Read one first** in **Subscribe Page, Letter** shows your three newest stories. To choose others, choose **Edit pattern**, select the Query Loop block and use its settings.
 
