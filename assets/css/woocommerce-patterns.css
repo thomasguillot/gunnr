@@ -519,6 +519,7 @@
 }
 
 .gunnr-spread {
+	container-type: inline-size;
 	display: grid;
 	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
@@ -562,7 +563,7 @@
 	grid-row: 1;
 	min-width: 0;
 	padding-block: var(--wp--preset--spacing--60);
-	padding-inline: 2rem max(var(--gunnr-edge), 50vw - 40rem);
+	padding-inline: 2rem max(var(--gunnr-edge), 50cqi - 40rem);
 }
 
 :root .gunnr-spread-text > * {
@@ -617,7 +618,7 @@
 
 .gunnr-spread-flip .gunnr-spread-text {
 	grid-column: 1;
-	padding-inline: max(var(--gunnr-edge), 50vw - 40rem) 2rem;
+	padding-inline: max(var(--gunnr-edge), 50cqi - 40rem) 2rem;
 }
 
 .gunnr-spread-flip .gunnr-spread-picture {
