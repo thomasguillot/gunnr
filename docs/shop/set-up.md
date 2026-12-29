@@ -4,7 +4,7 @@ Sell issues, shirts or tickets on the same site as your stories.
 
 This page is for site owners. After it, your site has a shop in the style of your magazine, with a cart in the header.
 
-The shop needs [WooCommerce](https://wordpress.org/plugins/woocommerce/), a free plugin. Gunnr is tested with WooCommerce 11.4.1. Without it, none of this loads, and your magazine is the same as before.
+The shop needs [WooCommerce](https://wordpress.org/plugins/woocommerce/), a free plugin. Use version 11.4 or later. Gunnr has nothing for older versions, and is tested with 11.4.1. Without it, none of this loads, and your magazine is the same as before.
 
 Buying needs JavaScript in the browser, because the cart and the checkout of WooCommerce do. The lists and the pages of products can be read without it.
 

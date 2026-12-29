@@ -31,7 +31,7 @@ Patterns: two lead stories, three section rows, a long read band, opinion column
 
 Section styles for the Group block: Color, Deep, Ink and Paper.
 
-Shop: with the WooCommerce plugin, there are templates for lists of products, product search, a product, a product to read, the cart, the checkout, the confirmation, the account and a shop that opens soon. WooCommerce is optional.
+Shop: with the WooCommerce plugin, there are templates for lists of products, product search, a product, a product to read, the cart, the checkout, the confirmation, the account and a shop that opens soon. WooCommerce is optional. The shop is for WooCommerce 11.4 or later.
 
 The newsletter patterns hold buttons, not a form. Put the block of your newsletter plugin in their place. The buttons on the pages to subscribe and for events are links: point them at a page or a product.
 
@@ -71,7 +71,7 @@ The styles use modern CSS color functions. WordPress removes those when the pers
 
 = Can I sell things with it? =
 
-Yes, with the WooCommerce plugin. Lists of products, products, cart, checkout and account then take the look of your style, and the cart is in the header. A product to read, such as an issue or a book, can take the template Product, to Read. The patterns under Gunnr Shop make a home page for the shop, and put products into stories. Without WooCommerce, none of this loads.
+Yes, with the WooCommerce plugin, version 11.4 or later. Lists of products, products, cart, checkout and account then take the look of your style, and the cart is in the header. A product to read, such as an issue or a book, can take the template Product, to Read. The patterns under Gunnr Shop make a home page for the shop, and put products into stories. Without WooCommerce, none of this loads.
 
 = Which browsers does it need? =
 

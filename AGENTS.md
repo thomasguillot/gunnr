@@ -101,7 +101,7 @@ The start says "WordPress latest", but the blueprint picks 7.2. It takes about t
 
 ## Rules for a change
 
-- **Versions.** WordPress 7.2 and PHP 8.3 are the lowest. Newer functions need a check that they exist.
+- **Versions.** WordPress 7.2, PHP 8.3 and WooCommerce 11.4 are the lowest. Newer functions need a check that they exist. Write nothing for older versions.
 - **Blocks.** Patterns and templates use blocks of WordPress only, and of WooCommerce in the shop. The theme never needs a plugin.
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/develop/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
