@@ -414,22 +414,25 @@
 	min-height: 19rem;
 }
 
-.gunnr-wall .wp-block-term:nth-child(3 of .wp-block-term:not([style*="none"])),
-.gunnr-wall .wp-block-term:nth-child(4 of .wp-block-term:not([style*="none"])),
-.gunnr-wall .wp-block-term:nth-child(2 of .wp-block-term:not([style*="none"])):last-child,
-.gunnr-wall .wp-block-term:first-child:nth-last-child(2 of .wp-block-term:not([style*="none"])) {
-	grid-column: span 3;
-}
+@media (min-width: 48.875em) {
 
-.gunnr-wall .wp-block-term:only-child,
-.gunnr-wall .wp-block-term:nth-child(3 of .wp-block-term:not([style*="none"])):last-child,
-.gunnr-wall .wp-block-term:nth-child(3n+5 of .wp-block-term:not([style*="none"])):last-child {
-	grid-column: 1 / -1;
-}
+	.gunnr-wall .wp-block-term:nth-child(3 of .wp-block-term:not([style*="none"])),
+	.gunnr-wall .wp-block-term:nth-child(4 of .wp-block-term:not([style*="none"])),
+	.gunnr-wall .wp-block-term:nth-child(2 of .wp-block-term:not([style*="none"])):last-child,
+	.gunnr-wall .wp-block-term:first-child:nth-last-child(2 of .wp-block-term:not([style*="none"])) {
+		grid-column: span 3;
+	}
 
-.gunnr-wall .wp-block-term:nth-child(3n+5 of .wp-block-term:not([style*="none"])):nth-last-child(2 of .wp-block-term:not([style*="none"])),
-.gunnr-wall .wp-block-term:nth-child(3n+6 of .wp-block-term:not([style*="none"])):last-child {
-	grid-column: span 3;
+	.gunnr-wall .wp-block-term:only-child,
+	.gunnr-wall .wp-block-term:nth-child(3 of .wp-block-term:not([style*="none"])):last-child,
+	.gunnr-wall .wp-block-term:nth-child(3n+5 of .wp-block-term:not([style*="none"])):last-child {
+		grid-column: 1 / -1;
+	}
+
+	.gunnr-wall .wp-block-term:nth-child(3n+5 of .wp-block-term:not([style*="none"])):nth-last-child(2 of .wp-block-term:not([style*="none"])),
+	.gunnr-wall .wp-block-term:nth-child(3n+6 of .wp-block-term:not([style*="none"])):last-child {
+		grid-column: span 3;
+	}
 }
 
 .gunnr-wall .wp-block-term-name {
