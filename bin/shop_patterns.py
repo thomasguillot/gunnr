@@ -29,8 +29,8 @@ def write(b):
     BUY = w("product-button")
     PRICE = w("product-price")
 
-    def home(slug, name, description, keywords, parts, setup=""):
-        b.pattern("shop-" + slug, name, description, SHOP, keywords + ", shop, home page", "\n\n".join([*parts, b.ref("hidden-shop-returns")]), setup=setup)
+    def home(slug, name, description, keywords, parts, setup="", **o):
+        b.pattern("shop-" + slug, name, description, SHOP, keywords + ", shop, home page", "\n\n".join([*parts, b.ref("hidden-shop-returns")]), setup=setup, **o)
 
     def part(inner, c="", **o):
         return section(inner, cls("gunnr-shop-part", c), **o)

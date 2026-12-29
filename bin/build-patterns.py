@@ -283,7 +283,7 @@ def section_head(var):
 out = []
 
 
-def pattern(slug, name, description, categories, keywords, body, setup="", width=1280, inserter=True, extra=""):
+def pattern(slug, name, description, categories, keywords, body, setup="", width=1280, inserter=True, extra="", since="1.0.0"):
     lines = ["Title: " + name, "Slug: gunnr/" + slug]
     if categories:
         lines.append("Categories: " + ", ".join(categories))
@@ -293,8 +293,8 @@ def pattern(slug, name, description, categories, keywords, body, setup="", width
         lines.append(extra)
     lines.append("Viewport width: %d" % width if inserter else "Inserter: no")
     lines.append("Description: " + description)
-    out.append((slug, "<?php\n/**\n%s\n *\n * @package Gunnr\n * @since Gunnr 1.0.0\n */\n\n%s?>\n%s\n" % (
-        "\n".join(" * " + x for x in lines), setup + "\n\n" if setup else "", finish(body))))
+    out.append((slug, "<?php\n/**\n%s\n *\n * @package Gunnr\n * @since Gunnr %s\n */\n\n%s?>\n%s\n" % (
+        "\n".join(" * " + x for x in lines), since, setup + "\n\n" if setup else "", finish(body))))
 
 
 MAG = ["gunnr"]

@@ -9,8 +9,8 @@ def write(b):
     button, buttons, grid, sp = b.button, b.buttons, b.grid, b.sp
     COLOR, DEEP, INK, PAPER = "is-style-section-color gunnr-textured", "is-style-section-deep gunnr-textured", "is-style-section-ink", "is-style-section-paper"
 
-    def page(slug, name, description, categories, keywords, parts):
-        b.pattern("page-" + slug, name, description, PAGES + categories, keywords + ", full page", "\n\n".join(parts))
+    def page(slug, name, description, categories, keywords, parts, **o):
+        b.pattern("page-" + slug, name, description, PAGES + categories, keywords + ", full page", "\n\n".join(parts), **o)
 
     def part(inner, c="", **o):
         return section(inner, b.cls("gunnr-page-part", c), **o)
