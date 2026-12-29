@@ -21,7 +21,7 @@ WooCommerce hides a new shop from visitors until you say so. See [Open the shop]
 
 Cards are upright, 4 wide by 5 high, and the first two on a page lie flat, 3 by 2. Keep what matters in the middle. A picture 1500 pixels wide or more stays sharp on a product page.
 
-A picture much taller than wide, such as a cover, shows whole where the card lies flat.
+A picture much taller than wide, such as a cover, shows whole where its frame is flat or square, with a plain color beside it.
 
 A product without a picture shows its name on a block of color. The name stops at its first comma, colon or dash, so “Forty cones, stacked” becomes “Forty cones” there.
 

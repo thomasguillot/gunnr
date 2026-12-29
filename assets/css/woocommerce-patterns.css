@@ -41,7 +41,7 @@
 	clip-path: inset(50%);
 }
 
-:root .gunnr-lead-product .gunnr-tall-picture img {
+:root :is(.gunnr-lead-product, .gunnr-one, .gunnr-pair, .gunnr-product-strip, .gunnr-table-row, .gunnr-panel-row, .gunnr-shop-panel) .gunnr-tall-picture img {
 	object-fit: contain !important;
 }
 
@@ -629,7 +629,7 @@
 :root .gunnr-shop-panel .wc-block-components-product-image,
 :root .gunnr-shop-panel .wc-block-components-product-image :is(img, .gunnr-no-picture) {
 	border-radius: 0;
-	max-height: 30rem;
+	max-height: 40rem;
 }
 
 .gunnr-panel-text {
@@ -892,6 +892,10 @@
 
 	:root :is(.gunnr-three, .gunnr-five) .wc-block-product:nth-child(odd):last-child .wc-block-components-product-image :is(img, .gunnr-no-picture) {
 		aspect-ratio: 3 / 2 !important;
+	}
+
+	:root :is(.gunnr-three, .gunnr-five) .wc-block-product:nth-child(odd):last-child .gunnr-tall-picture img {
+		object-fit: contain !important;
 	}
 
 	.gunnr-offer-line {

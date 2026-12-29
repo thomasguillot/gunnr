@@ -80,7 +80,7 @@ def write(b):
         ], "gunnr-spread" + (" gunnr-spread-flip" if flip else ""))], cls("gunnr-shop-part gunnr-one-product", c), align="full", layout=b.FLOW, margin=b.ZERO, pad={"top": "0", "right": "0", "bottom": "0", "left": "0"})
 
     def panel(var, c):
-        return group([single(var, [image("1"), group([name(2, "xxl"), summary(20), group([b.PRICE, BUY], "gunnr-panel-buy", layout=b.BETWEEN, gap="0.75rem")], "gunnr-panel-text", gap="0.5rem")])], cls("gunnr-one-product gunnr-shop-panel", c), gap="0")
+        return group([single(var, [image("3/4"), group([name(2, "xxl"), summary(20), group([b.PRICE, BUY], "gunnr-panel-buy", layout=b.BETWEEN, gap="0.75rem")], "gunnr-panel-text", gap="0.5rem")])], cls("gunnr-one-product gunnr-shop-panel", c), gap="0")
 
     # The home pages.
 
@@ -129,7 +129,7 @@ def write(b):
          "categories, departments, search, large shop, colors", [
              part([group([b.bound("gunnr/product-count", "gunnr-figure gunnr-total"), group([h(1, "Things in the shop", "is-style-section"), d("search", label=b.A("Search products"), showLabel=False, placeholder=b.A("What are you looking for?"), buttonText=b.A("Search"), query={"post_type": "product"})], gap=sp("30"))], "gunnr-total-row", align="wide")], "gunnr-opening", pad="60"),
              wall(24),
-             stocked([head("Just in", EVERYTHING), products(b.product_card(3, "md", "1"), 5, 5, "gunnr-five", key=1, gunnrShop="rest", **NEWEST)]),
+             stocked([head("Just in", EVERYTHING), products(b.product_card(3, "md", "3/4"), 5, 5, "gunnr-five", key=1, gunnrShop="rest", **NEWEST)]),
          ])
 
     five = ["one", "two", "three", "four", "five"]

@@ -68,7 +68,7 @@ list( $gunnr_one, $gunnr_two, $gunnr_three, $gunnr_four, $gunnr_five ) = array_p
 <!-- wp:group {"align":"full","className":"gunnr-shop-part gunnr-shop-panels","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull gunnr-shop-part gunnr-shop-panels" style="margin-top:0;margin-bottom:0"><!-- wp:group {"className":"gunnr-one-product gunnr-shop-panel is-style-section-paper","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-one-product gunnr-shop-panel is-style-section-paper"><!-- wp:woocommerce/single-product {"productId":<?php echo $gunnr_three; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>} -->
-<div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"1"} /-->
+<div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"3/4"} /-->
 
 <!-- wp:group {"className":"gunnr-panel-text","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-panel-text"><!-- wp:post-title {"level":2,"isLink":true,"fontSize":"xxl","__woocommerceNamespace":"woocommerce/product-title"} /-->
@@ -93,7 +93,7 @@ list( $gunnr_one, $gunnr_two, $gunnr_three, $gunnr_four, $gunnr_five ) = array_p
 	<?php if ( $gunnr_four ) : ?>
 <!-- wp:group {"className":"gunnr-one-product gunnr-shop-panel is-style-section-deep","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-one-product gunnr-shop-panel is-style-section-deep"><!-- wp:woocommerce/single-product {"productId":<?php echo $gunnr_four; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>} -->
-<div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"1"} /-->
+<div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"3/4"} /-->
 
 <!-- wp:group {"className":"gunnr-panel-text","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-panel-text"><!-- wp:post-title {"level":2,"isLink":true,"fontSize":"xxl","__woocommerceNamespace":"woocommerce/product-title"} /-->
@@ -119,7 +119,7 @@ list( $gunnr_one, $gunnr_two, $gunnr_three, $gunnr_four, $gunnr_five ) = array_p
 	<?php if ( $gunnr_five ) : ?>
 <!-- wp:group {"className":"gunnr-one-product gunnr-shop-panel is-style-section-paper","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-one-product gunnr-shop-panel is-style-section-paper"><!-- wp:woocommerce/single-product {"productId":<?php echo $gunnr_five; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>} -->
-<div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"1"} /-->
+<div class="wp-block-woocommerce-single-product woocommerce"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"3/4"} /-->
 
 <!-- wp:group {"className":"gunnr-panel-text","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group gunnr-panel-text"><!-- wp:post-title {"level":2,"isLink":true,"fontSize":"xxl","__woocommerceNamespace":"woocommerce/product-title"} /-->
