@@ -957,7 +957,7 @@
 	padding-block: var(--wp--preset--spacing--50);
 }
 
-@media (min-width: 961px) {
+@media (min-width: 60.0625em) {
 
 	:root .wc-block-product-filters.is-mobile-overlay .wc-block-product-filters__open-overlay {
 		display: none;
@@ -1048,7 +1048,7 @@
 	}
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 
 	.gunnr-filter-key {
 		display: none;
@@ -1179,7 +1179,7 @@
 
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 
 	:root .wp-block-woocommerce-product-collection .wc-block-product-template.wc-block-product-template {
 		gap: 1.5rem 1rem;
@@ -2098,7 +2098,7 @@ main:has(> .gunnr-to-read) {
 	grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 
 	.gunnr-product-row {
 		display: flex;
@@ -2140,7 +2140,7 @@ main:has(> .gunnr-to-read) {
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 
 	.gunnr-product-row {
 		padding-block-start: 0;
@@ -2202,12 +2202,14 @@ main:has(> .gunnr-to-read) {
 }
 
 :root .wc-block-mini-cart__drawer.wc-block-components-drawer {
+	--drawer-width: min(28rem, 100vw);
+	--neg-drawer-width: calc(var(--drawer-width) * -1);
+
 	background-color: var(--wp--preset--color--base);
 	border: 0;
 	box-shadow: none;
 	color: var(--wp--preset--color--ink);
 	max-width: 100%;
-	width: 28rem;
 }
 
 :root .wp-block-woocommerce-mini-cart-contents {
@@ -2518,7 +2520,7 @@ main:has(> .gunnr-to-read) {
 	}
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 
 	.gunnr-tools:has(> :is(.wc-block-mini-cart, .wp-block-woocommerce-customer-account)) {
 		justify-content: flex-end;
@@ -2565,5 +2567,48 @@ main:has(> .gunnr-to-read) {
 
 	:root .gunnr-rack.gunnr-rack .wc-block-product-template.wc-block-product-template {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents.wp-block-woocommerce-mini-cart-contents h2.wc-block-mini-cart__title {
+		flex-wrap: wrap;
+		font-size: calc(var(--wp--preset--font-size--xl) * var(--wp--custom--typography--display-scale));
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row > td {
+		grid-area: auto;
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__image {
+		max-width: 3.5rem;
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__total :is(div, .wc-block-components-product-price) {
+		justify-content: flex-start;
+		text-align: start;
+	}
+
+	:root .wc-block-mini-cart__footer .wc-block-components-totals-item.wc-block-mini-cart__footer-subtotal {
+		display: block;
+	}
+
+	:root .wc-block-mini-cart__footer .wc-block-components-totals-item__value {
+		font-size: min(3.5rem, 15vw);
+	}
+
+	:root :is(.wc-block-components-product-price, .price) .amount {
+		overflow-wrap: anywhere;
+		white-space: normal;
+	}
+
+	:root .wp-block-query-title {
+		overflow-wrap: anywhere;
+	}
+
+	:root .gunnr-shop-columns {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

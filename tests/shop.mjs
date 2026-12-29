@@ -308,7 +308,9 @@ try {
 	const session = await page.context().storageState();
 	for ( const [ text, width ] of [
 		[ 32, 1280 ],
+		[ 32, 1024 ],
 		[ 32, 390 ],
+		[ 24, 1280 ],
 		[ 24, 1024 ],
 	] ) {
 		const enlarged = await chromium.launch( {
@@ -335,6 +337,62 @@ try {
 				found
 			);
 		}
+		for ( const name of [
+			'shop',
+			'rail',
+			'search',
+			'long',
+			'toread',
+			'sizes',
+			'cover',
+			'account',
+		] ) {
+			await large.goto( urls[ name ], { waitUntil: 'networkidle' } );
+			const found = [
+				...( await large.evaluate( squeezed ) ),
+				...( await large.evaluate( tooWide ) ),
+			];
+			check(
+				`The page "${ name }" fits with text of ${ text } pixels, ${ width } wide`,
+				! found.length,
+				found
+			);
+		}
+		await large.click( '.wc-block-mini-cart__button' );
+		await large
+			.locator( '.wc-block-mini-cart__drawer .wc-block-cart-items__row' )
+			.first()
+			.waitFor();
+		await large.waitForTimeout( 1000 );
+		const outside = await large.evaluate( () => {
+			const drawer = document.querySelector(
+				'.wc-block-mini-cart__drawer'
+			);
+			const { left, right } = drawer.getBoundingClientRect();
+			return [
+				...( left < 0 || right > window.innerWidth
+					? [ `the panel, ${ left } to ${ right }` ]
+					: [] ),
+				...[ ...drawer.querySelectorAll( '*' ) ]
+					.filter( ( element ) => {
+						const place = element.getBoundingClientRect();
+						return (
+							element.checkVisibility() &&
+							! element.closest( '.screen-reader-text' ) &&
+							place.width > 1 &&
+							( place.left < left - 1 || place.right > right + 1 )
+						);
+					} )
+					.map( ( element ) =>
+						element.textContent.trim().slice( 0, 30 )
+					),
+			];
+		} );
+		check(
+			`The mini cart is on the screen with text of ${ text } pixels, ${ width } wide`,
+			! outside.length,
+			outside
+		);
 		await enlarged.close();
 	}
 	for ( const [ id, value ] of Object.entries( {

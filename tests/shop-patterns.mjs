@@ -28,6 +28,7 @@ const STYLES = {
 // The size of text in the browser, and the width of the window. 16 is the usual size.
 const LARGE_TEXT = [
 	[ 32, 1280 ],
+	[ 32, 1024 ],
 	[ 32, 390 ],
 	[ 24, 1024 ],
 ];

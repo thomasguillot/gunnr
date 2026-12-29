@@ -326,7 +326,7 @@ theme = {
     "settings": {
         "appearanceTools": True,
         "useRootPaddingAwareAlignments": True,
-        "viewport": {"mobile": "600px", "tablet": "960px"},
+        "viewport": {"mobile": "37.5em", "tablet": "60em"},
         "border": {"radiusSizes": [
             {"name": "Card", "slug": "card", "size": custom("shape", "radius")},
             {"name": "Control", "slug": "control", "size": custom("shape", "control")},

@@ -5,8 +5,8 @@
 		"appearanceTools": true,
 		"useRootPaddingAwareAlignments": true,
 		"viewport": {
-			"mobile": "600px",
-			"tablet": "960px"
+			"mobile": "37.5em",
+			"tablet": "60em"
 		},
 		"border": {
 			"radiusSizes": [

@@ -507,7 +507,7 @@
 	margin-block-start: 1.5rem;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 
 	:root .woocommerce-account.logged-in .wp-block-post-content > .woocommerce {
 		grid-template-columns: minmax(0, 1fr);
@@ -531,7 +531,7 @@
 	}
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
 
 	:root .woocommerce table.shop_table_responsive {
 		display: block;
@@ -557,11 +557,20 @@
 		text-align: end !important;
 	}
 
+	:root .woocommerce table.shop_table_responsive thead {
+		display: none;
+	}
+
 	:root .woocommerce table.shop_table_responsive tr td::before {
+		content: attr(data-title) ": ";
 		float: none;
 		font-weight: 700;
 		margin-inline-end: auto;
 		padding-inline-end: 1rem;
+	}
+
+	:root .woocommerce table.shop_table_responsive tr td:is(.order-actions, .actions, .product-remove)::before {
+		content: none;
 	}
 
 	:root .woocommerce table.shop_table_responsive tr td:empty {
@@ -569,7 +578,7 @@
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 
 	:root .woocommerce-account #customer_login,
 	:root .woocommerce :is(.addresses.col2-set, .woocommerce-columns--addresses) {
