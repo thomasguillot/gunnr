@@ -127,6 +127,7 @@ In one pull request:
 | When you change | Also change |
 | --- | --- |
 | What people see or do | Its page in `docs/`, and the pictures it makes untrue |
+| Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. The website makes the file when it is built after the release, from `style.css` and the pages, so never edit it. Its other facts are in [the repository of the website](https://github.com/thomasguillot/gunnr-site), and change there in a pull request of their own: the tagline in `family.json`, and what else is needed, the license and the group and order of the pages in `site.config.mjs` |
 | Which stories a list shows | [The front page](docs/front-page.md), and the lists in the README |
 | A style, palette or typeface | [Styles](docs/styles.md), and the steps under [Add a style](README.md#add-a-style) |
 | A pattern | [Patterns](docs/patterns.md) or [Full pages](docs/full-pages.md), and the lists in `README.md` and `readme.txt` |
@@ -142,6 +143,7 @@ In one pull request:
 - Docs say how things are now, not what changed.
 - Docs are in US English, in short and plain sentences, with labels exactly as they are on the screen. No em dashes and no praise.
 - The website is https://gunnr.space.fast. It shows `docs/` of the latest release, with pictures of its own. It has [a repository of its own](https://github.com/thomasguillot/gunnr-site), with the scripts that take its pictures. It follows after a release, so the docs of your change go live with your change.
+- The website also writes every page as Markdown, and [llms.txt](https://gunnr.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them from the pages and the settings of the website, so there is nothing to write by hand.
 
 ## Pictures
 
