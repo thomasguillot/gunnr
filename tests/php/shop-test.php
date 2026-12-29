@@ -18,6 +18,9 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		if ( in_array( 'shop', $this->getGroups(), true ) && ! class_exists( 'WooCommerce' ) ) {
 			$this->markTestSkipped( 'Needs WooCommerce.' );
 		}
+		if ( class_exists( 'WooCommerce' ) ) {
+			WC_Install::create_terms();
+		}
 	}
 
 	/**
@@ -246,6 +249,9 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	/**
 	 * A row that found nothing would be a heading over an empty space.
 	 *
+	 * WooCommerce remembers which page the first list of a request is on, so this test
+	 * comes before all others that print one.
+	 *
 	 * @group shop
 	 */
 	public function test_upsells_take_the_place_of_related_products() {
@@ -455,5 +461,34 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		unset( $GLOBALS['wp_styles'] );
 		gunnr_enqueue_woocommerce_styles();
 		$this->assertSame( $expected, wp_styles()->queue );
+	}
+
+	/**
+	 * A list of all pages leads people away from what they came to do.
+	 *
+	 * @group shop
+	 */
+	public function test_the_checkout_lists_the_pages_that_a_buyer_needs() {
+		$pages = array();
+		foreach ( array( 'Contact', 'Terms', 'Returns', 'About' ) as $title ) {
+			$pages[ $title ] = self::factory()->post->create(
+				array(
+					'post_type'  => 'page',
+					'post_title' => "$title page",
+					'post_name'  => strtolower( $title ),
+				)
+			);
+		}
+		update_option( 'woocommerce_terms_page_id', $pages['Terms'] );
+		update_option( 'woocommerce_refund_returns_page_id', $pages['Returns'] );
+		update_option( 'wp_page_for_privacy_policy', 0 );
+		$this->assertStringContainsString( 'About page', do_blocks( '<!-- wp:page-list /-->' ) );
+
+		add_filter( 'woocommerce_is_checkout', '__return_true' );
+		$html = do_blocks( '<!-- wp:page-list /-->' );
+		foreach ( array( 'Contact', 'Terms', 'Returns' ) as $title ) {
+			$this->assertStringContainsString( "$title page", $html );
+		}
+		$this->assertStringNotContainsString( 'About page', $html );
 	}
 }

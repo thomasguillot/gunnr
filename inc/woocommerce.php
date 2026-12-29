@@ -200,12 +200,40 @@ if ( ! function_exists( 'gunnr_shop_utility_page_ids' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'gunnr_checkout_page_ids' ) ) :
+	/**
+	 * Lists the pages that a buyer may need during the checkout: returns, terms and
+	 * privacy, as chosen in the settings, and a page with the slug contact.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return int[]
+	 */
+	function gunnr_checkout_page_ids() {
+		$contact = get_page_by_path( 'contact' );
+
+		return array_values(
+			array_filter(
+				array(
+					(int) wc_get_page_id( 'refund_returns' ),
+					(int) wc_get_page_id( 'terms' ),
+					(int) get_option( 'wp_page_for_privacy_policy' ),
+					$contact ? $contact->ID : 0,
+				),
+				static function ( $id ) {
+					return $id > 0;
+				}
+			)
+		);
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_without_shop_utility_pages' ) ) :
 	/**
 	 * Takes these pages out of a list of pages.
 	 *
 	 * The pages below them move up a level, because a list leaves out a page whose
-	 * parent is not in it.
+	 * parent is not in it. On the checkout, only the pages stay that a buyer needs.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -213,6 +241,19 @@ if ( ! function_exists( 'gunnr_without_shop_utility_pages' ) ) :
 	 * @return WP_Post[]
 	 */
 	function gunnr_without_shop_utility_pages( $pages ) {
+		if ( is_checkout() && ! is_order_received_page() ) {
+			$needed = gunnr_checkout_page_ids();
+
+			return array_values(
+				array_filter(
+					$pages,
+					static function ( $page ) use ( $needed ) {
+						return in_array( (int) $page->ID, $needed, true );
+					}
+				)
+			);
+		}
+
 		$hidden = gunnr_shop_utility_page_ids();
 		$listed = array();
 		foreach ( $pages as $page ) {
