@@ -267,6 +267,11 @@
 	width: 100%;
 }
 
+:root .woocommerce form .form-row :is(select, .select2-container) {
+	max-width: 100%;
+	min-width: 0;
+}
+
 :root .woocommerce form .form-row textarea {
 	height: auto;
 	min-height: 6rem;
