@@ -380,6 +380,20 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Somebody else's list of categories stays as WordPress prints it.
+	 *
+	 * @group shop
+	 */
+	public function test_only_the_lists_of_the_theme_say_what_they_count() {
+		$this->create_product( array( 'category_ids' => array( $this->create_category( 'Hats' ) ) ) );
+		$list = '<!-- wp:terms-query {"termQuery":{"perPage":4,"taxonomy":"product_cat","order":"asc","orderBy":"name","include":[],"hideEmpty":true,"showNested":false,"inherit":false}%s} --><div class="wp-block-terms-query"><!-- wp:term-template --><!-- wp:term-count /--><!-- /wp:term-template --></div><!-- /wp:terms-query -->';
+
+		$this->assertStringContainsString( '(1)', do_blocks( sprintf( $list, '' ) ) );
+		$this->assertStringContainsString( '1 product', do_blocks( sprintf( $list, ',"className":"gunnr-stands"' ) ) );
+		$this->assertStringContainsString( '(1)', do_blocks( sprintf( $list, '' ) ) );
+	}
+
+	/**
 	 * What the pattern cannot list must not say how large the discount is.
 	 *
 	 * @group shop

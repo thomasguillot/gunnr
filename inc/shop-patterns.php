@@ -533,7 +533,7 @@ add_filter( 'render_block_core/terms-query', 'gunnr_close_stands', 10, 2 );
 if ( ! function_exists( 'gunnr_count_stand' ) ) :
 	/**
 	 * Counts the products of the categories below too, and says to screen readers what
-	 * the number counts.
+	 * the number counts. Only inside a list that gunnr_open_stands() has opened.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -543,6 +543,10 @@ if ( ! function_exists( 'gunnr_count_stand' ) ) :
 	 * @return string
 	 */
 	function gunnr_count_stand( $block_content, $block, $instance ) {
+		if ( ! has_action( 'pre_get_terms', 'gunnr_query_stands' ) ) {
+			return $block_content;
+		}
+
 		$term = isset( $instance->context['termId'] ) ? get_term( $instance->context['termId'] ) : null;
 		if ( ! $term instanceof WP_Term || 'product_cat' !== $term->taxonomy ) {
 			return $block_content;
