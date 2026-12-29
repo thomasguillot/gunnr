@@ -1,0 +1,464 @@
+<?php
+/**
+ * Adds a shop to the magazine Home. Needs WooCommerce.
+ *
+ * Run with `wp eval-file` after seed.php. Running it again puts the shop back as
+ * written here, without creating duplicates. Orders and customers are left alone.
+ *
+ * @package Gunnr
+ */
+
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	exit;
+}
+
+if ( 'gunnr' !== get_stylesheet() ) {
+	WP_CLI::error( 'Activate the gunnr theme first.' );
+}
+
+if ( ! class_exists( 'WooCommerce' ) ) {
+	WP_CLI::error( 'Install and activate WooCommerce first: wp plugin install woocommerce --activate' );
+}
+
+require_once __DIR__ . '/helpers.php';
+
+gunnr_demo_folder( 'home' );
+if ( ! gunnr_demo_find( 'page-home', 'page' ) || 'publish' !== get_post_status( gunnr_demo_find( 'page-home', 'page' ) ) || ! gunnr_demo_find_author( 'nadir' ) ) {
+	WP_CLI::error( 'The shop belongs to the magazine Home. Run seed.php home first.' );
+}
+
+/**
+ * Creates or updates a category, tag or attribute value of the shop. One that somebody else has made is used as it is.
+ *
+ * @param string $name     Name.
+ * @param string $taxonomy Taxonomy.
+ * @param array  $args     Arguments for wp_insert_term(), with a slug.
+ * @return int Term ID.
+ */
+function gunnr_shop_term( $name, $taxonomy, $args ) {
+	$term = get_term_by( 'slug', $args['slug'], $taxonomy );
+	if ( $term && ! get_term_meta( $term->term_id, GUNNR_DEMO_META, true ) ) {
+		return $term->term_id;
+	}
+	$result = $term ? wp_update_term( $term->term_id, $taxonomy, array( 'name' => $name ) + $args ) : gunnr_demo_term( $name, $taxonomy, 'shop-term-' . $args['slug'], $args );
+	if ( is_wp_error( $result ) ) {
+		WP_CLI::error( $name . ': ' . $result->get_error_message() );
+	}
+
+	return (int) $result['term_id'];
+}
+
+/**
+ * Describes a choice or a fact of a product.
+ *
+ * @param string   $name      Slug of an attribute of the shop, or the name of one that only this product has.
+ * @param string[] $values    Values.
+ * @param bool     $is_choice Whether the shopper picks one.
+ * @return WC_Product_Attribute
+ */
+function gunnr_shop_attribute( $name, $values, $is_choice = false ) {
+	$id        = wc_attribute_taxonomy_id_by_name( $name );
+	$taxonomy  = wc_attribute_taxonomy_name( $name );
+	$attribute = new WC_Product_Attribute();
+	$attribute->set_id( $id );
+	$attribute->set_name( $id ? $taxonomy : $name );
+	$attribute->set_visible( ! $is_choice );
+	$attribute->set_variation( $is_choice );
+	$attribute->set_options(
+		$id ? array_map(
+			static function ( $value ) use ( $taxonomy ) {
+				return get_term_by( 'name', $value, $taxonomy )->term_id;
+			},
+			$values
+		) : $values
+	);
+
+	return $attribute;
+}
+
+/**
+ * Lists what a shopper can choose from for one product.
+ *
+ * @param array $item Product in data.php.
+ * @return array[] For each choice its key, the value it has, the price, the sale price, a note and whether it is in stock.
+ */
+function gunnr_shop_choices( $item ) {
+	$choices = array();
+	$sale    = isset( $item['sale'] ) ? $item['sale'] : '';
+	foreach ( isset( $item['sizes'] ) ? $item['sizes'] : array() as $size ) {
+		$choices[] = array( 'pa_size', $size, $item['price'], $sale, '', ! in_array( $size, isset( $item['out'] ) ? $item['out'] : array(), true ) );
+	}
+	foreach ( isset( $item['ages'] ) ? $item['ages'] : array() as $age => $price ) {
+		$choices[] = array( 'pa_age', $age, $price, '', '', true );
+	}
+	foreach ( isset( $item['editions'] ) ? $item['editions'] : array() as $edition => list( $price, $note ) ) {
+		$choices[] = array( 'edition', $edition, $price, '', $note, true );
+	}
+
+	return $choices;
+}
+
+$data = require gunnr_demo_folder() . '/shop/data.php';
+gunnr_demo_sign_in();
+
+gunnr_demo_settings(
+	array(
+		'woocommerce_coming_soon'                         => 'no',
+		'woocommerce_store_address'                       => '14 Tallow Street',
+		'woocommerce_store_city'                          => 'Port Ellery',
+		'woocommerce_default_country'                     => 'US:OR',
+		'woocommerce_store_postcode'                      => '',
+		'woocommerce_currency'                            => 'USD',
+		'woocommerce_weight_unit'                         => 'lbs',
+		'woocommerce_dimension_unit'                      => 'in',
+		'woocommerce_calc_taxes'                          => 'yes',
+		'woocommerce_enable_coupons'                      => 'yes',
+		'woocommerce_enable_guest_checkout'               => 'yes',
+		'woocommerce_enable_checkout_login_reminder'      => 'yes',
+		'woocommerce_enable_signup_and_login_from_checkout' => 'yes',
+		'woocommerce_enable_myaccount_registration'       => 'yes',
+		'woocommerce_enable_reviews'                      => 'yes',
+		'woocommerce_review_rating_verification_required' => 'no',
+		'woocommerce_task_list_hidden'                    => 'yes',
+		'woocommerce_onboarding_profile'                  => array( 'skipped' => true ),
+		'woocommerce_catalog_columns'                     => 4,
+		'woocommerce_catalog_rows'                        => 5,
+		'woocommerce_notify_low_stock_amount'             => 3,
+		'woocommerce_stock_format'                        => 'low_amount',
+		'woocommerce_bacs_settings'                       => array(
+			'enabled'      => 'yes',
+			'title'        => 'Bank transfer',
+			'description'  => 'We email you the details, and send the parcel when the money is here.',
+			'instructions' => 'Use your order number as the reference.',
+		),
+		'woocommerce_cheque_settings'                     => array(
+			'enabled'      => 'yes',
+			'title'        => 'Check',
+			'description'  => 'Send it to 14 Tallow Street. Yes, people still do.',
+			'instructions' => 'Send your check to Gunnr, 14 Tallow Street, Port Ellery.',
+		),
+		'woocommerce_cod_settings'                        => array(
+			'enabled'            => 'yes',
+			'title'              => 'Pay when it arrives',
+			'description'        => 'In cash, to the person with the parcel.',
+			'instructions'       => 'Have the money ready. The person with the parcel has a bus to catch.',
+			'enable_for_methods' => array(),
+			'enable_for_virtual' => 'yes',
+		),
+	)
+);
+
+$author = gunnr_demo_find_author( 'nadir' )->ID;
+WC_Install::create_pages();
+foreach ( array(
+	'cart'      => array( 'Cart', 'Your cart' ),
+	'myaccount' => array( 'My account', 'Your account' ),
+) as $name => list( $given, $wanted ) ) {
+	if ( get_the_title( wc_get_page_id( $name ) ) === $given ) {
+		wp_update_post(
+			array(
+				'ID'         => wc_get_page_id( $name ),
+				'post_title' => $wanted,
+			)
+		);
+	}
+}
+
+$shop_pages = array();
+foreach ( $data['pages'] as $slug => $name ) {
+	$shop_pages[ $slug ] = gunnr_demo_post(
+		'shop-page-' . $slug,
+		array(
+			'post_type'      => 'page',
+			'post_title'     => $name,
+			'post_name'      => $slug,
+			'post_content'   => gunnr_demo_content( 'shop/pages/' . $slug . '.html' ),
+			'comment_status' => 'closed',
+			'post_author'    => $author,
+		)
+	);
+}
+gunnr_demo_settings(
+	array(
+		'woocommerce_terms_page_id'          => $shop_pages['shop-terms'],
+		'woocommerce_refund_returns_page_id' => $shop_pages['shipping-and-returns'],
+	)
+);
+
+$zones = wp_list_pluck( WC_Shipping_Zones::get_zones(), 'zone_id', 'zone_name' );
+if ( ! isset( $zones['United States'] ) ) {
+	$zone = new WC_Shipping_Zone();
+	$zone->set_zone_name( 'United States' );
+	$zone->add_location( 'US', 'country' );
+	$zone->save();
+	foreach ( array(
+		array(
+			'free_shipping',
+			'Standard, three to five days',
+			array(
+				'requires'   => 'min_amount',
+				'min_amount' => '80',
+			),
+		),
+		array( 'flat_rate', 'Standard, three to five days', array( 'cost' => '6' ) ),
+		array( 'flat_rate', 'Tomorrow', array( 'cost' => '14' ) ),
+	) as list( $method, $name, $options ) ) {
+		$instance = $zone->add_shipping_method( $method );
+		update_option( 'woocommerce_' . $method . '_' . $instance . '_settings', array( 'title' => $name ) + $options );
+	}
+}
+global $wpdb;
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WooCommerce has no function that finds a tax rate by its name.
+if ( ! $wpdb->get_var( "SELECT tax_rate_id FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_name = 'Taxes'" ) ) {
+	WC_Tax::_insert_tax_rate(
+		array(
+			'tax_rate_country'  => 'US',
+			'tax_rate_state'    => '',
+			'tax_rate'          => '7.0000',
+			'tax_rate_name'     => 'Taxes',
+			'tax_rate_priority' => 1,
+			'tax_rate_compound' => 0,
+			'tax_rate_shipping' => 0,
+			'tax_rate_order'    => 1,
+			'tax_rate_class'    => '',
+		)
+	);
+}
+
+$images = array();
+foreach ( $data['images'] as $name => $alt ) {
+	$images[ $name ] = gunnr_demo_image( 'shop/' . $name, $alt );
+}
+
+$categories = array();
+$position   = 0;
+foreach ( $data['categories'] as $slug => list( $name, $description, $above ) ) {
+	$categories[ $slug ] = gunnr_shop_term(
+		$name,
+		'product_cat',
+		array(
+			'slug'        => $slug,
+			'description' => $description,
+			'parent'      => $above ? $categories[ $above ] : 0,
+		)
+	);
+	update_term_meta( $categories[ $slug ], 'order', $position++ );
+}
+
+foreach ( $data['attributes'] as $slug => list( $name, $values ) ) {
+	$taxonomy = wc_attribute_taxonomy_name( $slug );
+	if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
+		wc_create_attribute(
+			array(
+				'name'         => $name,
+				'slug'         => $slug,
+				'has_archives' => true,
+			)
+		);
+		delete_transient( 'wc_attribute_taxonomies' );
+		WC_Cache_Helper::invalidate_cache_group( 'woocommerce-attributes' );
+	}
+	if ( ! taxonomy_exists( $taxonomy ) ) {
+		register_taxonomy( $taxonomy, array( 'product' ), array( 'hierarchical' => false ) );
+	}
+	foreach ( $values as $order => $value ) {
+		update_term_meta( gunnr_shop_term( $value, $taxonomy, array( 'slug' => sanitize_title( $slug . '-' . $value ) ) ), 'order', $order );
+	}
+}
+
+$products = array();
+foreach ( $data['products'] as $slug => $item ) {
+	$key     = 'shop-product-' . $slug;
+	$found   = gunnr_demo_find( $key, 'product' );
+	$choices = gunnr_shop_choices( $item );
+	if ( $found && 'trash' === get_post_status( $found ) ) {
+		wp_untrash_post( $found );
+	}
+
+	$product = $choices ? new WC_Product_Variable( $found ) : new WC_Product_Simple( $found );
+	$text    = gunnr_demo_content( 'shop/products/' . $slug . '.html', array(), array( 'barber' => gunnr_demo_find( 'image-barber', 'attachment' ) ) );
+	if ( '' === $text ) {
+		foreach ( $item['text'] as $paragraph ) {
+			$text .= "<!-- wp:paragraph -->\n<p>$paragraph</p>\n<!-- /wp:paragraph -->\n\n";
+		}
+	}
+	$pictures = array();
+	foreach ( $item['images'] as $name ) {
+		$pictures[] = $images[ $name ];
+	}
+	foreach ( isset( $item['media'] ) ? $item['media'] : array() as $name ) {
+		$pictures[] = gunnr_demo_find( 'image-' . $name, 'attachment' );
+	}
+
+	$product->set_name( $item['name'] );
+	$product->set_slug( $slug );
+	$product->set_status( 'publish' );
+	$product->set_sku( $item['sku'] );
+	$product->set_short_description( $item['summary'] );
+	$product->set_description( trim( $text ) );
+	$product->set_category_ids(
+		array_map(
+			static function ( $name ) use ( $categories ) {
+				return $categories[ $name ];
+			},
+			$item['categories']
+		)
+	);
+	$product->set_image_id( $pictures ? $pictures[0] : '' );
+	$product->set_gallery_image_ids( array_slice( $pictures, 1 ) );
+	$product->set_featured( ! empty( $item['featured'] ) );
+	$product->set_date_created( time() - $item['days'] * DAY_IN_SECONDS );
+	$product->set_reviews_allowed( true );
+	$product->set_virtual( ! empty( $item['virtual'] ) );
+	$product->set_total_sales( $item['sales'] );
+	$product->update_meta_data( GUNNR_DEMO_META, $key );
+
+	$attributes = array();
+	foreach ( array(
+		'size' => isset( $item['sizes'] ) ? $item['sizes'] : array(),
+		'age'  => isset( $item['ages'] ) ? array_keys( $item['ages'] ) : array(),
+	) as $name => $values ) {
+		if ( $values ) {
+			$attributes[] = gunnr_shop_attribute( $name, $values, true );
+		}
+	}
+	if ( isset( $item['printing'] ) ) {
+		$attributes[] = gunnr_shop_attribute( 'Printing', $item['printing'], true );
+	}
+	if ( isset( $item['editions'] ) ) {
+		$attributes[] = gunnr_shop_attribute( 'Edition', array_keys( $item['editions'] ), true );
+	}
+	if ( isset( $item['issue'] ) ) {
+		$attributes[] = gunnr_shop_attribute( 'Issue', array( $item['issue'] ) );
+	}
+	foreach ( isset( $item['facts'] ) ? $item['facts'] : array() as $name => $value ) {
+		$attributes[] = gunnr_shop_attribute( $name, array( $value ) );
+	}
+	foreach ( array( 'season', 'player' ) as $name ) {
+		if ( isset( $item[ $name ] ) ) {
+			$attributes[] = gunnr_shop_attribute( $name, $item[ $name ] );
+		}
+	}
+	$product->set_attributes( $attributes );
+
+	if ( ! $choices ) {
+		$product->set_regular_price( $item['price'] );
+		$product->set_sale_price( isset( $item['sale'] ) ? $item['sale'] : '' );
+	}
+	$product->set_manage_stock( isset( $item['stock'] ) );
+	if ( isset( $item['stock'] ) ) {
+		$product->set_stock_quantity( $item['stock'] );
+	} else {
+		$product->set_stock_status( 'instock' );
+	}
+
+	$defaults = array();
+	if ( isset( $item['chosen'] ) ) {
+		$defaults['pa_size'] = sanitize_title( 'size-' . $item['chosen'] );
+	}
+	if ( isset( $item['printing'] ) ) {
+		$defaults['printing'] = $item['printing'][0];
+	}
+	if ( isset( $item['editions'] ) ) {
+		$defaults['edition'] = array_key_first( $item['editions'] );
+	}
+	$product->set_default_attributes( $defaults );
+
+	$products[ $slug ] = $product->save();
+	wp_update_post(
+		array(
+			'ID'          => $products[ $slug ],
+			'post_author' => $author,
+		)
+	);
+	update_post_meta( $products[ $slug ], '_wp_page_template', empty( $item['read'] ) ? 'default' : 'single-product-to-read' );
+
+	$kept = array();
+	foreach ( $choices as list( $attribute, $value, $price, $sale, $note, $in_stock ) ) {
+		$variation_key = 'shop-variation-' . $slug . '-' . sanitize_title( $value );
+		$variation     = new WC_Product_Variation( gunnr_demo_find( $variation_key, 'product_variation' ) );
+		$is_shared     = str_starts_with( $attribute, 'pa_' );
+		$variation->set_parent_id( $products[ $slug ] );
+		$variation->set_attributes(
+			array( $attribute => $is_shared ? sanitize_title( substr( $attribute, 3 ) . '-' . $value ) : $value ) + ( isset( $item['printing'] ) ? array( 'printing' => '' ) : array() )
+		);
+		$variation->set_regular_price( $price );
+		$variation->set_sale_price( $sale );
+		$variation->set_date_on_sale_to( isset( $item['until'] ) ? $item['until'] : '' );
+		$variation->set_description( $note );
+		$variation->set_virtual( 'Digital' === $value );
+		$variation->set_stock_status( $in_stock ? 'instock' : 'outofstock' );
+		$variation->set_status( 'publish' );
+		$variation->update_meta_data( GUNNR_DEMO_META, $variation_key );
+		$kept[] = $variation->save();
+	}
+	if ( $choices ) {
+		foreach ( array_diff( wc_get_product( $products[ $slug ] )->get_children(), $kept ) as $id ) {
+			if ( get_post_meta( $id, GUNNR_DEMO_META, true ) ) {
+				wp_delete_post( $id, true );
+			}
+		}
+		WC_Product_Variable::sync( $products[ $slug ] );
+	}
+}
+
+foreach ( $data['products'] as $slug => $item ) {
+	$product = wc_get_product( $products[ $slug ] );
+	$find    = static function ( $names ) use ( $products ) {
+		return array_map(
+			static function ( $name ) use ( $products ) {
+				return $products[ $name ];
+			},
+			$names
+		);
+	};
+	$product->set_upsell_ids( $find( isset( $item['upsells'] ) ? $item['upsells'] : array() ) );
+	$product->set_cross_sell_ids( $find( isset( $item['crosssells'] ) ? $item['crosssells'] : array() ) );
+	$product->save();
+}
+
+foreach ( $data['reviews'] as $index => list( $slug, $name, $stars, $date, $text ) ) {
+	$review = gunnr_demo_comment(
+		'shop-review-' . $index,
+		array(
+			'comment_post_ID'      => $products[ $slug ],
+			'comment_author'       => $name,
+			'comment_author_email' => sanitize_title( $name ) . '@yourgroovydomain.com',
+			'comment_content'      => $text,
+			'comment_date'         => $date,
+			'comment_date_gmt'     => get_gmt_from_date( $date ),
+			'comment_type'         => 'review',
+			'comment_approved'     => 1,
+		)
+	);
+	update_comment_meta( $review, 'rating', $stars );
+	update_comment_meta( $review, 'verified', 1 );
+}
+foreach ( $products as $id ) {
+	$product = wc_get_product( $id );
+	$product->set_rating_counts( WC_Comments::get_rating_counts_for_product( $product ) );
+	$product->set_average_rating( WC_Comments::get_average_rating_for_product( $product ) );
+	$product->set_review_count( WC_Comments::get_review_count_for_product( $product ) );
+	$product->save();
+}
+
+list( $code, $amount, $note ) = $data['coupon'];
+$coupon                       = new WC_Coupon( $code );
+$coupon->set_code( $code );
+$coupon->set_description( $note );
+$coupon->set_discount_type( 'percent' );
+$coupon->set_amount( $amount );
+$coupon->update_meta_data( GUNNR_DEMO_META, 'shop-coupon' );
+$coupon->save();
+
+wc_update_product_lookup_tables();
+wc_delete_product_transients();
+WC_Cache_Helper::get_transient_version( 'product', true );
+wp_update_term_count_now( array_values( $categories ), 'product_cat' );
+_wc_recount_terms_by_product( array_values( $products ) );
+
+gunnr_demo_shop_link();
+flush_rewrite_rules();
+wp_cache_flush();
+
+WP_CLI::success( sprintf( 'Seeded %d products, %d categories, %d reviews and the coupon %s.', count( $products ), count( $categories ), count( $data['reviews'] ), strtoupper( $code ) ) );

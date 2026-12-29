@@ -224,6 +224,10 @@ $keep = array_merge( array_values( $posts ), array_values( $pages ), array_value
 if ( $live && file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
 	array_push( $keep, $live[0]->ID, get_post_thumbnail_id( $live[0] ) );
 }
+if ( file_exists( gunnr_demo_folder() . '/shop/data.php' ) ) {
+	$keep = array_merge( $keep, gunnr_demo_shop_items() );
+	gunnr_demo_shop_link();
+}
 gunnr_demo_clean( $data, $keep, $authors );
 gunnr_demo_style( $data['style'] );
 

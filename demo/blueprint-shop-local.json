@@ -1,0 +1,51 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Gunnr demo with its shop",
+		"description": "The Gunnr magazine theme with its soccer demo and a WooCommerce shop of 49 products.",
+		"author": "thomasguillot"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "7.2"
+	},
+	"landingPage": "/shop/",
+	"steps": [
+		{
+			"step": "activateTheme",
+			"themeFolderName": "gunnr"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "simple-local-avatars"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed.php home"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed-shop.php"
+		},
+		{
+			"step": "login",
+			"username": "admin"
+		}
+	]
+}

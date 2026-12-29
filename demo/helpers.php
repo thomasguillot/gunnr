@@ -136,14 +136,15 @@ function gunnr_demo_clean( $data, $keep, $authors ) {
 		}
 	}
 
-	$old = array(
+	$old   = array(
 		'post_status' => 'any',
 		'meta_key'    => GUNNR_DEMO_META,
 		'exclude'     => $keep,
 		'fields'      => 'ids',
 		'numberposts' => -1,
 	);
-	foreach ( get_posts( array( 'post_type' => array( 'post', 'page' ) ) + $old ) as $id ) {
+	$types = array_values( array_filter( array( 'post', 'page', 'product', 'shop_coupon' ), 'post_type_exists' ) );
+	foreach ( get_posts( array( 'post_type' => $types ) + $old ) as $id ) {
 		wp_trash_post( $id );
 	}
 	foreach ( get_posts( array( 'post_type' => 'attachment' ) + $old ) as $id ) {
@@ -162,10 +163,14 @@ function gunnr_demo_clean( $data, $keep, $authors ) {
 		}
 	}
 
-	$sections = array_column( $data['categories'], 0 );
+	$sections   = array_column( $data['categories'], 0 );
+	$taxonomies = array( 'category', 'post_tag' );
+	if ( taxonomy_exists( 'product_cat' ) && ! file_exists( gunnr_demo_folder() . '/shop/data.php' ) ) {
+		$taxonomies = array_merge( $taxonomies, array( 'product_cat' ), wc_get_attribute_taxonomy_names() );
+	}
 	foreach ( get_terms(
 		array(
-			'taxonomy'   => array( 'category', 'post_tag' ),
+			'taxonomy'   => $taxonomies,
 			'hide_empty' => false,
 			'meta_key'   => GUNNR_DEMO_META,
 		)
@@ -213,6 +218,71 @@ function gunnr_demo_live_match() {
 			'meta_key'    => GUNNR_DEMO_META,
 			'meta_value'  => 'post-live-match',
 			'numberposts' => 1,
+		)
+	);
+}
+
+/**
+ * Lists the products, pages and pictures that seed-shop.php has made.
+ *
+ * @return int[] Post IDs.
+ */
+function gunnr_demo_shop_items() {
+	$items = array();
+	foreach ( array( 'shop-', 'image-shop/' ) as $start ) {
+		$items = array_merge(
+			$items,
+			get_posts(
+				array(
+					'post_type'   => array( 'product', 'product_variation', 'page', 'attachment', 'shop_coupon' ),
+					'post_status' => array( 'publish', 'draft', 'private', 'trash', 'inherit' ),
+					'fields'      => 'ids',
+					'numberposts' => -1,
+					'meta_query'  => array(
+						array(
+							'key'     => GUNNR_DEMO_META,
+							'value'   => '^' . $start,
+							'compare' => 'REGEXP',
+						),
+					),
+				)
+			)
+		);
+	}
+	return $items;
+}
+
+/**
+ * Puts the shop at the end of the menu of the demo, once it has products and WooCommerce is active.
+ */
+function gunnr_demo_shop_link() {
+	$menu = gunnr_demo_find( 'menu-primary', 'wp_navigation' );
+	if ( ! $menu || ! function_exists( 'wc_get_page_id' ) || ! gunnr_demo_shop_items() ) {
+		return;
+	}
+
+	$shop = wc_get_page_id( 'shop' );
+	$text = get_post_field( 'post_content', $menu );
+	if ( $shop < 1 || str_contains( $text, '"id":' . $shop . ',' ) ) {
+		return;
+	}
+
+	$link = '<!-- wp:navigation-link ' . wp_json_encode(
+		array(
+			'label' => get_the_title( $shop ),
+			'type'  => 'page',
+			'id'    => $shop,
+			'url'   => get_permalink( $shop ),
+			'kind'  => 'post-type',
+		),
+		JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+	) . ' /-->';
+	wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $menu,
+				'post_content' => $text . "\n" . $link,
+			)
 		)
 	);
 }
@@ -483,6 +553,7 @@ function gunnr_demo_comment( $key, $args ) {
 			'meta_key'   => GUNNR_DEMO_META,
 			'meta_value' => $key,
 			'status'     => array( 'all', 'trash', 'post-trashed' ),
+			'type'       => isset( $args['comment_type'] ) ? $args['comment_type'] : '',
 		)
 	);
 	if ( $found ) {

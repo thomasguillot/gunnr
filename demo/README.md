@@ -73,6 +73,33 @@ It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 21 entries.
 
 Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. Seeding another magazine takes the live match away. To go back to the soccer magazine without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
 
+## Add the shop
+
+This is for the soccer magazine only, which is complete without it.
+
+This needs [WooCommerce](https://wordpress.org/plugins/woocommerce/) and goes on top of the site: seed `home` first.
+
+```sh
+docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce --activate --allow-root"
+docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-shop.php --allow-root"
+```
+
+It adds 49 products in 12 categories, eight reviews, shipping rates, three ways to pay that need no account (bank transfer, check and cash), the coupon `TALLOW10`, and the pages Shipping and returns and Terms of the shop. Shop joins the menu, and visitors can buy at once. Products have the mark of the demo like everything else, so running it again restores them and creates no duplicates. Orders and customers are left alone.
+
+It changes settings of WooCommerce: the address and currency of the shop, taxes, reviews, accounts and the payment methods.
+
+Once it has run, `seed.php` keeps the shop, so the two can be run again in either order. Seeding another magazine moves the products to the trash. Of the two commands under [Seed a site](#seed-a-site), the first one deactivates WooCommerce: run only the second to seed again.
+
+These products show what a template does with:
+
+| Product | Shows |
+| --- | --- |
+| The 1987 shirt, made again | A sale with an end, two attributes, sizes without stock, a gallery, upsells and three reviews |
+| Issue 48: First against second | Product, to Read, with its number, three ways to buy it, contents and an extract |
+| Eight grounds by bus | No picture and a long name |
+| A seat in Section 14 for one Saturday in March | No picture, a very long name and no stock |
+| A year of Gunnr | A subscription as a simple product, once and without renewal, and Product, to Read, without a number |
+
 ## What every front page needs
 
 The front page fills itself from what is there. To keep all of its rows full, a magazine has:
@@ -121,8 +148,10 @@ Soccer and field, with match, club and league where the game uses them. Only the
 | Path | What it holds |
 | --- | --- |
 | `seed.php` | Creates and updates the site for one magazine |
+| `seed-shop.php` | Adds the shop to the soccer magazine. Runs after `seed.php` |
 | `seed-gaffr.php` | Adds the live match and Gaffr's blocks to the soccer magazine. Runs after `seed.php` |
-| `helpers.php` | What the two seeds share |
+| `helpers.php` | What the seeds share |
+| `blueprint-local.json`, `blueprint-shop-local.json` | Open Home from your checkout, without and with the shop |
 | `drawing/` | The drawing helpers and the stylesheet that all pictures share |
 | `render-media.sh` | Renders the pictures of a magazine |
 | `static-export-switch.php` | A must-use plugin that shows the site in another style on request |
@@ -137,6 +166,8 @@ And in the folder of each magazine:
 | `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
 | `media/` | The pictures, and the writers' portraits in `avatars/` |
 | `media-src/` | One HTML source per picture, and the magazine's palette |
+| `blueprint-shop.json` | Only in `home`: opens the magazine with its shop |
+| `shop/` | Only in `home`: the shop. `data.php` holds the products, categories, attributes, reviews and the coupon, and the folders the longer texts |
 | `gaffr/` | Only in `home`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
 
 In the block markup, `{{url:slug}}` is replaced by the address of a page or story, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
@@ -158,6 +189,8 @@ The first line renders every picture of a magazine, the second only the ones nam
 
 Three pictures are also in the theme, smaller and in the palette of the soccer magazine, as `assets/images/harbor.jpg` (from `night-ferry`), `market.jpg` (from `market-roof`) and `street.jpg` (from `bus-stop`). The Photo Essay pattern uses them. The sources of the first two are in `away`.
 
+The pictures of the shop are in `media-src/shop/` and `media/shop/`, at 1500 x 2000 for covers and 1600 x 1600 for the rest. `drawing/things.js` draws the shirts, mugs and scarves, and the covers of issues use the pictures of their stories. Products show them in full color in every style. `demo/render-media.sh home shop/mug` renders one.
+
 ## Look at a style without saving it
 
 The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third`, `fourth` and `goalkeeper` work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
@@ -178,4 +211,4 @@ The search word fits the soccer magazine: choose one that is in the magazine you
 npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. For another magazine, change the last word of its `wp-cli` step. A change to the steps in one blueprint needs the same change in the others.
+[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. [`blueprint-shop-local.json`](blueprint-shop-local.json) adds the shop, like `home/blueprint-shop.json`. For another magazine, change the last word of its `wp-cli` step. A change to the steps in one blueprint needs the same change in the others.
