@@ -92,15 +92,306 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Without the plugin, WordPress would print what is left of the blocks.
+	 * Read a shop pattern, which is not registered without WooCommerce.
+	 *
+	 * @param string $slug Name of its file.
+	 * @return string Markup.
 	 */
-	public function test_a_site_without_woocommerce_shows_nothing_of_a_shop_pattern() {
+	private function read_pattern( $slug ) {
 		if ( class_exists( 'WooCommerce' ) ) {
 			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
 		}
+		ob_start();
+		require get_theme_file_path( "patterns/$slug.php" );
 
+		return ob_get_clean();
+	}
+
+	/**
+	 * Print markup on a page called The page, without the white space between blocks.
+	 *
+	 * @param string $content Markup.
+	 * @return string
+	 */
+	private function print_page( $content ) {
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_title'   => 'The page',
+				'post_excerpt' => 'About the page.',
+				'post_content' => $content,
+			)
+		);
+		$this->go_to( get_permalink( $id ) );
+		the_post();
+
+		return trim( preg_replace( '/>\s+</', '><', do_blocks( $content ) ) );
+	}
+
+	/**
+	 * The names of the patterns that hold the texts of the theme.
+	 *
+	 * @return string[][]
+	 */
+	public function shop_patterns() {
+		$files = glob( dirname( __DIR__, 2 ) . '/patterns/shop-*.php' );
+
+		return array_map(
+			static function ( $file ) {
+				return array( basename( $file, '.php' ) );
+			},
+			$files
+		);
+	}
+
+	/**
+	 * Without the plugin, WordPress would print what is left of the blocks.
+	 *
+	 * @dataProvider shop_patterns
+	 *
+	 * @param string $slug Name of the file of a pattern.
+	 */
+	public function test_a_site_without_woocommerce_shows_nothing_of_a_shop_pattern( $slug ) {
+		$content = $this->read_pattern( $slug );
 		$this->assertFalse( WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'gunnr-shop' ) );
-		$this->assertSame( '', do_blocks( '<!-- wp:group {"className":"gunnr-shop-part"} --><div class="wp-block-group gunnr-shop-part"><!-- wp:heading --><h2>From the shop</h2><!-- /wp:heading --></div><!-- /wp:group -->' ) );
+		$this->assertStringContainsString( 'gunnr-shop-part', $content );
+		$this->assertSame( '', $this->print_page( $content ) );
+		$this->assertSame( '', $this->print_page( '<!-- wp:group {"className":"is-style-section-ink"} --><div class="wp-block-group is-style-section-ink">' . $content . '</div><!-- /wp:group -->' ), 'It leaves no empty box around it.' );
+	}
+
+	/**
+	 * What somebody typed and picked, beside what the shop shows.
+	 */
+	const OWN = '<!-- wp:heading --><h2 class="wp-block-heading">My heading</h2><!-- /wp:heading --><!-- wp:paragraph --><p>My words.</p><!-- /wp:paragraph --><!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>My point</li><!-- /wp:list-item --></ul><!-- /wp:list --><!-- wp:image --><figure class="wp-block-image"><img src="mine.jpg" alt=""/></figure><!-- /wp:image --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/mine/">My button</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+
+	/**
+	 * Expect everything in OWN, once.
+	 *
+	 * @param string $html    Markup of a page.
+	 * @param string $message Where it is.
+	 */
+	private function assert_shows_own( $html, $message ) {
+		foreach ( array( 'My heading', 'My words.', 'My point', 'mine.jpg', 'My button' ) as $own ) {
+			$this->assertSame( 1, substr_count( $html, $own ), "$message: $own" );
+		}
+		$this->assertStringNotContainsString( 'The page', $html, $message );
+		$this->assertStringNotContainsString( 'About the page', $html, $message );
+		$this->assertDoesNotMatchRegularExpression( '#<(div|p|h\d|figure|ul)\b[^>]*></\1>#', $html, $message );
+	}
+
+	/**
+	 * Words and pictures of the site owner stay in a section of the theme.
+	 *
+	 * @dataProvider shop_patterns
+	 *
+	 * @param string $slug Name of the file of a pattern.
+	 */
+	public function test_own_blocks_in_a_shop_pattern_stay_without_woocommerce( $slug ) {
+		$content = $this->read_pattern( $slug );
+		// Before the end of each section, of each product and of each template of a list.
+		foreach ( array( '#</div>\s*<!-- /wp:group -->\s*(?:<!-- wp:pattern [^>]*-->\s*)?$#', '#</div>\s*<!-- /wp:woocommerce/single-product -->#', '#<!-- /wp:woocommerce/product-template -->#' ) as $end ) {
+			if ( ! preg_match( $end, $content, $found, PREG_OFFSET_CAPTURE ) ) {
+				continue;
+			}
+			$html = $this->print_page( substr_replace( $content, self::OWN, $found[0][1], 0 ) );
+			$this->assert_shows_own( $html, $slug );
+			// Its texts stay with them: one too many is a smaller mistake than one of the owner that is gone.
+			$this->assertStringNotContainsString( 'post-title', $html );
+		}
+	}
+
+	/**
+	 * Without its product, a band has no space at the edges, and the lead leaves its color behind.
+	 */
+	public function test_own_words_have_space_and_color_without_woocommerce() {
+		$band = str_replace( '<!-- /wp:woocommerce/single-product -->', self::OWN . '<!-- /wp:woocommerce/single-product -->', $this->read_pattern( 'shop-product-band' ) );
+		$html = $this->print_page( $band );
+		$this->assertStringContainsString( 'has-global-padding', $html );
+		$this->assertStringContainsString( 'style="margin-top:0;margin-bottom:0;padding-block:var(--wp--preset--spacing--60)"', $html );
+
+		$lead = str_replace( 'Best sellers', 'What we like', $this->read_pattern( 'shop-front' ) );
+		$html = $this->print_page( $lead );
+		$this->assertStringContainsString( 'What we like', $html );
+		$this->assertStringNotContainsString( 'gunnr-lead-band', $html );
+	}
+
+	/**
+	 * Lists of products that somebody has added without a pattern.
+	 *
+	 * @return string[][]
+	 */
+	public function lists_without_a_pattern() {
+		$product = '<!-- wp:woocommerce/product-image /--><!-- wp:post-title {"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /--><!-- wp:post-excerpt {"__woocommerceNamespace":"woocommerce/product-summary"} /--><!-- wp:woocommerce/product-price /--><!-- wp:woocommerce/product-button /-->';
+
+		return array(
+			'one product'                   => array( '<!-- wp:woocommerce/single-product {"productId":7} --><div class="wp-block-woocommerce-single-product"><!-- wp:columns --><div class="wp-block-columns"><!-- wp:column --><div class="wp-block-column">' . $product . '</div><!-- /wp:column --><!-- wp:column --><div class="wp-block-column">%s</div><!-- /wp:column --></div><!-- /wp:columns --></div><!-- /wp:woocommerce/single-product -->' ),
+			'a collection'                  => array( '<!-- wp:woocommerce/product-collection {"queryId":1} --><div class="wp-block-woocommerce-product-collection">%s<!-- wp:woocommerce/product-template -->' . $product . '<!-- /wp:woocommerce/product-template --><!-- wp:query-pagination --><!-- wp:query-pagination-numbers /--><!-- /wp:query-pagination --><!-- wp:woocommerce/product-collection-no-results --><!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p><strong>No results found</strong></p><!-- /wp:paragraph --><!-- wp:paragraph --><p>You can try <a href="#" class="wc-link-clear-any-filters">clearing any filters</a> or head to our <a href="#" class="wc-link-stores-home">store\'s home</a></p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- /wp:woocommerce/product-collection-no-results --></div><!-- /wp:woocommerce/product-collection -->' ),
+			'each product'                  => array( '<!-- wp:woocommerce/product-collection {"queryId":1} --><div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->' . $product . '%s<!-- /wp:woocommerce/product-template --></div><!-- /wp:woocommerce/product-collection -->' ),
+			'a collection in a colored box' => array( '<!-- wp:group {"className":"is-style-section-ink"} --><div class="wp-block-group is-style-section-ink"><!-- wp:woocommerce/product-collection {"queryId":1} --><div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->' . $product . '<!-- /wp:woocommerce/product-template --></div><!-- /wp:woocommerce/product-collection -->%s</div><!-- /wp:group -->' ),
+			'categories'                    => array( '<!-- wp:terms-query {"termQuery":{"taxonomy":"product_cat"}} --><div class="wp-block-terms-query">%s<!-- wp:term-template --><!-- wp:term-name /--><!-- /wp:term-template --></div><!-- /wp:terms-query -->' ),
+		);
+	}
+
+	/**
+	 * The same outside the sections of the theme, where the page would take the place of the product.
+	 *
+	 * @dataProvider lists_without_a_pattern
+	 *
+	 * @param string $content Markup, with a place for more.
+	 */
+	public function test_own_blocks_beside_a_product_stay_without_woocommerce( $content ) {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+		$this->assertSame( '', $this->print_page( sprintf( $content, '' ) ) );
+		$html = $this->print_page( sprintf( $content, self::OWN ) );
+		$this->assert_shows_own( $html, 'A list' );
+		$this->assertStringNotContainsString( 'No results', $html );
+	}
+
+	/**
+	 * A section stays with all of its texts once the site owner has rewritten one.
+	 *
+	 * @testWith ["shop-end-of-story", {"From the shop": "Wear it to the match"}, "Wear it to the match Everything in the shop"]
+	 *           ["shop-table", {">The table<": ">What people wear<"}, "What people wear The more a thing sells, the higher it stands. A new shop starts level."]
+	 *           ["shop-shipping", {"$00": "$6", "[amount]": "$80"}, "Shipping and returns $6 to ship, and nothing from $80 00 working days before it leaves us 00 days to change your mind"]
+	 *           ["shop-newsstand", {"$60": "$72"}, "Subscribe Digital [Every story] on the site, and [every issue] as a file. $5 a month Sign up Print and digital [Four] issues a year through your door, and all of the above. $72 a year Sign up Everything we print All of the above, and [our book of the year before the shop has it]. $90 a year Sign up"]
+	 *           ["shop-newsstand", {"Letters, one of them angry": "Letters about the ferry"}, "12 The first story, and why it comes first 34 The one that people will talk about 58 What something costs, and who pays for it 72 Letters about the ferry Subscribe"]
+	 *
+	 * @param string   $slug     Name of the file of a pattern.
+	 * @param string[] $changes  What somebody has typed in place of what.
+	 * @param string   $expected All that shows.
+	 */
+	public function test_rewritten_texts_stay_without_woocommerce( $slug, $changes, $expected ) {
+		$html = $this->print_page( strtr( $this->read_pattern( $slug ), $changes ) );
+		$this->assertSame( $expected, trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( '<', ' <', $html ) ) ) ) );
+	}
+
+	/**
+	 * The names of the categories are in the pattern as text, with a link that leads nowhere now.
+	 */
+	public function test_the_heading_of_a_category_goes_without_woocommerce() {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+		global $wpdb;
+		$term = self::factory()->category->create( array( 'name' => 'Hats & Caps' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress changes no taxonomy of a term.
+		$wpdb->update( $wpdb->term_taxonomy, array( 'taxonomy' => 'product_cat' ), array( 'term_id' => $term ) );
+		clean_term_cache( $term );
+		$section = '<!-- wp:group {"className":"gunnr-shop-part"} --><div class="wp-block-group gunnr-shop-part"><!-- wp:heading --><h2 class="wp-block-heading">%s</h2><!-- /wp:heading --><!-- wp:paragraph --><p><a href="/product-category/hats/">All in Hats &amp; Caps</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->';
+
+		$this->assertSame( '', $this->print_page( sprintf( $section, 'Hats &amp; Caps' ) ) );
+		$html = $this->print_page( sprintf( $section, 'Hats for the rain' ) );
+		$this->assertStringContainsString( 'Hats for the rain', $html );
+	}
+
+	/**
+	 * Outside the sections of the theme, nothing that somebody may have typed goes.
+	 *
+	 * @testWith ["<!-- wp:heading --><h2>New arrivals</h2><!-- /wp:heading -->", "New arrivals"]
+	 *           ["<!-- wp:heading --><h2>Best sellers</h2><!-- /wp:heading -->", "Best sellers"]
+	 *           ["<!-- wp:woocommerce/product-image --><!-- wp:paragraph --><p>Best sellers</p><!-- /wp:paragraph --><!-- wp:woocommerce/product-sale-badge /--><!-- /wp:woocommerce/product-image -->", "Best sellers"]
+	 *           ["<!-- wp:woocommerce/product-meta --><div class=\"wp-block-woocommerce-product-meta\"><!-- wp:woocommerce/product-sku /--><!-- wp:post-terms {\"term\":\"product_cat\",\"prefix\":\"Category: \"} /--></div><!-- /wp:woocommerce/product-meta -->", ""]
+	 *           ["<!-- wp:woocommerce/product-collection-no-results --><!-- wp:paragraph --><p>Back in spring.</p><!-- /wp:paragraph --><!-- /wp:woocommerce/product-collection-no-results -->", "Back in spring."]
+	 *           ["<!-- wp:paragraph {\"metadata\":{\"bindings\":{\"content\":{\"source\":\"woocommerce/product-title\"}}}} --><p>Saved</p><!-- /wp:paragraph -->", ""]
+	 *           ["<!-- wp:cover {\"useFeaturedImage\":true} --><div class=\"wp-block-cover\"><span aria-hidden=\"true\" class=\"wp-block-cover__background\"></span><div class=\"wp-block-cover__inner-container\"><!-- wp:post-title /--></div></div><!-- /wp:cover -->", ""]
+	 *           ["<!-- wp:query {\"query\":{\"postType\":\"post\",\"perPage\":1}} --><div class=\"wp-block-query\"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query -->", "A story"]
+	 *
+	 * @param string $content  Markup in a list of products.
+	 * @param string $expected All that shows.
+	 */
+	public function test_only_the_product_goes_from_a_list_without_woocommerce( $content, $expected ) {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+		self::factory()->post->create( array( 'post_title' => 'A story' ) );
+		$html = $this->print_page( '<!-- wp:woocommerce/product-collection {"queryId":1} --><div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template --><!-- wp:post-title /-->' . $content . '<!-- /wp:woocommerce/product-template --></div><!-- /wp:woocommerce/product-collection -->' );
+		$this->assertSame( $expected, trim( wp_strip_all_tags( $html ) ) );
+	}
+
+	/**
+	 * A pattern in a list keeps what is typed in it, also in place of one of its texts.
+	 */
+	public function test_patterns_in_a_list_keep_their_words_without_woocommerce() {
+		if ( class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+		$list  = '<!-- wp:woocommerce/single-product {"productId":7} --><div class="wp-block-woocommerce-single-product">%s</div><!-- /wp:woocommerce/single-product -->';
+		$make  = static function ( $content ) {
+			return self::factory()->post->create(
+				array(
+					'post_type'    => 'wp_block',
+					'post_content' => $content,
+				)
+			);
+		};
+		$typed = '<!-- wp:group --><div class="wp-block-group"><!-- wp:post-title /--><!-- wp:paragraph {"metadata":{"name":"Words","bindings":{"__default":{"source":"core/pattern-overrides"}}}} --><p>Best sellers</p><!-- /wp:paragraph --></div><!-- /wp:group -->';
+		$id    = $make( $typed );
+		$this->assertSame( 'Best sellers', wp_strip_all_tags( $this->print_page( sprintf( $list, '<!-- wp:block {"ref":' . $id . '} /-->' ) ) ) );
+		$this->assertSame( 'My words', wp_strip_all_tags( $this->print_page( sprintf( $list, '<!-- wp:block {"ref":' . $id . ',"content":{"Words":{"content":"My words"}}} /-->' ) ) ) );
+
+		$this->assertSame( '', $this->print_page( sprintf( $list, '<!-- wp:block {"ref":' . $make( '<!-- wp:post-title /-->' ) . '} /-->' ) ) );
+
+		$loop = $make( '' );
+		wp_update_post(
+			array(
+				'ID'           => $loop,
+				'post_content' => '<!-- wp:paragraph --><p>Once</p><!-- /wp:paragraph --><!-- wp:group --><div class="wp-block-group"><!-- wp:block {"ref":' . $loop . '} /--></div><!-- /wp:group -->',
+			)
+		);
+		$this->assertStringStartsWith( 'Once', wp_strip_all_tags( $this->print_page( sprintf( $list, '<!-- wp:block {"ref":' . $loop . '} /-->' ) ) ) );
+
+		register_block_pattern(
+			'test/words',
+			array(
+				'title'   => 'Words',
+				'content' => '<!-- wp:post-title /--><!-- wp:paragraph --><p>From a pattern</p><!-- /wp:paragraph -->',
+			)
+		);
+		$html = $this->print_page( sprintf( $list, '<!-- wp:pattern {"slug":"test/words"} /-->' ) );
+		unregister_block_pattern( 'test/words' );
+		$this->assertSame( 'From a pattern', wp_strip_all_tags( $html ) );
+	}
+
+	/**
+	 * The saved text of a block with overrides says nothing about what it shows.
+	 */
+	public function test_a_section_with_overrides_stays_without_woocommerce() {
+		$content = str_replace( '<!-- wp:heading {"className":"is-style-section"} -->', '<!-- wp:heading {"className":"is-style-section","metadata":{"name":"Words","bindings":{"__default":{"source":"core/pattern-overrides"}}}} -->', $this->read_pattern( 'shop-end-of-story' ) );
+		$this->assertStringContainsString( 'From the shop', $this->print_page( $content ) );
+	}
+
+	/**
+	 * A page shows its title, and the front page the name of the site, as main heading.
+	 */
+	public function test_a_kept_heading_is_never_the_second_main_one() {
+		$opening = str_replace( '>The table<', '>What people wear<', $this->read_pattern( 'shop-table' ) );
+		$this->assertStringContainsString( '<h1', $this->print_page( $opening ) );
+		$html = $this->print_page( '<!-- wp:paragraph --><p>First.</p><!-- /wp:paragraph -->' . $opening );
+		$this->assertStringNotContainsString( '<h1', $html );
+		$this->assertMatchesRegularExpression( '#<h2[^>]*>What people wear</h2>#', $html );
+
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => $opening,
+			)
+		);
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $id );
+		$this->go_to( home_url( '/' ) );
+		$this->assertTrue( is_front_page() );
+		$this->assertStringNotContainsString( '<h1', do_blocks( $opening ) );
+	}
+
+	/**
+	 * Lists of stories and pages without a shop print as they are.
+	 */
+	public function test_a_page_without_a_shop_stays_as_it_is() {
+		$list = parse_blocks( '<!-- wp:group --><div class="wp-block-group"><!-- wp:heading --><h2>Best sellers</h2><!-- /wp:heading --><!-- wp:query {"query":{"postType":"post"}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query --></div><!-- /wp:group -->' )[0];
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- A filter of WordPress.
+		$this->assertSame( $list, apply_filters( 'render_block_data', $list, $list, null ) );
 	}
 
 	/**
@@ -558,14 +849,17 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Without the plugin the opening is hidden with its heading, so the title of the page has to show.
+	 * Without the plugin the opening is hidden with its heading, so the title of the page has to
+	 * show. With a heading of the site owner, the page would have two.
 	 *
-	 * @testWith ["<h1>Things in the shop</h1>"]
-	 *           ["<!-- wp:post-title {\"level\":1} /-->"]
+	 * @testWith ["<!-- wp:heading {\"level\":1} --><h1>Things in the shop</h1><!-- /wp:heading -->", false]
+	 *           ["<!-- wp:post-title {\"level\":1} /-->", false]
+	 *           ["<!-- wp:heading {\"level\":1} --><h1>What we sell</h1><!-- /wp:heading -->", true]
 	 *
-	 * @param string $heading Markup of the heading.
+	 * @param string $heading  Markup of the heading.
+	 * @param bool   $is_title Whether it stays, as the title of the page.
 	 */
-	public function test_a_shop_home_page_keeps_its_title_without_woocommerce( $heading ) {
+	public function test_a_shop_home_page_has_one_title_without_woocommerce( $heading, $is_title ) {
 		if ( class_exists( 'WooCommerce' ) ) {
 			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
 		}
@@ -575,6 +869,6 @@ class Gunnr_Shop_Patterns_Test extends WP_UnitTestCase {
 				'post_content' => '<!-- wp:group {"className":"gunnr-shop-part gunnr-opening"} --><div class="wp-block-group gunnr-shop-part gunnr-opening">' . $heading . '</div><!-- /wp:group -->',
 			)
 		);
-		$this->assertFalse( gunnr_page_brings_its_title( $page ) );
+		$this->assertSame( $is_title, gunnr_page_brings_its_title( $page ) );
 	}
 }

@@ -37,6 +37,7 @@ pattern("bus-times", "Bus Times", "When the last buses leave, as a table with th
 - **Color.** Use a section style, such as `is-style-section-deep`, and no color of your own.
 - **Heading.** `head()` writes a level 2 heading, and what is under it uses level 3. Only the first section of a whole page has a level 1 heading.
 - **Sample text.** Write it for any magazine, not for one about soccer. Invent every name, and search the web for a new one first. Make it good: people choose a pattern by its look, so headlines, numbers, prices and quotes read like real ones. The description ends with a few words that say to replace them. Put brackets only around words that would bind a site when somebody publishes them by accident, such as `Stop when you like` beside a price. [Decisions](../../AGENTS.md#decisions) lists them. Never put brackets in a headline or a button.
+- **Texts of a shop pattern.** Add each to `gunnr_shop_words()` in `inc/no-woocommerce.php`, and keep the old one when you change it. Without WooCommerce, a text that is not in the list counts as the owner's, and the whole section stays on the page. `npm run test:php` finds what is missing.
 - **Version.** The build writes `@since Gunnr 1.0.0` into the file. Leave that, and say in the pull request that the pattern is new. A maintainer sets the version of the release, with `since="1.2.0"` in the call.
 
 Then write the files:

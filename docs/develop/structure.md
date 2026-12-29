@@ -82,7 +82,12 @@ Some things are done in an unusual way, for a reason:
 - **Prices and descriptions beside the choices** in Product, to Read are a list of their own, with the buttons of WooCommerce laid over it. WooCommerce draws those buttons again in the browser and keeps only their name.
 - **Cross-sells** are in the Cart template, so that they can be the full width of the page. The list that WooCommerce puts inside the Cart block is left out.
 
-Every section of a shop pattern has the class `gunnr-shop-part`. `inc/shop-patterns.php` asks for the stylesheet when one is printed, and `inc/no-woocommerce.php` leaves the section out, because WordPress prints what is inside a block that it does not know.
+Every section of a shop pattern has the class `gunnr-shop-part`. `inc/shop-patterns.php` asks for the stylesheet when one is printed, and `inc/no-woocommerce.php` takes the shop out of what somebody has saved, because WordPress prints what is inside a block that it does not know, with the page in the place of the product. When in doubt, a text stays: a sample that is left is a small mistake, and words of the owner that are gone are a large one.
+
+- What prints a product goes from every page. WooCommerce blocks with blocks inside, and patterns in a list of products, are gone through, and what is typed in them stays.
+- Texts are compared with those of the theme, in `gunnr_shop_words()`, only in a section with the class. When it holds nothing else, it goes, with an empty box around it. Otherwise it stays with all of its texts.
+- The text of a block with a binding or an override says nothing, because another one shows.
+- A level 1 heading that stays becomes level 2 on the front page, and on pages that show their title.
 
 - **Which products.** A list can say which place it has, in the key `gunnrShop` of its `query`, as the lists of stories do with `gunnr`. The [README](../../README.md#structure) has the places.
 - **Which categories.** The rows of a home page take theirs when somebody adds the pattern, and name the categories below them, because neither the editor nor WooCommerce looks for those. The blocks of color ask for them on every visit.

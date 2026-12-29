@@ -83,7 +83,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 | `inc/pages.php` | The group of the full pages in the inserter, their stylesheet, and the template without a title for a page that brings its own |
 | `inc/woocommerce.php` | What the shop needs. Loaded only with WooCommerce |
 | `inc/shop-patterns.php` | The group of the shop patterns in the inserter, their stylesheet, and the products and categories in them. Loaded only with WooCommerce |
-| `inc/no-woocommerce.php` | Hides the templates, parts and patterns of the shop. Loaded only without WooCommerce |
+| `inc/no-woocommerce.php` | Hides the templates, parts and patterns of the shop, and products and untouched sections on saved pages. Loaded only without WooCommerce |
 | `templates/`, `parts/` | One line each, pointing at a pattern |
 | `patterns/hidden-*.php` | The content of the templates |
 | `tests/` | The tests. See [Install, build and check](AGENTS.md#install-build-and-check) |
@@ -134,7 +134,7 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-issue-number` | A Paragraph block bound to `gunnr/issue-number` | Leaves the number out when the product has no attribute Issue |
 | `gunnr-upsells` | A Group block in a product template | Takes the place of the plain list of upsells of WooCommerce. A template without it keeps that list |
 | `gunnr-cart-more` | A Group block with cross-sells in a cart template | Leaves out the list of cross-sells inside the Cart block |
-| `gunnr-shop-part` | A Group block | Loads the stylesheet of the shop patterns. Without WooCommerce, leaves the group out |
+| `gunnr-shop-part` | A Group block | Loads the stylesheet of the shop patterns. Without WooCommerce, leaves the group out while it holds only products and texts of the theme |
 | `gunnr-one-product` | A Group block with a Product block | Leaves the group out when the product is gone |
 | `gunnr-has-stands` | A Group block with a list of categories | Leaves the group out when there is no category |
 | `gunnr-over-10`, `gunnr-over-100` | A Group block | Leaves the group out until the shop has more products than that. Any number works |
