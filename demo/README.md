@@ -42,6 +42,7 @@ The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, pictu
 - **Tags.** One of yours with the same name is used, and stays.
 - **Pages and stories.** When an address is taken, the one of the demo gets a number, such as `/about-2/`, and the links in the demo go there.
 - **Menus.** Yours stay published. The header shows the one of the demo, because it is the newest.
+- **The footer.** One that you have edited in the Site Editor stays, and the seed says so.
 - **Sticky stories.** Yours stay sticky, so one of them can lead the front page.
 
 A section or tag of the demo stays as long as a story or draft of yours uses it.
@@ -54,7 +55,7 @@ These belong to the whole site, so the seed does change them:
 
 An earlier version of the seed put no mark on writers, sections and tags. On a site that had it, those count as yours: delete the old writers by hand.
 
-Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The soccer magazine has more: Subscribe, Why Subscribe, Advertise, Eight Grounds, One Night, and Open Day at Lantern Yard. These, and its About, Contact and Newsletter, are made from the full page patterns. The menu in the header holds the sections, and has no room for one more on a small laptop. The footer lists the pages.
+Every magazine has the pages Home (front page), Latest (posts page), About, Contact and Newsletter, and one navigation menu. The soccer magazine has more: Subscribe, Why Subscribe, Advertise, Eight Grounds, One Night, and Open Day at Lantern Yard. These, and its About, Contact and Newsletter, are made from the full page patterns. The menu in the header holds the sections, and has no room for one more on a small laptop. The footer has a menu of its own, `footer` in `data.php`: About, Subscribe, Advertise, Contact and Newsletter, and with Gaffr also Fixtures and League Table. Contact links to the two events, and Subscribe to Why Subscribe. The footers of the two other magazines list all pages, as the theme does.
 
 The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). Without it, the seed warns and carries on without portraits.
 
@@ -136,7 +137,7 @@ And in the folder of each magazine:
 | Path | What it holds |
 | --- | --- |
 | `blueprint.json` | Opens the magazine in WordPress Playground |
-| `data.php` | Name, style, titles, authors, dates, sections, tags, excerpts, comments and menu |
+| `data.php` | Name, style, titles, authors, dates, sections, tags, excerpts, comments and menus |
 | `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
 | `media/` | The pictures, and the writers' portraits in `avatars/` |
 | `media-src/` | One HTML source per picture, and the magazine's palette |

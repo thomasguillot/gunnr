@@ -206,6 +206,57 @@ class Gunnr_Demo_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Make a page and give the site a footer that lists it.
+	 *
+	 * @param string[] $slugs Pages in the footer.
+	 */
+	private function seed_footer( $slugs ) {
+		$page = gunnr_demo_post(
+			'page-about',
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'About',
+				'post_name'  => 'about',
+			)
+		);
+		gunnr_demo_footer(
+			array(
+				'pages'  => array( 'about' => 'About' ),
+				'footer' => $slugs,
+			),
+			array( 'about' => $page )
+		);
+	}
+
+	/**
+	 * The footer lists the pages of the magazine once, however often it is seeded, and goes with the magazine.
+	 */
+	public function test_the_footer_menu_comes_once_and_goes_with_its_magazine() {
+		gunnr_demo_folder( 'away' );
+		$count = static fn( $type ) => count( get_posts( array( 'post_type' => $type ) ) );
+		$menu  = self::factory()->post->create( array( 'post_type' => 'wp_navigation' ) );
+		self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'Not in the footer',
+			)
+		);
+
+		$this->seed_footer( array( 'about' ) );
+		$this->seed_footer( array( 'about' ) );
+		$this->assertSame( 2, $count( 'wp_navigation' ) );
+		$this->assertSame( 1, $count( 'wp_template_part' ) );
+		$this->assertSame( $menu, get_posts( array( 'post_type' => 'wp_navigation' ) )[0]->ID, 'The header would show the menu of the footer.' );
+		$footer = do_blocks( '<!-- wp:template-part {"slug":"footer","theme":"gunnr"} /-->' );
+		$this->assertStringContainsString( '>About<', $footer );
+		$this->assertStringNotContainsString( 'Not in the footer', $footer );
+
+		$this->seed_footer( array() );
+		$this->assertSame( 1, $count( 'wp_navigation' ) );
+		$this->assertSame( 0, $count( 'wp_template_part' ) );
+	}
+
+	/**
 	 * A section of the magazine may have the address of one that the owner has made.
 	 */
 	public function test_a_category_of_the_owner_is_used_as_it_is() {

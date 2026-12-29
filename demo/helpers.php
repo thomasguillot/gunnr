@@ -334,6 +334,96 @@ function gunnr_demo_post( $key, $args ) {
 }
 
 /**
+ * Gives the magazine a footer with a menu of its own, or takes the one of another magazine away.
+ *
+ * It is the footer of the theme with a Navigation block in place of its list of
+ * all pages. A footer that somebody else has edited is left alone.
+ *
+ * @param array $data  What this magazine has.
+ * @param int[] $pages Page IDs by slug.
+ */
+function gunnr_demo_footer( $data, $pages ) {
+	$menu  = gunnr_demo_find( 'menu-footer', 'wp_navigation' );
+	$part  = gunnr_demo_find( 'part-footer', 'wp_template_part' );
+	$slugs = isset( $data['footer'] ) ? $data['footer'] : array();
+	if ( ! $slugs ) {
+		foreach ( array_filter( array( $menu, $part ) ) as $id ) {
+			wp_delete_post( $id, true );
+		}
+		return;
+	}
+
+	$current = get_block_template( 'gunnr//footer', 'wp_template_part' );
+	if ( $current && $current->wp_id && $current->wp_id !== $part ) {
+		WP_CLI::warning( 'The footer of this site has been edited, so it stays as it is.' );
+		return;
+	}
+
+	if ( gunnr_demo_has_gaffr() && file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
+		$gaffr = require gunnr_demo_folder() . '/gaffr/data.php';
+		$slugs = array_merge( $slugs, $gaffr['footer'] );
+	}
+	$links = array();
+	foreach ( $slugs as $slug ) {
+		$links[] = '<!-- wp:navigation-link ' . serialize_block_attributes(
+			array(
+				'label' => $data['pages'][ $slug ],
+				'type'  => 'page',
+				'id'    => $pages[ $slug ],
+				'url'   => get_permalink( $pages[ $slug ] ),
+				'kind'  => 'post-type',
+			)
+		) . ' /-->';
+	}
+
+	// The header shows the newest menu, so this one is old.
+	$menu = gunnr_demo_post(
+		'menu-footer',
+		array(
+			'post_type'    => 'wp_navigation',
+			'post_title'   => 'Footer',
+			'post_name'    => 'footer',
+			'post_date'    => '2026-01-01 12:00:00',
+			'post_content' => implode( "\n", $links ),
+		)
+	);
+
+	$block   = '<!-- wp:navigation ' . serialize_block_attributes(
+		array(
+			'ref'         => $menu,
+			'overlayMenu' => 'never',
+			'ariaLabel'   => 'Footer',
+			'fontFamily'  => 'sans',
+			'fontSize'    => 'base',
+			'style'       => array(
+				'typography' => array(
+					'fontWeight' => '500',
+					'lineHeight' => '1.5',
+				),
+				'spacing'    => array( 'blockGap' => '0.25rem 1.25rem' ),
+			),
+		)
+	) . ' /-->';
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/footer' );
+	$content = preg_replace( '#<!-- wp:page-list .*?/-->#', $block, $pattern['content'], -1, $count );
+	if ( 1 !== $count ) {
+		WP_CLI::error( 'The footer of the theme has no list of pages to replace.' );
+	}
+	$part = gunnr_demo_post(
+		'part-footer',
+		array(
+			'post_type'    => 'wp_template_part',
+			'post_title'   => 'Footer',
+			'post_name'    => 'footer',
+			'post_content' => $content,
+		)
+	);
+	wp_set_object_terms( $part, 'gunnr', 'wp_theme' );
+	wp_set_object_terms( $part, 'footer', 'wp_template_part_area' );
+	gunnr_demo_forget_revisions( array( $menu, $part ) );
+}
+
+/**
  * Finds a writer that the seed created.
  *
  * @param string $name Name of the writer in data.php.

@@ -7,6 +7,8 @@
 
 return array(
 	'liveblog' => 'gunnr-demo-live-match',
+	// Pages that the footer lists too.
+	'footer'   => array( 'fixtures', 'league-table' ),
 	'live'     => array(
 		'slug'     => 'lakemont-athletic-port-ellery-live',
 		'title'    => 'Live: Lakemont Athletic v Port Ellery',

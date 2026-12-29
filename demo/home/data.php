@@ -78,6 +78,7 @@ return array(
 	),
 	'plain'      => array( 'newsletter' ),
 	'menu'       => array( 'match-reports', 'news', 'analysis', 'long-reads', 'opinion', 'womens-team', 'academy', 'off-the-field' ),
+	'footer'     => array( 'about', 'subscribe', 'advertise', 'contact', 'newsletter' ),
 	'posts'      => array(
 		'champions-three-points-clear'            => array(
 			'title'    => 'The champions are three points clear again',
