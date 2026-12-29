@@ -1,0 +1,121 @@
+<?php
+/**
+ * Creates the products that shop.mjs looks at, or removes them.
+ *
+ * Usage: wp eval-file tests/shop.php [remove]
+ *
+ * @package Gunnr
+ */
+
+$gunnr_ids = get_option( 'gunnr_test_shop', array() );
+foreach ( $gunnr_ids as $gunnr_id ) {
+	wp_delete_post( $gunnr_id, true );
+}
+delete_option( 'gunnr_test_shop' );
+if ( isset( $args[0] ) && 'remove' === $args[0] ) {
+	return;
+}
+
+$gunnr_ids      = array();
+$gunnr_urls     = array();
+$gunnr_category = term_exists( 'Neighborhood encyclopedias', 'product_cat' );
+$gunnr_category = $gunnr_category ? $gunnr_category : wp_insert_term( 'Neighborhood encyclopedias', 'product_cat', array( 'description' => 'Everything about one street.' ) );
+$gunnr_long     = 'Donaudampfschifffahrtsgesellschaftskapitän and the neighborhood encyclopedia of everything between the harbor, the hill and the last bus home';
+
+foreach ( array(
+	'plain'  => array( 'Brass whistle', 12, '', 'instock' ),
+	'long'   => array( $gunnr_long, 1234567.89, 1034567.89, 'instock' ),
+	'gone'   => array( $gunnr_long . ', second edition', 58, '', 'outofstock' ),
+	'toread' => array( $gunnr_long . ', to read', 48, '', 'instock' ),
+) as $gunnr_key => list( $gunnr_name, $gunnr_price, $gunnr_sale, $gunnr_stock ) ) {
+	$gunnr_product = new WC_Product_Simple();
+	$gunnr_product->set_props(
+		array(
+			'name'              => $gunnr_name,
+			'slug'              => 'gunnr-test-' . $gunnr_key,
+			'regular_price'     => $gunnr_price,
+			'sale_price'        => $gunnr_sale,
+			'stock_status'      => $gunnr_stock,
+			'category_ids'      => array( (int) $gunnr_category['term_id'] ),
+			'short_description' => 'One line about it.',
+			'description'       => 'More about it.',
+			'virtual'           => true,
+		)
+	);
+	$gunnr_urls[ $gunnr_key ] = get_permalink( $gunnr_product->save() );
+	$gunnr_ids[]              = $gunnr_product->get_id();
+	if ( 'toread' === $gunnr_key ) {
+		update_post_meta( $gunnr_product->get_id(), '_wp_page_template', 'single-product-to-read' );
+	}
+}
+
+$gunnr_sizes = new WC_Product_Attribute();
+$gunnr_sizes->set_name( 'Size' );
+$gunnr_sizes->set_options( array( 'S', 'M', 'L' ) );
+$gunnr_sizes->set_variation( true );
+$gunnr_product = new WC_Product_Variable();
+$gunnr_product->set_props(
+	array(
+		'name'         => 'Shirt with sizes',
+		'slug'         => 'gunnr-test-sizes',
+		'attributes'   => array( $gunnr_sizes ),
+		'category_ids' => array( (int) $gunnr_category['term_id'] ),
+	)
+);
+$gunnr_urls['sizes'] = get_permalink( $gunnr_product->save() );
+$gunnr_ids[]         = $gunnr_product->get_id();
+foreach ( array(
+	'S' => 'outofstock',
+	'M' => 'instock',
+	'L' => 'instock',
+) as $gunnr_size => $gunnr_stock ) {
+	$gunnr_variation = new WC_Product_Variation();
+	$gunnr_variation->set_props(
+		array(
+			'parent_id'     => $gunnr_product->get_id(),
+			'attributes'    => array( 'size' => $gunnr_size ),
+			'regular_price' => 30,
+			'stock_status'  => $gunnr_stock,
+			'virtual'       => true,
+		)
+	);
+	$gunnr_ids[] = $gunnr_variation->save();
+}
+WC_Product_Variable::sync( $gunnr_product->get_id() );
+
+WC_Install::create_pages();
+update_option( 'woocommerce_coming_soon', 'no' );
+update_option( 'woocommerce_default_country', 'US:OR' );
+update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+update_option(
+	'woocommerce_cheque_settings',
+	array(
+		'enabled' => 'yes',
+		'title'   => 'Check',
+	)
+);
+
+// The design with the filter rail, for one of the pages that can have it.
+$gunnr_rail = wp_insert_post(
+	array(
+		'post_type'    => 'wp_template',
+		'post_status'  => 'publish',
+		'post_name'    => 'taxonomy-product_cat-' . get_term( (int) $gunnr_category['term_id'] )->slug,
+		'post_title'   => 'Filter rail',
+		'post_content' => '<!-- wp:pattern {"slug":"gunnr/hidden-shop-catalog-rail"} /-->',
+	)
+);
+wp_set_object_terms( $gunnr_rail, get_stylesheet(), 'wp_theme' );
+$gunnr_ids[] = $gunnr_rail;
+
+update_option( 'gunnr_test_shop', $gunnr_ids );
+flush_rewrite_rules();
+$gunnr_urls += array(
+	'shop'     => wc_get_page_permalink( 'shop' ),
+	'rail'     => get_term_link( (int) $gunnr_category['term_id'], 'product_cat' ),
+	'search'   => home_url( '/?post_type=product&s=neighborhood' ),
+	'cart'     => wc_get_cart_url(),
+	'checkout' => wc_get_checkout_url(),
+	'account'  => wc_get_page_permalink( 'myaccount' ),
+);
+echo wp_json_encode( $gunnr_urls );

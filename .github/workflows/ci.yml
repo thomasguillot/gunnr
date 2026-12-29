@@ -119,6 +119,8 @@ jobs:
 
       - run: npm run test:pages
 
+      - run: npm run test:shop
+
       - name: Upload the theme zip
         if: matrix.php == '8.3'
         # Unzips to a gunnr/ folder, ready to install for testing.
