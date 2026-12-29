@@ -1,6 +1,6 @@
 <?php
 /**
- * Keeps the shop out of sight while WooCommerce is not active.
+ * Keeps the shop out of sight. Loaded only when WooCommerce is not active.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0
@@ -8,40 +8,85 @@
 
 if ( ! function_exists( 'gunnr_unregister_shop_patterns' ) ) :
 	/**
-	 * Unregisters the patterns made of blocks that WooCommerce provides.
+	 * Drops the shop patterns when WooCommerce is not active.
 	 *
-	 * WordPress keeps the list of a theme's pattern files in a cache that does not
-	 * know about plugins, so they are taken out after it registers them.
+	 * WordPress registers every file in patterns/, and these are made of
+	 * blocks that only WooCommerce provides.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @return void
 	 */
 	function gunnr_unregister_shop_patterns() {
-		$registry = WP_Block_Patterns_Registry::get_instance();
-		foreach ( glob( get_parent_theme_file_path( 'patterns/*.php' ) ) as $file ) {
-			$slug = 'gunnr/' . basename( $file, '.php' );
-			if ( preg_match( '#/(?:(?:hidden-)?shop-.*|checkout-header|mini-cart)$#', $slug ) && $registry->is_registered( $slug ) ) {
-				$registry->unregister( $slug );
+		// The registry is not read here: listing it runs the PHP of every pattern, and these call WooCommerce.
+		foreach ( wp_get_theme( get_template() )->get_block_patterns() as $pattern ) {
+			if ( preg_match( '#^gunnr/(?:shop-|hidden-shop-|mini-cart$|checkout-header$)#', $pattern['slug'] ) ) {
+				unregister_block_pattern( $pattern['slug'] );
 			}
 		}
 	}
 endif;
 add_action( 'init', 'gunnr_unregister_shop_patterns', 11 );
 
-if ( ! function_exists( 'gunnr_shop_words' ) ) :
+if ( ! function_exists( 'gunnr_hide_shop_templates' ) ) :
 	/**
-	 * Returns the texts of the shop patterns, in English and in the language of the site,
-	 * with the names of the product categories.
+	 * Hides the theme's shop templates and parts when WooCommerce is not active.
 	 *
-	 * The patterns cannot be read here, because their PHP calls WooCommerce. A text that
-	 * changes in a pattern stays in this list, because pages hold the old one.
+	 * Without this, an ordinary page with the slug "cart" would pick the
+	 * page-cart template and show nothing. Templates edited by the site owner
+	 * are kept.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
-	 * @return string[]
+	 * @param WP_Block_Template[] $templates Templates or template parts found.
+	 * @return WP_Block_Template[] The list without the shop ones.
 	 */
-	function gunnr_shop_words() {
+	function gunnr_hide_shop_templates( $templates ) {
+		$shop = array(
+			'archive-product',
+			'product-search-results',
+			'single-product',
+			'page-cart',
+			'page-checkout',
+			'order-confirmation',
+			'coming-soon',
+			'mini-cart',
+			'checkout-header',
+			'page-my-account',
+			'single-product-to-read',
+			'taxonomy-product_attribute',
+			'taxonomy-product_brand',
+			'taxonomy-product_cat',
+			'taxonomy-product_tag',
+		);
+
+		return array_values(
+			array_filter(
+				$templates,
+				static function ( $template ) use ( $shop ) {
+					return 'theme' !== $template->source || ! in_array( $template->slug, $shop, true );
+				}
+			)
+		);
+	}
+endif;
+add_filter( 'get_block_templates', 'gunnr_hide_shop_templates' );
+
+if ( ! function_exists( 'gunnr_shop_words' ) ) :
+	/**
+	 * Returns the texts that a part of the theme has when it is inserted.
+	 *
+	 * The patterns cannot be read here, because their PHP calls WooCommerce.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return string[] Texts in English and in the language of the site, or none for a block that is not such a part.
+	 */
+	function gunnr_shop_words( $block ) {
+		if ( ! in_array( 'gunnr-shop-part', gunnr_block_classes( $block ), true ) ) {
+			return array();
+		}
 		$words = array(
 			'Also in the shop'                          => __( 'Also in the shop', 'gunnr' ),
 			'Best sellers'                              => __( 'Best sellers', 'gunnr' ),
@@ -84,323 +129,600 @@ if ( ! function_exists( 'gunnr_shop_words' ) ) :
 			'All of the above, and [our book of the year before the shop has it].' => __( 'All of the above, and [our book of the year before the shop has it].', 'gunnr' ),
 			'$90'                                       => __( '$90', 'gunnr' ),
 			'Shipping and returns'                      => __( 'Shipping and returns', 'gunnr' ),
+			'More in the shop'                          => __( 'More in the shop', 'gunnr' ),
 			'More about it'                             => __( 'More about it', 'gunnr' ),
 			'$00'                                       => __( '$00', 'gunnr' ),
 			'to ship, and nothing from [amount]'        => __( 'to ship, and nothing from [amount]', 'gunnr' ),
 			'working days before it leaves us'          => __( 'working days before it leaves us', 'gunnr' ),
 			'days to change your mind'                  => __( 'days to change your mind', 'gunnr' ),
 		);
-		$names = ( new WP_Term_Query(
-			array(
-				'taxonomy'   => 'product_cat',
-				'fields'     => 'names',
-				'hide_empty' => false,
-			)
-		) )->get_terms();
-		$names = array_map( 'html_entity_decode', $names );
-		foreach ( $names as $name ) {
-			$words[ "All in $name" ] = sprintf( /* translators: %s: name of a product category. */ __( 'All in %s', 'gunnr' ), $name );
-		}
+		// The contents of the issue are one block.
+		$contents = array( '12', 'The first story, and why it comes first', '34', 'The one that people will talk about', '58', 'What something costs, and who pays for it', '72', 'Letters, one of them angry' );
 
-		// A number is a key of its own type in an array, so these come at the end.
-		return array_merge( array_keys( $words ), array_values( $words ), $names, array( '00', '12', '34', '58', '72' ) );
+		return array_merge( array_keys( $words ), array_values( $words ), array( '00', implode( '', $contents ), strtr( implode( '', $contents ), $words ) ) );
 	}
 endif;
 
-if ( ! function_exists( 'gunnr_has_shop_blocks' ) ) :
+if ( ! function_exists( 'gunnr_mark_category_names' ) ) :
 	/**
-	 * Says whether a block, or one inside it, is a section of the shop patterns or lists products
-	 * or their categories.
+	 * Marks the names of product categories that a pattern has written.
 	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param array $block The parsed block.
-	 * @return bool
-	 */
-	function gunnr_has_shop_blocks( $block ) {
-		$name = $block['blockName'] ?? '';
-		if ( in_array( $name, array( 'woocommerce/product-collection', 'woocommerce/single-product' ), true ) || in_array( 'gunnr-shop-part', gunnr_block_classes( $block ), true ) ) {
-			return true;
-		}
-		if ( 'core/terms-query' === $name ) {
-			return ! taxonomy_exists( $block['attrs']['termQuery']['taxonomy'] ?? 'category' );
-		}
-		foreach ( $block['innerBlocks'] ?? array() as $inner_block ) {
-			if ( gunnr_has_shop_blocks( $inner_block ) ) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_markup_shows_only' ) ) :
-	/**
-	 * Says whether markup shows nothing but some texts.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param string   $markup Markup of a block without those inside it.
-	 * @param string[] $words  The texts. Without any, whether it shows nothing at all.
-	 * @return bool
-	 */
-	function gunnr_markup_shows_only( $markup, $words = array() ) {
-		if ( preg_match( '/<(?:img|svg|picture|video|audio|iframe|object|embed|canvas|math|input|select|textarea)\b|background-image:/i', $markup ) ) {
-			return false;
-		}
-		$texts = array_map(
-			static function ( $text ) {
-				return trim( html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-			},
-			preg_split( '/<[^>]*>/', $markup )
-		);
-
-		return ! array_diff( array_filter( $texts, 'strlen' ), $words );
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_shows_product' ) ) :
-	/**
-	 * Says whether a block in a list prints something of the product. Without WooCommerce it
-	 * prints the same of the page.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param array $block   The parsed block.
-	 * @param bool  $in_list Whether it is in a list of products or categories.
-	 * @return bool
-	 */
-	function gunnr_shows_product( $block, $in_list ) {
-		$name = (string) $block['blockName'];
-		if ( str_starts_with( $name, 'woocommerce/' ) || ( $in_list && preg_match( '#^core/(?:post-|term-|query-|comments?(?:-|$)|read-more$)#', $name ) ) || ( $in_list && 'core/avatar' === $name && empty( $block['attrs']['userId'] ) ) ) {
-			return true;
-		}
-		$bindings = $block['attrs']['metadata']['bindings'] ?? array();
-		foreach ( is_array( $bindings ) ? $bindings : array() as $binding ) {
-			$source = is_array( $binding ) ? (string) ( $binding['source'] ?? '' ) : '';
-			if ( preg_match( '#^(?:gunnr|woocommerce)/#', $source ) || ( $in_list && preg_match( '#^core/(?:post|term)-#', $source ) ) ) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_is_from_site_owner' ) ) :
-	/**
-	 * Says whether a block holds something that may be from the site owner.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param array    $block The parsed block, without the shop.
-	 * @param string[] $words Texts of the theme.
-	 * @return bool
-	 */
-	function gunnr_is_from_site_owner( $block, $words = array() ) {
-		$texts = array( '', 'core/heading', 'core/paragraph', 'core/button', 'core/buttons', 'core/list', 'core/list-item', 'core/quote', 'core/table', 'core/image', 'core/html', 'core/group', 'core/columns', 'core/column', 'core/cover' );
-		if ( in_array( $block['blockName'], array( 'core/spacer', 'core/separator' ), true ) ) {
-			return false;
-		}
-		if ( $words && 'core/search' === $block['blockName'] && 'product' === ( $block['attrs']['query']['post_type'] ?? '' ) ) {
-			return (bool) array_diff( array_filter( array_intersect_key( $block['attrs'], array_flip( array( 'label', 'placeholder', 'buttonText' ) ) ), 'is_string' ), $words );
-		}
-		if ( ! empty( $block['attrs']['metadata']['bindings'] ) || ! empty( $block['attrs']['style']['background']['backgroundImage'] ) || ! gunnr_markup_shows_only( $block['innerHTML'], $words ) ) {
-			return true;
-		}
-		if ( ! $block['innerBlocks'] ) {
-			return ! in_array( (string) $block['blockName'], $texts, true );
-		}
-		foreach ( $block['innerBlocks'] as $inner_block ) {
-			if ( gunnr_is_from_site_owner( $inner_block, $words ) ) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_without_shop' ) ) :
-	/**
-	 * Takes out of a block what shows products, and sections in which nobody has typed anything.
-	 *
-	 * When in doubt, a text stays: one of the theme that is left is a small mistake, and words of
-	 * the site owner that are gone are a large one. So only a section of the theme is compared with
-	 * its own texts, and it goes or stays with all of them.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param array    $block   The parsed block.
-	 * @param bool     $in_list Whether the block is in a list of products or categories.
-	 * @param string[] $seen    Patterns around it.
-	 * @return array|null The block, or null when nothing is left of it.
-	 */
-	function gunnr_without_shop( $block, $in_list = false, $seen = array() ) {
-		$block  += array(
-			'blockName'    => null,
-			'attrs'        => array(),
-			'innerBlocks'  => array(),
-			'innerHTML'    => '',
-			'innerContent' => array(),
-		);
-		$name    = (string) $block['blockName'];
-		$is_list = 'core/terms-query' === $name && gunnr_has_shop_blocks( $block );
-		$pattern = gunnr_pattern_blocks( $block );
-
-		// These choose their own stories or terms, so what is in them is not about a product.
-		if ( in_array( $name, array( 'core/query', 'core/terms-query' ), true ) && ! $is_list ) {
-			return $block;
-		}
-		if ( $pattern ) {
-			list( $key, $blocks ) = $pattern;
-			if ( ! $blocks || in_array( $key, $seen, true ) ) {
-				return null;
-			}
-			if ( ! $in_list ) {
-				return $block;
-			}
-			$left = array();
-			foreach ( $blocks as $inner_block ) {
-				$left[] = gunnr_without_shop( $inner_block, true, array_merge( $seen, array( $key ) ) );
-			}
-			$left = array_values( array_filter( $left ) );
-			if ( ! array_filter( $left, 'gunnr_is_from_site_owner' ) ) {
-				return null;
-			}
-			if ( 'core/pattern' === $name ) {
-				return gunnr_loose_blocks( $left );
-			}
-			// Its overrides reach its blocks only from here, so they are looked at when they are printed.
-			$block['attrs']['gunnrInList'] = true;
-			return $block;
-		}
-
-		// A Cover would show the picture of the page.
-		if ( $in_list ) {
-			unset( $block['attrs']['useFeaturedImage'] );
-		}
-		$is_loose = $is_list || gunnr_shows_product( $block, $in_list );
-		if ( ! $block['innerBlocks'] ) {
-			if ( $is_loose ) {
-				return str_starts_with( $name, 'woocommerce/' ) && ! gunnr_markup_shows_only( $block['innerHTML'] ) ? $block : null;
-			}
-			return in_array( $name, array( 'core/spacer', 'core/separator' ), true ) || gunnr_is_from_site_owner( $block ) ? $block : null;
-		}
-
-		// What WooCommerce says about an empty list, which nobody has seen while there are products.
-		$nothing = array( 'No results found', 'You can try', 'clearing any filters', 'or head to our', "store's home" );
-		if ( 'woocommerce/product-collection-no-results' === $name && ! gunnr_is_from_site_owner( array( 'blockName' => '' ) + $block, $nothing ) ) {
-			return null;
-		}
-
-		$kept = array();
-		foreach ( $block['innerBlocks'] as $index => $inner_block ) {
-			$kept[ $index ] = gunnr_without_shop( $inner_block, $in_list || $is_list || str_starts_with( $name, 'woocommerce/' ), $seen );
-		}
-		$rest    = array_values( array_filter( $kept ) );
-		$content = array();
-		$index   = 0;
-		foreach ( $block['innerContent'] as $chunk ) {
-			if ( is_string( $chunk ) || $kept[ $index++ ] ) {
-				$content[] = $chunk;
-			}
-		}
-		$is_changed            = count( $rest ) < count( $kept );
-		$block['innerBlocks']  = $rest;
-		$block['innerContent'] = $content;
-
-		$classes = gunnr_block_classes( $block );
-		$words   = in_array( 'gunnr-shop-part', $classes, true ) ? gunnr_shop_words() : array();
-		if ( ( $words || $is_loose || $is_changed ) && ! gunnr_is_from_site_owner( array( 'attrs' => $is_loose ? array() : $block['attrs'] ) + $block, $words ) ) {
-			return null;
-		}
-		if ( $is_loose && gunnr_markup_shows_only( $block['innerHTML'] ) ) {
-			return gunnr_loose_blocks( $rest );
-		}
-		if ( 'core/columns' === $name && $is_changed && 1 === count( $rest ) && $rest[0]['innerBlocks'] ) {
-			return gunnr_loose_blocks( $rest[0]['innerBlocks'] );
-		}
-
-		// The color of one belongs to its large picture, and the other has no space at its edges.
-		if ( array_intersect( array( 'gunnr-lead-band', 'gunnr-one-product' ), $classes ) && is_string( $content[0] ?? null ) ) {
-			$wrapper = new WP_HTML_Tag_Processor( $content[0] );
-			$wrapper->next_tag();
-			$wrapper->remove_class( 'gunnr-lead-band' );
-			if ( ! array_filter( (array) ( $block['attrs']['style']['spacing']['padding'] ?? array() ) ) && ! in_array( 'gunnr-panel', $classes, true ) ) {
-				$block['attrs']['layout'] = array( 'type' => 'constrained' );
-				$wrapper->set_attribute( 'style', trim( preg_replace( '/padding-[a-z]+:0;?/', '', (string) $wrapper->get_attribute( 'style' ) ) . ';', ';' ) . ';padding-block:var(--wp--preset--spacing--60)' );
-			}
-			$block['innerContent'][0] = $wrapper->get_updated_html();
-		}
-
-		return $block;
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_pattern_blocks' ) ) :
-	/**
-	 * Reads the blocks of a synced or a registered pattern, as far as WordPress prints it.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param array $block The parsed block.
-	 * @return array|null What tells it from other patterns, and its parsed blocks. Null for any other block.
-	 */
-	function gunnr_pattern_blocks( $block ) {
-		if ( 'core/block' === $block['blockName'] ) {
-			$id     = (int) ( $block['attrs']['ref'] ?? 0 );
-			$synced = $id ? get_post( $id ) : null;
-			return array( "block-$id", $synced && 'wp_block' === $synced->post_type && 'publish' === $synced->post_status && ! $synced->post_password ? parse_blocks( $synced->post_content ) : array() );
-		}
-		if ( 'core/pattern' === $block['blockName'] ) {
-			$slug       = (string) ( $block['attrs']['slug'] ?? '' );
-			$registered = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
-			return array( $slug, $registered ? parse_blocks( $registered['content'] ) : array() );
-		}
-
-		return null;
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_loose_blocks' ) ) :
-	/**
-	 * Puts blocks together without markup around them.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param array[] $blocks Parsed blocks.
-	 * @return array A parsed block.
-	 */
-	function gunnr_loose_blocks( $blocks ) {
-		return array(
-			'blockName'    => null,
-			'attrs'        => array(),
-			'innerBlocks'  => $blocks,
-			'innerHTML'    => '',
-			// WordPress keeps the old content when this is empty.
-			'innerContent' => $blocks ? array_fill( 0, count( $blocks ), null ) : array( '' ),
-		);
-	}
-endif;
-
-if ( ! function_exists( 'gunnr_lower_main_headings' ) ) :
-	/**
-	 * Makes level 1 headings level 2, for a page that shows its title or the name of the site as one.
+	 * Such a name counts as a text of the theme only beside its link "All in ...", or as a link to
+	 * the category in the shop home page Table. Anywhere else, somebody may have typed it.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
 	 * @param array $block The parsed block.
 	 * @return array
 	 */
-	function gunnr_lower_main_headings( $block ) {
+	function gunnr_mark_category_names( $block ) {
+		$inner_blocks = $block['innerBlocks'];
+		$name         = 'core/heading' === ( $inner_blocks[0]['blockName'] ?? '' ) ? gunnr_text_of_block( $inner_blocks[0] ) : null;
+		if ( $name && in_array( 'gunnr-head', gunnr_block_classes( $block ), true ) && isset( $inner_blocks[1] )
+			/* translators: %s: Name of a product category. */
+			&& in_array( gunnr_text_of_block( $inner_blocks[1] ), array( "All in $name", sprintf( __( 'All in %s', 'gunnr' ), $name ) ), true ) ) {
+			$block['innerBlocks'][0]['attrs']['gunnrShopName'] = true;
+			$block['innerBlocks'][1]['attrs']['gunnrShopName'] = true;
+			$block['innerBlocks'][1]['attrs']['gunnrShopLink'] = true;
+			return $block;
+		}
+		if ( $name && in_array( 'gunnr-department', gunnr_block_classes( $block ), true ) && preg_match( '#^\s*<h\d[^>]*><a href="([^"]+)">[^<]+</a></h\d>\s*$#', $inner_blocks[0]['innerHTML'], $link ) ) {
+			wp_parse_str( (string) wp_parse_url( html_entity_decode( $link[1] ), PHP_URL_QUERY ), $query );
+			$slug  = is_string( $query['product_cat'] ?? null ) ? $query['product_cat'] : basename( (string) wp_parse_url( $link[1], PHP_URL_PATH ) );
+			$names = new WP_Term_Query(
+				array(
+					'taxonomy'   => 'product_cat',
+					'slug'       => $slug,
+					'fields'     => 'names',
+					'hide_empty' => false,
+				)
+			);
+			if ( $slug && in_array( $name, array_map( static fn( $found ) => html_entity_decode( $found, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), $names->get_terms() ), true ) ) {
+				$block['innerBlocks'][0]['attrs']['gunnrShopName'] = true;
+			}
+			return $block;
+		}
+		$block['innerBlocks'] = array_map( 'gunnr_mark_category_names', $inner_blocks );
+
+		return $block;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_is_shop_list' ) ) :
+	/**
+	 * Says whether a block shows products, categories or reviews of the shop.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_is_shop_list( $block ) {
+		if ( 'core/terms-query' === $block['blockName'] ) {
+			return ! taxonomy_exists( $block['attrs']['termQuery']['taxonomy'] ?? 'category' );
+		}
+		if ( 'core/query' === $block['blockName'] ) {
+			return 'product' === ( $block['attrs']['query']['postType'] ?? '' ) && ! post_type_exists( 'product' );
+		}
+
+		return in_array( $block['blockName'], array( 'woocommerce/product-collection', 'woocommerce/single-product', 'woocommerce/product-categories', 'woocommerce/all-reviews' ), true );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_chooses_content' ) ) :
+	/**
+	 * Says whether a block shows posts or terms that it finds itself, so that nothing in it is about a product.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_chooses_content( $block ) {
+		return in_array( $block['blockName'], array( 'core/query', 'core/terms-query' ), true ) && ! gunnr_is_shop_list( $block );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_has_content_in_attributes' ) ) :
+	/**
+	 * Says whether a block has content that is not in its saved markup.
+	 *
+	 * A color or a gradient is none.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_has_content_in_attributes( $block ) {
+		$attributes = $block['attrs'];
+		$picture    = $attributes['style']['background']['backgroundImage'] ?? '';
+		if ( is_array( $picture ) ) {
+			$picture = $picture['url'] ?? '';
+		}
+
+		return ! empty( $attributes['metadata']['bindings'] )
+			|| ! empty( $attributes['label'] )
+			|| ! empty( $attributes['title'] )
+			|| ! empty( $attributes['caption'] )
+			|| ( is_string( $picture ) && ! preg_match( '#^\s*(?:none\s*)?$|gradient\(#', $picture ) );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_text_of_block' ) ) :
+	/**
+	 * Reads the text that a block has saved outside of the blocks in it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return string|null The text, or null when a picture or other media is there, or a text from elsewhere.
+	 */
+	function gunnr_text_of_block( $block ) {
+		if ( gunnr_has_content_in_attributes( $block ) || preg_match( '#<(?:img|svg|picture|video|audio|iframe|embed|object|canvas|math)\b|background-image:#i', $block['innerHTML'] ) ) {
+			return null;
+		}
+
+		return trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $block['innerHTML'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_is_blank' ) ) :
+	/**
+	 * Says whether a block is only space, a line, or a text or box without content.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_is_blank( $block ) {
+		if ( ! empty( $block['gunnrIsLeft'] ) ) {
+			return false;
+		}
+
+		return in_array( $block['blockName'], array( 'core/separator', 'core/spacer' ), true )
+			|| ( in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button', 'core/buttons', 'core/group', 'core/columns', 'core/column' ), true ) && '' === gunnr_text_of_block( $block ) && ! array_filter( $block['innerBlocks'], static fn( $inner_block ) => ! gunnr_is_blank( $inner_block ) ) );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_prints_product' ) ) :
+	/**
+	 * Says whether a block in a list shows something of the product.
+	 *
+	 * Without WooCommerce it shows the same of the page.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_prints_product( $block ) {
+		if ( preg_match( '#^core/(?:(?:post|term)-(?!template$)|query-|comments?(?:-|$)|read-more$)#', (string) $block['blockName'] ) || ( 'core/avatar' === $block['blockName'] && empty( $block['attrs']['userId'] ) ) ) {
+			return true;
+		}
+
+		$bindings = $block['attrs']['metadata']['bindings'] ?? array();
+		$shown    = 'core/image' === $block['blockName'] ? array( 'id', 'url' ) : array( 'content', 'text' );
+		foreach ( is_array( $bindings ) ? array_intersect_key( $bindings, array_flip( $shown ) ) : array() as $binding ) {
+			if ( is_string( $binding['source'] ?? null ) && preg_match( '#^(?:core/(?:post|term)-|woocommerce/|gunnr/)#', $binding['source'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_is_shop_number' ) ) :
+	/**
+	 * Says whether a block shows a number that the theme reads from the shop, such as the largest discount.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_is_shop_number( $block ) {
+		$source = $block['attrs']['metadata']['bindings']['content']['source'] ?? '';
+
+		return is_string( $source ) && str_starts_with( $source, 'gunnr/' );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_leads_to_shop' ) ) :
+	/**
+	 * Says whether a text of the theme is a link to the shop or to a category.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function gunnr_leads_to_shop( $block ) {
+		$links = array( 'Everything in the shop', __( 'Everything in the shop', 'gunnr' ), 'Go to the shop', __( 'Go to the shop', 'gunnr' ), 'See everything', __( 'See everything', 'gunnr' ) );
+
+		return ! empty( $block['attrs']['gunnrShopLink'] ) || in_array( gunnr_text_of_block( $block ), $links, true );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_with_own_look' ) ) :
+	/**
+	 * Gives what is left of a section a look without its product.
+	 *
+	 * The color of the lead belongs to its large picture, and a band for one product has
+	 * no space at its edges.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return array
+	 */
+	function gunnr_with_own_look( $block ) {
+		$classes = gunnr_block_classes( $block );
+		if ( ! array_intersect( array( 'gunnr-lead-band', 'gunnr-one-product' ), $classes ) || ! is_string( $block['innerContent'][0] ?? null ) ) {
+			return $block;
+		}
+		$box = new WP_HTML_Tag_Processor( $block['innerContent'][0] );
+		if ( ! $box->next_tag() ) {
+			return $block;
+		}
+		$box->remove_class( 'gunnr-lead-band' );
+		$padding = (array) ( $block['attrs']['style']['spacing']['padding'] ?? array() );
+		if ( ! array_filter( $padding ) && ! in_array( 'gunnr-panel', $classes, true ) ) {
+			$style = trim( preg_replace( '#padding-[a-z]+:0;?#', '', (string) $box->get_attribute( 'style' ) ), ' ;' );
+			$box->set_attribute( 'style', ( $style ? "$style;" : '' ) . 'padding-block:var(--wp--preset--spacing--60)' );
+			$block['attrs']['layout'] = array( 'type' => 'constrained' );
+		}
+		$block['innerContent'][0] = $box->get_updated_html();
+
+		return $block;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_needs_main_heading' ) ) :
+	/**
+	 * Says whether the content of the page has to bring its main heading.
+	 *
+	 * The front page has the name of the site.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return bool
+	 */
+	function gunnr_needs_main_heading() {
+		return is_page() && ! is_front_page() && 'page-no-title' === get_page_template_slug( get_queried_object_id() );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_main_heading_of_list' ) ) :
+	/**
+	 * Finds the name of a product that is the main heading of its page.
+	 *
+	 * Without a product, WordPress prints the title of the page there. That is
+	 * the right heading when the page shows its title nowhere else.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return array|null The parsed Title block, or null when there is none or the page needs none.
+	 */
+	function gunnr_main_heading_of_list( $block ) {
+		if ( gunnr_chooses_content( $block ) || ! gunnr_needs_main_heading() ) {
+			return null;
+		}
+		foreach ( $block['innerBlocks'] as $inner_block ) {
+			if ( 'core/post-title' === $inner_block['blockName'] && 1 === ( $inner_block['attrs']['level'] ?? 2 ) ) {
+				unset( $inner_block['attrs']['isLink'] );
+				return $inner_block;
+			}
+			$heading = gunnr_main_heading_of_list( $inner_block );
+			if ( $heading ) {
+				return $heading;
+			}
+		}
+
+		return null;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_open_pattern' ) ) :
+	/**
+	 * Puts the blocks of a pattern in the place of the block that refers to it.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array    $block The parsed block.
+	 * @param string[] $seen  Patterns around it. One that holds itself is empty.
+	 * @return array The block, or a block without a name around those of the pattern.
+	 */
+	function gunnr_open_pattern( $block, $seen = array() ) {
+		global $wp_embed;
+
+		$is_synced = 'core/block' === $block['blockName'];
+		if ( $is_synced || 'core/pattern' === $block['blockName'] ) {
+			$reference = $block['attrs'][ $is_synced ? 'ref' : 'slug' ] ?? '';
+			$reference = is_scalar( $reference ) ? (string) $reference : '';
+			$content   = '';
+			if ( ! in_array( $reference, $seen, true ) ) {
+				$pattern = $is_synced ? get_post( (int) $reference ) : WP_Block_Patterns_Registry::get_instance()->get_registered( $reference );
+				if ( ! $is_synced ) {
+					$content = $pattern['content'] ?? '';
+				} elseif ( (int) $reference && $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status && ! $pattern->post_password ) {
+					$content = $wp_embed->run_shortcode( $pattern->post_content );
+				}
+			}
+			$seen[]                = $reference;
+			$block['blockName']    = null;
+			$block['innerBlocks']  = parse_blocks( $wp_embed->autoembed( $content ) );
+			$block['innerContent'] = array_fill( 0, count( $block['innerBlocks'] ), null );
+		}
+
+		if ( gunnr_chooses_content( $block ) ) {
+			return $block;
+		}
+		foreach ( $block['innerBlocks'] as $index => $inner_block ) {
+			$block['innerBlocks'][ $index ] = gunnr_open_pattern( $inner_block, $seen );
+		}
+
+		return $block;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_with_blocks' ) ) :
+	/**
+	 * Gives a block other blocks, or none in the place of some.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block        The parsed block.
+	 * @param array $inner_blocks What is now in the place of each inner block: a parsed block, or null.
+	 * @return array|null The block, or null when it is an empty box now. What is in a box of a plugin is not known, so that stays.
+	 */
+	function gunnr_with_blocks( $block, $inner_blocks ) {
+		if ( $inner_blocks && $inner_blocks === $block['innerBlocks'] ) {
+			return $block;
+		}
+
+		$left      = array_filter( $inner_blocks );
+		$is_plugin = $block['blockName'] && ! preg_match( '#^(?:core|woocommerce)/#', $block['blockName'] );
+		if ( ! $is_plugin && '' === gunnr_text_of_block( $block ) && ! array_filter( $left, static fn( $inner_block ) => ! gunnr_is_blank( $inner_block ) ) ) {
+			return null;
+		}
+
+		$content = array();
+		$index   = 0;
+		foreach ( $block['innerContent'] as $chunk ) {
+			if ( is_string( $chunk ) || $inner_blocks[ $index++ ] ) {
+				$content[] = $chunk;
+			}
+		}
+		$block['innerBlocks']  = array_values( $left );
+		$block['innerContent'] = $content;
+		// Spares the boxes around it another look at all that is in it.
+		$block['gunnrIsLeft'] = true;
+
+		return 'core/columns' === $block['blockName'] && 1 === count( $left ) && count( $inner_blocks ) > 1 ? gunnr_with_one_column( $block ) : $block;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_with_one_column' ) ) :
+	/**
+	 * Gives the last column of some the whole width.
+	 *
+	 * Its blocks take the place of the columns, unless somebody gave one of the two
+	 * boxes a look of its own.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $columns The parsed Columns block, with one column in it.
+	 * @return array The block, or a block without a name around those of the column.
+	 */
+	function gunnr_with_one_column( $columns ) {
+		$column = $columns['innerBlocks'][0];
+		$set    = array_diff_key( $columns['attrs'] + $column['attrs'], array_flip( array( 'isStackedOnMobile', 'verticalAlignment', 'width' ) ) );
+		if ( ! $set && $column['innerBlocks'] && ! preg_match( '#\sid=#', $columns['innerHTML'] . $column['innerHTML'] ) && '' === gunnr_text_of_block( $columns ) . gunnr_text_of_block( $column ) ) {
+			return array(
+				'blockName'    => null,
+				'attrs'        => array(),
+				'innerBlocks'  => $column['innerBlocks'],
+				'innerHTML'    => '',
+				'innerContent' => array_fill( 0, count( $column['innerBlocks'] ), null ),
+			);
+		}
+
+		unset( $column['attrs']['width'] );
+		$box = new WP_HTML_Tag_Processor( (string) ( $column['innerContent'][0] ?? '' ) );
+		if ( $box->next_tag() ) {
+			$style = trim( preg_replace( '#flex-basis:[^;]*;?#', '', (string) $box->get_attribute( 'style' ) ) );
+			if ( $style ) {
+				$box->set_attribute( 'style', $style );
+			} else {
+				$box->remove_attribute( 'style' );
+			}
+			$column['innerContent'][0] = $box->get_updated_html();
+		}
+		$columns['innerBlocks'][0] = $column;
+
+		return $columns;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_has_typed' ) ) :
+	/**
+	 * Says whether somebody put something into a part of the theme.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array[]  $blocks Parsed blocks, without those that show a product.
+	 * @param string[] $words  Texts of the theme.
+	 * @return bool
+	 */
+	function gunnr_has_typed( $blocks, $words ) {
+		foreach ( $blocks as $block ) {
+			if ( $block['innerBlocks'] ) {
+				if ( '' !== gunnr_text_of_block( $block ) || gunnr_has_typed( $block['innerBlocks'], $words ) ) {
+					return true;
+				}
+			} elseif ( ! gunnr_is_blank( $block ) && empty( $block['attrs']['gunnrMainHeading'] ) && ! gunnr_is_shop_word( $block, $words ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_is_shop_word' ) ) :
+	/**
+	 * Says whether a block is a text of the theme that nobody changed.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array    $block The parsed block.
+	 * @param string[] $words Texts of the theme.
+	 * @return bool
+	 */
+	function gunnr_is_shop_word( $block, $words ) {
+		if ( ! empty( $block['attrs']['gunnrShopName'] ) ) {
+			return true;
+		}
+		if ( 'core/search' === $block['blockName'] && 'product' === ( $block['attrs']['query']['post_type'] ?? '' ) ) {
+			return ! array_diff( array_intersect_key( $block['attrs'], array_flip( array( 'label', 'placeholder', 'buttonText' ) ) ), $words );
+		}
+
+		return in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button', 'core/table' ), true ) && in_array( gunnr_text_of_block( $block ), $words, true );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_without_shop_words' ) ) :
+	/**
+	 * Takes the texts of the theme out of a block.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array    $block      The parsed block.
+	 * @param string[] $words      Texts of the theme.
+	 * @param bool     $only_links Whether everything stays but what leads to the shop.
+	 * @return array|null The block, or null when nothing is left in it.
+	 */
+	function gunnr_without_shop_words( $block, $words, $only_links ) {
+		if ( ! $block['innerBlocks'] ) {
+			if ( ! gunnr_is_shop_word( $block, $words ) || ( $only_links && ! gunnr_leads_to_shop( $block ) ) ) {
+				return $block;
+			}
+			if ( 'core/heading' === $block['blockName'] && 1 === ( $block['attrs']['level'] ?? 2 ) && gunnr_needs_main_heading() ) {
+				$class_name = $block['attrs']['className'] ?? '';
+				return parse_blocks( '<!-- wp:post-title ' . wp_json_encode( array( 'level' => 1 ) + ( $class_name ? array( 'className' => $class_name ) : array() ) ) . ' /-->' )[0];
+			}
+			return null;
+		}
+
+		return gunnr_with_blocks( $block, array_map( static fn( $inner_block ) => gunnr_without_shop_words( $inner_block, $words, $only_links ), $block['innerBlocks'] ) );
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_without_shop' ) ) :
+	/**
+	 * Takes out of a block what shows a product, and what the theme says about it.
+	 *
+	 * When in doubt, a block stays: a text of the theme that is left is a small
+	 * mistake, and words of a person that are gone are a large one.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block   The parsed block.
+	 * @param bool  $in_list Whether the block is in a list.
+	 * @return array|null The block, or null when nothing is left in it.
+	 */
+	function gunnr_without_shop( $block, $in_list = false ) {
+		$is_list = gunnr_is_shop_list( $block );
+		if ( 'woocommerce/product-collection-no-results' === $block['blockName'] || ( $in_list && gunnr_prints_product( $block ) ) || gunnr_is_shop_number( $block ) ) {
+			return null;
+		}
+		if ( gunnr_chooses_content( $block ) ) {
+			$in_list = false;
+		}
+
+		// A list in this one adds no main heading of its own.
+		$heading = null;
+		if ( $is_list && ! $in_list ) {
+			$block   = gunnr_open_pattern( $block );
+			$heading = gunnr_main_heading_of_list( $block );
+		}
+		if ( $in_list && ! empty( $block['attrs']['useFeaturedImage'] ) ) {
+			// A Cover would show the picture of the page.
+			unset( $block['attrs']['useFeaturedImage'] );
+		}
+		if ( $in_list && in_array( $block['blockName'], array( 'core/post-template', 'core/term-template' ), true ) ) {
+			// These would look for posts or terms.
+			$block['blockName'] = null;
+		}
+		$is_box = $block['innerBlocks'] || null === $block['blockName'] || str_starts_with( $block['blockName'], 'woocommerce/' );
+		if ( ! $is_box ) {
+			return $block;
+		}
+
+		$inner_blocks = array_map( static fn( $inner_block ) => gunnr_without_shop( $inner_block, $in_list || $is_list ), $block['innerBlocks'] );
+		$words        = gunnr_shop_words( $block );
+		if ( $words ) {
+			$inner_blocks = array_map( static fn( $inner_block ) => $inner_block ? gunnr_mark_category_names( $inner_block ) : null, $inner_blocks );
+			$has_typed    = '' !== gunnr_text_of_block( $block ) || gunnr_has_typed( array_filter( $inner_blocks ), $words );
+			$inner_blocks = array_map( static fn( $inner_block ) => $inner_block ? gunnr_without_shop_words( $inner_block, $words, $has_typed ) : null, $inner_blocks );
+		}
+		$rest = gunnr_with_blocks( $block, $inner_blocks );
+		if ( ! $heading ) {
+			return $rest ? gunnr_with_own_look( $rest ) : null;
+		}
+
+		$heading['attrs']['gunnrMainHeading'] = true;
+		if ( ! $rest ) {
+			$block['innerBlocks']  = array( $heading );
+			$block['innerContent'] = array( null );
+			return $block;
+		}
+		array_unshift( $rest['innerBlocks'], $heading );
+		array_splice( $rest['innerContent'], 1, 0, array( null ) );
+
+		return $rest;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_has_shop' ) ) :
+	/**
+	 * Says whether one of the blocks, or a block in them, is a list of products or a part of the theme.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array[] $blocks Parsed blocks.
+	 * @return bool
+	 */
+	function gunnr_has_shop( $blocks ) {
+		foreach ( $blocks as $block ) {
+			if ( gunnr_is_shop_list( $block ) || in_array( 'gunnr-shop-part', gunnr_block_classes( $block ), true ) || gunnr_has_shop( $block['innerBlocks'] ?? array() ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_with_lower_headings' ) ) :
+	/**
+	 * Makes main headings level 2.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return array
+	 */
+	function gunnr_with_lower_headings( $block ) {
 		if ( 'core/heading' === $block['blockName'] && 1 === ( $block['attrs']['level'] ?? 2 ) ) {
 			$block['attrs']['level'] = 2;
-			$block['innerHTML']      = preg_replace( '#<(/?)h1\b#', '<$1h2', $block['innerHTML'] );
-			$block['innerContent']   = array( $block['innerHTML'] );
+			$block['innerContent']   = preg_replace( '#<(/?)h1\b#', '<$1h2', $block['innerContent'] );
 		}
-		$block['innerBlocks'] = array_map( 'gunnr_lower_main_headings', $block['innerBlocks'] );
+		$block['innerBlocks'] = array_map( 'gunnr_with_lower_headings', $block['innerBlocks'] );
 
 		return $block;
 	}
@@ -408,10 +730,10 @@ endif;
 
 if ( ! function_exists( 'gunnr_hide_shop_content' ) ) :
 	/**
-	 * Leaves the shop out of pages and stories that hold it.
+	 * Leaves products, and what the theme says about them, out of saved pages.
 	 *
-	 * WordPress would print what is left of the blocks, with the page in the place of the
-	 * product: its title under "Best sellers".
+	 * Without WooCommerce, WordPress prints what is inside a list once, with the
+	 * page in the place of the product: its title under "New arrivals".
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -421,27 +743,49 @@ if ( ! function_exists( 'gunnr_hide_shop_content' ) ) :
 	 * @return array The block without the shop.
 	 */
 	function gunnr_hide_shop_content( $block, $source = array(), $around = null ) {
-		$in_list = $around && 'core/block' === $around->name && ! empty( $around->parsed_block['attrs']['gunnrInList'] );
-		if ( ! $in_list && ! gunnr_has_shop_blocks( $block ) ) {
+		// An outer block is done with all that is in it. Only a synced pattern brings its blocks later.
+		if ( ( $around && 'core/block' !== $around->name ) || ! gunnr_has_shop( array( $block ) ) ) {
 			return $block;
 		}
 
-		$rest = gunnr_without_shop( $block, $in_list );
-		if ( ! $rest ) {
-			return gunnr_loose_blocks( array() );
-		}
-		if ( ! str_contains( serialize_block( $rest ), '<h1' ) ) {
-			return $rest;
+		$rest = gunnr_without_shop( $block );
+		if ( $rest ) {
+			$is_lower = str_contains( serialize_block( $rest ), '<h1' ) && ! gunnr_needs_main_heading()
+				&& ( ! is_page() || is_front_page() || get_page_template_slug( get_queried_object_id() ) || ! gunnr_page_brings_its_title( get_queried_object() ) );
+			return $is_lower ? gunnr_with_lower_headings( $rest ) : $rest;
 		}
 
-		$page     = is_page() && ! is_front_page() ? get_queried_object() : null;
-		$template = $page instanceof WP_Post ? get_page_template_slug( $page ) : '';
-		$is_title = $page instanceof WP_Post && ( 'page-no-title' === $template || ( ! $template && gunnr_page_brings_its_title( $page ) ) );
-
-		return $is_title ? $rest : gunnr_lower_main_headings( $rest );
+		return array(
+			'blockName'    => null,
+			'attrs'        => array(),
+			'innerBlocks'  => array(),
+			'innerHTML'    => '',
+			// WordPress keeps the old content when this is empty.
+			'innerContent' => array( '' ),
+		);
 	}
 endif;
 add_filter( 'render_block_data', 'gunnr_hide_shop_content', 10, 3 );
+
+if ( ! function_exists( 'gunnr_keep_pattern_overrides' ) ) :
+	/**
+	 * Hands the texts typed for one place of a synced pattern on to its blocks.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array $context Context of the block.
+	 * @param array $block   The parsed block.
+	 * @return array
+	 */
+	function gunnr_keep_pattern_overrides( $context, $block ) {
+		if ( null === $block['blockName'] && isset( $block['attrs']['ref'] ) ) {
+			$context['pattern/overrides'] = $block['attrs']['content'] ?? $block['attrs']['overrides'] ?? array();
+		}
+
+		return $context;
+	}
+endif;
+add_filter( 'render_block_context', 'gunnr_keep_pattern_overrides', 10, 2 );
 
 if ( ! function_exists( 'gunnr_shop_part_has_no_title' ) ) :
 	/**
@@ -460,46 +804,3 @@ if ( ! function_exists( 'gunnr_shop_part_has_no_title' ) ) :
 	}
 endif;
 add_filter( 'gunnr_opening_has_title', 'gunnr_shop_part_has_no_title', 10, 2 );
-
-if ( ! function_exists( 'gunnr_hide_shop_templates' ) ) :
-	/**
-	 * Leaves the shop templates and template parts out of the Site Editor and of
-	 * the choice of templates, so a page called Cart is an ordinary page.
-	 *
-	 * Templates that the site owner has created or edited are kept.
-	 *
-	 * @since Gunnr 1.0.0
-	 *
-	 * @param WP_Block_Template[] $templates Templates or template parts.
-	 * @return WP_Block_Template[]
-	 */
-	function gunnr_hide_shop_templates( $templates ) {
-		$shop = array(
-			'archive-product',
-			'checkout-header',
-			'coming-soon',
-			'mini-cart',
-			'order-confirmation',
-			'page-cart',
-			'page-checkout',
-			'page-my-account',
-			'product-search-results',
-			'single-product',
-			'single-product-to-read',
-			'taxonomy-product_attribute',
-			'taxonomy-product_brand',
-			'taxonomy-product_cat',
-			'taxonomy-product_tag',
-		);
-
-		return array_values(
-			array_filter(
-				$templates,
-				static function ( $template ) use ( $shop ) {
-					return 'theme' !== $template->source || ! in_array( $template->slug, $shop, true );
-				}
-			)
-		);
-	}
-endif;
-add_filter( 'get_block_templates', 'gunnr_hide_shop_templates' );

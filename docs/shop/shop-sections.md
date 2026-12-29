@@ -30,4 +30,8 @@ The front page shows the content of your home page below its first row. So add t
 
 A product that you delete, make private or protect with a password takes its panel along. **Sale** hides while nothing is on sale, and **Category Blocks** while no category has a product.
 
-While WooCommerce is turned off, products, prices and categories hide everywhere. What you have added stays, in every block and on every page: words, pictures, buttons. A section of the theme hides when you have changed nothing in it. Once you have added or rewritten something, it stays with all of its texts, because the theme never guesses which of them you want to keep. So replace the samples in a section that you use. When WooCommerce is back, everything shows as before.
+While WooCommerce is turned off, products, prices and categories do not show on your pages, and neither does the message for a list without products. What you put there yourself stays, in every block and on every page: words, pictures, buttons.
+
+A section of the theme goes whole when it has only the texts it came with. When something of your own is in it, its texts stay with it, because the theme never guesses which of them you want to keep. Only the links to the shop go: **Everything in the shop**, **Go to the shop**, **See everything** and those that start with **All in**. So replace the samples in a section that you use.
+
+A page with the template **Page, No Title** shows its title in the place of the product that was its heading. When WooCommerce is back, everything shows as before.

@@ -84,10 +84,12 @@ Some things are done in an unusual way, for a reason:
 
 Every section of a shop pattern has the class `gunnr-shop-part`. `inc/shop-patterns.php` asks for the stylesheet when one is printed, and `inc/no-woocommerce.php` takes the shop out of what somebody has saved, because WordPress prints what is inside a block that it does not know, with the page in the place of the product. When in doubt, a text stays: a sample that is left is a small mistake, and words of the owner that are gone are a large one.
 
-- What prints a product goes from every page. WooCommerce blocks with blocks inside, and patterns in a list of products, are gone through, and what is typed in them stays.
-- Texts are compared with those of the theme, in `gunnr_shop_words()`, only in a section with the class. When it holds nothing else, it goes, with an empty box around it. Otherwise it stays with all of its texts.
-- The text of a block with a binding or an override says nothing, because another one shows.
-- A level 1 heading that stays becomes level 2 on the front page, and on pages that show their title.
+- In a list of products, only the blocks that show the product go, a text or picture bound to data of the post, the message for no results, and the boxes that are empty then. A box with a background picture, a label or a title is not empty, and one with only a color or a gradient is. A box of a plugin always stays, because the theme does not know what is in its attributes. When one of several columns is left, its blocks take the place of the columns. With a look of their own the boxes stay, and the column gets the whole width. It looks into the blocks of WooCommerce and into patterns too. A Query Loop of products and a list of product categories count as such lists.
+- Texts are compared with those of the theme, in `gunnr_shop_words()`, only in a section with the class. When nothing of somebody else is in it, it goes. When something is, its texts stay, and only the links to the shop go, whatever they lead to. The name of a category counts only beside its link **All in**, or as a link in Table. A block with bindings is never judged by its saved text.
+- A page has one main heading. With the template Page, No Title it is the title, in the place of the product or of the heading of the theme. Where the page shows its title or the name of the site, a level 1 heading that stays becomes level 2.
+- The filter does its work on the outer block, with all that is in it, so that a page with many blocks in each other takes no longer.
+
+The same file is in Plastc, with the names of that theme. When you correct one, look at the other.
 
 - **Which products.** A list can say which place it has, in the key `gunnrShop` of its `query`, as the lists of stories do with `gunnr`. The [README](../../README.md#structure) has the places.
 - **Which categories.** The rows of a home page take theirs when somebody adds the pattern, and name the categories below them, because neither the editor nor WooCommerce looks for those. The blocks of color ask for them on every visit.
