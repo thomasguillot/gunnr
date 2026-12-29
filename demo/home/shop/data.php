@@ -3,7 +3,8 @@
  * Everything the shop seed creates, apart from the longer descriptions.
  *
  * Prices are in dollars. "days" says how many days ago a product came into the shop,
- * and "read" that it takes the template Product, to Read.
+ * and "read" that it takes the template Product, to Read. "until" says for how many days
+ * after the seed a sale runs. "colors" have a picture each, and the product has none.
  *
  * @package Gunnr
  */
@@ -30,7 +31,7 @@ return array(
 		'scarf'              => 'Drawing of a red scarf with white bars',
 		'title-scarf'        => 'Drawing of a red and white scarf on gold',
 		'half-scarf'         => 'Drawing of a white scarf with dark blue bars',
-		'beanie'             => 'Drawing of a white knitted hat with a dark blue bobble',
+		'beanie'             => 'Drawing of a white knitted hat with a dark blue pom-pom',
 		'cap'                => 'Drawing of a red cap with a white visor',
 		'pin'                => 'Drawing of a round pin with a red mill wheel',
 		'pennant'            => 'Drawing of a white pennant on a black pole',
@@ -110,7 +111,7 @@ return array(
 			'categories' => array( 'from-other-years' ),
 			'price'      => '64',
 			'sale'       => '48',
-			'until'      => '2027-01-06',
+			'until'      => 8,
 			'sizes'      => array( 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL' ),
 			'out'        => array( 'XS', '3XL' ),
 			'chosen'     => 'M',
@@ -304,7 +305,7 @@ return array(
 			'sales'      => 92,
 			'days'       => 16,
 			'summary'    => 'A ball for concrete, gravel and the odd field.',
-			'text'       => array( 'Hand-stitched, 32 panels. It has survived our car park since October.' ),
+			'text'       => array( 'Hand-stitched, 32 panels. It has survived our parking lot since October.' ),
 		),
 		'match-socks'             => array(
 			'name'       => 'Match socks, two pairs',
@@ -359,6 +360,21 @@ return array(
 			'summary'    => 'For the first title since 1987. It has the date on the back.',
 			'text'       => array( 'May 17, 2026, 2–1, 84th minute. All of it fits.' ),
 		),
+		'plain-scarf'             => array(
+			'name'       => 'Plain scarf, for a quiet afternoon',
+			'sku'        => 'GU-306',
+			'categories' => array( 'scarves-and-hats' ),
+			'price'      => '18',
+			'colors'     => array(
+				'Red'  => 'scarf',
+				'Blue' => 'half-scarf',
+			),
+			'images'     => array(),
+			'sales'      => 31,
+			'days'       => 27,
+			'summary'    => 'No words, no year and no badge. In two colors.',
+			'text'       => array( 'For people who like the weather better than the league table.' ),
+		),
 		'half-scarf'              => array(
 			'name'       => 'Scarf for a match you do not care about',
 			'sku'        => 'GU-303',
@@ -380,7 +396,7 @@ return array(
 			'sales'      => 241,
 			'days'       => 22,
 			'summary'    => 'Eleven thousand people got wet. This is what they asked for the next day.',
-			'text'       => array( 'Wool on the outside, fleece where the ears are. The bobble comes off, but why would you.' ),
+			'text'       => array( 'Wool on the outside, fleece where the ears are. The pom-pom comes off, but why would you.' ),
 		),
 		'river-stand-cap'         => array(
 			'name'       => 'River Stand cap',
@@ -525,9 +541,9 @@ return array(
 			'summary'    => 'All 28 matches of the title season, 196 pages, one goal in the 84th minute.',
 			'text'       => array( 'Every report from the press row, with the corrections left in. Elliott Moriya wrote the ending, and has promised not to touch it again.' ),
 			'facts'      => array(
-				'Pages' => '196',
-				'Cover' => 'Cloth',
-				'Size'  => '8 by 10 inches',
+				'Pages'  => '196',
+				'Cover'  => 'Cloth',
+				'Format' => '8 by 10 inches',
 			),
 		),
 		'every-ground-by-bus'     => array(
@@ -580,8 +596,8 @@ return array(
 			'summary'    => 'A drawing from the magazine, printed on heavy paper.',
 			'text'       => array( 'Eighteen by twelve inches, with a white edge for the frame. It comes rolled, in a tube that is older than the paper.' ),
 			'facts'      => array(
-				'Size'  => '18 by 12 inches',
-				'Paper' => 'Cotton, 300 g',
+				'Format' => '18 by 12 inches',
+				'Paper'  => 'Cotton, 300 g',
 			),
 			'sale'       => '32',
 		),
@@ -597,8 +613,8 @@ return array(
 			'summary'    => 'A drawing from the magazine, printed on heavy paper.',
 			'text'       => array( 'Eighteen by twelve inches, with a white edge for the frame. It comes rolled, in a tube that is older than the paper.' ),
 			'facts'      => array(
-				'Size'  => '18 by 12 inches',
-				'Paper' => 'Cotton, 300 g',
+				'Format' => '18 by 12 inches',
+				'Paper'  => 'Cotton, 300 g',
 			),
 		),
 		'print-drummers'          => array(
@@ -613,8 +629,8 @@ return array(
 			'summary'    => 'A drawing from the magazine, printed on heavy paper.',
 			'text'       => array( 'Eighteen by twelve inches, with a white edge for the frame. It comes rolled, in a tube that is older than the paper.' ),
 			'facts'      => array(
-				'Size'  => '18 by 12 inches',
-				'Paper' => 'Cotton, 300 g',
+				'Format' => '18 by 12 inches',
+				'Paper'  => 'Cotton, 300 g',
 			),
 		),
 		'print-scoreboard'        => array(
@@ -629,8 +645,8 @@ return array(
 			'summary'    => 'A drawing from the magazine, printed on heavy paper.',
 			'text'       => array( 'Eighteen by twelve inches, with a white edge for the frame. It comes rolled, in a tube that is older than the paper.' ),
 			'facts'      => array(
-				'Size'  => '18 by 12 inches',
-				'Paper' => 'Cotton, 300 g',
+				'Format' => '18 by 12 inches',
+				'Paper'  => 'Cotton, 300 g',
 			),
 		),
 		'print-bus'               => array(
@@ -645,8 +661,8 @@ return array(
 			'summary'    => 'A drawing from the magazine, printed on heavy paper.',
 			'text'       => array( 'Eighteen by twelve inches, with a white edge for the frame. It comes rolled, in a tube that is older than the paper.' ),
 			'facts'      => array(
-				'Size'  => '18 by 12 inches',
-				'Paper' => 'Cotton, 300 g',
+				'Format' => '18 by 12 inches',
+				'Paper'  => 'Cotton, 300 g',
 			),
 		),
 		'print-fog'               => array(
@@ -661,8 +677,8 @@ return array(
 			'summary'    => 'A drawing from the magazine, printed on heavy paper.',
 			'text'       => array( 'Eighteen by twelve inches, with a white edge for the frame. It comes rolled, in a tube that is older than the paper.' ),
 			'facts'      => array(
-				'Size'  => '18 by 12 inches',
-				'Paper' => 'Cotton, 300 g',
+				'Format' => '18 by 12 inches',
+				'Paper'  => 'Cotton, 300 g',
 			),
 		),
 		'year-of-gunnr'           => array(

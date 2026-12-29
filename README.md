@@ -288,7 +288,7 @@ Open Gunnr in WordPress Playground, as one of three made-up magazines:
 - [Away](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/away/blueprint.json), food and the city
 - [Third](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/third/blueprint.json), music and film
 
-[Home with its shop](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) adds WooCommerce and 49 products.
+[Home with its shop](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) adds WooCommerce and 50 products.
 
 They run in your browser, and nothing is saved to a server. `blueprint.json` at the top of the repository opens Home, the first of them.
 

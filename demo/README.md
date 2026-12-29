@@ -95,7 +95,7 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-shop.php --allow-root"
 ```
 
-It adds 49 products in 12 categories, eight reviews, shipping rates, three ways to pay that need no account (bank transfer, check and cash), the coupon `TALLOW10`, and the pages Shipping and returns and Terms of the shop. Visitors can buy at once.
+It adds 50 products in 12 categories, eight reviews, shipping rates, three ways to pay that need no account (bank transfer, check and cash), the coupon `TALLOW10`, and the pages Shipping and returns and Terms of the shop. Visitors can buy at once.
 
 The page Shop is made from the pattern Shop Home Page, Front Page, and joins the menu and the footer. The page of WooCommerce with all products is called Everything, at `/everything/`. No menu lists the pages from the other patterns:
 

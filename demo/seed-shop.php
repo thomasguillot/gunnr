@@ -67,7 +67,11 @@ function gunnr_shop_attribute( $name, $values, $is_choice = false ) {
 	$attribute->set_options(
 		$id ? array_map(
 			static function ( $value ) use ( $taxonomy ) {
-				return get_term_by( 'name', $value, $taxonomy )->term_id;
+				$term = get_term_by( 'name', $value, $taxonomy );
+				if ( ! $term ) {
+					WP_CLI::error( "The attribute $taxonomy has no value $value. Add it to the attributes in data.php, or give the fact of the product another name." );
+				}
+				return $term->term_id;
 			},
 			$values
 		) : $values
@@ -80,7 +84,7 @@ function gunnr_shop_attribute( $name, $values, $is_choice = false ) {
  * Lists what a shopper can choose from for one product.
  *
  * @param array $item Product in data.php.
- * @return array[] For each choice its key, the value it has, the price, the sale price, a note and whether it is in stock.
+ * @return array[] For each choice its key, the value it has, the price, the sale price, a note, whether it is in stock and the name of its picture.
  */
 function gunnr_shop_choices( $item ) {
 	$choices = array();
@@ -93,6 +97,9 @@ function gunnr_shop_choices( $item ) {
 	}
 	foreach ( isset( $item['editions'] ) ? $item['editions'] : array() as $edition => list( $price, $note ) ) {
 		$choices[] = array( 'edition', $edition, $price, '', $note, true );
+	}
+	foreach ( isset( $item['colors'] ) ? $item['colors'] : array() as $color => $picture ) {
+		$choices[] = array( 'color', $color, $item['price'], $sale, '', true, $picture );
 	}
 
 	return $choices;
@@ -346,6 +353,9 @@ foreach ( $data['products'] as $slug => $item ) {
 	if ( isset( $item['editions'] ) ) {
 		$attributes[] = gunnr_shop_attribute( 'Edition', array_keys( $item['editions'] ), true );
 	}
+	if ( isset( $item['colors'] ) ) {
+		$attributes[] = gunnr_shop_attribute( 'Color', array_keys( $item['colors'] ), true );
+	}
 	if ( isset( $item['issue'] ) ) {
 		$attributes[] = gunnr_shop_attribute( 'Issue', array( $item['issue'] ) );
 	}
@@ -380,6 +390,9 @@ foreach ( $data['products'] as $slug => $item ) {
 	if ( isset( $item['editions'] ) ) {
 		$defaults['edition'] = array_key_first( $item['editions'] );
 	}
+	if ( isset( $item['colors'] ) ) {
+		$defaults['color'] = array_key_first( $item['colors'] );
+	}
 	$product->set_default_attributes( $defaults );
 
 	$products[ $slug ] = $product->save();
@@ -392,7 +405,9 @@ foreach ( $data['products'] as $slug => $item ) {
 	update_post_meta( $products[ $slug ], '_wp_page_template', empty( $item['read'] ) ? 'default' : 'single-product-to-read' );
 
 	$kept = array();
-	foreach ( $choices as list( $attribute, $value, $price, $sale, $note, $in_stock ) ) {
+	foreach ( $choices as $choice ) {
+		list( $attribute, $value, $price, $sale, $note, $in_stock ) = $choice;
+
 		$variation_key = 'shop-variation-' . $slug . '-' . sanitize_title( $value );
 		$variation     = new WC_Product_Variation( gunnr_demo_find( $variation_key, 'product_variation' ) );
 		$is_shared     = str_starts_with( $attribute, 'pa_' );
@@ -402,7 +417,8 @@ foreach ( $data['products'] as $slug => $item ) {
 		);
 		$variation->set_regular_price( $price );
 		$variation->set_sale_price( $sale );
-		$variation->set_date_on_sale_to( isset( $item['until'] ) ? $item['until'] : '' );
+		$variation->set_date_on_sale_to( isset( $item['until'] ) ? wp_date( 'Y-m-d', time() + $item['until'] * DAY_IN_SECONDS ) : '' );
+		$variation->set_image_id( isset( $choice[6] ) ? $images[ $choice[6] ] : '' );
 		$variation->set_description( $note );
 		$variation->set_virtual( 'Digital' === $value );
 		$variation->set_stock_status( $in_stock ? 'instock' : 'outofstock' );

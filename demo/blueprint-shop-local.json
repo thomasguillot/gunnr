@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Gunnr demo with its shop",
-		"description": "The Gunnr magazine theme with its soccer demo and a WooCommerce shop of 49 products.",
+		"description": "The Gunnr magazine theme with its soccer demo and a WooCommerce shop of 50 products.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
