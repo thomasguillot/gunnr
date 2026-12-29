@@ -121,6 +121,10 @@ jobs:
 
       - run: npm run test:shop
 
+      # The markup is the same on every PHP version, so one is enough.
+      - run: npm run test:axe
+        if: matrix.php == '8.3'
+
       - name: Upload the theme zip
         if: matrix.php == '8.3'
         # Unzips to a gunnr/ folder, ready to install for testing.

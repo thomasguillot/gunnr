@@ -16,11 +16,23 @@ const wordpress = path.join(
 	'wordpress'
 );
 
+// Ctrl+C also reaches the commands that a script started. WP-CLI ignores it, so the
+// script itself can end what it began.
 export const wp = ( ...args ) =>
-	execFileSync( 'wp', [ `--path=${ wordpress }`, ...args ], {
-		encoding: 'utf8',
-		stdio: [ 'ignore', 'pipe', 'inherit' ],
-	} ).trim();
+	execFileSync(
+		'sh',
+		[
+			'-c',
+			'trap "" HUP INT TERM; exec wp "$@"',
+			'wp',
+			`--path=${ wordpress }`,
+			...args,
+		],
+		{
+			encoding: 'utf8',
+			stdio: [ 'ignore', 'pipe', 'inherit' ],
+		}
+	).trim();
 
 const answers = ( port ) =>
 	new Promise( ( resolve ) => {
@@ -70,8 +82,10 @@ export async function serve( folder = wordpress, port = PORT ) {
 		}
 	};
 	process.once( 'exit', stop );
-	for ( const signal of [ 'SIGINT', 'SIGTERM' ] ) {
-		process.once( signal, () => process.exit( 1 ) );
+	// Stays in place after the first signal: without it, a second one would end the
+	// script in the middle of what runs on exit.
+	for ( const signal of [ 'SIGINT', 'SIGTERM', 'SIGHUP' ] ) {
+		process.on( signal, () => process.exit( 1 ) );
 	}
 
 	while ( ! ( await answers( port ) ) ) {
