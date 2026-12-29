@@ -638,7 +638,7 @@ template("page-no-title", "Page, No Title", "", "A page whose content brings its
 
 page_patterns.write(sys.modules[__name__])
 
-# The shop. Everything below needs WooCommerce. Without it, functions.php hides these templates and patterns.
+# The shop. Everything below needs WooCommerce. Without it, inc/no-woocommerce.php hides these templates and patterns.
 
 def woo(name, inner=(), c="", save="", **attrs):
     """A block of WooCommerce that saves a div around its inner blocks. "save" is a class that the block adds itself."""

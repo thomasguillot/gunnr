@@ -832,7 +832,7 @@ if ( ! function_exists( 'gunnr_query_family' ) ) :
 	 * @return void
 	 */
 	function gunnr_query_family( $query ) {
-		// The two functions below ask for categories as well.
+		// gunnr_family_parent() asks for categories as well.
 		remove_action( 'pre_get_terms', 'gunnr_query_family', 5 );
 		$query->query_vars['parent']  = gunnr_family_parent();
 		$query->query_vars['exclude'] = gunnr_unnamed_product_category();

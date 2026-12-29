@@ -127,7 +127,7 @@ These are on purpose. Open an issue before you change one.
 - **Five styles, named after kits.** Each is a whole look. There are no pairs for day and night: Third and Fourth are dark, and the section style Ink turns the colors of any style around.
 - **The shop patterns are in Gunnr Shop only**, and in no other group of Gunnr. A magazine without a shop does not see them.
 - **Full pages and shop home pages bring their main heading.** The title of the page then hides by itself, and nobody has to pick a template.
-- **One template for the lists of all shops.** The second one, with the filters beside the list, is for hundreds of products. People pick it in the editor, and it never shows by itself.
+- **One design for the lists of all shops.** The second design, with the filters beside the list, is for hundreds of products. People pick it under **Design** in the editor, and it never shows by itself.
 - **Products to read have a template of their own**, Product, to Read. It is for issues, books and subscriptions, and no product gets it by itself.
 - **Texts in patterns are true for any site.** What only the shop can know, such as a number, a discount or a best seller, comes from the shop. Best sellers are those of all time, so never write of this week or this month. The exception: prices and terms that a shop has to type, such as what shipping costs, are samples. The description of the pattern says so.
 

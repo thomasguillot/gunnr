@@ -6,6 +6,8 @@ This page is for site owners. After it, your site has a shop in the style of you
 
 The shop needs [WooCommerce](https://wordpress.org/plugins/woocommerce/), a free plugin. Gunnr is tested with WooCommerce 11.4.1. Without it, none of this loads, and your magazine is the same as before.
 
+Buying needs JavaScript in the browser, because the cart and the checkout of WooCommerce do. The lists and the pages of products can be read without it.
+
 ## Steps
 
 1. Go to **Plugins**, **Add Plugin**, search for WooCommerce, choose **Install Now**, then **Activate**.
@@ -24,6 +26,16 @@ Cards are upright, 4 wide by 5 high, and the first two on a page lie flat, 3 by 
 A picture much taller than wide, such as a cover, shows whole where its frame is flat or square, with a plain color beside it.
 
 A product without a picture shows its name on a block of color. The name stops at its first comma, colon or dash, so “Forty cones, stacked” becomes “Forty cones” there.
+
+### If your shop already had products
+
+Gunnr uses larger thumbnails than other themes: 760 pixels wide in lists, and 1500 on the page of a product. WooCommerce made yours for the theme you had before, so they can look soft until you make them again:
+
+1. Pick a quiet hour, because the work takes a while in a large shop and slows the site down.
+2. Go to **WooCommerce**, **Status**, and open **Tools**.
+3. At **Regenerate shop thumbnails**, click **Regenerate**.
+
+WooCommerce works in the background. You can leave the page.
 
 ## Prices
 

@@ -114,7 +114,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 - Shows the categories below the one on the page, or its neighbors.
 - Registers two sources for block bindings: `gunnr/issue-number` is the attribute Issue of a product, and `gunnr/average-rating` its average rating.
 - Lists the prices of the choices of a product to read, strikes out choices without stock, and keeps hidden attributes out of the table of facts.
-- Puts pictures in the list of an order.
+- Puts pictures in the list of an order, and shows tall ones whole there and in the cart.
 
 Most classes that start with `gunnr-` are for the stylesheet. These are read by `functions.php` and `inc/woocommerce.php`, so renaming one loses what it does:
 

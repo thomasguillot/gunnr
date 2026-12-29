@@ -8,7 +8,7 @@ This page is for shop owners. After it, you have picked one, made a page from it
 | --- | --- | --- |
 | Shop Home Page, Front Page | One product with its name on a block of color, the best sellers beside it, the newest products, and a row for each of your two largest categories | Any shop that has something new to show |
 | Shop Home Page, Table | The ten products that sell most, as a table with large numerals, then the top of three categories | Shops without good pictures, and shops where people buy what others buy |
-| Shop Home Page, Stands | How many products you have, a search field, and a block of color for each category | Large shops with clear categories. It needs no pictures |
+| Shop Home Page, Stands | How many products you have, a search field, and a block of color for each of your main categories, up to 24 | Large shops with clear categories. It needs no pictures |
 | Shop Home Page, Five Things | Five products, each with a place of its own and a very large price | Shops with one to eight products |
 | Shop Home Page, Newsstand | The newest issue, subscriptions, a rack of older issues, and two other categories | Magazines that sell issues, subscriptions and books |
 
@@ -32,8 +32,8 @@ Do not make it the home page of your site. The home page shows [your stories](..
 These parts change with your shop. You do not have to touch them.
 
 - **The product at the top of Front Page** is the newest one with a star in **Products**, **All Products**. Without a star it is the newest of all.
-- **Best sellers** are in the order of everything ever sold. They show once three products have been sold. Until then the list is called **Also in the shop**, with the newest ones.
-- **The number and the blocks in Stands** come from your categories, the largest first. A category counts what is in the ones below it. A new category shows by itself.
+- **Best sellers** are in the order of everything ever sold. They show once three different products have been sold. Until then the list is called **Also in the shop**, with the newest ones.
+- **The number and the blocks in Stands** come from your main categories, up to 24, the largest first. Main categories are those without one above them. Each counts what is in the ones below it. A new one shows by itself.
 - **New in the shop** and **Just in** are the newest products.
 
 A product that the page has already shown does not come again further down, but for the tables, where the order counts. Products out of stock are left out, but for the table of ten and the rack of issues, which say so. Products with a password never show.
