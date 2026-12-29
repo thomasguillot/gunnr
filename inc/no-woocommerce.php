@@ -245,7 +245,7 @@ if ( ! function_exists( 'gunnr_has_content_in_attributes' ) ) :
 			|| ! empty( $attributes['label'] )
 			|| ! empty( $attributes['title'] )
 			|| ! empty( $attributes['caption'] )
-			|| ( is_string( $picture ) && ! preg_match( '#^\s*(?:none\s*)?$|gradient\(#', $picture ) );
+			|| ( is_string( $picture ) && ! preg_match( '#^\s*(?:none\s*)?$|^(?!.*url\().*gradient\(#is', $picture ) );
 	}
 endif;
 
@@ -380,9 +380,9 @@ if ( ! function_exists( 'gunnr_with_own_look' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'gunnr_needs_main_heading' ) ) :
+if ( ! function_exists( 'gunnr_page_hides_title' ) ) :
 	/**
-	 * Says whether the content of the page has to bring its main heading.
+	 * Says whether the content being printed is that of a page that shows its title nowhere else.
 	 *
 	 * The front page has the name of the site.
 	 *
@@ -390,10 +390,84 @@ if ( ! function_exists( 'gunnr_needs_main_heading' ) ) :
 	 *
 	 * @return bool
 	 */
-	function gunnr_needs_main_heading() {
-		return is_page() && ! is_front_page() && 'page-no-title' === get_page_template_slug( get_queried_object_id() );
+	function gunnr_page_hides_title() {
+		return is_page() && ! is_front_page() && get_the_ID() === get_queried_object_id() && 'page-no-title' === get_page_template_slug( get_queried_object_id() );
 	}
 endif;
+
+if ( ! function_exists( 'gunnr_has_main_heading' ) ) :
+	/**
+	 * Says whether one of the blocks, or a block in them, is a level 1 heading.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param array[] $blocks Parsed blocks.
+	 * @return bool
+	 */
+	function gunnr_has_main_heading( $blocks ) {
+		foreach ( $blocks as $block ) {
+			$is_title = in_array( $block['blockName'], array( 'core/post-title', 'core/site-title', 'core/query-title' ), true );
+			if ( ( $is_title && 1 === ( $block['attrs']['level'] ?? 2 ) ) || preg_match( '#<h1\b#i', $block['innerHTML'] ) || gunnr_has_main_heading( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_takes_main_heading' ) ) :
+	/**
+	 * Says whether the title of the page goes here as its main heading: at the first place
+	 * for it, and only when no level 1 heading is left in the content.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param bool $is_new Whether the content is printed from its start.
+	 * @return bool
+	 */
+	function gunnr_takes_main_heading( $is_new = false ) {
+		static $is_taken = false;
+
+		if ( $is_new ) {
+			$is_taken = false;
+		}
+		if ( $is_new || $is_taken || ! gunnr_page_hides_title() ) {
+			return false;
+		}
+
+		// Nothing takes it while the content is looked through.
+		$is_taken = true;
+		foreach ( parse_blocks( get_post()->post_content ) as $block ) {
+			$rest = gunnr_without_shop( gunnr_open_pattern( $block ) );
+			if ( $rest && gunnr_has_main_heading( array( $rest ) ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+endif;
+
+if ( ! function_exists( 'gunnr_restart_main_heading' ) ) :
+	/**
+	 * Lets every rendering of a page have its main heading. Plugins for search engines render the content first.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param mixed $content Content, or what the action passes.
+	 * @return mixed
+	 */
+	function gunnr_restart_main_heading( $content ) {
+		if ( get_the_ID() === get_queried_object_id() ) {
+			gunnr_takes_main_heading( true );
+		}
+
+		return $content;
+	}
+endif;
+add_action( 'wp', 'gunnr_restart_main_heading' );
+add_filter( 'the_content', 'gunnr_restart_main_heading', 0 );
 
 if ( ! function_exists( 'gunnr_main_heading_of_list' ) ) :
 	/**
@@ -405,10 +479,10 @@ if ( ! function_exists( 'gunnr_main_heading_of_list' ) ) :
 	 * @since Gunnr 1.0.0
 	 *
 	 * @param array $block The parsed block.
-	 * @return array|null The parsed Title block, or null when there is none or the page needs none.
+	 * @return array|null The parsed Title block, or null when there is none.
 	 */
 	function gunnr_main_heading_of_list( $block ) {
-		if ( gunnr_chooses_content( $block ) || ! gunnr_needs_main_heading() ) {
+		if ( gunnr_chooses_content( $block ) ) {
 			return null;
 		}
 		foreach ( $block['innerBlocks'] as $inner_block ) {
@@ -477,10 +551,11 @@ if ( ! function_exists( 'gunnr_with_blocks' ) ) :
 	 *
 	 * @param array $block        The parsed block.
 	 * @param array $inner_blocks What is now in the place of each inner block: a parsed block, or null.
+	 * @param bool  $is_changed   Whether something was taken off the block itself.
 	 * @return array|null The block, or null when it is an empty box now. What is in a box of a plugin is not known, so that stays.
 	 */
-	function gunnr_with_blocks( $block, $inner_blocks ) {
-		if ( $inner_blocks && $inner_blocks === $block['innerBlocks'] ) {
+	function gunnr_with_blocks( $block, $inner_blocks, $is_changed = false ) {
+		if ( ! $is_changed && $inner_blocks && $inner_blocks === $block['innerBlocks'] ) {
 			return $block;
 		}
 
@@ -611,7 +686,7 @@ if ( ! function_exists( 'gunnr_without_shop_words' ) ) :
 			if ( ! gunnr_is_shop_word( $block, $words ) || ( $only_links && ! gunnr_leads_to_shop( $block ) ) ) {
 				return $block;
 			}
-			if ( 'core/heading' === $block['blockName'] && 1 === ( $block['attrs']['level'] ?? 2 ) && gunnr_needs_main_heading() ) {
+			if ( 'core/heading' === $block['blockName'] && 1 === ( $block['attrs']['level'] ?? 2 ) && gunnr_takes_main_heading() ) {
 				$class_name = $block['attrs']['className'] ?? '';
 				return parse_blocks( '<!-- wp:post-title ' . wp_json_encode( array( 'level' => 1 ) + ( $class_name ? array( 'className' => $class_name ) : array() ) ) . ' /-->' )[0];
 			}
@@ -649,8 +724,10 @@ if ( ! function_exists( 'gunnr_without_shop' ) ) :
 		if ( $is_list && ! $in_list ) {
 			$block   = gunnr_open_pattern( $block );
 			$heading = gunnr_main_heading_of_list( $block );
+			$heading = $heading && gunnr_takes_main_heading() ? $heading : null;
 		}
-		if ( $in_list && ! empty( $block['attrs']['useFeaturedImage'] ) ) {
+		$had_picture = $in_list && ! empty( $block['attrs']['useFeaturedImage'] );
+		if ( $had_picture ) {
 			// A Cover would show the picture of the page.
 			unset( $block['attrs']['useFeaturedImage'] );
 		}
@@ -658,7 +735,7 @@ if ( ! function_exists( 'gunnr_without_shop' ) ) :
 			// These would look for posts or terms.
 			$block['blockName'] = null;
 		}
-		$is_box = $block['innerBlocks'] || null === $block['blockName'] || str_starts_with( $block['blockName'], 'woocommerce/' );
+		$is_box = $had_picture || $block['innerBlocks'] || null === $block['blockName'] || str_starts_with( $block['blockName'], 'woocommerce/' );
 		if ( ! $is_box ) {
 			return $block;
 		}
@@ -670,7 +747,7 @@ if ( ! function_exists( 'gunnr_without_shop' ) ) :
 			$has_typed    = '' !== gunnr_text_of_block( $block ) || gunnr_has_typed( array_filter( $inner_blocks ), $words );
 			$inner_blocks = array_map( static fn( $inner_block ) => $inner_block ? gunnr_without_shop_words( $inner_block, $words, $has_typed ) : null, $inner_blocks );
 		}
-		$rest = gunnr_with_blocks( $block, $inner_blocks );
+		$rest = gunnr_with_blocks( $block, $inner_blocks, $had_picture );
 		if ( ! $heading ) {
 			return $rest ? gunnr_with_own_look( $rest ) : null;
 		}
@@ -750,7 +827,7 @@ if ( ! function_exists( 'gunnr_hide_shop_content' ) ) :
 
 		$rest = gunnr_without_shop( $block );
 		if ( $rest ) {
-			$is_lower = str_contains( serialize_block( $rest ), '<h1' ) && ! gunnr_needs_main_heading()
+			$is_lower = str_contains( serialize_block( $rest ), '<h1' ) && ! gunnr_page_hides_title()
 				&& ( ! is_page() || is_front_page() || get_page_template_slug( get_queried_object_id() ) || ! gunnr_page_brings_its_title( get_queried_object() ) );
 			return $is_lower ? gunnr_with_lower_headings( $rest ) : $rest;
 		}

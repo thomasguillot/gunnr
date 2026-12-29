@@ -454,6 +454,8 @@ class Gunnr_No_Shop_Test extends WP_UnitTestCase {
 		return array(
 			'a background picture'    => array( sprintf( $group, '{"backgroundImage":{"url":"https://example.com/oak.jpg","id":7,"source":"file"}}' ), 'oak.jpg' ),
 			'a picture as a text'     => array( sprintf( $group, '{"backgroundImage":"url(https://example.com/oak.jpg)"}' ), 'oak.jpg' ),
+			'a gradient on a picture' => array( sprintf( $group, '{"backgroundImage":"linear-gradient(red,blue), url(https://example.com/oak.jpg)"}' ), 'oak.jpg' ),
+			'a picture on a gradient' => array( sprintf( $group, '{"backgroundImage":"url(https://example.com/oak.jpg), linear-gradient(red,blue)"}' ), 'oak.jpg' ),
 			'a gradient'              => array( sprintf( $group, '{"gradient":"linear-gradient(red,blue)"}' ), '' ),
 			'a gradient as a picture' => array( sprintf( $group, '{"backgroundImage":"linear-gradient(red,blue)"}' ), '' ),
 			'a video of a Cover'      => array( sprintf( $cover, '{"url":"https://example.com/oak.mp4","backgroundType":"video"}', '<video class="wp-block-cover__video-background" autoplay muted loop playsinline src="https://example.com/oak.mp4"></video>' ), 'oak.mp4' ),
@@ -669,6 +671,81 @@ class Gunnr_No_Shop_Test extends WP_UnitTestCase {
 
 			$empty = str_replace( '<p>Owner</p>', '<p></p>', $columns );
 			$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $group, 'box', $empty . $product ) ) ) );
+		}
+	}
+
+	/**
+	 * A Cover without the picture of the product and without words is an empty gray box.
+	 */
+	public function test_a_cover_with_only_the_picture_of_the_product_goes() {
+		$cover = '<!-- wp:cover {"useFeaturedImage":true,"dimRatio":50} --><div class="wp-block-cover"><span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span><div class="wp-block-cover__inner-container">%s</div></div><!-- /wp:cover -->';
+		$text  = '<!-- wp:paragraph --><p>%s</p><!-- /wp:paragraph -->';
+		foreach ( array( sprintf( $text, '' ), '' ) as $inside ) {
+			$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', '<!-- wp:post-title /-->' . sprintf( $cover, $inside ) ) ) );
+		}
+
+		$html = $this->shown( $this->shop_block( 'single-product', '<!-- wp:post-title /-->' . sprintf( $cover, sprintf( $text, 'Owner' ) ) ) );
+		$this->assertStringContainsString( 'wp-block-cover', $html );
+		$this->assertStringContainsString( 'Owner', $html );
+	}
+
+	/**
+	 * Data for test_the_title_of_the_page_comes_once_at_most().
+	 *
+	 * @return array[]
+	 */
+	public function data_main_headings() {
+		$product = $this->shop_block( 'single-product', '<!-- wp:post-title {"level":1} /-->' );
+		$section = $this->section( '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">The table</h1><!-- /wp:heading -->' );
+		$typed   = '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Owner</h1><!-- /wp:heading -->';
+		$group   = '<!-- wp:group --><div class="wp-block-group">%s</div><!-- /wp:group -->';
+
+		return array(
+			'two products'                    => array( $product . $product, 'Our page' ),
+			'two products in a group'         => array( sprintf( $group, $product . $product ), 'Our page' ),
+			'a product and a section'         => array( $product . $section, 'Our page' ),
+			'a section and a product'         => array( $section . $product, 'Our page' ),
+			'typed before a product'          => array( $typed . $product, 'Owner' ),
+			'typed after a product'           => array( $product . $typed, 'Owner' ),
+			'typed in a group after it'       => array( $product . sprintf( $group, $typed ), 'Owner' ),
+			'typed in the product'            => array( $this->shop_block( 'single-product', '<!-- wp:post-title {"level":1} /-->' . $typed ), 'Owner' ),
+			'typed in the second product'     => array( $product . $this->shop_block( 'single-product', $typed ), 'Owner' ),
+			'typed after a section'           => array( $section . $typed, 'Owner' ),
+			'a title that somebody has added' => array( $product . '<!-- wp:post-title {"level":1} /-->', 'Our page' ),
+			'typed at another level'          => array( $product . str_replace( array( '"level":1', 'h1' ), array( '"level":3', 'h3' ), $typed ), 'Our pageOwner' ),
+		);
+	}
+
+	/**
+	 * With the template Page, No Title, the content has one main heading, whatever it held.
+	 *
+	 * @dataProvider data_main_headings
+	 *
+	 * @param string $content  Content.
+	 * @param string $expected All that shows.
+	 */
+	public function test_the_title_of_the_page_comes_once_at_most( $content, $expected ) {
+		$html = $this->shown( $content, 'page-no-title' );
+		$this->assertSame( 1, substr_count( $html, '<h1' ) );
+		$this->assertSame( $expected, preg_replace( '#\s*\n\s*#', '', trim( wp_strip_all_tags( $html ) ) ) );
+	}
+
+	/**
+	 * A level 1 heading in a synced pattern is one too.
+	 */
+	public function test_a_main_heading_in_a_pattern_is_enough() {
+		$product = $this->shop_block( 'single-product', '<!-- wp:post-title {"level":1} /-->' );
+		$pattern = $this->synced( '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Owner</h1><!-- /wp:heading -->' );
+		$this->assertSame( 'Owner', $this->text( $product . $pattern, 'page-no-title' ) );
+	}
+
+	/**
+	 * Plugins for search engines render the content of a page before the page does.
+	 */
+	public function test_every_rendering_of_a_page_has_its_main_heading() {
+		$this->shown( $this->shop_block( 'single-product', '<!-- wp:post-title {"level":1} /-->' ), 'page-no-title' );
+		for ( $time = 0; $time < 3; $time++ ) {
+			$this->assertSame( 1, substr_count( apply_filters( 'the_content', get_the_content() ), '<h1' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- A filter of WordPress.
 		}
 	}
 

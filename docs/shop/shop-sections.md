@@ -34,4 +34,4 @@ While WooCommerce is turned off, products, prices and categories do not show on 
 
 A section of the theme goes whole when it has only the texts it came with. When something of your own is in it, its texts stay with it, because the theme never guesses which of them you want to keep. Only the links to the shop go: **Everything in the shop**, **Go to the shop**, **See everything** and those that start with **All in**. So replace the samples in a section that you use.
 
-A page with the template **Page, No Title** shows its title in the place of the product that was its heading. When WooCommerce is back, everything shows as before.
+A page with the template **Page, No Title** shows its title in the place of the product that was its heading, unless you have typed a main heading yourself. When WooCommerce is back, everything shows as before.
