@@ -329,7 +329,7 @@ try {
 		);
 		check(
 			`Patterns keep their width in a Stack and a Row, ${ width } wide`,
-			shares.length === 7 && shares.every( ( share ) => share > 98 ),
+			shares.length === 35 && shares.every( ( share ) => share > 98 ),
 			shares
 		);
 	}

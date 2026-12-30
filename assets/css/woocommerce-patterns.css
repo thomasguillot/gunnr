@@ -520,7 +520,7 @@
 	}
 }
 
-:root .is-layout-flex > :is(.gunnr-one-product, .gunnr-has-stands) {
+:root .is-layout-flex > :is(.gunnr-shop-part, .gunnr-one-product, .gunnr-has-stands, :has(.gunnr-shop-part, .gunnr-one-product, .gunnr-has-stands):not(.wp-block-column)) {
 	box-sizing: border-box;
 	width: 100%;
 }

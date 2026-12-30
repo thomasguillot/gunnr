@@ -102,7 +102,7 @@
 	font-weight: 500;
 }
 
-:root .is-layout-flex > :is(.gunnr-offers, .gunnr-issue, .gunnr-page-part:has(.gunnr-offers, .gunnr-issue)) {
+:root .is-layout-flex > :is(.gunnr-page-part, .gunnr-offers, .gunnr-issue, :has(.gunnr-page-part, .gunnr-offers, .gunnr-issue):not(.wp-block-column)) {
 	box-sizing: border-box;
 	width: 100%;
 }
