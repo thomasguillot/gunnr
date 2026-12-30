@@ -212,6 +212,28 @@ $gunnr_ids[]          = wp_insert_post(
 );
 $gunnr_urls['panels'] = get_permalink( end( $gunnr_ids ) );
 
+// Patterns with a width of their own to lose, each in a Stack and in a Row.
+$gunnr_flex = '';
+foreach ( array( '"orientation":"vertical"', '"flexWrap":"nowrap"' ) as $gunnr_layout ) {
+	foreach ( array( 'shop-product-panel', 'shop-product-band', 'shop-category-row', 'page-subscribe-price' ) as $gunnr_pattern ) {
+		// The page has two parts, which share a Row.
+		if ( 'page-subscribe-price' === $gunnr_pattern && str_contains( $gunnr_layout, 'nowrap' ) ) {
+			continue;
+		}
+		$gunnr_flex .= '<!-- wp:group {"align":"wide","className":"gunnr-test-flex","layout":{"type":"flex",' . $gunnr_layout . '}} --><div class="wp-block-group alignwide gunnr-test-flex">' . WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/$gunnr_pattern" )['content'] . '</div><!-- /wp:group -->';
+	}
+}
+$gunnr_ids[]        = wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => 'flex',
+		'post_name'    => 'gunnr-test-flex',
+		'post_content' => wp_slash( $gunnr_flex ),
+	)
+);
+$gunnr_urls['flex'] = get_permalink( end( $gunnr_ids ) );
+
 update_option( 'gunnr_test_shop', $gunnr_ids );
 flush_rewrite_rules();
 $gunnr_urls += array(

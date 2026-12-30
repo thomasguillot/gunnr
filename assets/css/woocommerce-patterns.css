@@ -520,6 +520,11 @@
 	}
 }
 
+:root .is-layout-flex > :is(.gunnr-one-product, .gunnr-has-stands) {
+	box-sizing: border-box;
+	width: 100%;
+}
+
 .gunnr-spread {
 	container-type: inline-size;
 	display: grid;

@@ -102,6 +102,11 @@
 	font-weight: 500;
 }
 
+:root .is-layout-flex > :is(.gunnr-offers, .gunnr-issue, .gunnr-page-part:has(.gunnr-offers, .gunnr-issue)) {
+	box-sizing: border-box;
+	width: 100%;
+}
+
 .gunnr-offers {
 	container-type: inline-size;
 }

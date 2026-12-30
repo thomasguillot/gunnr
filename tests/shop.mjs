@@ -312,6 +312,29 @@ try {
 	);
 	await page.setViewportSize( { width: 1440, height: 900 } );
 
+	// A block that measures its own width has none to give to a Stack or a Row.
+	await open( urls.flex );
+	for ( const width of [ 390, 1440 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		const shares = await page.evaluate( () =>
+			[ ...document.querySelectorAll( '.gunnr-test-flex' ) ].map(
+				( flex ) =>
+					Math.round(
+						( 100 *
+							flex.firstElementChild.getBoundingClientRect()
+								.width ) /
+							flex.getBoundingClientRect().width
+					)
+			)
+		);
+		check(
+			`Patterns keep their width in a Stack and a Row, ${ width } wide`,
+			shares.length === 7 && shares.every( ( share ) => share > 98 ),
+			shares
+		);
+	}
+	await page.setViewportSize( { width: 1440, height: 900 } );
+
 	// A purchase.
 	await open( urls.sizes );
 	const size = ( name ) =>
