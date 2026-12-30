@@ -122,13 +122,6 @@
 		"color": {
 			"background": "light-dark(#0d0b0c, var(--wp--preset--color--base, transparent))",
 			"text": "light-dark(#f8f5f6, var(--wp--preset--color--ink, currentColor))"
-		},
-		"blocks": {
-			"core/post-featured-image": {
-				"filter": {
-					"duotone": "var(--wp--preset--duotone--print)"
-				}
-			}
 		}
 	}
 }

@@ -524,7 +524,6 @@ def ref(slug):
     return d("pattern", slug="gunnr/" + slug)
 
 
-FULL_COLOR = {"style": {"color": {"duotone": "unset"}}}
 
 
 templates = {}
@@ -616,13 +615,13 @@ template("single", "Article", "single", "A news article: section, headline, stan
         d("post-title", level=1),
         group([d("post-excerpt", excerptLength=100, c="is-style-lead"), group([d("avatar", size=56), group([group([BY, d("post-author-name", isLink=True)], layout=WRAP, gap="0 0.3rem"), d("post-date"), READ], gap="0")], "gunnr-credits", layout=ROW, gap="0.875rem")], "gunnr-standfirst"),
     ], "gunnr-article-head", align="wide", pad={"top": sp("50"), "bottom": sp("40")}, gap=sp("40")),
-    d("post-featured-image", align="wide", c="gunnr-article-picture", **FULL_COLOR),
+    d("post-featured-image", align="wide", c="gunnr-article-picture"),
     d("post-content", align="full", layout=PAGE, c="gunnr-story"),
     ref("hidden-story-end")])
 
 template("single-long-read", "Long Read", "", "A long read: the picture fills the screen with the headline on a block of color across it, and the text opens with a drop cap.", [
     group([
-        d("post-featured-image", align="full", c="gunnr-opener-picture", **FULL_COLOR),
+        d("post-featured-image", align="full", c="gunnr-opener-picture"),
         group([d("post-terms", term="category", c="is-style-label"), group([d("post-title", level=1, c="is-style-highlight")], "gunnr-highlight")], "gunnr-opener-title", align="wide", gap=sp("20")),
     ], "gunnr-opener", gap="0", **BAND),
     group([d("post-excerpt", excerptLength=100, c="is-style-lead"), byline(avatar=True, read=True)], "gunnr-long-intro", pad={"top": sp("60"), "bottom": sp("50")}, gap=sp("40")),
@@ -631,7 +630,7 @@ template("single-long-read", "Long Read", "", "A long read: the picture fills th
 
 template("page", "Page", "page", "A page: its title at poster size, then its content.", [
     group([d("post-title", level=1, c="is-style-poster", align="wide")], pad={"top": sp("60")}, **BAND),
-    d("post-featured-image", align="wide", **FULL_COLOR),
+    d("post-featured-image", align="wide"),
     d("post-content", align="full", layout=PAGE, c="gunnr-story", style={"spacing": {"padding": {"bottom": sp("80")}}})])
 
 template("page-no-title", "Page, No Title", "", "A page whose content brings its own heading.", [d("post-content", align="full", layout=PAGE)])

@@ -117,14 +117,5 @@
 				"textLeading": "1.58"
 			}
 		}
-	},
-	"styles": {
-		"blocks": {
-			"core/post-featured-image": {
-				"filter": {
-					"duotone": "var(--wp--preset--duotone--print)"
-				}
-			}
-		}
 	}
 }

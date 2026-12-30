@@ -118,6 +118,25 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Pictures are in full color until somebody picks a filter in the Site Editor.
+	 */
+	public function test_nothing_filters_a_picture() {
+		$files = array_merge(
+			array( get_theme_file_path( 'theme.json' ) ),
+			glob( get_theme_file_path( 'styles/*.json' ) ),
+			glob( get_theme_file_path( 'styles/*/*.json' ) )
+		);
+		foreach ( $files as $file ) {
+			$this->assertStringNotContainsString( '"filter"', implode( '', file( $file ) ), basename( $file ) );
+		}
+		foreach ( array( 'patterns/*.php', 'templates/*.html', 'parts/*.html' ) as $folder ) {
+			foreach ( glob( get_theme_file_path( $folder ) ) as $file ) {
+				$this->assertStringNotContainsString( '"duotone"', implode( '', file( $file ) ), basename( $file ) );
+			}
+		}
+	}
+
+	/**
 	 * A palette changes the colors of any style, so it has to say which color scheme they are for.
 	 */
 	public function test_a_palette_brings_the_color_scheme_of_its_style() {

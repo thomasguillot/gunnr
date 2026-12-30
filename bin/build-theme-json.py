@@ -72,9 +72,9 @@ BANDS = {
 }
 
 
-# The tones of story pictures, shadows first. The middle one is a step of the first
-# color: without it, navy and yellow meet in a muddy gray. Home keeps its pictures
-# in full color; its tones are for pictures an editor opts in.
+# The tones of the "Print" duotone, shadows first. No style applies it: pictures are in
+# full color until an editor picks it. The middle tone is a step of the first color,
+# because without it navy and yellow meet in a muddy gray.
 TONES = {
     "home": ("#17110f", "#cf0a1d", "#ffffff"),
     "away": ("#0c1c4a", "#2747a3", "#ffe978"),
@@ -483,7 +483,6 @@ for i, style in enumerate(others, 1):
     if scheme == "dark":
         dark = colors(style)[1]
         data["styles"] = {"color": {"background": ld(dark["base"], "var(--wp--preset--color--base, transparent)"), "text": ld(dark["ink"], "var(--wp--preset--color--ink, currentColor)")}}
-    data.setdefault("styles", {})["blocks"] = {"core/post-featured-image": {"filter": {"duotone": "var(--wp--preset--duotone--print)"}}}
     write(f"styles/{i:02d}-{style}.json", data)
 
 # A palette brings its color scheme along, so that it has its own colors on every
