@@ -88,35 +88,9 @@
 				"deepInk": "light-dark(#ffffff, #f6fbf3)",
 				"label": "var(--wp--preset--color--accent)",
 				"labelInk": "var(--wp--preset--color--accent-ink)",
+				"rail": "var(--wp--preset--color--base)",
 				"band": "light-dark(#cfe3c6, #0b3b21)",
 				"field": "light-dark(color-mix(in oklab, #0c2817 62%, #f2f8ee), color-mix(in oklab, #f6fbf3 62%, #0f4a2a))"
-			},
-			"shape": {
-				"radius": "0.5rem",
-				"control": "0.375rem",
-				"field": "0.375rem",
-				"labelRadius": "0.25rem",
-				"rule": "2px",
-				"bar": "6px"
-			},
-			"typography": {
-				"display": "var(--wp--preset--font-family--display)",
-				"displayWeight": "650",
-				"displayCase": "none",
-				"displayTracking": "-0.025em",
-				"displayLeading": "0.96",
-				"displayScale": "1",
-				"highlightLeading": "1.16",
-				"head": "var(--wp--preset--font-family--display)",
-				"headWeight": "650",
-				"headRise": "0.344",
-				"headCase": "none",
-				"headTracking": "-0.015em",
-				"headLeading": "1.06",
-				"headScale": "1",
-				"text": "var(--wp--preset--font-family--text)",
-				"textSize": "1.25rem",
-				"textLeading": "1.58"
 			}
 		}
 	},

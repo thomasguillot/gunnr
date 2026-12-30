@@ -67,7 +67,7 @@
 					"slug": "spot-ink"
 				},
 				{
-					"color": "light-dark(#173f4d, #1b3f4b)",
+					"color": "#6a1024",
 					"name": "Deep",
 					"slug": "deep"
 				},
@@ -82,10 +82,11 @@
 			"color": {
 				"brand": "light-dark(#cf0a1d, #d8142a)",
 				"brandInk": "#ffffff",
-				"deep": "light-dark(#173f4d, #1b3f4b)",
+				"deep": "#6a1024",
 				"deepInk": "#ffffff",
 				"label": "var(--wp--preset--color--accent)",
 				"labelInk": "var(--wp--preset--color--accent-ink)",
+				"rail": "var(--wp--preset--color--base)",
 				"band": "light-dark(#17110f, #2c2325)",
 				"field": "light-dark(color-mix(in oklab, #17110f 62%, #ffffff), color-mix(in oklab, #f8f4f3 62%, #171213))",
 				"scheme": "light",

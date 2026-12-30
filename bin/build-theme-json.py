@@ -4,8 +4,8 @@ Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 
 How the choices split, so that they can be combined in the Site Editor:
-- a style (styles/*.json) sets everything: colors, type, corners, rules,
-  and the color scheme.
+- a style (styles/*.json) sets the colors and the color scheme. Type, corners
+  and rules are the same in all of them, so they are in theme.json alone.
 - a palette (styles/colors/) is a style's colors alone. Everything in it sits under
   a "color" key, which is what makes WordPress list it as a palette.
 - a type option (styles/typography/) sits under a "typography" key, for the same
@@ -38,23 +38,18 @@ NAMES = {
 STYLES = {
     "home": {
         "title": "Home", "scheme": "light",
-        "page": "#ffffff #f4f3f3 #17110f #615a59 #dcd8d7 #cf0a1d #ffffff #b80819 #17110f #ffffff #173f4d #ffffff",
-        "reverse": "#171213 #241d1e #f8f4f3 #b9aeae #42383a #d8142a #ffffff #ff8b91 #f8f4f3 #171213 #1b3f4b #ffffff",
+        "page": "#ffffff #f4f3f3 #17110f #615a59 #dcd8d7 #cf0a1d #ffffff #b80819 #17110f #ffffff #6a1024 #ffffff",
+        "reverse": "#171213 #241d1e #f8f4f3 #b9aeae #42383a #d8142a #ffffff #ff8b91 #f8f4f3 #171213 #6a1024 #ffffff",
     },
     "away": {
-        "title": "Away", "scheme": "light",
-        "page": "#ffdd33 #ffe978 #0c1c4a #3a4260 #d6b10f #0c1c4a #ffdd33 #0c1c4a #c4161c #ffffff #0c1c4a #ffdd33",
-        "reverse": "#0c1c4a #162962 #fff8d6 #b7bfdc #33457f #ffdd33 #0c1c4a #ffe566 #ff8a80 #0c1c4a #162962 #ffdd33",
+        "title": "Away", "scheme": "dark",
+        "page": "#141f45 #1e2c5e #fff6d8 #b9c2df #3a4a80 #ffd42a #141f45 #ffe16b #ff7a7d #141f45 #b90f29 #ffffff",
+        "reverse": "#ffd83d #ffe678 #141f45 #3b4466 #d2ab0c #141f45 #ffd83d #141f45 #b5101f #ffffff #b90f29 #ffffff",
     },
     "third": {
-        "title": "Third", "scheme": "dark",
-        "page": "#0d0b0c #1c191a #f8f5f6 #b5acb0 #3b3538 #ff5c9a #0d0b0c #ff8bb7 #ffffff #0d0b0c #1c191a #ffb3cf",
-        "reverse": "#ffd6e4 #ffc4d8 #160d11 #64404f #eba4bf #160d11 #ff9cc0 #8a0f48 #ffffff #160d11 #160d11 #ffd6e4",
-    },
-    "fourth": {
-        "title": "Fourth", "scheme": "dark",
-        "page": "#0b1533 #14214a #eff3fc #a9b6d6 #2f3f70 #e6c67d #0b1533 #f0d89c #8fd0ee #0b1533 #14214a #eff3fc",
-        "reverse": "#ffffff #eef1f8 #0b1533 #4d587a #d2d9e8 #14296b #f6dfa6 #163a9e #d9b45b #0b1533 #5c1a2b #ffffff",
+        "title": "Third", "scheme": "light",
+        "page": "#d6d7da #ffffff #131315 #45464a #a9abb0 #131315 #f4f4f5 #131315 #ffffff #131315 #2a2b2e #f4f4f5",
+        "reverse": "#17181a #232427 #f1f1f2 #b1b2b6 #3e4044 #e9e9eb #17181a #ffffff #c6c6c8 #17181a #2a2b2e #f4f4f5",
     },
     "goalkeeper": {
         "title": "Goalkeeper", "scheme": "dark",
@@ -67,8 +62,10 @@ STYLES = {
 # The strip behind the lead story, on the page and in reverse. It is never the color
 # of the title's block in the header.
 BANDS = {
-    "home": ("#17110f", "#2c2325"), "away": ("#ffef9f", "#1d3579"), "third": ("#262123", "#ff9cc0"),
-    "fourth": ("#1b2b5e", "#d9e0f1"), "goalkeeper": ("#0b3b21", "#cfe3c6"),
+    "home": ("#17110f", "#2c2325"),
+    "away": ("#1e2c5e", "#ffe678"),
+    "third": ("#a9abb0", "#232427"),
+    "goalkeeper": ("#0b3b21", "#cfe3c6"),
 }
 
 
@@ -77,16 +74,18 @@ BANDS = {
 # because without it navy and yellow meet in a muddy gray.
 TONES = {
     "home": ("#17110f", "#cf0a1d", "#ffffff"),
-    "away": ("#0c1c4a", "#2747a3", "#ffe978"),
-    "third": ("#0d0b0c", "#8a2f57", "#ffc4d8"),
-    "fourth": ("#0b1533", "#3a5396", "#dfe7fb"),
+    "away": ("#141f45", "#34509f", "#ffe27a"),
+    "third": ("#131315", "#6f7074", "#e9e9eb"),
     "goalkeeper": ("#062414", "#2f7d46", "#dcefc4"),
 }
 
 
 # Labels and the short bars above section headings take the accent, except where a
 # style names a color and its text here, the same on the page and in reverse.
-LABELS = {}
+LABELS = {"away": ("#cf1430", "#ffffff")}
+
+# The list beside the top story stands on the color of the page, except where a style names another.
+RAILS = {"third": "surface"}
 
 
 def ld(light, dark):
@@ -144,18 +143,13 @@ def custom_color(style):
 
     return {"brand": pick("accent"), "brandInk": pick("accent-ink"), "deep": pick("deep"), "deepInk": pick("deep-ink"),
             "label": label, "labelInk": label_ink,
+            "rail": c(RAILS.get(style, "base")),
             "band": ld(*pair(style, BANDS[style])),
             "field": ld("color-mix(in oklab, %s 62%%, %s)" % (light["ink"], light["base"]), "color-mix(in oklab, %s 62%%, %s)" % (dark["ink"], dark["base"]))}
 
 
-# What a style changes besides color. "bar" is the short mark above a section heading.
-SHAPE = {
-    "home": {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
-    "away": {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
-    "third": {"radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
-    "fourth": {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
-    "goalkeeper": {"radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
-}
+# The shape of every style. "bar" is the short mark above a section heading.
+SHAPE = {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"}
 
 # Values that depend on the typefaces, for everything but headlines. "wordmarkAdvance" is
 # the width of an average letter of the site title, as a share of its size.
@@ -166,46 +160,21 @@ FACE_SETTINGS = {
     "titleLeading": "0.98", "dropCap": "5.6em", "dropCapLeading": "0.76",
 }
 
+# The lettering of every style, and the typesets of the Styles panel. A typeset that
+# brings its own font files gives its own list of families under "faces".
 TYPE = {
     "home": {
+        "title": "Home",
         "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
         "displayScale": "1", "highlightLeading": "1.12",
         "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "away": {
-        "display": ff("display"), "displayWeight": "900", "displayCase": "uppercase", "displayTracking": "-0.025em", "displayLeading": "0.88",
-        "displayScale": "1.04", "highlightLeading": "1.08",
-        "head": ff("display"), "headWeight": "900", "headRise": "0.344", "headCase": "uppercase", "headTracking": "-0.02em", "headLeading": "1", "headScale": "0.88",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "third": {
-        "display": ff("display"), "displayWeight": "600", "displayCase": "uppercase", "displayTracking": "0.005em", "displayLeading": "0.96",
-        "displayScale": "0.96", "highlightLeading": "1.14",
-        "head": ff("display"), "headWeight": "600", "headRise": "0.344", "headCase": "uppercase", "headTracking": "0.01em", "headLeading": "1.08", "headScale": "0.88",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "fourth": {
-        "display": ff("text"), "displayWeight": "700", "displayCase": "none", "displayTracking": "-0.03em", "displayLeading": "1",
-        "displayScale": "0.86", "highlightLeading": "1.2",
-        "head": ff("text"), "headWeight": "650", "headRise": "0.235", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.12", "headScale": "0.9",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-    "goalkeeper": {
-        "display": ff("display"), "displayWeight": "650", "displayCase": "none", "displayTracking": "-0.025em", "displayLeading": "0.96",
-        "displayScale": "1", "highlightLeading": "1.16",
-        "head": ff("display"), "headWeight": "650", "headRise": "0.344", "headCase": "none", "headTracking": "-0.015em", "headLeading": "1.06", "headScale": "1",
         "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
     },
 }
 
 
 def type_settings(name):
-    return dict(TYPE[name])
-
-
-def shape(style):
-    return dict(SHAPE[style])
+    return {key: value for key, value in TYPE[name].items() if key not in ("title", "faces")}
 
 
 LATIN = "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
@@ -325,7 +294,7 @@ theme = {
             "colorScheme": "light", "colorSchemeInverse": "dark",
             "color": custom_color("home"),
             "motion": MOTION,
-            "shape": shape("home"),
+            "shape": SHAPE,
             "typography": {**FACE_SETTINGS, **type_settings("home")},
         },
         "layout": {"contentSize": "42rem", "wideSize": "80rem"},
@@ -485,7 +454,7 @@ for i, style in enumerate(others, 1):
         "$schema": SCHEMA, "version": 3, "title": STYLES[style]["title"],
         "settings": {
             "color": {"duotone": duotone(style), "palette": palette(style)},
-            "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(style), "shape": shape(style), "typography": type_settings(style)},
+            "custom": {"colorScheme": scheme, "colorSchemeInverse": other, "color": custom_color(style)},
         },
     }
     if scheme == "dark":
@@ -507,10 +476,10 @@ for i, (style, k) in enumerate(STYLES.items(), 1):
                        "custom": {"color": {**custom_color(style), "scheme": scheme, "schemeInverse": other}}},
           "styles": {"color": text}})
 
-# A typeset has the name of its style, like a palette, so there is one set of names to learn.
-for i, (style, t) in enumerate(TYPE.items(), 1):
-    write(f"styles/typography/{i:02d}-{style}-type.json", {"$schema": SCHEMA, "version": 3, "title": STYLES[style]["title"],
-          "settings": {"custom": {"typography": type_settings(style)}, "typography": {"fontFamilies": FACES}},
+# A typeset has the name of a style, like a palette, so there is one set of names to learn.
+for i, (name, t) in enumerate(TYPE.items(), 1):
+    write(f"styles/typography/{i:02d}-{name}-type.json", {"$schema": SCHEMA, "version": 3, "title": t["title"],
+          "settings": {"custom": {"typography": type_settings(name)}, "typography": {"fontFamilies": t.get("faces", FACES)}},
           # The preview in the Styles panel reads the families from this file alone, by the names of their presets.
           "styles": {"typography": {"fontFamily": t["text"]}, "elements": {"heading": {"typography": {"fontFamily": t["head"]}}}}})
 
@@ -527,7 +496,7 @@ def repaint(ground, text, muted=86):
     """Points the whole palette at one ground and one text color, so blocks inside need no rules of their own."""
     values = {"base": ground, "ink": text, "surface": mix(text, 10, ground), "muted": mix(text, muted, ground) if muted < 100 else text, "line": mix(text, 35, ground),
               "accent": text, "accent-ink": ground, "link": text, "spot": text, "spot-ink": ground}
-    own = {"field": mix(text, 70, ground), "label": text, "label-ink": ground}
+    own = {"field": mix(text, 70, ground), "label": text, "label-ink": ground, "rail": ground}
     return "&{" + "".join(f"--wp--preset--color--{k}:{v};" for k, v in values.items()) + "".join(f"--wp--custom--color--{k}:{v};" for k, v in own.items()) + "}"
 
 

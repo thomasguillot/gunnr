@@ -1,5 +1,5 @@
 /**
- * Runs axe-core on patterns and pages, in all five styles, at 1280, 390 and 320
+ * Runs axe-core on patterns and pages, in all four styles, at 1280, 390 and 320
  * pixels, and looks for sideways scrolling.
  *
  * A pattern is put alone on a page of its own, between the header and the footer.
@@ -33,7 +33,7 @@ const TAGS = [
 	'best-practice',
 ];
 // Home is the last one, because the other tests expect it.
-const STYLES = [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ];
+const STYLES = [ 'away', 'third', 'goalkeeper', 'home' ];
 const WIDTHS = [ 1280, 390, 320 ];
 const PAGES_AT_ONCE = 4;
 

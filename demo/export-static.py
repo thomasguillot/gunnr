@@ -9,7 +9,7 @@ Usage:
     TARGET_URL  Origin the copy will be served from, such as https://demo.example.com
     OUTPUT_DIR  Defaults to .export next to this script. It is emptied first,
                 except for a .spacefast/ folder, which is kept.
-    --style     The style to export, by file name: "home", "away", "third", "fourth"
+    --style     The style to export, by file name: "home", "away", "third",
                 or "goalkeeper". Without it, the style the site has saved is exported.
     --search    Query for the one sample search results page, posts only.
                 Defaults to "goal". Only the first page of results is kept.
@@ -37,7 +37,7 @@ ASSET_DIRS = ('/wp-content/', '/wp-includes/')
 SKIP = re.compile(r'^/(wp-json|wp-admin|wp-login\.php|wp-signup\.php|wp-register\.php|xmlrpc\.php|wp-comments-post\.php|wp-trackback\.php)(/|$)|/(feed|embed|trackback)(/|$)')
 TEXT_TYPES = ('.css', '.js', '.mjs', '.json', '.svg')
 KEEP = '.spacefast'
-STYLES = ['home', 'away', 'third', 'fourth', 'goalkeeper']
+STYLES = ['home', 'away', 'third', 'goalkeeper']
 
 
 def origin_of(url):

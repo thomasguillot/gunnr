@@ -229,7 +229,7 @@ The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request 
 [`export-static.py`](export-static.py) saves the running demo, as a signed-out visitor sees it, as plain files for a static host. It needs Python 3 only.
 
 ```sh
-demo/export-static.py https://example.test https://gunnr.example.com --style fourth --search goal
+demo/export-static.py https://example.test https://gunnr.example.com --style goalkeeper --search goal
 ```
 
 The search word fits the soccer magazine: choose one that is in the magazine you export. The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a style; without it the copy shows the one the site has saved. The live match is left out, because its page asks the server for news; the report and the league table keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.

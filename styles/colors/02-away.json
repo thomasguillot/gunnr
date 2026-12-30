@@ -9,70 +9,70 @@
 					"name": "Print",
 					"slug": "print",
 					"colors": [
-						"#0c1c4a",
-						"#2747a3",
-						"#ffe978"
+						"#141f45",
+						"#34509f",
+						"#ffe27a"
 					]
 				}
 			],
 			"palette": [
 				{
-					"color": "light-dark(#0c1c4a, #ffdd33)",
+					"color": "light-dark(#141f45, #ffd42a)",
 					"name": "Accent",
 					"slug": "accent"
 				},
 				{
-					"color": "light-dark(#ffdd33, #0c1c4a)",
+					"color": "light-dark(#ffd83d, #141f45)",
 					"name": "Base",
 					"slug": "base"
 				},
 				{
-					"color": "light-dark(#0c1c4a, #fff8d6)",
+					"color": "light-dark(#141f45, #fff6d8)",
 					"name": "Ink",
 					"slug": "ink"
 				},
 				{
-					"color": "light-dark(#c4161c, #ff8a80)",
+					"color": "light-dark(#b5101f, #ff7a7d)",
 					"name": "Spot",
 					"slug": "spot"
 				},
 				{
-					"color": "light-dark(#ffe978, #162962)",
+					"color": "light-dark(#ffe678, #1e2c5e)",
 					"name": "Surface",
 					"slug": "surface"
 				},
 				{
-					"color": "light-dark(#3a4260, #b7bfdc)",
+					"color": "light-dark(#3b4466, #b9c2df)",
 					"name": "Muted",
 					"slug": "muted"
 				},
 				{
-					"color": "light-dark(#d6b10f, #33457f)",
+					"color": "light-dark(#d2ab0c, #3a4a80)",
 					"name": "Line",
 					"slug": "line"
 				},
 				{
-					"color": "light-dark(#ffdd33, #0c1c4a)",
+					"color": "light-dark(#ffd83d, #141f45)",
 					"name": "Accent Ink",
 					"slug": "accent-ink"
 				},
 				{
-					"color": "light-dark(#0c1c4a, #ffe566)",
+					"color": "light-dark(#141f45, #ffe16b)",
 					"name": "Link",
 					"slug": "link"
 				},
 				{
-					"color": "light-dark(#ffffff, #0c1c4a)",
+					"color": "light-dark(#ffffff, #141f45)",
 					"name": "Spot Ink",
 					"slug": "spot-ink"
 				},
 				{
-					"color": "light-dark(#0c1c4a, #162962)",
+					"color": "#b90f29",
 					"name": "Deep",
 					"slug": "deep"
 				},
 				{
-					"color": "#ffdd33",
+					"color": "#ffffff",
 					"name": "Deep Ink",
 					"slug": "deep-ink"
 				}
@@ -80,23 +80,24 @@
 		},
 		"custom": {
 			"color": {
-				"brand": "light-dark(#0c1c4a, #ffdd33)",
-				"brandInk": "light-dark(#ffdd33, #0c1c4a)",
-				"deep": "light-dark(#0c1c4a, #162962)",
-				"deepInk": "#ffdd33",
-				"label": "var(--wp--preset--color--accent)",
-				"labelInk": "var(--wp--preset--color--accent-ink)",
-				"band": "light-dark(#ffef9f, #1d3579)",
-				"field": "light-dark(color-mix(in oklab, #0c1c4a 62%, #ffdd33), color-mix(in oklab, #fff8d6 62%, #0c1c4a))",
-				"scheme": "light",
-				"schemeInverse": "dark"
+				"brand": "light-dark(#141f45, #ffd42a)",
+				"brandInk": "light-dark(#ffd83d, #141f45)",
+				"deep": "#b90f29",
+				"deepInk": "#ffffff",
+				"label": "#cf1430",
+				"labelInk": "#ffffff",
+				"rail": "var(--wp--preset--color--base)",
+				"band": "light-dark(#ffe678, #1e2c5e)",
+				"field": "light-dark(color-mix(in oklab, #141f45 62%, #ffd83d), color-mix(in oklab, #fff6d8 62%, #141f45))",
+				"scheme": "dark",
+				"schemeInverse": "light"
 			}
 		}
 	},
 	"styles": {
 		"color": {
-			"background": "var(--wp--preset--color--base)",
-			"text": "var(--wp--preset--color--ink)"
+			"background": "light-dark(#141f45, var(--wp--preset--color--base))",
+			"text": "light-dark(#fff6d8, var(--wp--preset--color--ink))"
 		}
 	}
 }

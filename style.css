@@ -316,7 +316,7 @@ textarea {
 }
 
 .gunnr-lead-row .gunnr-rail {
-	background-color: var(--wp--preset--color--base);
+	background-color: var(--wp--custom--color--rail);
 	box-sizing: border-box;
 	height: 100%;
 	padding-block-start: 1.25rem;

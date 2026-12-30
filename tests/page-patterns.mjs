@@ -14,7 +14,7 @@ import { chromium } from 'playwright';
 import { serve, wp } from './site.mjs';
 
 const fixtures = path.join( import.meta.dirname, 'page-patterns.php' );
-const STYLES = [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ];
+const STYLES = [ 'away', 'third', 'goalkeeper', 'home' ];
 const WIDTHS = [ 320, 390, 600, 601, 781, 782, 960, 961, 1100, 1280, 1440 ];
 
 // Runs in the browser. What ends outside the window, but for tables, which scroll in a box of their own.

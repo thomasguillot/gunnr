@@ -709,7 +709,7 @@ try {
 	}
 
 	// Product in a Story: the picture goes above the text before a button or a name breaks.
-	for ( const style of [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ] ) {
+	for ( const style of [ 'away', 'third', 'goalkeeper', 'home' ] ) {
 		wp( 'eval-file', styles, 'style', style );
 		for ( const text of [ 16, 32 ] ) {
 			const sized = withScrollbar(

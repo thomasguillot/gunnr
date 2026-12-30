@@ -86,6 +86,7 @@
 				"deepInk": "light-dark(#ffffff, #f6fbf3)",
 				"label": "var(--wp--preset--color--accent)",
 				"labelInk": "var(--wp--preset--color--accent-ink)",
+				"rail": "var(--wp--preset--color--base)",
 				"band": "light-dark(#cfe3c6, #0b3b21)",
 				"field": "light-dark(color-mix(in oklab, #0c2817 62%, #f2f8ee), color-mix(in oklab, #f6fbf3 62%, #0f4a2a))",
 				"scheme": "dark",

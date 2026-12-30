@@ -22,7 +22,7 @@ const STYLES = {
 	0: [ 'home' ],
 	1: [ 'home' ],
 	5: [ 'home' ],
-	60: [ 'away', 'third', 'fourth', 'goalkeeper', 'home' ],
+	60: [ 'away', 'third', 'goalkeeper', 'home' ],
 	240: [ 'home' ],
 };
 // The size of text in the browser, and the width of the window. 16 is the usual size.

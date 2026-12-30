@@ -114,7 +114,7 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 			$titles[] = wp_json_file_decode( $file, array( 'associative' => true ) )['title'];
 		}
 
-		$this->assertSame( array( 'Away', 'Third', 'Fourth', 'Goalkeeper' ), $titles );
+		$this->assertSame( array( 'Away', 'Third', 'Goalkeeper' ), $titles );
 	}
 
 	/**
