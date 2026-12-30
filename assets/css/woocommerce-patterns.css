@@ -1021,6 +1021,7 @@
 
 	.gunnr-table-name {
 		overflow-wrap: anywhere;
+		width: 100%;
 	}
 }
 

@@ -422,7 +422,7 @@
 	margin-block-start: 0.375rem;
 }
 
-:is(.gunnr-product-card, .gunnr-product-card .gunnr-card-text):has(> .wp-block-post-title) {
+:is(.gunnr-product-card, .gunnr-product-card :is(.gunnr-card-text, .gunnr-table-name)):has(> .wp-block-post-title) {
 	container-type: inline-size;
 }
 
