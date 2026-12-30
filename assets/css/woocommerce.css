@@ -2590,6 +2590,39 @@ main:has(> .gunnr-to-read) {
 	}
 }
 
+@media (max-width: 22em) {
+
+	:root .wc-block-mini-cart__footer .wc-block-components-totals-item__value {
+		font-size: min(3.5rem, 15vw);
+	}
+
+	:root .gunnr-rack.gunnr-rack .wc-block-components-product-price {
+		font-size: 1rem;
+	}
+}
+
+@media (18em < width <= 22em) {
+
+	:root .wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row {
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row > .wc-block-cart-item__product {
+		grid-column: 2;
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row > .wc-block-cart-item__total {
+		grid-column: 2;
+		grid-row: 2;
+		justify-content: flex-start;
+		text-align: start;
+	}
+
+	:root .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__total > div {
+		align-items: flex-start;
+	}
+}
+
 @media (max-width: 18em) {
 
 	:root .gunnr-rack.gunnr-rack .wc-block-product-template.wc-block-product-template {

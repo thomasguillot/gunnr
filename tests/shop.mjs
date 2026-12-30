@@ -374,6 +374,15 @@ try {
 		'not three'
 	);
 	await pictures( 'The mini cart' );
+	await page.setViewportSize( { width: 320, height: 900 } );
+	check(
+		'The rows of the mini cart fit in a window of 320 pixels',
+		await page
+			.locator( '.wc-block-mini-cart__items' )
+			.evaluate( ( items ) => items.scrollWidth <= items.clientWidth ),
+		'they scroll sideways'
+	);
+	await page.setViewportSize( { width: 1440, height: 900 } );
 	await close.click();
 
 	await open( urls.cart );
