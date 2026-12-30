@@ -253,7 +253,7 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 		};
 
 		$html = $print( $this->create_product( array( 'name' => 'Whistle & cord, brass' ) ) );
-		$this->assertStringContainsString( '<span>Whistle &amp; cord</span>', $html );
+		$this->assertStringContainsString( '<span style="--gunnr-longest:7">Whistle &amp; cord</span>', $html );
 		$this->assertStringContainsString( 'aspect-ratio:4/5', $html );
 		$this->assertStringNotContainsString( '<img', $html );
 
@@ -807,6 +807,6 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 
 		$none = $dress( 0, 0 );
 		$this->assertStringContainsString( 'gunnr-no-picture', $none );
-		$this->assertStringContainsString( '<span>Tea towel</span>', $none );
+		$this->assertStringContainsString( '<span style="--gunnr-longest:5">Tea towel</span>', $none );
 	}
 }
