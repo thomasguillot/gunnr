@@ -18,6 +18,12 @@ First against second in the Seaboard League: Lakemont Athletic at home to Port E
 
 [How to use Live Blog on the Gaffr site](https://gaffr.space.fast/blocks/live-blog/)
 
+## Live Scores
+
+<!-- site: Frame block="live-scores" theme="gunnr" -->
+
+[How to use Live Scores on the Gaffr site](https://gaffr.space.fast/blocks/live-scores/)
+
 ## Match stats
 
 <!-- site: Frame block="match-stats" theme="gunnr" -->
