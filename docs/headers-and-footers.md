@@ -35,7 +35,7 @@ To use another header on one kind of page only, open that template instead. Sele
 
 <!-- site: Picture name="footer" -->
 
-**Footer, Simple** is one line: the title, your pages and a credit.
+**Footer, Simple** has the title, your pages and a credit. They share one line when your pages fit. With many pages, it takes more lines.
 
 <!-- site: Picture name="footer-simple" -->
 
