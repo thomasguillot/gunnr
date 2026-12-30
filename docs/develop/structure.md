@@ -40,6 +40,10 @@ Each color holds two values, the one of the page and its reverse, with the CSS f
 
 Shapes and type are custom properties too, such as `--wp--custom--shape--radius`. So a block never needs a rule for one style.
 
+Labels, the short bars above section headings and the list beside the top story have properties of their own, under `color` in `custom`. A style can then give them a color apart from the palette, and the section styles **Color** and **Deep** replace them like the palette.
+
+The block of the site title reaches one pixel down over the line under the header, so that it runs into a band of its own color below.
+
 ## How the layout follows the text
 
 Breakpoints are in `em`, in the stylesheets and under `viewport` in `theme.json`, which WooCommerce uses for the filters. So they follow the size of text in the settings of the browser, and larger text gets the layout of a smaller window. 60em is 960 pixels with text of the usual size.

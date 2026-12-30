@@ -8,10 +8,10 @@ Gunnr is a WordPress block theme for magazines and blogs, with an optional shop.
 
 | Word on the screen | In code | What it is |
 | --- | --- | --- |
-| Style: Home, Away, Third, Fourth, Goalkeeper | `theme.json`, `styles/*.json` | A whole look, named like the kits of a team. Home is the default, and WordPress lists it as Default |
+| Style: Home, Away, Third, Goalkeeper | `theme.json`, `styles/*.json` | A whole look, named like the kits of a team. Home is the default, and WordPress lists it as Default |
 | Palette, typeset | `styles/colors/`, `styles/typography/` | The colors or the lettering of a style alone |
 | Color, Deep, Ink, Paper | `section-*` | Section styles of the Group block |
-| Print | `print` | The duotone that a style puts on story pictures |
+| Print | `print` | The duotone preset of each style. No style applies it: pictures are in full color |
 | Gunnr, Gunnr Pages, Gunnr Story Parts, Gunnr Shop | `gunnr`, `gunnr-pages`, `gunnr-story-parts`, `gunnr-shop` | The groups of patterns. The last one is there with WooCommerce only |
 
 - Say story for a post and section for a category, in docs and in the demo.
@@ -80,7 +80,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, the full pages in every style, and all of the magazine with larger text in the browser and a scrollbar that takes room, as on Windows |
 | `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, every filter in both designs, also by keyboard, a purchase, the shop patterns with 0 to 240 products, and larger text in the browser. The scrollbar takes room, as on Windows |
-| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, and on the menu, the search, the filters and the cart when they are open, in all five styles, at 1280, 390 and 320 pixels. Takes four to five minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, and on the menu, the search, the filters and the cart when they are open, in all four styles, at 1280, 390 and 320 pixels. Takes four to five minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 
 - The tests empty the tables of that database. Never point them at one that matters.
@@ -99,7 +99,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9481 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. It signs you in. After you sign out, the way back is `/wp-login.php`, as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Third, which is dark.
+The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. It signs you in. After you sign out, the way back is `/wp-login.php`, as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Away, which is dark.
 
 To look at it from right to left, open the console of the browser on the page and run `document.documentElement.dir = "rtl"`. The text stays in English, and the layout turns around: nothing may stay on the wrong side or leave the window. The stylesheets of WordPress and WooCommerce for right to left load only with such a language, so choose one under **Settings**, **General**, **Site Language** to check a block of theirs.
 
@@ -131,7 +131,7 @@ File names in `styles/` may change. The slug inside may not.
 
 These are on purpose. Open an issue before you change one.
 
-- **Five styles, named after kits.** Each is a whole look. There are no pairs for day and night: Third and Fourth are dark, and the section style Ink turns the colors of any style around.
+- **Four styles, named after kits.** Each is a set of colors, with one lettering, one shape and no textures. There are no pairs for day and night: Away and Goalkeeper are dark, and the section style Ink turns the colors of any style around.
 - **The shop patterns are in Gunnr Shop only**, and in no other group of Gunnr. A magazine without a shop does not see them.
 - **Full pages and shop home pages bring their main heading.** The title of the page then hides by itself, and nobody has to pick a template.
 - **One design for the lists of all shops.** The second design, with the filters beside the list, is for hundreds of products. People pick it under **Design** in the editor, and it never shows by itself.

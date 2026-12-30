@@ -207,7 +207,7 @@ A folder with a `data.php` is a magazine: to add a fourth, copy one and change w
 
 The pictures are drawn in SVG by a few lines of script and rendered as WebP at 1800 x 1200, the portraits at 1024 x 1024. `drawing/parts.js` holds what they share: people in a few poses, the writers' faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors, and to people, places and things that belong to nobody real. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
 
-Lists crop the pictures from 21:9 to 4:5, and the headline of the lead story covers the lower left. Keep the subject in the middle: in a drawing of 900 by 600, between 210 and 690 across and 75 and 525 down. Every style but Home prints the pictures in lists in its own tones, so light and dark have to tell things apart, not color alone.
+Lists crop the pictures from 21:9 to 4:5, and the headline of the lead story covers the lower left. Keep the subject in the middle: in a drawing of 900 by 600, between 210 and 690 across and 75 and 525 down.
 
 ```sh
 demo/render-media.sh away
@@ -222,7 +222,7 @@ The pictures of the shop are in `media-src/shop/` and `media/shop/`, at 1500 x 2
 
 ## Look at a style without saving it
 
-The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third`, `fourth` and `goalkeeper` work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
+The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third`, `pitch` and the other file names in `styles/` work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
 
 ## Static copy
 

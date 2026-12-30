@@ -7,7 +7,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A magazine and blog theme with strong headlines, confident color and five styles.
+A magazine and blog theme with strong headlines, confident color and four styles.
 
 == Description ==
 
@@ -17,13 +17,13 @@ The front page fills itself from your stories and categories. Make a story stick
 
 Under Appearance, Editor, Styles:
 
-* Five styles: Home, Away, Third, Fourth and Goalkeeper. A style sets colors, texture, type, corners and rules.
+* Four styles: Home, Away, Third and Goalkeeper. A style sets the colors.
 * Palettes: the colors of each style on their own, to mix with another style.
-* Typesets: the lettering of each style on its own.
+* Typesets: the lettering on its own.
 
 Pick the style first, then a palette or a typeset.
 
-Every style but Home prints the pictures in story lists in its own tones, with the duotone filter of WordPress. Articles show pictures in full color.
+Pictures are in full color in every style. Each style also has a duotone filter, Print, for an editor to use.
 
 Templates: front page, blog home, section fronts, author, search, not found, article, Long Read with a full-width opener, page, and Page, No Title.
 
@@ -57,10 +57,6 @@ Your most used categories, in turn, and in alphabetical order when two are used 
 
 The sign-up box shows when the site has a published page with the slug newsletter. With WooCommerce's Shop page as the home page, the product catalog shows in place of the magazine front page.
 
-= My pictures are not in full color. Why? =
-
-The style prints them in its own tones. To turn that off for a list, open the template in the Site Editor, select its Featured Image block, go to Styles, Filters, Duotone and choose Unset, the crossed-out circle. The Home style does not do this.
-
 = I set a static front page. Where does its content go? =
 
 After the first section row.
@@ -82,8 +78,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.0.0 =
 * First version.
 * A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
-* Five styles: Home, Away, Third, Fourth and Goalkeeper, with palettes and typesets to mix.
-* Story pictures in the tones of the style, through the duotone filter of WordPress.
+* Four styles: Home, Away, Third and Goalkeeper, with palettes and typesets to mix.
 * Section styles for the Group block: Color, Deep, Ink and Paper.
 * Seventeen magazine patterns and six for use inside a story, two headers and two footers.
 * Eight full pages in one pattern each: About, Contact, Advertise, Newsletter, two for Subscribe and two for an event.

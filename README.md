@@ -29,41 +29,40 @@ Give a story the **Long Read** template for a full-width opener. Give a page the
 
 Everything is under Appearance, Editor, Styles.
 
-| Style | Colors | Type | Texture | Corners and rules | Story pictures |
-| --- | --- | --- | --- | --- | --- |
-| Home (the default) | White, red, near-black | Bold capitals over sentence-case headlines | None | Square | In full color |
-| Away | Yellow and navy | Heavy capitals, set tight | Broad diagonal stripes | Square, thick rules | Navy and blue to yellow |
-| Third | Black and pink | Lighter capitals | Halftone dots | Round, pill labels | Black and plum to pale pink |
-| Fourth | Navy and pale gold | Serif headlines | Column lines | Square, thin rules | Navy to ice blue |
-| Goalkeeper | Green and off-white | Medium weight, sentence case | Ruled paper | Slightly round | Darker green to pale lime |
+| Style | Colors | Page |
+| --- | --- | --- |
+| Home (the default) | White, red, near-black | Light |
+| Away | Navy and yellow, red labels | Dark |
+| Third | Light silver and near-black | Light |
+| Goalkeeper | Grass green and off-white, with yellow | Dark |
 
-WordPress lists Home as Default.
+WordPress lists Home as Default. All styles have the same lettering, square corners and rules.
 
-Every style but Home prints story pictures in its own tones, so any photo sits well on a colored page. This is WordPress's own duotone, set on the Featured Image block by the style. The picture at the top of an article, and pictures in its text, keep their colors. To change one block, select it and use Filters, Duotone: the preset is called **Print**, and it follows the style in use. Choose **Unset**, the crossed-out circle, to get the picture's own colors back; **Clear** returns to the tones of the style. An Image block starts in full color and can be opted in the same way. A Featured Image block in a list covers every story in it; one story cannot be left out.
+Pictures are in full color in every style. Each style has a duotone preset called **Print**, for a picture or a list that should be in its tones: select the block and use Filters, Duotone. A Featured Image block in a list covers every story in it.
 
-A style sets everything. To mix, pick the style first, then a palette (a style's colors alone) or a typeset (its lettering alone). Both have the name of the style they come from. A palette and a typeset leave the rest of the style alone.
+A style sets the colors. To mix, pick the style first, then a palette (a style's colors alone) or a typeset (lettering alone). A palette has the name of the style it comes from. Each leaves the rest of the style alone.
 
-Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the page's colors turned around) and **Paper**. Everything inside follows. The class `gunnr-textured` adds the style's texture to a section.
+Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the page's colors turned around) and **Paper**. Everything inside follows.
 
 ### Add a style
 
 In `bin/build-theme-json.py`:
 
 1. Add the colors to `STYLES`, in the order of `NAMES`: those of the page, and those of a section in the Ink style. Say whether the page is light or dark.
-2. Add the strip behind the lead story to `BANDS`. It must differ from `accent`, or the site title's block in the header gets lost.
-3. Add the tones of its pictures to `TONES`. Two are enough when they blend cleanly; add a middle one when they meet in gray.
-4. Add its texture, corners and rules to `SHAPE`, and its headlines and reading text to `TYPE`. A new texture goes in `TEXTURES`, drawn in `currentColor` and faint enough for text.
+2. Add the strip behind the lead story to `BANDS`.
+3. Add the tones of its **Print** filter to `TONES`. Two are enough when they blend cleanly; add a middle one when they meet in gray.
+4. A style can color its labels apart from its accent in `LABELS`, and the list beside the top story in `RAILS`.
 5. Run the script, then `npm run test:contrast`. Text needs 4.5:1 on every surface, and field edges 3:1.
 6. Add its title to the list in `tests/php/templates-test.php`, and its name to `STYLES` in `demo/export-static.py`.
 
 ### Change a typeface
 
-Headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text and the headlines of Fourth use Faustina.
+Headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text uses Faustina.
 
 Everything that depends on a typeface is in `bin/build-theme-json.py`. The only other place that names a font is `gunnr_preload_font()` in `functions.php`.
 
 1. Put the files in `assets/fonts/` and change the entry in `FACES`. Keep its slug: `display`, `sans` or `text`.
-2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline. `headRise` is how far capitals reach above the middle of their line, as a share of their size: it puts a headline at the height of the numeral beside it.
+2. Set the weight, case, spacing and line height of headlines in `TYPE`. A typeset there that brings its own font files lists them under `faces`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline. `headRise` is how far capitals reach above the middle of their line, as a share of their size: it puts a headline at the height of the numeral beside it.
 3. Set labels, numerals, the article headline, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size. `numeralRise` is `headRise` for the figures.
 4. Run the script, and update the credits here and in `readme.txt`.
 

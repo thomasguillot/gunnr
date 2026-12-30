@@ -1,6 +1,6 @@
 # Styles
 
-Five styles, named like the kits of a team: Home, Away, Third, Fourth and Goalkeeper. A style sets the colors, type, texture, corners and rules.
+Four styles, named like the kits of a team: Home, Away, Third and Goalkeeper. A style sets the colors. All of them have the same lettering, square corners and rules.
 
 This page is for site owners. After it, you can pick a style, mix two of them and color a part of a page.
 
@@ -12,57 +12,49 @@ This page is for site owners. After it, you can pick a style, mix two of them an
 
 ## Home
 
-White, red and near-black, with bold capitals over sentence-case headlines. Square corners, no texture. It is the default, and WordPress lists it as **Default**.
+White, red and near-black. A band of the same red as the block of the site title runs behind the top story. It is the default, and WordPress lists it as **Default**.
 
 <!-- site: StyleShots family="home" -->
 
 ## Away
 
-Yellow and navy, with heavy capitals set tight, thick rules and broad diagonal stripes, like a market awning.
+A dark page in navy and yellow, with red labels.
 
 <!-- site: StyleShots family="away" -->
 
 ## Third
 
-Black and pink, with lighter capitals, round corners, pill labels and halftone dots.
+Light silver and near-black. The list beside the top story stands on white.
 
 <!-- site: StyleShots family="third" -->
 
-## Fourth
-
-Navy and pale gold, with serif headlines, thin rules and column lines.
-
-<!-- site: StyleShots family="fourth" -->
-
 ## Goalkeeper
 
-Green and off-white, with medium-weight headlines in sentence case, slightly round corners and ruled paper.
+A dark page in grass green and off-white, with yellow.
 
 <!-- site: StyleShots family="goalkeeper" -->
 
 ## Mix your own
 
-Pick the style first, because a style sets everything. Then change one part of it:
+Pick the style first. Then change one part of it:
 
 - A **palette** takes the colors of another style and leaves the rest alone. It is under **Colors**, **Edit palette**, **Palettes**.
-- A **typeset** takes the lettering of another style. It is under **Typography**, **Typesets**.
+- A **typeset** changes the lettering and leaves the rest alone. It is under **Typography**, **Typesets**.
 
-Both parts have the name of the style they come from.
+A palette has the name of the style it comes from.
 
-For the colors of Home, pick the **Home** palette. **Default** is something else: on Third, Fourth and Goalkeeper it shows Home’s colors turned around. The small pictures in the list of palettes can show a dark palette in its light colors. On your site it is dark.
+For the colors of Home, pick the **Home** palette. **Default** is something else: on Away and Goalkeeper it shows Home’s colors turned around. The small pictures in the list of palettes can show a dark palette in its light colors. On your site it is dark.
 
-## Pictures in the style’s tones
+## Pictures
 
-Every style but Home prints the pictures in story lists in its own tones, so any photo sits well on a colored page. The picture at the top of an article, and those in its text, keep their colors.
-
-This is WordPress’s own duotone filter. To turn it off for a list:
+Pictures are in full color in every style. Each style also has a duotone filter called **Print**, in two or three of its tones. To use it on the pictures of a list:
 
 1. Go to **Appearance**, **Editor**, **Templates** and open the template with the list.
 2. Click a picture in the list, then choose **Edit pattern** in the sidebar.
 3. Select the Featured Image block and open **Styles** in the sidebar.
-4. Under **Filters**, choose **Duotone**, then **Unset**, the crossed-out circle. Save.
+4. Under **Filters**, choose **Duotone**, then **Print**. Save.
 
-**Clear** does something else: it goes back to the tones of the style. The setting covers every story in that list. One story cannot be left out.
+The setting covers every story in that list. One story cannot be left out.
 
 ## Color one section
 
