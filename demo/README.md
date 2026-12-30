@@ -148,7 +148,7 @@ Soccer and field, with match, club and league where the game uses them. Only the
 - The two defeats: 1–0 at Lakemont in September and at Fort Adeline in early November.
 - The last five: 1–1 at Three Pines, 4–0 against Ashgrove, 0–0 at Saltmarsh, 1–0 at Bell River, 3–2 against Fort Adeline.
 - Next: Lakemont Athletic away on December 27, matchday 18. The live match is that one.
-- The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrigan 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahlgren 62', a red one for Kerrigan 66', after a review on the screen at 65'. Solano for Fenn 60', Hartigan for Marsh 64'. The captains are Kerrigan and Osterman.
+- The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrowby 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahldane 62', a red one for Kerrowby 66', after a review on the screen at 65'. Solbrisk for Fenwold 60', Hartmoss for Morvy 64'. The captains are Kerrowby and Osterman.
 - The writers came in 2014 (Marisol Quint), 2016 (Elliott Moriya), 2017 (Theo Varley), 2019 (Wes Calloway) and 2021 (Nadir Sabet). The first printed issue is from 2015, and there are 48. The Annual comes out in July.
 - A subscription costs $5 a month, $60 a year with the printed magazine, and $90 with the Annual.
 - Eight Grounds, One Night: Friday, January 8, 2027, at 7:00 PM, in the Old Customs House, 3 Pier Street. The open day at Lantern Yard: Saturday, January 23, 2027, at 10 AM.
