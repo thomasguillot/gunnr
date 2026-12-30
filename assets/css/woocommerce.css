@@ -1231,12 +1231,7 @@
 
 .gunnr-product {
 	background: linear-gradient(var(--wp--custom--color--band), var(--wp--custom--color--band)) 0 0 / 100% clamp(9rem, 24vw, 19rem) no-repeat;
-	color: var(--wp--custom--color--brand);
 	position: relative;
-}
-
-.gunnr-product > * {
-	color: var(--wp--preset--color--ink);
 }
 
 .gunnr-product-row {

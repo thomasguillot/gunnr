@@ -59,10 +59,10 @@ STYLES = {
 }
 
 
-# The strip behind the lead story, on the page and in reverse. It is never the color
-# of the title's block in the header.
+# The strip behind the lead story, on the page and in reverse. On the page of Home it is
+# the accent, so the block of the site title in the header runs into it.
 BANDS = {
-    "home": ("#17110f", "#2c2325"),
+    "home": ("#cf0a1d", "#8f0c1c"),
     "away": ("#1e2c5e", "#ffe678"),
     "third": ("#a9abb0", "#232427"),
     "goalkeeper": ("#0b3b21", "#cfe3c6"),

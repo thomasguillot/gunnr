@@ -296,11 +296,9 @@ textarea {
 
 .gunnr-lead-band {
 	background: linear-gradient(var(--wp--custom--color--band), var(--wp--custom--color--band)) 0 0 / 100% clamp(9rem, 24vw, 19rem) no-repeat;
-	color: var(--wp--custom--color--brand);
 }
 
 .gunnr-lead-band > .gunnr-lead-row {
-	color: var(--wp--preset--color--ink);
 	padding-block-start: var(--gunnr-edge);
 }
 
@@ -694,6 +692,11 @@ textarea {
 	color: var(--wp--custom--color--brand-ink);
 	flex: none;
 	padding: 0.75rem min(1rem, 5vw) 0.625rem;
+}
+
+.gunnr-header .gunnr-wordmark {
+	margin-block-end: -1px;
+	position: relative;
 }
 
 .gunnr-wordmark .wp-block-site-title {
