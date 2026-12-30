@@ -178,6 +178,17 @@ $gunnr_rail = wp_insert_post(
 wp_set_object_terms( $gunnr_rail, get_stylesheet(), 'wp_theme' );
 $gunnr_ids[] = $gunnr_rail;
 
+$gunnr_product = new WC_Product_Simple();
+$gunnr_product->set_props(
+	array(
+		'name'          => "Goalkeepers' gloves",
+		'slug'          => 'gunnr-test-gloves',
+		'regular_price' => 45,
+		'virtual'       => true,
+	)
+);
+$gunnr_ids[] = $gunnr_product->save();
+
 // A list whose products have a button, and products across the page.
 foreach ( array(
 	'table'  => 'shop-table',

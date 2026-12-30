@@ -335,6 +335,23 @@ try {
 	}
 	await page.setViewportSize( { width: 1440, height: 900 } );
 
+	// A name in the table gets smaller before a word in it breaks.
+	await page.setViewportSize( { width: 320, height: 700 } );
+	await open( urls.table );
+	const inTable = '.gunnr-table-name .wp-block-post-title';
+	const gloves = await page
+		.locator( inTable, { hasText: 'Goalkeepers' } )
+		.count();
+	const broken = ( await page.evaluate( brokenWords, inTable ) ).filter(
+		( word ) => word.includes( 'Goalkeepers' )
+	);
+	check(
+		'A long name in the table stays in one piece, 320 wide',
+		gloves === 1 && broken.length === 0,
+		{ gloves, broken }
+	);
+	await page.setViewportSize( { width: 1440, height: 900 } );
+
 	// A purchase.
 	await open( urls.sizes );
 	const size = ( name ) =>
