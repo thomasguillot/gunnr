@@ -106,8 +106,8 @@ $gunnr_second_tax = isset( $gunnr_rows[1] ) ? $gunnr_rows[1]['tax'] : '{}';
 <!-- /wp:terms-query --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","className":"gunnr-shop-part gunnr-stocked is-style-section-color gunnr-textured","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-shop-part gunnr-stocked is-style-section-color gunnr-textured" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
+<!-- wp:group {"align":"full","className":"gunnr-shop-part gunnr-stocked is-style-section-color","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull gunnr-shop-part gunnr-stocked is-style-section-color" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"42%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 <div class="wp-block-column" style="flex-basis:42%"><!-- wp:heading {"className":"is-style-poster"} -->
 <h2 class="wp-block-heading is-style-poster"><?php esc_html_e( 'New in the shop', 'gunnr' ); ?></h2>

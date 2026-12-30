@@ -361,20 +361,11 @@
 	color: var(--wp--custom--color--deep-ink);
 	container-type: inline-size;
 	display: flex;
-	isolation: isolate;
 	box-shadow: inset 0 0 0 1px var(--wp--preset--color--line);
 	overflow: hidden;
 	padding: clamp(0.75rem, 7%, 1.25rem);
 	position: relative;
 	width: 100%;
-}
-
-.gunnr-no-picture::before {
-	background: var(--wp--custom--shape--texture);
-	content: "";
-	inset: 0;
-	position: absolute;
-	z-index: -1;
 }
 
 .gunnr-no-picture > span {
@@ -1241,22 +1232,7 @@
 .gunnr-product {
 	background: linear-gradient(var(--wp--custom--color--band), var(--wp--custom--color--band)) 0 0 / 100% clamp(9rem, 24vw, 19rem) no-repeat;
 	color: var(--wp--custom--color--brand);
-	isolation: isolate;
 	position: relative;
-}
-
-.gunnr-product::before {
-	background: var(--wp--custom--shape--texture);
-	content: "";
-	height: clamp(9rem, 24vw, 19rem);
-	inset-block-start: 0;
-	inset-inline: 0;
-	position: absolute;
-	z-index: -1;
-}
-
-[dir="rtl"] .gunnr-product::before {
-	transform: scaleX(-1);
 }
 
 .gunnr-product > * {
@@ -1319,19 +1295,10 @@
 	box-sizing: border-box;
 	color: var(--wp--custom--color--deep-ink);
 	display: flex;
-	isolation: isolate;
 	margin: 0;
 	min-height: clamp(18rem, 38vw, 28rem);
 	overflow: hidden;
 	padding: clamp(1rem, 3vw, 2rem);
-}
-
-.gunnr-product-story:not(:has(.wc-block-product-gallery)) .gunnr-product-name::before {
-	background: var(--wp--custom--shape--texture);
-	content: "";
-	inset: 0;
-	position: absolute;
-	z-index: -1;
 }
 
 .gunnr-product-story:not(:has(.wc-block-product-gallery)) .is-style-highlight {
@@ -2356,7 +2323,7 @@ main:has(> .gunnr-to-read) {
 :root :is(.wc-block-cart-item__image a, .wc-block-components-order-summary-item__image):has(img[src*="woocommerce-placeholder"]),
 .wc-block-product-gallery .wc-block-components-product-image:has(img[data-image-id="0"]),
 .gunnr-order-picture:empty {
-	background: var(--wp--custom--shape--texture), var(--wp--custom--color--deep);
+	background: var(--wp--custom--color--deep);
 	border-radius: min(var(--wp--custom--shape--radius), 0.5rem);
 	box-shadow: inset 0 0 0 1px var(--wp--custom--color--field);
 }

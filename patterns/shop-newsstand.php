@@ -19,8 +19,8 @@ $gunnr_first_tax  = isset( $gunnr_rows[0] ) ? $gunnr_rows[0]['tax'] : '{}';
 $gunnr_second_tax = isset( $gunnr_rows[1] ) ? $gunnr_rows[1]['tax'] : '{}';
 
 ?>
-<!-- wp:group {"align":"full","className":"gunnr-shop-part gunnr-one-product gunnr-opening is-style-section-color gunnr-textured","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-shop-part gunnr-one-product gunnr-opening is-style-section-color gunnr-textured" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:woocommerce/single-product {"productId":<?php echo $gunnr_issue; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"className":"gunnr-newsstand-front"} -->
+<!-- wp:group {"align":"full","className":"gunnr-shop-part gunnr-one-product gunnr-opening is-style-section-color","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull gunnr-shop-part gunnr-one-product gunnr-opening is-style-section-color" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:woocommerce/single-product {"productId":<?php echo $gunnr_issue; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block attribute. ?>,"className":"gunnr-newsstand-front"} -->
 <div class="wp-block-woocommerce-single-product woocommerce gunnr-newsstand-front"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"3/4","className":"gunnr-front-cover"} /-->
 
 <!-- wp:group {"className":"gunnr-front-text","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->

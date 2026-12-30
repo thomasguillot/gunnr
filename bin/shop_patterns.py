@@ -21,7 +21,7 @@ def tax(name, index):
 def write(b):
     T, p, h, d, w, woo, group, column, columns, section, head = b.T, b.p, b.h, b.d, b.w, b.woo, b.group, b.column, b.columns, b.section, b.head
     button, buttons, grid, sp, cls, when, title, products = b.button, b.buttons, b.grid, b.sp, b.cls, b.when, b.title, b.products
-    COLOR, PAPER = "is-style-section-color gunnr-textured", "is-style-section-paper"
+    COLOR, PAPER = "is-style-section-color", "is-style-section-paper"
     SELLING = {"orderBy": "popularity", "order": "desc"}
     NEWEST = {"orderBy": "date", "order": "desc"}
     ANY_STOCK = {"woocommerceStockStatus": ["instock", "outofstock", "onbackorder"]}

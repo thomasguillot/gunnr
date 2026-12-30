@@ -318,7 +318,7 @@ pattern("lead-split", "Lead Story in Color", "One story on the main color of the
         section([query([columns([
             column([d("post-terms", term="category", c="is-style-label"), d("post-title", level=2, isLink=True, c="is-style-poster"), excerpt(30, c="is-style-lead"), byline(read=True)], width="55%", gap=sp("30")),
             column([picture("4/5")], width="45%"),
-        ], "gunnr-split", gap=sp("60"))], 1, key="lead", sticky="", align="wide")], "is-style-section-color gunnr-textured"))
+        ], "gunnr-split", gap=sp("60"))], 1, key="lead", sticky="", align="wide")], "is-style-section-color"))
 
 pattern("section-row", "Section Row", "A section of the magazine, chosen from its most used categories: one large story and four small ones.",
         MAG + ["query", "posts"], "section, category, stories, news, row",
@@ -343,7 +343,7 @@ pattern("long-read", "Long Read Band", "A long read across the whole page in the
                 column([d("post-terms", term="category", c="is-style-label"), title(2, None, c="is-style-poster")], width="62%", gap=sp("30")),
                 column([excerpt(40, c="is-style-lead"), byline(avatar=True, read=True)], width="38%", gap=sp("30"), c="gunnr-end"),
             ], gap=sp("60")),
-        ], "gunnr-band", gap=sp("40"))], 1, place="gunnr_feature_place", tax="gunnr_feature_tax", align="wide")], "is-style-section-color gunnr-textured gunnr-filled"), setup=pick("feature", "'feature'"))
+        ], "gunnr-band", gap=sp("40"))], 1, place="gunnr_feature_place", tax="gunnr_feature_tax", align="wide")], "is-style-section-color gunnr-filled"), setup=pick("feature", "'feature'"))
 
 pattern("opinion", "Opinion Row", "Four columns with the portraits of their writers.",
         MAG + ["query", "posts"], "opinion, columns, columnists, authors, portraits",
@@ -358,7 +358,7 @@ pattern("more-and-picks", "More Stories and Editor’s Picks", "More of your sto
         section([columns([
             column([head("More stories"), more], width="64%", gap=sp("30")),
             column([group([h(2, "Editor’s picks", "is-style-label"), picks], "gunnr-rail gunnr-filled", gap=sp("40")),
-                    when("$gunnr_newsletter", group([h(2, "Get the newsletter", size="xxl"), p("Our best stories, in your inbox."), buttons([button("Sign up", href="<?php echo esc_url( $gunnr_newsletter ); ?>")])], "is-style-section-color gunnr-textured", pad={s: sp("40") for s in SIDES}, gap=sp("30")))], width="36%", gap=sp("60")),
+                    when("$gunnr_newsletter", group([h(2, "Get the newsletter", size="xxl"), p("Our best stories, in your inbox."), buttons([button("Sign up", href="<?php echo esc_url( $gunnr_newsletter ); ?>")])], "is-style-section-color", pad={s: sp("40") for s in SIDES}, gap=sp("30")))], width="36%", gap=sp("60")),
         ], align="wide", gap=sp("60"))], "gunnr-filled"), setup="$gunnr_newsletter = get_page_by_path( 'newsletter' );\n$gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_status ? get_permalink( $gunnr_newsletter ) : '';")
 
 pattern("latest-five", "Latest Five", "The five newest stories, numbered with large numerals.",
@@ -385,7 +385,7 @@ pattern("newsletter", "Newsletter Band", "A sign-up band in the main color of th
         section([columns([
             column([h(2, "One email, every Friday", "is-style-poster")], width="58%"),
             column([p("The week’s best stories, the ones we argued about and what to do this weekend. Leave whenever you like.", "is-style-lead"), buttons([button("Get the newsletter"), button("Read the last one", "is-style-outline")]), p("Replace these buttons with the form of your newsletter plugin.", "is-style-small")], width="42%", c="gunnr-end", gap=sp("30")),
-        ], align="wide", gap=sp("60"))], "is-style-section-color gunnr-textured"))
+        ], align="wide", gap=sp("60"))], "is-style-section-color"))
 
 pattern("pull-quote", "Pull Quote", "A loud quote between two rules, with its speaker. The texts are samples: replace them with yours.",
         MAG + ["testimonials", "text"], "quote, pull quote, citation, interview",
@@ -473,7 +473,7 @@ pattern("header", "Header", "The site title on a block of color, the menu and a 
 pattern("header-masthead", "Header, Masthead", "The site title across the page like a front cover, with the tagline above and the menu on a line below.",
         ["header"], "", group([
             group([d("site-tagline"), SEARCH, ACCOUNT_AND_CART], "gunnr-masthead-top", align="wide", layout=APART),
-            group([d("site-title", level=0, c="gunnr-masthead-title")], "is-style-section-color gunnr-textured gunnr-masthead", align="full", pad={"top": "0", "bottom": "0"}),
+            group([d("site-title", level=0, c="gunnr-masthead-title")], "is-style-section-color gunnr-masthead", align="full", pad={"top": "0", "bottom": "0"}),
             group([nav("Menu", layout={"type": "flex", "justifyContent": "center"}, style={"spacing": {"blockGap": "2rem"}})], "gunnr-masthead-nav", align="wide"),
         ], "gunnr-header-masthead", align="full", layout=PAGE, gap="0"),
         extra="Block Types: core/template-part/header")
@@ -483,7 +483,7 @@ pattern("navigation-overlay", "Navigation Overlay", "The small-screen menu in th
             group([d("site-title", level=0), d("navigation-overlay-close")], layout=APART),
             d("navigation", overlayMenu="never", showSubmenuIcon=False, submenuVisibility="always", layout={"type": "flex", "orientation": "vertical"}, style={"spacing": {"blockGap": "0"}}, ariaLabel=A("Menu")),
             d("search", label=A("Search from the menu"), showLabel=False, placeholder=A("Search"), buttonText=A("Search")),
-        ], "is-style-section-color gunnr-textured gunnr-sheet", gap=sp("50")),
+        ], "is-style-section-color gunnr-sheet", gap=sp("50")),
         extra="Block Types: core/template-part/navigation-overlay")
 
 CREDIT = p("""
@@ -572,7 +572,7 @@ template("index", "Blog Home", "index, home", "All stories as a dated list.", [
     group([h(1, "All stories", "is-style-poster", align="wide"), ref("hidden-story-lines")], pad={"top": sp("60"), "bottom": sp("80")}, gap=sp("50"), **BAND)])
 
 template("archive", "Section Front", "archive", "A section: its name at poster size on the main color of the style, its description, then its stories.", [
-    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description")], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-textured gunnr-section-front", pad="60"),
+    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description")], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-section-front", pad="60"),
     ref("hidden-story-front")])
 
 template("author", "Author", "author", "A writer: portrait, name and biography, then their stories.", [
@@ -584,7 +584,7 @@ template("search", "Search", "search", "A large search field, the words searched
 
 template("404", "Not Found", "404", "The not-found page: a large number, a search field and the latest headlines.", [
     section([group([p('<span aria-hidden="true">404</span>', "is-style-number", raw=True), h(1, "This page is not here", "is-style-section"), p("It has moved, or the address has a typo. Search for it, or read one of the stories below.", "is-style-lead"),
-                    d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", layout=narrow("44rem", "left"), gap=sp("40"))], "is-style-section-deep gunnr-textured"),
+                    d("search", label=A("Search stories"), showLabel=False, placeholder=A("Search stories"), buttonText=A("Search"))], align="wide", layout=narrow("44rem", "left"), gap=sp("40"))], "is-style-section-deep"),
     section([head("Latest stories"), ref("story-list")])])
 
 AUTHOR = group([d("avatar", size=96), group([d("post-author-name", isLink=True), d("post-author-biography")], gap="0.25rem")], "gunnr-author", layout=ROW, gap=sp("40"))
@@ -729,7 +729,7 @@ FAMILY = '%s\n<div class="wp-block-terms-query gunnr-family">%s</div>\n<!-- /wp:
 CATALOG = "archive-product, taxonomy-product_cat, taxonomy-product_tag, taxonomy-product_brand, taxonomy-product_attribute"
 
 template("shop-catalog", "Product Catalog", CATALOG, "The shop, a category, a tag, a brand or an attribute: its name at poster size on the main color of the style, the categories below it, and its products with the first two large. Filters open from buttons.", [
-    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description"), FAMILY], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-textured gunnr-section-front", pad="60"),
+    section([group([d("query-title", type="archive", showPrefix=False, level=1), d("term-description"), FAMILY], "gunnr-front-title", align="wide", gap=sp("30"))], "is-style-section-color gunnr-section-front", pad="60"),
     group([NOTICES, group([w("product-results-count"), filters("gunnr-filter-keys", "is-style-key", kind=False), w("catalog-sorting")], "gunnr-shop-bar", align="wide"), CHOSEN,
            catalog("gunnr-shop-front", 3, product_card(2))], "gunnr-shop", pad={"top": "0", "bottom": sp("80")}, gap="0", **BAND)],
     setup=ATTRIBUTES, files=[x.strip() for x in CATALOG.split(",")])
@@ -798,7 +798,7 @@ template("shop-product-to-read", "Product, to Read", "", "An issue, a book or a 
     section([NOTICES, group([
         group([NUMBER, d("post-title", level=1, **NAME), d("post-excerpt", c="is-style-lead", **SUMMARY)], "gunnr-cover-text", gap=sp("30")),
         w("product-image", showProductLink=False, showSaleBadge=False, c="gunnr-cover"),
-    ], "gunnr-cover-row", align="wide")], "is-style-section-color gunnr-textured gunnr-cover-band", pad="60"),
+    ], "gunnr-cover-row", align="wide")], "is-style-section-color gunnr-cover-band", pad="60"),
     group([group([PRICE, w("add-to-cart-with-options"), w("product-rating")], "gunnr-product-buy", gap=sp("30")),
            w("product-description")], "gunnr-to-read gunnr-story", align="full"),
     REVIEWS,
@@ -845,7 +845,7 @@ CREATE_ACCOUNT = woo("order-confirmation-create-account", [
     ul([T("See where your order is"), T("Fill in your address once")])], "gunnr-panel").replace('class="wp-block-woocommerce-order-confirmation-create-account', 'class="wp-block-woocommerce-order-confirmation-create-account alignwide', 1)
 
 template("shop-order", "Order Confirmation", "order-confirmation", "What a shopper sees after paying: the thanks and the order on the main color of the style, what was bought, where it goes and a story to read.", [
-    section([w("order-confirmation-status", fontSize="lg"), w("order-confirmation-summary")], "is-style-section-color gunnr-textured gunnr-order-band", pad="60"),
+    section([w("order-confirmation-status", fontSize="lg"), w("order-confirmation-summary")], "is-style-section-color gunnr-order-band", pad="60"),
     group([columns([
         column([bare("order-confirmation-totals-wrapper", [head("What you ordered").replace(' alignwide', '').replace('"align":"wide",', ''), w("order-confirmation-totals", **LOCKED)]),
                 order_part("downloads", "Downloads", [w("order-confirmation-downloads", **LOCKED)]),
@@ -866,7 +866,7 @@ pattern("hidden-shop-coming-soon", "Coming Soon", "What visitors see before a sh
                 h(1, "<?php echo $gunnr_shop_only ? esc_html__( 'The shop opens soon', 'gunnr' ) : esc_html( get_bloginfo( 'name' ) ); ?>", "is-style-poster", raw=True),
                 p("We are still stacking the shelves. Come back in a while.", "is-style-lead"),
                 buttons([button("Log in", "is-style-outline", href="<?php echo esc_url( wp_login_url() ); ?>")]),
-            ], align="wide", gap=sp("40"))], "is-style-section-color gunnr-textured gunnr-soon", tag="main", align="full", layout=PAGE, margin=ZERO),
+            ], align="wide", gap=sp("40"))], "is-style-section-color gunnr-soon", tag="main", align="full", layout=PAGE, margin=ZERO),
             when("$gunnr_shop_only", FOOTER)])], "gunnr-coming-soon"),
         setup=CLOSED, inserter=False, extra="Template Types: coming-soon")
 templates["coming-soon"] = '<!-- wp:pattern {"slug":"gunnr/hidden-shop-coming-soon"} /-->\n'

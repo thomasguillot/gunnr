@@ -140,25 +140,6 @@ textarea {
 	box-sizing: border-box;
 }
 
-.gunnr-textured {
-	background-image: none;
-	isolation: isolate;
-	position: relative;
-}
-
-.gunnr-textured::before {
-	background: var(--wp--custom--shape--texture);
-	content: "";
-	inset: 0;
-	pointer-events: none;
-	position: absolute;
-	z-index: -1;
-}
-
-[dir="rtl"] :is(.gunnr-textured, .gunnr-lead-band)::before {
-	transform: scaleX(-1);
-}
-
 .is-style-label {
 	box-sizing: border-box;
 	max-width: 100%;
@@ -316,18 +297,6 @@ textarea {
 .gunnr-lead-band {
 	background: linear-gradient(var(--wp--custom--color--band), var(--wp--custom--color--band)) 0 0 / 100% clamp(9rem, 24vw, 19rem) no-repeat;
 	color: var(--wp--custom--color--brand);
-	isolation: isolate;
-	position: relative;
-}
-
-.gunnr-lead-band::before {
-	background: var(--wp--custom--shape--texture);
-	content: "";
-	height: clamp(9rem, 24vw, 19rem);
-	inset-block-start: 0;
-	inset-inline: 0;
-	position: absolute;
-	z-index: -1;
 }
 
 .gunnr-lead-band > .gunnr-lead-row {
@@ -410,10 +379,6 @@ textarea {
 
 .gunnr-lead-band:not(:has(.gunnr-lead-picture)) {
 	background: none;
-}
-
-.gunnr-lead-band:not(:has(.gunnr-lead-picture))::before {
-	display: none;
 }
 
 .gunnr-lead:not(:has(.gunnr-lead-picture)) .gunnr-highlight {

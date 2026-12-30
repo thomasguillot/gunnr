@@ -25,8 +25,8 @@
 <?php endif; ?></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","className":"is-style-section-color gunnr-textured gunnr-masthead","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull is-style-section-color gunnr-textured gunnr-masthead" style="padding-top:0;padding-bottom:0"><!-- wp:site-title {"level":0,"className":"gunnr-masthead-title"} /--></div>
+<!-- wp:group {"align":"full","className":"is-style-section-color gunnr-masthead","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull is-style-section-color gunnr-masthead" style="padding-top:0;padding-bottom:0"><!-- wp:site-title {"level":0,"className":"gunnr-masthead-title"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"wide","className":"gunnr-masthead-nav","layout":{"type":"default"}} -->

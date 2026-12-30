@@ -177,30 +177,6 @@ function measure( { style, scheme, base, surfaces, pairs } ) {
 
 const theme = read( 'theme.json' );
 
-// Most textures are thin lines or dots. Stripes are wide enough for words, so they
-// are a background of their own, and the palette of any style can be under them.
-const shares = [ 'theme.json', ...list( '' ) ].flatMap( ( file ) =>
-	[
-		...read( file ).settings.custom.shape.texture.matchAll(
-			/currentColor (\d+)%, transparent\) calc\(clamp\(/g
-		),
-	].map( ( [ , share ] ) => Number( share ) )
-);
-if ( shares.length ) {
-	SURFACES.push( {
-		name: 'a textured section',
-		text: custom( 'brand-ink' ),
-		background: `color-mix(in oklab, ${ custom( 'brand-ink' ) } ${ Math.max( ...shares ) }%, ${ custom( 'brand' ) })`,
-		colors: [ [ custom( 'brand-ink' ), TEXT ] ],
-	} );
-	SURFACES.push( {
-		name: 'a product without a picture',
-		text: custom( 'deep-ink' ),
-		background: `color-mix(in oklab, ${ custom( 'deep-ink' ) } ${ Math.max( ...shares ) }%, ${ custom( 'deep' ) })`,
-		colors: [ [ custom( 'deep-ink' ), TEXT ] ],
-	} );
-}
-
 const blocks = list( 'blocks' ).map( read );
 const pairs = [
 	// The chosen size or filter in a shop, and the mark in a ticked box.

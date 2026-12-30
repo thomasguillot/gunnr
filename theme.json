@@ -126,7 +126,6 @@
 				"easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)"
 			},
 			"shape": {
-				"texture": "none",
 				"radius": "0px",
 				"control": "0px",
 				"field": "0px",

@@ -416,7 +416,6 @@
 }
 
 .gunnr-wall .wp-block-term:first-child {
-	background-image: var(--wp--custom--shape--texture);
 	grid-column: span 4;
 	min-height: 19rem;
 }

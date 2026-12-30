@@ -71,8 +71,8 @@ $gunnr_newsletter = $gunnr_newsletter && 'publish' === $gunnr_newsletter->post_s
 <!-- /wp:group -->
 
 <?php if ( $gunnr_newsletter ) : ?>
-<!-- wp:group {"className":"is-style-section-color gunnr-textured","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-section-color gunnr-textured" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"fontSize":"xxl"} -->
+<!-- wp:group {"className":"is-style-section-color","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-section-color" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"fontSize":"xxl"} -->
 <h2 class="wp-block-heading has-xxl-font-size"><?php esc_html_e( 'Get the newsletter', 'gunnr' ); ?></h2>
 <!-- /wp:heading -->
 

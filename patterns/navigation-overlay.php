@@ -12,8 +12,8 @@
  */
 
 ?>
-<!-- wp:group {"className":"is-style-section-color gunnr-textured gunnr-sheet","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-section-color gunnr-textured gunnr-sheet"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"className":"is-style-section-color gunnr-sheet","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-section-color gunnr-sheet"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:navigation-overlay-close /--></div>

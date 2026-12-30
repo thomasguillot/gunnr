@@ -90,7 +90,6 @@
 				"field": "light-dark(color-mix(in oklab, #160d11 62%, #ffd6e4), color-mix(in oklab, #f8f5f6 62%, #0d0b0c))"
 			},
 			"shape": {
-				"texture": "radial-gradient(color-mix(in oklab, currentColor 14%, transparent) 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
 				"radius": "1rem",
 				"control": "9999px",
 				"field": "0.5rem",

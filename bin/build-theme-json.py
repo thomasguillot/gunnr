@@ -4,7 +4,7 @@ Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 
 How the choices split, so that they can be combined in the Site Editor:
-- a style (styles/*.json) sets everything: colors, texture, type, corners, rules,
+- a style (styles/*.json) sets everything: colors, type, corners, rules,
   and the color scheme.
 - a palette (styles/colors/) is a style's colors alone. Everything in it sits under
   a "color" key, which is what makes WordPress list it as a palette.
@@ -140,30 +140,13 @@ def custom_color(style):
             "field": ld("color-mix(in oklab, %s 62%%, %s)" % (light["ink"], light["base"]), "color-mix(in oklab, %s 62%%, %s)" % (dark["ink"], dark["base"]))}
 
 
-# Textures are drawn in the ink color of the surface they sit on, faint enough
-# for text on top to keep its contrast.
-def tone(pct):
-    return f"color-mix(in oklab, currentColor {pct}%, transparent)"
-
-
-# The pixel between two stripes keeps their slanted edges from looking jagged.
-STRIPE = "clamp(4.5rem, 10vw, 9rem)"
-
-TEXTURES = {
-    "none": "none",
-    "columns": f"repeating-linear-gradient(to right, {tone(14)} 0 1px, transparent 1px calc(100% / 12))",
-    "halftone": f"radial-gradient({tone(14)} 22%, transparent 24%) 0 0 / 0.75rem 0.75rem",
-    "stripes": f"repeating-linear-gradient(110deg, transparent 0 {STRIPE}, {tone(7)} calc({STRIPE} + 1px) calc(2 * {STRIPE}), transparent calc(2 * {STRIPE} + 1px))",
-    "ruled": f"repeating-linear-gradient(to bottom, transparent 0 calc(1.5rem - 1px), {tone(12)} calc(1.5rem - 1px) 1.5rem)",
-}
-
 # What a style changes besides color. "bar" is the short mark above a section heading.
 SHAPE = {
-    "home": {"texture": "none", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
-    "away": {"texture": "stripes", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
-    "third": {"texture": "halftone", "radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
-    "fourth": {"texture": "columns", "radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
-    "goalkeeper": {"texture": "ruled", "radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
+    "home": {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"},
+    "away": {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "5px", "bar": "12px"},
+    "third": {"radius": "1rem", "control": "9999px", "field": "0.5rem", "labelRadius": "9999px", "rule": "2px", "bar": "2px"},
+    "fourth": {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "1px", "bar": "3px"},
+    "goalkeeper": {"radius": "0.5rem", "control": "0.375rem", "field": "0.375rem", "labelRadius": "0.25rem", "rule": "2px", "bar": "6px"},
 }
 
 # Values that depend on the typefaces, for everything but headlines. "wordmarkAdvance" is
@@ -214,9 +197,7 @@ def type_settings(name):
 
 
 def shape(style):
-    k = dict(SHAPE[style])
-    k["texture"] = TEXTURES[k["texture"]]
-    return k
+    return dict(SHAPE[style])
 
 
 LATIN = "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
