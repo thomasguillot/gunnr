@@ -9,7 +9,7 @@
 		"php": "8.3",
 		"wp": "7.2"
 	},
-	"landingPage": "/shop/",
+	"landingPage": "/",
 	"steps": [
 		{
 			"step": "installTheme",
