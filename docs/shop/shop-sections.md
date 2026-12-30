@@ -15,6 +15,8 @@ The patterns are in the block inserter under **Patterns**, **Gunnr Shop**.
 | Sale | On a page or the front page | Your largest discount, and three products on sale |
 | Shipping and Returns | On a page | Three large numerals for you to fill in: what shipping costs, when it leaves, and how long people can change their mind |
 
+<!-- site: PatternShots category="gunnr-shop" part="sections" -->
+
 ## Choose the products
 
 - **One Product, Full Width** and **Product in a Story** start with your newest product with a star. Select **Product** in **List View**, choose **Edit selected product** in the toolbar and pick another.
