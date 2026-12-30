@@ -2,13 +2,37 @@
 /**
  * Creates what tests/pages.mjs looks at, or with "remove" deletes it again. Prints the addresses as JSON.
  * With "sections", puts the stories in sections, which the first checks have to do without.
+ * With "menu" and a name, adds that pattern to the menu that opens on a small screen.
  *
- * Usage: wp eval-file tests/pages.php [remove|sections]
+ * Usage: wp eval-file tests/pages.php [remove|sections|menu <name>]
  *
  * @package Gunnr
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- wp eval-file runs this inside a function.
+
+$gunnr_menu = get_option( 'gunnr_test_menu' );
+if ( $gunnr_menu ) {
+	wp_delete_post( $gunnr_menu, true );
+	delete_option( 'gunnr_test_menu' );
+}
+
+if ( isset( $args[1] ) && 'menu' === $args[0] ) {
+	$patterns   = WP_Block_Patterns_Registry::get_instance();
+	$gunnr_menu = wp_insert_post(
+		array(
+			'post_type'    => 'wp_template_part',
+			'post_status'  => 'publish',
+			'post_name'    => 'navigation-overlay',
+			'post_title'   => 'Navigation Overlay',
+			'post_content' => wp_slash( $patterns->get_registered( 'gunnr/navigation-overlay' )['content'] . $patterns->get_registered( "gunnr/$args[1]" )['content'] ),
+		)
+	);
+	wp_set_object_terms( $gunnr_menu, get_stylesheet(), 'wp_theme' );
+	wp_set_object_terms( $gunnr_menu, 'navigation-overlay', 'wp_template_part_area' );
+	update_option( 'gunnr_test_menu', $gunnr_menu );
+	return;
+}
 
 if ( array( 'remove' ) === $args ) {
 	foreach ( get_option( 'gunnr_test_pages', array() ) as $created ) {

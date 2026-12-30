@@ -556,10 +556,46 @@ try {
 			label
 		);
 	}
+
+	// The menu for a small screen is in the header also while it is closed, with all that somebody adds to it.
+	wp( 'plugin', 'deactivate', 'woocommerce' );
+	for ( const pattern of [ 'story-grid', 'page-subscribe-price' ] ) {
+		wp( 'eval-file', fixtures, 'menu', pattern );
+		for ( const width of [ 320, 390, 782, 1280 ] ) {
+			await page.setViewportSize( { width, height: 900 } );
+			await page.goto( SITE );
+			const button = page.locator(
+				'header .wp-block-navigation__responsive-container-open'
+			);
+			const isShown = await button.isVisible();
+			const box = isShown ? await button.boundingBox() : null;
+			const scrolled = await page.evaluate(
+				() => document.documentElement.scrollWidth
+			);
+			let isOpen = false;
+			if ( isShown ) {
+				await button.click();
+				isOpen = await page
+					.locator(
+						'header .wp-block-navigation__responsive-container.is-menu-open'
+					)
+					.isVisible();
+			}
+			check(
+				`The menu with ${ pattern } leaves the header as it is, ${ width } wide`,
+				scrolled <= width &&
+					( width < 1280
+						? isOpen && box.x >= 0 && box.x + box.width <= width
+						: ! isShown ),
+				JSON.stringify( { scrolled, box, isOpen } )
+			);
+		}
+	}
 } finally {
 	await browser.close();
 	stop();
 	wp( 'eval-file', fixtures, 'remove' );
+	wp( 'plugin', 'activate', 'woocommerce' );
 }
 
 for ( const { name, passed, found } of results ) {
