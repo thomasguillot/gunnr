@@ -510,7 +510,7 @@ if ( ! function_exists( 'gunnr_longest_word' ) ) :
 		$name  = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $name, 'UTF-8' ) : $name;
 		$words = array_map( 'gunnr_text_width', preg_split( '/[\s\p{Pd}]+/u', $name ) );
 
-		return max( 1, ...array_filter( $words, static fn( $letters ) => $letters <= 16 ) );
+		return max( array( 1, ...array_filter( $words, static fn( $letters ) => $letters <= 16 ) ) );
 	}
 endif;
 

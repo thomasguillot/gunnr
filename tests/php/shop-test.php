@@ -252,6 +252,15 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A name can be one word that is too long to count.
+	 *
+	 * @group shop
+	 */
+	public function test_a_name_of_one_very_long_word_has_no_word_to_fit() {
+		$this->assertSame( 1, gunnr_longest_word( 'Donaudampfschifffahrt' ) );
+	}
+
+	/**
 	 * The link of a missing picture keeps a text, and a cover is told from a wide photo.
 	 *
 	 * @group shop
