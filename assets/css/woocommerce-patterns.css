@@ -986,10 +986,17 @@
 	}
 }
 
+@media (max-width: 22em) {
+
+	.gunnr-offer-line {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 @media (max-width: 18em) {
 
-	:root .gunnr-table .wc-block-product {
-		grid-template-columns: 2.25rem minmax(0, 1fr);
+	:root .gunnr-table .wc-block-product-template .wc-block-product {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.gunnr-table-row {

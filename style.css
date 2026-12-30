@@ -1828,6 +1828,15 @@ textarea {
 
 @media (max-width: 18em) {
 
+	:root :is(.wp-element-button, .wc-block-mini-cart__shopping-button.wc-block-mini-cart__shopping-button) {
+		letter-spacing: 0;
+		padding-inline: 0.125rem;
+	}
+
+	.gunnr-numbered:has(> :nth-child(10)) > .wp-block-post {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	.gunnr-line,
 	.gunnr-opinion {
 		grid-template-columns: minmax(0, 1fr);
