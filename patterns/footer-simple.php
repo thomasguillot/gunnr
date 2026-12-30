@@ -6,7 +6,7 @@
  * Keywords: footer, simple, small
  * Block Types: core/template-part/footer
  * Viewport width: 1280
- * Description: One line: the site title, the menu and the credit.
+ * Description: The site title, the menu and the credit, on one line when they fit.
  *
  * @package Gunnr
  * @since Gunnr 1.0.0

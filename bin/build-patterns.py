@@ -511,7 +511,7 @@ pattern("footer", "Footer", "The site title at poster size over three columns: a
         ], "is-style-section-ink gunnr-footer", gap="60"),
         extra="Block Types: core/template-part/footer")
 
-pattern("footer-simple", "Footer, Simple", "One line: the site title, the menu and the credit.",
+pattern("footer-simple", "Footer, Simple", "The site title, the menu and the credit, on one line when they fit.",
         ["footer"], "footer, simple, small", group([group([d("site-title", level=0), PAGES, CREDIT], "gunnr-small-print", align="wide", layout=BETWEEN, gap=sp("30"))], "gunnr-footer-simple", align="full", layout=PAGE, pad={"top": sp("40"), "bottom": sp("40")}),
         extra="Block Types: core/template-part/footer")
 
