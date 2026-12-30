@@ -768,6 +768,7 @@
 
 .gunnr-panel-row > .gunnr-card-text {
 	flex: 1 1 min-content;
+	margin-block-start: 0;
 	min-width: 0;
 	overflow-wrap: break-word;
 }
