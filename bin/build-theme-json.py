@@ -449,6 +449,7 @@ theme = {
             "core/separator": {"color": {"text": c("line")}},
             "core/site-tagline": {"color": {"text": c("muted")}, "typography": SMALL},
             "core/site-title": {"typography": {"fontFamily": T("wordmark"), "fontWeight": T("wordmark-weight"), "textTransform": T("wordmark-case"), "letterSpacing": T("wordmark-tracking"), "fontSize": "2.5rem", "lineHeight": T("wordmark-leading")}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "none"}}}}},
+            "core/tab-list": {"typography": {"fontFamily": ff("sans")}},
             "core/table": {"typography": {"fontFamily": ff("sans"), "fontSize": "1rem", "lineHeight": "1.3"}},
             "core/term-count": META,
             "core/term-template": {"typography": SMALL},
