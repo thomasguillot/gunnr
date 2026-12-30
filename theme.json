@@ -113,6 +113,8 @@
 				"brandInk": "#ffffff",
 				"deep": "light-dark(#173f4d, #1b3f4b)",
 				"deepInk": "#ffffff",
+				"label": "var(--wp--preset--color--accent)",
+				"labelInk": "var(--wp--preset--color--accent-ink)",
 				"band": "light-dark(#17110f, #2c2325)",
 				"field": "light-dark(color-mix(in oklab, #17110f 62%, #ffffff), color-mix(in oklab, #f8f4f3 62%, #171213))"
 			},

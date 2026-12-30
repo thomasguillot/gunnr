@@ -137,6 +137,21 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A style can color its labels apart from its accent, and a section with a ground of its own still recolors them.
+	 */
+	public function test_labels_have_a_color_that_sections_replace() {
+		$label = wp_json_file_decode( get_theme_file_path( 'styles/blocks/text-label.json' ), array( 'associative' => true ) );
+		$this->assertSame( 'var(--wp--custom--color--label)', $label['styles']['color']['background'] );
+		$this->assertSame( 'var(--wp--custom--color--label-ink)', $label['styles']['color']['text'] );
+
+		foreach ( array( 'section-color', 'section-deep' ) as $section ) {
+			$css = wp_json_file_decode( get_theme_file_path( "styles/blocks/$section.json" ), array( 'associative' => true ) )['styles']['css'];
+			$this->assertStringContainsString( '--wp--custom--color--label:', $css, $section );
+			$this->assertStringContainsString( '--wp--custom--color--label-ink:', $css, $section );
+		}
+	}
+
+	/**
 	 * A palette changes the colors of any style, so it has to say which color scheme they are for.
 	 */
 	public function test_a_palette_brings_the_color_scheme_of_its_style() {

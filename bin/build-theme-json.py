@@ -84,6 +84,11 @@ TONES = {
 }
 
 
+# Labels and the short bars above section headings take the accent, except where a
+# style names a color and its text here, the same on the page and in reverse.
+LABELS = {}
+
+
 def ld(light, dark):
     return light if light == dark else f"light-dark({light}, {dark})"
 
@@ -135,7 +140,10 @@ def custom_color(style):
     def pick(k):
         return ld(light[k], dark[k])
 
+    label, label_ink = LABELS.get(style, (c("accent"), c("accent-ink")))
+
     return {"brand": pick("accent"), "brandInk": pick("accent-ink"), "deep": pick("deep"), "deepInk": pick("deep-ink"),
+            "label": label, "labelInk": label_ink,
             "band": ld(*pair(style, BANDS[style])),
             "field": ld("color-mix(in oklab, %s 62%%, %s)" % (light["ink"], light["base"]), "color-mix(in oklab, %s 62%%, %s)" % (dark["ink"], dark["base"]))}
 
@@ -519,7 +527,8 @@ def repaint(ground, text, muted=86):
     """Points the whole palette at one ground and one text color, so blocks inside need no rules of their own."""
     values = {"base": ground, "ink": text, "surface": mix(text, 10, ground), "muted": mix(text, muted, ground) if muted < 100 else text, "line": mix(text, 35, ground),
               "accent": text, "accent-ink": ground, "link": text, "spot": text, "spot-ink": ground}
-    return "&{" + "".join(f"--wp--preset--color--{k}:{v};" for k, v in values.items()) + f"--wp--custom--color--field:{mix(text, 70, ground)};" + "}"
+    own = {"field": mix(text, 70, ground), "label": text, "label-ink": ground}
+    return "&{" + "".join(f"--wp--preset--color--{k}:{v};" for k, v in values.items()) + "".join(f"--wp--custom--color--{k}:{v};" for k, v in own.items()) + "}"
 
 
 SECTION_PAD = {"padding": {"top": sp("70"), "bottom": sp("70"), "left": "var(--wp--style--root--padding-left)", "right": "var(--wp--style--root--padding-right)"}}
@@ -534,7 +543,7 @@ variation("section-paper", "Paper", "section-paper", GROUP, {"color": {"backgrou
 variation("group-box", "Box", "box", GROUP, {"border": {"color": "currentColor", "width": "2px", "style": "solid", "radius": custom("shape", "radius")}, "spacing": {"padding": {k: sp("40") for k in ("top", "bottom", "left", "right")}}})
 
 TEXT = ["core/paragraph", "core/post-terms", "core/heading"]
-variation("text-label", "Label", "label", TEXT, {"color": {"background": c("accent"), "text": c("accent-ink")}, "typography": {**LABEL}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}}})
+variation("text-label", "Label", "label", TEXT, {"color": {"background": custom("color", "label"), "text": custom("color", "label-ink")}, "typography": {**LABEL}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}}})
 variation("text-kicker", "Kicker", "kicker", TEXT, {"color": {"text": c("link")}, "typography": {**LABEL}, "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}}})
 variation("text-lead", "Lead", "lead", ["core/paragraph", "core/post-excerpt"], {"typography": {"fontSize": fs("lg"), "lineHeight": "1.35"}, "@mobile": {"typography": {"fontSize": fs("md")}}})
 variation("text-small", "Small Print", "small", ["core/paragraph", "core/list"], {"color": {"text": c("muted")}, "typography": SMALL})
