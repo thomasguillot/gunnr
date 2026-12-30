@@ -722,6 +722,12 @@ textarea {
 	.gunnr-wordmark {
 		--gunnr-widest: min(17rem, 25vw);
 	}
+
+	:root .gunnr-bar-row,
+	:root .gunnr-bar-row > .gunnr-tools,
+	:root .gunnr-tools > .wp-block-navigation .wp-block-navigation__container {
+		column-gap: clamp(0.5rem, calc(min(8vw, 6.5rem) - 5rem - max(0, var(--gunnr-letters, 6) - 8) * 1px), calc(1.5rem * min(1, var(--wp--custom--typography--head-scale))));
+	}
 }
 
 .gunnr-bar-row:has(.wc-block-mini-cart, .wp-block-woocommerce-customer-account) .wp-block-site-title {
