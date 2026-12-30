@@ -527,6 +527,26 @@ try {
 		'button, .button, .wp-element-button'
 	);
 	await pictures( 'The confirmation' );
+	const bigger = withScrollbar(
+		await chromium.launch( {
+			...SCROLLBAR,
+			args: [ '--blink-settings=defaultFontSize=32' ],
+		} )
+	);
+	const receipt = await bigger.newPage( {
+		storageState: await page.context().storageState(),
+		viewport: { width: 390, height: 900 },
+	} );
+	await receipt.goto( page.url(), { waitUntil: 'networkidle' } );
+	const spilled = await receipt.evaluate( tooWide );
+	check(
+		'The confirmation fits with text of 32 pixels, 390 wide',
+		( await receipt
+			.locator( '.wc-block-order-confirmation-totals__product' )
+			.count() ) > 0 && ! spilled.length,
+		spilled
+	);
+	await bigger.close();
 
 	const member = await signIn( browser );
 	await member.goto( urls.form, { waitUntil: 'networkidle' } );

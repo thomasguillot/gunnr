@@ -145,7 +145,7 @@
 :root .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
 	color: var(--wp--preset--color--link);
 	font-family: var(--wp--custom--typography--numeral);
-	font-size: clamp(2.75rem, 11vw, 4.5rem);
+	font-size: clamp(min(2.75rem, 15vw), 11vw, 4.5rem);
 	font-weight: var(--wp--custom--typography--numeral-weight);
 	letter-spacing: var(--wp--custom--typography--numeral-tracking);
 	line-height: var(--wp--custom--typography--numeral-leading);
@@ -1193,7 +1193,7 @@
 :root .wc-block-order-confirmation-totals table tfoot tr:last-child td {
 	color: var(--wp--preset--color--link);
 	font-family: var(--wp--custom--typography--numeral);
-	font-size: clamp(2.75rem, 11vw, 4.5rem);
+	font-size: clamp(min(2.75rem, 15vw), 11vw, 4.5rem);
 	font-weight: var(--wp--custom--typography--numeral-weight);
 	letter-spacing: var(--wp--custom--typography--numeral-tracking);
 	line-height: var(--wp--custom--typography--numeral-leading);
@@ -1279,5 +1279,33 @@
 
 	:root .wc-block-components-order-summary .wc-block-components-order-summary-item__total-price {
 		text-align: start;
+	}
+}
+
+@media (max-width: 18em) {
+
+	:root .wc-block-order-confirmation-totals table :is(tr, th, td) {
+		display: block;
+	}
+
+	:root .wc-block-order-confirmation-totals table :is(tbody, tfoot) th,
+	:root .wc-block-order-confirmation-totals table td.wc-block-order-confirmation-totals__product {
+		border: 0;
+		padding-block-end: 0;
+	}
+
+	:root .wc-block-order-confirmation-totals table td.wc-block-order-confirmation-totals__product {
+		height: auto;
+		padding-inline-start: 0;
+	}
+
+	:root .wc-block-order-confirmation-totals table :is(td.wc-block-order-confirmation-totals__total, tfoot td) {
+		text-align: start;
+	}
+
+	.wc-block-order-confirmation-totals .gunnr-order-picture {
+		inset: auto;
+		margin-block-end: 0.5rem;
+		position: relative;
 	}
 }
