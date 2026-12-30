@@ -42,6 +42,8 @@ Pictures are in full color in every style. Each style has a duotone preset calle
 
 A style sets the colors. To mix, pick the style first, then a palette (a style's colors alone) or a typeset (lettering alone). A palette has the name of the style it comes from. Each leaves the rest of the style alone.
 
+There are six typesets: Matchday, the lettering of the theme, which WordPress lists as Default, then Stadium, Fanzine, Numbers, Tabloid and Encore. [Styles](docs/styles.md#mix-your-own) says what each is good for.
+
 Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the page's colors turned around) and **Paper**. Everything inside follows.
 
 ### Add a style
@@ -57,13 +59,13 @@ In `bin/build-theme-json.py`:
 
 ### Change a typeface
 
-Headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text uses Faustina.
+In the lettering of the theme, headlines, labels, numerals and the interface use Mona Sans at two widths, from one pair of files. Reading text uses Faustina, in every typeset. The other typesets use Archivo, Bricolage Grotesque, Saira, Roboto Serif with Figtree, and Instrument Serif with Figtree.
 
-Everything that depends on a typeface is in `bin/build-theme-json.py`. The only other place that names a font is `gunnr_preload_font()` in `functions.php`.
+Everything that depends on a typeface is in `bin/build-theme-json.py`. No other file names a font.
 
-1. Put the files in `assets/fonts/` and change the entry in `FACES`. Keep its slug: `display`, `sans` or `text`.
-2. Set the weight, case, spacing and line height of headlines in `TYPE`. A typeset there that brings its own font files lists them under `faces`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline. `headRise` is how far capitals reach above the middle of their line, as a share of their size: it puts a headline at the height of the numeral beside it.
-3. Set labels, numerals, the article headline, the drop cap and the site title in `FACE_SETTINGS`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size. `numeralRise` is `headRise` for the figures.
+1. Put the files in `assets/fonts/` and change the entry in `FACES`, or in `SETS` for a typeset. Keep its slug: `display`, `sans`, `text` or `headline`.
+2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline. `headRise` is how far capitals reach above the middle of their line, as a share of their size: it puts a headline at the height of the numeral beside it.
+3. Set labels, numerals, the menu, the article headline, the drop cap and the site title in `FACE_SETTINGS`, or in the typeset's entry in `TYPE`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size. `numeralRise` is `headRise` for the figures.
 4. Run the script, and update the credits here and in `readme.txt`.
 
 ## Structure
@@ -90,7 +92,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. The only 
 
 `functions.php`, from top to bottom:
 
-- Loads the stylesheets and the font, and tells the stylesheet how long the site title is.
+- Loads the stylesheets and the font that headlines use, and tells the stylesheet how long the site title is.
 - Registers the pattern categories.
 - Picks the category of each front page row, and the stories in each list. The slugs that make a category an opinion or a long read section are in `gunnr_front_section()` and nowhere else.
 - Takes a default category that nobody has renamed off the stories in lists, and out of the footer. `gunnr_unnamed_category()` tells which one that is.
@@ -269,7 +271,7 @@ They run in your browser, and nothing is saved to a server. `blueprint.json` at 
 
 ## Credits
 
-Mona Sans and Faustina are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme.
+Mona Sans, Faustina, Archivo, Bricolage Grotesque, Saira, Roboto Serif, Instrument Serif and Figtree are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme.
 
 ## License
 

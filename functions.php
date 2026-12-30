@@ -177,9 +177,41 @@ if ( ! function_exists( 'gunnr_enqueue_styles' ) ) :
 endif;
 add_action( 'wp_enqueue_scripts', 'gunnr_enqueue_styles' );
 
+if ( ! function_exists( 'gunnr_headline_file' ) ) :
+	/**
+	 * Finds the font file that headlines use, so that it follows the typeset.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @return string Address of the file, or an empty string when the typeface is not one of the theme.
+	 */
+	function gunnr_headline_file() {
+		$head     = wp_get_global_settings( array( 'custom', 'typography', 'head' ) );
+		$families = wp_get_global_settings( array( 'typography', 'fontFamilies', 'theme' ) );
+		if ( ! is_string( $head ) || ! is_array( $families ) || ! preg_match( '/--font-family--([a-z0-9-]+)/', $head, $found ) ) {
+			return '';
+		}
+
+		foreach ( $families as $family ) {
+			if ( ( $family['slug'] ?? '' ) !== $found[1] ) {
+				continue;
+			}
+			foreach ( $family['fontFace'] ?? array() as $face ) {
+				$file = ( (array) ( $face['src'] ?? '' ) )[0];
+				// The first upright file is the one for Latin letters.
+				if ( 'normal' === ( $face['fontStyle'] ?? 'normal' ) && str_starts_with( $file, 'file:./' ) ) {
+					return get_theme_file_uri( substr( $file, strlen( 'file:./' ) ) );
+				}
+			}
+		}
+
+		return '';
+	}
+endif;
+
 if ( ! function_exists( 'gunnr_preload_font' ) ) :
 	/**
-	 * Preloads the font of the site title, the menu and most headlines.
+	 * Preloads the font of the headlines.
 	 *
 	 * @since Gunnr 1.0.0
 	 *
@@ -187,12 +219,15 @@ if ( ! function_exists( 'gunnr_preload_font' ) ) :
 	 * @return array Resources to preload.
 	 */
 	function gunnr_preload_font( $resources ) {
-		$resources[] = array(
-			'href'        => get_theme_file_uri( 'assets/fonts/mona-sans/mona-sans-latin-wdth-normal.woff2' ),
-			'as'          => 'font',
-			'type'        => 'font/woff2',
-			'crossorigin' => 'anonymous',
-		);
+		$file = gunnr_headline_file();
+		if ( $file ) {
+			$resources[] = array(
+				'href'        => $file,
+				'as'          => 'font',
+				'type'        => 'font/woff2',
+				'crossorigin' => 'anonymous',
+			);
+		}
 
 		return $resources;
 	}

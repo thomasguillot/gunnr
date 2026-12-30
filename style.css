@@ -3,7 +3,7 @@ Theme Name: Gunnr
 Theme URI: https://gunnr.space.fast
 Author: Thomas Guillot
 Author URI: https://profiles.wordpress.org/thomasguillot/
-Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings, and for whole pages to subscribe or announce an event. It suits any subject: city news, food, music, travel or sport. With WooCommerce, it has a shop in the same look. Four styles set the colors.
+Description: A magazine and blog theme with strong headlines and confident color. Lead stories, section fronts, long reads and numbered lists that fill themselves, with patterns for reviews, interviews, timelines and listings, and for whole pages to subscribe or announce an event. It suits any subject: city news, food, music, travel or sport. With WooCommerce, it has a shop in the same look. Four styles set the colors, and six typesets set the lettering.
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
@@ -702,7 +702,7 @@ textarea {
 .gunnr-wordmark .wp-block-site-title {
 	--gunnr-line: calc(100vw - var(--gunnr-edge) * 2 - min(2rem, 10vw));
 	--gunnr-room: min(var(--gunnr-widest, 17rem), 100vw - var(--gunnr-edge) * 2 - 10rem);
-	font-size: max(0.375rem, min(clamp(1.125rem, var(--gunnr-room) / (var(--gunnr-letters, 6) * var(--gunnr-advance)), 3rem), var(--gunnr-line) / (var(--gunnr-word, 6) * var(--gunnr-advance))));
+	font-size: max(0.375rem, min(clamp(var(--wp--custom--typography--wordmark-floor), var(--gunnr-room) / (var(--gunnr-letters, 6) * var(--gunnr-advance)), 3rem), var(--gunnr-line) / (var(--gunnr-word, 6) * var(--gunnr-advance))));
 	line-height: var(--wp--custom--typography--wordmark-leading);
 	text-wrap: balance;
 }

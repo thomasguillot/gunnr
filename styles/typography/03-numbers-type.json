@@ -1,0 +1,192 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Numbers",
+	"settings": {
+		"custom": {
+			"typography": {
+				"display": "var(--wp--preset--font-family--headline)",
+				"displayWeight": "850",
+				"displayCase": "uppercase",
+				"displayTracking": "-0.005em",
+				"displayLeading": "0.94",
+				"displayScale": "1",
+				"highlightLeading": "1.14",
+				"head": "var(--wp--preset--font-family--headline)",
+				"headWeight": "750",
+				"headRise": "0.340",
+				"headCase": "none",
+				"headTracking": "0em",
+				"headLeading": "1.04",
+				"headScale": "1.04",
+				"text": "var(--wp--preset--font-family--text)",
+				"textSize": "1.25rem",
+				"textLeading": "1.58",
+				"labelTracking": "0.03em",
+				"numeral": "var(--wp--preset--font-family--headline)",
+				"numeralWeight": "850",
+				"numeralRise": "0.340",
+				"numeralTracking": "-0.01em",
+				"rankSize": "4rem",
+				"rankColumn": "3.25rem",
+				"wordmark": "var(--wp--preset--font-family--headline)",
+				"wordmarkWeight": "900",
+				"wordmarkCase": "uppercase",
+				"wordmarkTracking": "0em",
+				"wordmarkLeading": "0.9",
+				"wordmarkAdvance": "0.45",
+				"menu": "var(--wp--preset--font-family--headline)",
+				"menuSize": "1.25rem",
+				"menuWeight": "750",
+				"menuTracking": "0.01em",
+				"titleLeading": "0.98",
+				"dropCap": "5.93em",
+				"dropCapLeading": "0.76"
+			}
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Saira Condensed",
+					"slug": "headline",
+					"fontFamily": "\"Saira Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Saira Condensed",
+							"fontStyle": "normal",
+							"fontWeight": "700 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215",
+							"src": [
+								"file:./assets/fonts/saira/saira-latin-condensed-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Saira Condensed",
+							"fontStyle": "normal",
+							"fontWeight": "700 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113",
+							"src": [
+								"file:./assets/fonts/saira/saira-latin-ext-condensed-wght-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Saira",
+					"slug": "display",
+					"fontFamily": "\"Saira\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Saira",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215",
+							"src": [
+								"file:./assets/fonts/saira/saira-latin-text-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Saira",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113",
+							"src": [
+								"file:./assets/fonts/saira/saira-latin-ext-text-wght-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Saira Text",
+					"slug": "sans",
+					"fontFamily": "\"Saira\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Saira",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215",
+							"src": [
+								"file:./assets/fonts/saira/saira-latin-text-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Saira",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113",
+							"src": [
+								"file:./assets/fonts/saira/saira-latin-ext-text-wght-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Faustina",
+					"slug": "text",
+					"fontFamily": "Faustina, \"Iowan Old Style\", Charter, Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Faustina",
+							"fontStyle": "normal",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215",
+							"src": [
+								"file:./assets/fonts/faustina/faustina-latin-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Faustina",
+							"fontStyle": "normal",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113",
+							"src": [
+								"file:./assets/fonts/faustina/faustina-latin-ext-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Faustina",
+							"fontStyle": "italic",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215",
+							"src": [
+								"file:./assets/fonts/faustina/faustina-latin-wght-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Faustina",
+							"fontStyle": "italic",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113",
+							"src": [
+								"file:./assets/fonts/faustina/faustina-latin-ext-wght-italic.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--text)"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--headline)"
+				}
+			}
+		}
+	}
+}

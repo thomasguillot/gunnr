@@ -118,6 +118,61 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Every typeset brings files that are in the theme.
+	 */
+	public function test_every_typeset_has_its_font_files() {
+		$files = array_merge( array( get_theme_file_path( 'theme.json' ) ), glob( get_theme_file_path( 'styles/typography/*.json' ) ) );
+		foreach ( $files as $file ) {
+			foreach ( wp_json_file_decode( $file, array( 'associative' => true ) )['settings']['typography']['fontFamilies'] as $family ) {
+				foreach ( array_merge( ...array_column( $family['fontFace'], 'src' ) ) as $source ) {
+					$this->assertFileExists( get_theme_file_path( str_replace( 'file:./', '', $source ) ), basename( $file ) );
+				}
+			}
+		}
+	}
+
+	/**
+	 * The file that is loaded early is the one for headlines in the typeset, and again the theme's own after it.
+	 */
+	public function test_the_preload_follows_the_typeset() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$saved    = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+		$typesets = array_column( WP_Theme_JSON_Resolver::get_style_variations(), null, 'title' );
+		$files    = array(
+			'Stadium' => 'archivo/archivo-latin-wide-wght-normal.woff2',
+			'Fanzine' => 'bricolage-grotesque/bricolage-grotesque-latin-condensed-wght-normal.woff2',
+			'Numbers' => 'saira/saira-latin-condensed-wght-normal.woff2',
+			'Tabloid' => 'roboto-serif/roboto-serif-latin-condensed-wght-normal.woff2',
+			'Encore'  => 'instrument-serif/instrument-serif-latin-400-normal.woff2',
+			'Default' => 'mona-sans/mona-sans-latin-wdth-normal.woff2',
+		);
+
+		foreach ( $files as $title => $file ) {
+			$typeset = array_intersect_key( $typesets[ $title ] ?? array(), array_flip( array( 'settings', 'styles' ) ) );
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $saved['ID'],
+						'post_content' => wp_json_encode(
+							$typeset + array(
+								'version' => 3,
+								'isGlobalStylesUserThemeJSON' => true,
+							)
+						),
+					)
+				)
+			);
+			wp_clean_theme_json_cache();
+
+			$this->assertSame(
+				array( get_theme_file_uri( "assets/fonts/$file" ) ),
+				array_column( gunnr_preload_font( array() ), 'href' ),
+				$title
+			);
+		}
+	}
+
+	/**
 	 * Pictures are in full color until somebody picks a filter in the Site Editor.
 	 */
 	public function test_nothing_filters_a_picture() {

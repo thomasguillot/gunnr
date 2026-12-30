@@ -26,7 +26,7 @@
 }
 
 .gunnr-member > .gunnr-figure {
-	font-size: 7rem;
+	font-size: min(7rem, calc(var(--wp--custom--typography--rank-size) * 1.87));
 }
 
 .gunnr-member > :is(.gunnr-initials, .wp-block-avatar, .wp-block-image) {
@@ -54,7 +54,7 @@
 }
 
 .gunnr-years .gunnr-figure {
-	font-size: 3.75rem;
+	font-size: min(3.75rem, calc(var(--wp--custom--typography--rank-size) * 1.1));
 }
 
 .gunnr-page-part .gunnr-keys .gunnr-figure {
@@ -424,7 +424,7 @@
 
 	.gunnr-member > .gunnr-figure {
 		align-self: end;
-		font-size: 5rem;
+		font-size: min(5rem, calc(var(--wp--custom--typography--rank-size) * 1.35));
 		grid-area: 1 / 2;
 	}
 

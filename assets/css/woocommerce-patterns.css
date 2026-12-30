@@ -753,7 +753,7 @@
 
 .gunnr-figure.gunnr-discount {
 	color: inherit;
-	font-size: clamp(7rem, 20vw, 17rem);
+	font-size: calc(clamp(min(7rem, 28vw), 20vw, 17rem) * min(1, var(--wp--custom--typography--head-scale)));
 	line-height: 0.85;
 	margin-inline-start: -0.03em;
 	white-space: nowrap;

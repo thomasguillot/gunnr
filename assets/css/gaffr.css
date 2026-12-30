@@ -74,7 +74,7 @@
 
 .wp-block-gaffr-scoreboard {
 	--gaffr-font-size-score: clamp(3.5rem, 18cqi, 8rem);
-	--gaffr-font-size-team: clamp(1.25rem, 5cqi, 2.25rem);
+	--gaffr-font-size-team: calc(clamp(1.25rem, 5cqi, 2.25rem) * min(1, var(--wp--custom--typography--head-scale)));
 }
 
 :is(.gaffr-chip--yellow-card, .gaffr-chip--second-yellow-card, .gaffr-chip--red-card) {

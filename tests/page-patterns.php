@@ -23,6 +23,24 @@ if ( isset( $args[1] ) && 'style' === $args[0] ) {
 	wp_set_current_user( 1 );
 	gunnr_demo_style( $args[1] );
 	delete_option( 'gunnr_demo_before' );
+	// A typeset on top, saved as the Site Editor saves it.
+	if ( isset( $args[2] ) ) {
+		$typeset = wp_list_filter( WP_Theme_JSON_Resolver::get_style_variations(), array( 'title' => ucfirst( $args[2] ) ) );
+		if ( ! $typeset ) {
+			WP_CLI::error( 'No such typeset: ' . $args[2] );
+		}
+		$saved = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+		$json  = array_replace_recursive( json_decode( $saved['post_content'], true ), array_diff_key( reset( $typeset ), array( 'title' => true ) ) );
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $saved['ID'],
+					'post_content' => wp_json_encode( $json ),
+				)
+			)
+		);
+		wp_clean_theme_json_cache();
+	}
 	return;
 }
 

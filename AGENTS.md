@@ -9,7 +9,7 @@ Gunnr is a WordPress block theme for magazines and blogs, with an optional shop.
 | Word on the screen | In code | What it is |
 | --- | --- | --- |
 | Style: Home, Away, Third, Goalkeeper | `theme.json`, `styles/*.json` | A whole look, named like the kits of a team. Home is the default, and WordPress lists it as Default |
-| Palette, typeset | `styles/colors/`, `styles/typography/` | The colors or the lettering of a style alone |
+| Palette, typeset | `styles/colors/`, `styles/typography/` | The colors or the lettering alone. The typesets are Matchday (the Default, with no file), Stadium, Fanzine, Numbers, Tabloid and Encore |
 | Color, Deep, Ink, Paper | `section-*` | Section styles of the Group block |
 | Print | `print` | The duotone preset of each style. No style applies it: pictures are in full color |
 | Gunnr, Gunnr Pages, Gunnr Story Parts, Gunnr Shop | `gunnr`, `gunnr-pages`, `gunnr-story-parts`, `gunnr-shop` | The groups of patterns. The last one is there with WooCommerce only |
@@ -78,7 +78,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:php` | PHPUnit, without and with WooCommerce |
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
-| `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, the full pages in every style, and all of the magazine with larger text in the browser and a scrollbar that takes room, as on Windows |
+| `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, the full pages in every style, all of the magazine with larger text in the browser and a scrollbar that takes room, as on Windows, and every typeset |
 | `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, every filter in both designs, also by keyboard, a purchase, the shop patterns with 0 to 240 products, and larger text in the browser. The scrollbar takes room, as on Windows |
 | `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, and on the menu, the search, the filters and the cart when they are open, in all four styles, at 1280, 390 and 320 pixels. Takes four to five minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
@@ -131,7 +131,8 @@ File names in `styles/` may change. The slug inside may not.
 
 These are on purpose. Open an issue before you change one.
 
-- **Four styles, named after kits.** Each is a set of colors, with one lettering, one shape and no textures. There are no pairs for day and night: Away and Goalkeeper are dark, and the section style Ink turns the colors of any style around.
+- **Four styles, named after kits.** Each is a set of colors, with one lettering, one shape and no textures. Other lettering is a typeset, never part of a style. There are no pairs for day and night: Away and Goalkeeper are dark, and the section style Ink turns the colors of any style around.
+- **Matchday has no file in `styles/typography/`.** WordPress already lists `theme.json` as Default, and a file would show the same lettering twice.
 - **The shop patterns are in Gunnr Shop only**, and in no other group of Gunnr. A magazine without a shop does not see them.
 - **Full pages and shop home pages bring their main heading.** The title of the page then hides by itself, and nobody has to pick a template.
 - **One design for the lists of all shops.** The second design, with the filters beside the list, is for hundreds of products. People pick it under **Design** in the editor, and it never shows by itself.

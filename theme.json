@@ -152,6 +152,12 @@
 				"wordmarkTracking": "-0.02em",
 				"wordmarkLeading": "0.86",
 				"wordmarkAdvance": "0.5",
+				"wordmarkFloor": "1.125rem",
+				"menu": "var(--wp--preset--font-family--display)",
+				"menuSize": "1.1875rem",
+				"menuWeight": "700",
+				"menuTracking": "0",
+				"rankColumn": "3.75rem",
 				"titleLeading": "0.98",
 				"dropCap": "5.6em",
 				"dropCapLeading": "0.76",
@@ -842,11 +848,11 @@
 			},
 			"core/navigation": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--display)",
-					"fontSize": "1.1875rem",
-					"fontWeight": "700",
+					"fontFamily": "var(--wp--custom--typography--menu)",
+					"fontSize": "var(--wp--custom--typography--menu-size)",
+					"fontWeight": "var(--wp--custom--typography--menu-weight)",
 					"lineHeight": "1.2",
-					"letterSpacing": "0"
+					"letterSpacing": "var(--wp--custom--typography--menu-tracking)"
 				},
 				"elements": {
 					"link": {

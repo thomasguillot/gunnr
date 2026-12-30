@@ -1,6 +1,6 @@
 # Styles
 
-Four styles, named like the kits of a team: Home, Away, Third and Goalkeeper. A style sets the colors. All of them have the same lettering, square corners and rules.
+Four styles, named like the kits of a team: Home, Away, Third and Goalkeeper. A style sets the colors. All of them have the same square corners and rules, and start with the same lettering. Six typesets change that.
 
 This page is for site owners. After it, you can pick a style, mix two of them and color a part of a page.
 
@@ -42,6 +42,19 @@ Pick the style first. Then change one part of it:
 - A **typeset** changes the lettering and leaves the rest alone. It is under **Typography**, **Typesets**.
 
 A palette has the name of the style it comes from.
+
+A typeset works with every style and palette. Reading text is in Faustina in all of them.
+
+| Typeset | Headlines | Menu and labels | Good for |
+| --- | --- | --- | --- |
+| Matchday, listed as **Default** | Mona Sans, narrow | Mona Sans | Sport and news. Long headlines fit |
+| **Stadium** | Archivo, wide | Archivo | Short, loud headlines, such as for events |
+| **Fanzine** | Bricolage Grotesque, narrow | Bricolage Grotesque | Music, culture and clubs |
+| **Numbers** | Saira, very narrow | Saira, the menu narrow too | Results, rankings and long headlines |
+| **Tabloid** | Roboto Serif, narrow | Figtree | A newspaper with a serif |
+| **Encore** | Instrument Serif | Figtree | Arts, food and long reads |
+
+To go back to Matchday, click **Default** in the list of typesets.
 
 For the colors of Home, pick the **Home** palette. **Default** is something else: on Away and Goalkeeper it shows Home’s colors turned around. The small pictures in the list of palettes can show a dark palette in its light colors. On your site it is dark.
 

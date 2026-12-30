@@ -13,9 +13,9 @@ How the choices split, so that they can be combined in the Site Editor:
 
 Home is the default, in theme.json. The other styles are files in styles/.
 
-To change a typeface, edit FACES (the files), TYPE (weight, spacing and line
-height of headlines) and FACE_SETTINGS (labels, numerals and the site title). Only
-gunnr_preload_font() in functions.php names a font file as well.
+To change a typeface, edit FACES and SETS (the files), TYPE (weight, spacing and
+line height of headlines) and FACE_SETTINGS (labels, numerals, the menu and the
+site title). No other file names a font.
 
 Every color holds two values in light-dark(): the one of the page, and its
 reverse. The Ink section style turns a section to the reverse colors.
@@ -152,30 +152,17 @@ def custom_color(style):
 SHAPE = {"radius": "0px", "control": "0px", "field": "0px", "labelRadius": "0px", "rule": "3px", "bar": "8px"}
 
 # Values that depend on the typefaces, for everything but headlines. "wordmarkAdvance" is
-# the width of an average letter of the site title, as a share of its size.
+# the width of an average letter of the site title, as a share of its size, and
+# "wordmarkFloor" the size below which a long title takes another line instead.
+# "rankColumn" is the room for a rank of two digits.
 FACE_SETTINGS = {
     "labelWeight": "800", "labelCase": "uppercase", "labelTracking": "0.02em",
     "numeral": ff("display"), "numeralWeight": "850", "numeralLeading": "0.86", "numeralRise": "0.336", "numeralTracking": "-0.03em", "rankSize": "3.75rem",
-    "wordmark": ff("display"), "wordmarkWeight": "900", "wordmarkCase": "uppercase", "wordmarkTracking": "-0.02em", "wordmarkLeading": "0.86", "wordmarkAdvance": "0.5",
+    "wordmark": ff("display"), "wordmarkWeight": "900", "wordmarkCase": "uppercase", "wordmarkTracking": "-0.02em", "wordmarkLeading": "0.86", "wordmarkAdvance": "0.5", "wordmarkFloor": "1.125rem",
+    "menu": ff("display"), "menuSize": "1.1875rem", "menuWeight": "700", "menuTracking": "0",
+    "rankColumn": "3.75rem",
     "titleLeading": "0.98", "dropCap": "5.6em", "dropCapLeading": "0.76",
 }
-
-# The lettering of every style, and the typesets of the Styles panel. A typeset that
-# brings its own font files gives its own list of families under "faces".
-TYPE = {
-    "home": {
-        "title": "Home",
-        "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
-        "displayScale": "1", "highlightLeading": "1.12",
-        "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
-        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
-    },
-}
-
-
-def type_settings(name):
-    return {key: value for key, value in TYPE[name].items() if key not in ("title", "faces")}
-
 
 LATIN = "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
 LATIN_EXT = "U+100-130,U+132-151,U+154-17F,U+18E-18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2C7,U+2DD,U+1E08-1E9E,U+1EF2-1EF9,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113"
@@ -208,6 +195,103 @@ FACES = [
      "fontFamily": "Faustina, \"Iowan Old Style\", Charter, Georgia, serif",
      "fontFace": faces("Faustina", "faustina", "300 800", italic=True)},
 ]
+
+
+def cut(name, slug, family, fallback, folder, axis, weight):
+    return {"name": name, "slug": slug, "fontFamily": f"\"{family}\", {fallback}", "fontFace": faces(family, folder, weight, axis=axis)}
+
+
+def ui(name, folder, axis, weight):
+    fallback = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+    return [cut(name, "display", name, fallback, folder, axis, weight), cut(name + " Text", "sans", name, fallback, folder, axis, weight)]
+
+
+FAUSTINA = FACES[2]
+
+# "display" sets labels and buttons, "headline" headlines, numerals and the site title.
+SETS = {
+    "stadium": [cut("Archivo Expanded", "headline", "Archivo Expanded", '"Arial Black", Arial, sans-serif', "archivo", "wide-wght", "700 900"),
+        *ui("Archivo", "archivo", "text-wght", "400 800"), FAUSTINA],
+    "fanzine": [cut("Bricolage Grotesque Condensed", "headline", "Bricolage Grotesque Condensed", '"Arial Narrow", "Roboto Condensed", sans-serif', "bricolage-grotesque", "condensed-wght", "650 800"),
+        *ui("Bricolage Grotesque", "bricolage-grotesque", "text-wght", "400 800"), FAUSTINA],
+    "numbers": [cut("Saira Condensed", "headline", "Saira Condensed", '"Arial Narrow", "Roboto Condensed", sans-serif', "saira", "condensed-wght", "700 900"),
+        *ui("Saira", "saira", "text-wght", "400 800"), FAUSTINA],
+    "tabloid": [cut("Roboto Serif Condensed", "headline", "Roboto Serif Condensed", 'Georgia, serif', "roboto-serif", "condensed-wght", "750 850"),
+        *ui("Figtree", "figtree", "wght", "400 800"), FAUSTINA],
+    "encore": [cut("Instrument Serif", "headline", "Instrument Serif", '"Iowan Old Style", Charter, Georgia, serif', "instrument-serif", "400", "400"),
+        *ui("Figtree", "figtree", "wght", "400 800"), FAUSTINA],
+}
+
+# The lettering of the theme, Matchday, which the Styles panel lists as Default, and
+# the other typesets. A typeset brings its own list of families under "faces".
+TYPE = {
+    "matchday": {
+        "display": ff("display"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.012em", "displayLeading": "0.92",
+        "displayScale": "1", "highlightLeading": "1.12",
+        "head": ff("display"), "headWeight": "800", "headRise": "0.344", "headCase": "none", "headTracking": "-0.012em", "headLeading": "1.02", "headScale": "1",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+    },
+    "stadium": {
+        "title": "Stadium", "faces": SETS["stadium"],
+        "display": ff("headline"), "displayWeight": "850", "displayCase": "none", "displayTracking": "-0.045em", "displayLeading": "0.98",
+        "displayScale": "0.66", "highlightLeading": "1.2",
+        "head": ff("headline"), "headWeight": "750", "headRise": "0.354", "headCase": "none", "headTracking": "-0.03em", "headLeading": "1.08", "headScale": "0.76",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+        "numeral": ff("display"), "numeralWeight": "800", "numeralRise": "0.357", "numeralTracking": "-0.02em", "rankSize": "3rem", "rankColumn": "3.875rem",
+        "wordmark": ff("headline"), "wordmarkWeight": "900", "wordmarkCase": "none", "wordmarkTracking": "-0.045em", "wordmarkLeading": "0.95", "wordmarkAdvance": "0.86", "wordmarkFloor": "0.875rem",
+        "menu": ff("display"), "menuSize": "0.8125rem", "menuWeight": "700", "menuTracking": "-0.015em",
+        "titleLeading": "1.04", "dropCap": "5.95em", "dropCapLeading": "0.8",
+    },
+    "fanzine": {
+        "title": "Fanzine", "faces": SETS["fanzine"],
+        "display": ff("headline"), "displayWeight": "800", "displayCase": "none", "displayTracking": "-0.008em", "displayLeading": "0.96",
+        "displayScale": "0.82", "highlightLeading": "1.18",
+        "head": ff("headline"), "headWeight": "750", "headRise": "0.330", "headCase": "none", "headTracking": "-0.005em", "headLeading": "1.06", "headScale": "0.9",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+        "numeral": ff("headline"), "numeralWeight": "800", "numeralRise": "0.330", "numeralTracking": "-0.02em", "rankSize": "3.75rem", "rankColumn": "4rem",
+        "wordmark": ff("headline"), "wordmarkWeight": "800", "wordmarkCase": "none", "wordmarkTracking": "-0.025em", "wordmarkLeading": "0.95", "wordmarkAdvance": "0.52",
+        "menu": ff("display"), "menuSize": "0.875rem", "menuWeight": "700", "menuTracking": "-0.01em",
+        "titleLeading": "1", "dropCap": "6.19em", "dropCapLeading": "0.74",
+    },
+    "numbers": {
+        "title": "Numbers", "faces": SETS["numbers"],
+        "display": ff("headline"), "displayWeight": "850", "displayCase": "uppercase", "displayTracking": "-0.005em", "displayLeading": "0.94",
+        "displayScale": "1", "highlightLeading": "1.14",
+        "head": ff("headline"), "headWeight": "750", "headRise": "0.340", "headCase": "none", "headTracking": "0em", "headLeading": "1.04", "headScale": "1.04",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+        "labelTracking": "0.03em",
+        "numeral": ff("headline"), "numeralWeight": "850", "numeralRise": "0.340", "numeralTracking": "-0.01em", "rankSize": "4rem", "rankColumn": "3.25rem",
+        "wordmark": ff("headline"), "wordmarkWeight": "900", "wordmarkCase": "uppercase", "wordmarkTracking": "0em", "wordmarkLeading": "0.9", "wordmarkAdvance": "0.45",
+        "menu": ff("headline"), "menuSize": "1.25rem", "menuWeight": "750", "menuTracking": "0.01em",
+        "titleLeading": "0.98", "dropCap": "5.93em", "dropCapLeading": "0.76",
+    },
+    "tabloid": {
+        "title": "Tabloid", "faces": SETS["tabloid"],
+        "display": ff("headline"), "displayWeight": "850", "displayCase": "none", "displayTracking": "-0.02em", "displayLeading": "0.98",
+        "displayScale": "0.9", "highlightLeading": "1.16",
+        "head": ff("headline"), "headWeight": "750", "headRise": "0.368", "headCase": "none", "headTracking": "-0.01em", "headLeading": "1.06", "headScale": "0.92",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+        "numeral": ff("headline"), "numeralWeight": "850", "numeralRise": "0.368", "numeralTracking": "-0.02em", "rankSize": "3rem", "rankColumn": "3.25rem",
+        "wordmark": ff("headline"), "wordmarkWeight": "850", "wordmarkCase": "none", "wordmarkTracking": "-0.02em", "wordmarkLeading": "0.95", "wordmarkAdvance": "0.68",
+        "menu": ff("display"), "menuSize": "0.875rem", "menuWeight": "700", "menuTracking": "-0.01em",
+        "titleLeading": "1.02", "dropCap": "5.75em", "dropCapLeading": "0.82",
+    },
+    "encore": {
+        "title": "Encore", "faces": SETS["encore"],
+        "display": ff("headline"), "displayWeight": "400", "displayCase": "none", "displayTracking": "-0.015em", "displayLeading": "0.94",
+        "displayScale": "1.12", "highlightLeading": "1.12",
+        "head": ff("headline"), "headWeight": "400", "headRise": "0.380", "headCase": "none", "headTracking": "-0.005em", "headLeading": "1.02", "headScale": "1.14",
+        "text": ff("text"), "textSize": "1.25rem", "textLeading": "1.58",
+        "numeral": ff("headline"), "numeralWeight": "400", "numeralRise": "0.404", "numeralTracking": "-0.01em", "rankSize": "4.5rem", "rankColumn": "4.25rem",
+        "wordmark": ff("headline"), "wordmarkWeight": "400", "wordmarkCase": "none", "wordmarkTracking": "-0.015em", "wordmarkLeading": "0.95", "wordmarkAdvance": "0.47",
+        "menu": ff("display"), "menuSize": "0.875rem", "menuWeight": "700", "menuTracking": "-0.01em",
+        "titleLeading": "0.98", "dropCap": "5.67em", "dropCapLeading": "0.86",
+    },
+}
+
+
+def type_settings(name):
+    return {key: value for key, value in TYPE[name].items() if key not in ("title", "faces")}
 
 
 def size(name, slug, low, high=None):
@@ -295,7 +379,7 @@ theme = {
             "color": custom_color("home"),
             "motion": MOTION,
             "shape": SHAPE,
-            "typography": {**FACE_SETTINGS, **type_settings("home")},
+            "typography": {**FACE_SETTINGS, **type_settings("matchday")},
         },
         "layout": {"contentSize": "42rem", "wideSize": "80rem"},
         "shadow": {"defaultPresets": False},
@@ -386,7 +470,7 @@ theme = {
             "core/details": {"typography": {"fontSize": "1.125rem"}},
             "core/latest-posts": {"typography": SMALL},
             "core/navigation": {
-                "typography": {"fontFamily": ff("display"), "fontSize": "1.1875rem", "fontWeight": "700", "lineHeight": "1.2", "letterSpacing": "0"},
+                "typography": {"fontFamily": T("menu"), "fontSize": T("menu-size"), "fontWeight": T("menu-weight"), "lineHeight": "1.2", "letterSpacing": T("menu-tracking")},
                 "elements": {"link": {**PLAIN_LINK, ":hover": {"typography": {"textDecoration": "underline"}}}},
             },
             "core/post-author-biography": {"typography": {"fontSize": "1.125rem", "lineHeight": "1.45"}},
@@ -476,10 +560,12 @@ for i, (style, k) in enumerate(STYLES.items(), 1):
                        "custom": {"color": {**custom_color(style), "scheme": scheme, "schemeInverse": other}}},
           "styles": {"color": text}})
 
-# A typeset has the name of a style, like a palette, so there is one set of names to learn.
-for i, (name, t) in enumerate(TYPE.items(), 1):
+# Matchday has no file: it is theme.json, and a file would list it a second time.
+others = [name for name in TYPE if name != "matchday"]
+for i, name in enumerate(others, 1):
+    t = TYPE[name]
     write(f"styles/typography/{i:02d}-{name}-type.json", {"$schema": SCHEMA, "version": 3, "title": t["title"],
-          "settings": {"custom": {"typography": type_settings(name)}, "typography": {"fontFamilies": t.get("faces", FACES)}},
+          "settings": {"custom": {"typography": type_settings(name)}, "typography": {"fontFamilies": t["faces"]}},
           # The preview in the Styles panel reads the families from this file alone, by the names of their presets.
           "styles": {"typography": {"fontFamily": t["text"]}, "elements": {"heading": {"typography": {"fontFamily": t["head"]}}}}})
 

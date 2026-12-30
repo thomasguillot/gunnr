@@ -8,7 +8,6 @@
  */
 
 /* eslint-disable no-console -- command-line script. */
-import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { serve, signIn, SITE, wp } from './site.mjs';
@@ -192,42 +191,6 @@ function categoryLinks() {
 		} );
 }
 
-// Runs in the browser. How far the first title in the numbered list starts below its numeral, in one type option.
-async function belowNumeral( typography ) {
-	for ( const [ key, value ] of Object.entries( typography ) ) {
-		const name = key.replace( /([a-z])([A-Z])/g, '$1-$2' ).toLowerCase();
-		document.documentElement.style.setProperty(
-			`--wp--custom--typography--${ name }`,
-			value
-		);
-	}
-	const item = document.querySelector( '.gunnr-numbered > li' );
-	const title = item.querySelector( '.wp-block-post-title' );
-	const context = document.createElement( 'canvas' ).getContext( '2d' );
-	const top = async ( style, text ) => {
-		context.font = `${ style.fontWeight } 1000px ${ style.fontFamily }`;
-		await document.fonts.load( context.font );
-		const metrics = context.measureText( text );
-		const middle =
-			( metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent ) /
-			2;
-		return (
-			parseFloat( style.lineHeight ) / 2 +
-			( ( middle - metrics.actualBoundingBoxAscent ) / 1000 ) *
-				parseFloat( style.fontSize )
-		);
-	};
-	const start =
-		item.getBoundingClientRect().top +
-		parseFloat( window.getComputedStyle( item ).paddingTop );
-	return (
-		title.getBoundingClientRect().top -
-		start +
-		( await top( window.getComputedStyle( title ), 'H' ) ) -
-		( await top( window.getComputedStyle( item, '::before' ), '1' ) )
-	);
-}
-
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const browser = await chromium.launch();
@@ -374,21 +337,6 @@ try {
 			`Category links in the ${ kind } style are large enough to tap`,
 			found.length > 0 && found.every( ( { tappable } ) => tappable ),
 			JSON.stringify( found )
-		);
-	}
-	const types = path.join( import.meta.dirname, '../styles/typography' );
-	for ( const file of fs.readdirSync( types ) ) {
-		const { title, settings } = JSON.parse(
-			fs.readFileSync( path.join( types, file ), 'utf8' )
-		);
-		const offset = await front.evaluate(
-			belowNumeral,
-			settings.custom.typography
-		);
-		check(
-			`Titles start at the height of their numeral, type of ${ title }`,
-			Math.abs( offset ) < 1,
-			offset
 		);
 	}
 	for ( const direction of [ 'ltr', 'rtl' ] ) {

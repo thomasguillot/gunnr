@@ -19,7 +19,7 @@ Under Appearance, Editor, Styles:
 
 * Four styles: Home, Away, Third and Goalkeeper. A style sets the colors.
 * Palettes: the colors of each style on their own, to mix with another style.
-* Typesets: the lettering on its own.
+* Typesets: the lettering on its own. Matchday (Mona Sans), which is the Default, for sport and news. Stadium (Archivo) for short, loud headlines. Fanzine (Bricolage Grotesque) for music and culture. Numbers (Saira) for results and long headlines. Tabloid (Roboto Serif and Figtree) for a newspaper look. Encore (Instrument Serif and Figtree) for arts, food and long reads. All read in Faustina.
 
 Pick the style first, then a palette or a typeset.
 
@@ -78,7 +78,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.0.0 =
 * First version.
 * A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
-* Four styles: Home, Away, Third and Goalkeeper, with palettes and typesets to mix.
+* Four styles: Home, Away, Third and Goalkeeper, with palettes to mix.
+* Six typesets: Matchday, Stadium, Fanzine, Numbers, Tabloid and Encore.
 * Section styles for the Group block: Color, Deep, Ink and Paper.
 * Seventeen magazine patterns and six for use inside a story, two headers and two footers.
 * Eight full pages in one pattern each: About, Contact, Advertise, Newsletter, two for Subscribe and two for an event.
@@ -112,6 +113,36 @@ Faustina font
 Copyright 2016 The Faustina Project Authors (https://github.com/Omnibus-Type/Faustina)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/faustina/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/faustina (version 6.0.0)
+
+Archivo font
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/archivo/OFL.txt)
+Source: https://github.com/google/fonts/tree/main/ofl/archivo. The files are subsets with the width set.
+
+Bricolage Grotesque font
+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/bricolage-grotesque/OFL.txt)
+Source: https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque. The files are subsets with the width and the optical size set.
+
+Saira font
+Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/saira/OFL.txt)
+Source: https://github.com/google/fonts/tree/main/ofl/saira. The files are subsets with the width set.
+
+Roboto Serif font
+Copyright 2020 The Roboto Serif Project Authors (https://github.com/googlefonts/RobotoSerif)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/roboto-serif/OFL.txt)
+Source: https://github.com/google/fonts/tree/main/ofl/robotoserif. The files are subsets with the width, the optical size and the grade set, and lining figures in place of the old-style ones.
+
+Instrument Serif font
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/instrument-serif/OFL.txt)
+Source: https://github.com/google/fonts/tree/main/ofl/instrumentserif. The files are subsets.
+
+Figtree font
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/figtree/OFL.txt)
+Source: https://github.com/google/fonts/tree/main/ofl/figtree. The files are subsets with fewer weights.
 
 Two icons: the arrow that points down, from chevron-down, and the eye beside a password, from eye
 Copyright 2026 Lucide Icons and Contributors. Both are from Feather, Copyright 2013-present Cole Bemis

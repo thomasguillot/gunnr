@@ -43,7 +43,7 @@ LABELS = {"harbor": ("#8a2b16", "#ffffff")}
 RAILS = {"harbor": "surface"}
 ```
 
-The lettering, the corners and the rules are the same in every style.
+The lettering, the corners and the rules are the same in every style. Other lettering is a typeset, in `SETS` and `TYPE`: see [Change a typeface](change-a-typeface.md).
 
 ## 5. Build and check
 

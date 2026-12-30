@@ -4,7 +4,7 @@ Swap the fonts of the theme without losing the fit of the headlines.
 
 This page is for developers who work on the theme itself, or on a copy of it. The example puts Archivo Condensed in the place of Mona Sans Condensed.
 
-Gunnr has three families. `display` is for headlines, labels and numerals, `sans` for the interface, and `text` for reading. The first two are one pair of files at two widths.
+The theme has three families of its own. `display` is for headlines, labels and numerals, `sans` for the interface, and `text` for reading. The first two are one pair of files at two widths. The other typesets are in `SETS`: each adds a fourth family, `headline`, for headlines, numerals and the site title, and keeps `display` for labels and buttons.
 
 ## 1. Add the files
 
@@ -29,15 +29,7 @@ In `bin/build-theme-json.py`, change the entry in `FACES`. Keep its slug, becaus
  "fontFace": faces("Archivo Condensed", "archivo-condensed", "100 900", ranges=(("all", "U+0-10FFFF"),))},
 ```
 
-## 3. Load it early
-
-In `functions.php`, change the file in `gunnr_preload_font()`. It is the only other place that names a font.
-
-```php
-'href' => get_theme_file_uri( 'assets/fonts/archivo-condensed/archivo-condensed-all-wght-normal.woff2' ),
-```
-
-## 4. Build, then fit it
+## 3. Build, then fit it
 
 ```sh
 python3 bin/build-theme-json.py
@@ -53,10 +45,13 @@ Fonts differ in width and height, so look at the site before you call it done. A
 | The site title takes too many lines, or does not fill its place | `wordmarkAdvance` in `FACE_SETTINGS`: the width of an average letter, as a share of its size |
 | Titles start above or below the numeral beside them | `headRise` in `TYPE`, and `numeralRise` in `FACE_SETTINGS`. How far the capitals or the figures reach above the middle of their line, as a share of their size |
 | Labels and numerals are too light or too heavy | `labelWeight` and `numeralWeight` in `FACE_SETTINGS` |
+| The menu takes two lines | `menuSize` and `menuTracking` in `FACE_SETTINGS` |
+| A rank of two digits touches its title | `rankColumn` in `FACE_SETTINGS` |
+| A long site title takes too many lines on a phone | `wordmarkFloor` in `FACE_SETTINGS`: the smallest size before it wraps |
 
-`TYPE` has an entry for each style. Change the ones that use the family.
+`TYPE` has an entry for Matchday, the lettering of the theme, and one for each other typeset. An entry there overrides `FACE_SETTINGS`. The theme loads the file for headlines early by itself, so no other file names a font.
 
-## 5. Finish
+## 4. Finish
 
 - Run `npm run test:schemas`.
 - Update the font credits in `readme.txt` and `README.md`.

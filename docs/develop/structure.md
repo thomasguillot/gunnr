@@ -44,6 +44,16 @@ Labels, the short bars above section headings and the list beside the top story 
 
 The block of the site title reaches one pixel down over the line under the header, so that it runs into a band of its own color below.
 
+## How a typeset works
+
+A typeset is a file in `styles/typography/`. It lists its own families and the custom properties under `typography`, so WordPress lists it under **Typesets** and mixes it with any style. Matchday has no file: it is `theme.json`, which the list calls **Default**.
+
+`gunnr_preload_font()` reads which family headlines use and loads its first file early. So it follows the typeset, and a typeface of your own from the Font Library is left to the browser.
+
+A list with ten entries or more gets a wider column for its ranks, `rankColumn`, so that all titles in it still line up.
+
+On wide screens the gaps of the header close up before the menu takes a second line, more so for a long site title.
+
 ## How the layout follows the text
 
 Breakpoints are in `em`, in the stylesheets and under `viewport` in `theme.json`, which WooCommerce uses for the filters. So they follow the size of text in the settings of the browser, and larger text gets the layout of a smaller window. 60em is 960 pixels with text of the usual size.

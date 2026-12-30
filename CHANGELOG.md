@@ -4,7 +4,8 @@
 
 * First version.
 * A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
-* Four styles: Home, Away, Third and Goalkeeper, with palettes and typesets to mix.
+* Four styles: Home, Away, Third and Goalkeeper, with palettes to mix.
+* Six typesets: Matchday, Stadium, Fanzine, Numbers, Tabloid and Encore.
 * Section styles for the Group block: Color, Deep, Ink and Paper.
 * Seventeen magazine patterns and six for use inside a story, two headers and two footers.
 * Eight full pages in one pattern each: About, Contact, Advertise, Newsletter, two for Subscribe and two for an event.

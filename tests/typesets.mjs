@@ -1,0 +1,246 @@
+/**
+ * Looks at the site in each typeset: its font files and no others, the preload, the
+ * numerals of the ranks, the header, and words that stay whole. Every typeset in
+ * Home, and one more in each other style.
+ *
+ * Run bin/install-wordpress.sh first.
+ *
+ * Usage: node tests/typesets.mjs
+ */
+
+/* eslint-disable no-console -- command-line script. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { makePages } from './patterns.mjs';
+import { brokenWords, serve, SITE, wp } from './site.mjs';
+
+const root = path.join( import.meta.dirname, '..' );
+const styles = path.join( import.meta.dirname, 'page-patterns.php' );
+const read = ( file ) =>
+	JSON.parse( fs.readFileSync( path.join( root, file ), 'utf8' ) );
+
+// The files of a typeset, and the one that its headlines use.
+function filesOf( settings ) {
+	const families = settings.typography.fontFamilies;
+	const slug = /--font-family--([a-z]+)/.exec(
+		settings.custom.typography.head
+	);
+	const sources = ( faces ) =>
+		faces.flatMap( ( { src } ) =>
+			src.map( ( file ) => file.replace( 'file:./', '' ) )
+		);
+	return {
+		all: families.flatMap( ( { fontFace } ) => sources( fontFace ) ),
+		headline: sources(
+			families.find( ( family ) => family.slug === slug[ 1 ] ).fontFace
+		)[ 0 ],
+	};
+}
+
+const SETS = {
+	default: filesOf( read( 'theme.json' ).settings ),
+	...Object.fromEntries(
+		fs
+			.readdirSync( path.join( root, 'styles/typography' ) )
+			.map( ( file ) => {
+				const { title, settings } = read(
+					`styles/typography/${ file }`
+				);
+				return [ title.toLowerCase(), filesOf( settings ) ];
+			} )
+	),
+};
+const COMBINATIONS = [
+	...Object.keys( SETS ).map( ( set ) => [ 'home', set ] ),
+	[ 'away', 'stadium' ],
+	[ 'third', 'numbers' ],
+	[ 'goalkeeper', 'encore' ],
+];
+
+// Runs in the browser. How far the first title in the numbered list starts below its numeral.
+async function belowNumeral() {
+	const item = document.querySelector( '.gunnr-numbered > li' );
+	const title = item.querySelector( '.wp-block-post-title' );
+	const context = document.createElement( 'canvas' ).getContext( '2d' );
+	const top = async ( style, text ) => {
+		context.font = `${ style.fontWeight } 1000px ${ style.fontFamily }`;
+		await document.fonts.load( context.font );
+		const metrics = context.measureText( text );
+		const middle =
+			( metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent ) /
+			2;
+		return (
+			parseFloat( style.lineHeight ) / 2 +
+			( ( middle - metrics.actualBoundingBoxAscent ) / 1000 ) *
+				parseFloat( style.fontSize )
+		);
+	};
+	const start =
+		item.getBoundingClientRect().top +
+		parseFloat( window.getComputedStyle( item ).paddingTop );
+	return (
+		title.getBoundingClientRect().top -
+		start +
+		( await top( window.getComputedStyle( title ), 'H' ) ) -
+		( await top( window.getComputedStyle( item, '::before' ), '1' ) )
+	);
+}
+
+// Runs in the browser. Gives a list ten entries, and says whether the widest rank of two digits has its room.
+function rankOfTen( selector ) {
+	const list = document.querySelector( selector );
+	while ( list.children.length < 10 ) {
+		list.append( list.lastElementChild.cloneNode( true ) );
+	}
+	const item = list.lastElementChild;
+	const rank = window.getComputedStyle( item, '::before' );
+	const context = document.createElement( 'canvas' ).getContext( '2d' );
+	context.font = `${ rank.fontWeight } ${ rank.fontSize } ${ rank.fontFamily }`;
+	const widest = Math.max(
+		...[ ...'0123456789' ].map(
+			( digit ) => context.measureText( digit.repeat( 2 ) ).width
+		)
+	);
+	const { gridTemplateColumns, columnGap } = window.getComputedStyle( item );
+	return {
+		// A rank may reach into the gap, but not as far as the title.
+		room: parseFloat( gridTemplateColumns ) + parseFloat( columnGap ) / 2,
+		widest,
+		wrap: rank.whiteSpace,
+	};
+}
+
+// Runs in the browser. The number of lines of the menu in the header.
+function menuLines() {
+	return new Set(
+		[
+			...document.querySelector(
+				'header .wp-block-navigation__container'
+			).children,
+		].map( ( item ) => item.offsetTop )
+	).size;
+}
+
+const problems = [];
+let checked = 0;
+const check = ( name, passed, found ) => {
+	checked++;
+	if ( ! passed ) {
+		problems.push( `${ name }: ${ JSON.stringify( found ) }` );
+	}
+};
+
+const stop = await serve();
+wp( 'plugin', 'activate', 'woocommerce' );
+let browser;
+let remove;
+try {
+	const made = await makePages( [ 'shop-table' ], () =>
+		wp( 'eval-file', styles, 'style', 'home' )
+	);
+	remove = made.remove;
+	const table = made.patterns[ 0 ].url;
+	browser = await chromium.launch();
+	for ( const [ style, set ] of COMBINATIONS ) {
+		const where = `${ set } in ${ style }`;
+		wp(
+			'eval-file',
+			styles,
+			'style',
+			style,
+			...( set === 'default' ? [] : [ set ] )
+		);
+		const page = await browser.newPage( {
+			viewport: { width: 1280, height: 900 },
+		} );
+		const loaded = new Map();
+		page.on( 'response', ( response ) => {
+			const file = response.url().split( '/themes/gunnr/' )[ 1 ];
+			if ( file?.includes( '.woff2' ) ) {
+				loaded.set( file.split( '?' )[ 0 ], response.status() );
+			}
+		} );
+
+		await page.goto( SITE, { waitUntil: 'networkidle' } );
+		const preloads = await page.evaluate( () =>
+			[
+				...document.querySelectorAll(
+					'link[rel="preload"][as="font"]'
+				),
+			].map( ( { href } ) => href.split( '/themes/gunnr/' )[ 1 ] )
+		);
+		check(
+			`The headline file alone is preloaded, ${ where }`,
+			preloads.join() === SETS[ set ].headline,
+			preloads
+		);
+		const offset = await page.evaluate( belowNumeral );
+		check(
+			`Titles start at the height of their numeral, ${ where }`,
+			Math.abs( offset ) < 1,
+			offset
+		);
+		for ( const width of [ 1100, 1280 ] ) {
+			await page.setViewportSize( { width, height: 900 } );
+			const lines = await page.evaluate( menuLines );
+			check(
+				`The menu takes one line, ${ width } wide, ${ where }`,
+				lines === 1,
+				lines
+			);
+		}
+
+		for ( const [ name, url, list ] of [
+			[ 'front page', SITE, '.gunnr-numbered' ],
+			[ 'story', `${ SITE }/axe-test-story-0/` ],
+			[ 'shop table', table, '.gunnr-table .wc-block-product-template' ],
+		] ) {
+			await page.goto( url, { waitUntil: 'networkidle' } );
+			for ( const width of [ 320, 390, 1280 ] ) {
+				await page.setViewportSize( { width, height: 900 } );
+				const over = await page.evaluate(
+					() =>
+						document.documentElement.scrollWidth -
+						document.documentElement.clientWidth
+				);
+				const broken = await page.evaluate(
+					brokenWords,
+					'main :is(h1, h2, h3, button, .wp-element-button), header a'
+				);
+				check(
+					`The ${ name } fits, ${ width } wide, ${ where }`,
+					over <= 0 && ! broken.length,
+					{ over, broken }
+				);
+				if ( list ) {
+					const rank = await page.evaluate( rankOfTen, list );
+					check(
+						`A rank of ten stays on one line, ${ name }, ${ width } wide, ${ where }`,
+						rank.wrap === 'nowrap' && rank.room >= rank.widest,
+						rank
+					);
+				}
+			}
+		}
+
+		const wrong = [ ...loaded ].filter(
+			( [ file, status ] ) =>
+				status !== 200 || ! SETS[ set ].all.includes( file )
+		);
+		check(
+			`Only the font files of the typeset load, ${ where }`,
+			loaded.size > 0 && ! wrong.length,
+			wrong
+		);
+		await page.close();
+	}
+} finally {
+	await browser?.close();
+	remove?.();
+	stop();
+}
+
+console.log( problems.join( '\n' ) );
+console.log( `${ checked } checks, ${ problems.length } failed` );
+process.exitCode = problems.length ? 1 : 0;
