@@ -181,8 +181,8 @@ Soccer and field, with match, club and league where the game uses them. Only the
 | `seed-gaffr.php` | Adds the live match and Gaffr's blocks to the soccer magazine. Runs after `seed.php` |
 | `helpers.php` | What the seeds share |
 | `blueprint-local.json`, `blueprint-shop-local.json` | Open Home from your checkout, without and with the shop |
-| `drawing/` | The drawing helpers and the stylesheet that all pictures share |
-| `render-media.sh` | Renders the pictures of a magazine |
+| `drawing/` | The drawing helpers and the stylesheet that the pictures of stories share |
+| `render-media.sh` | Renders the pictures of the stories of a magazine |
 | `static-export-switch.php` | A must-use plugin that shows the site in another style on request |
 | `export-static.py` | Saves the site as plain files |
 
@@ -194,7 +194,7 @@ And in the folder of each magazine:
 | `data.php` | Name, style, titles, authors, dates, sections, tags, excerpts, comments and menus |
 | `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
 | `media/` | The pictures, and the writers' portraits in `avatars/` |
-| `media-src/` | One HTML source per picture, and the magazine's palette |
+| `media-src/` | One HTML source per picture of a story, and the magazine's palette |
 | `blueprint-shop.json` | Only in `home`: opens the magazine with its shop |
 | `shop/` | Only in `home`: the shop. `data.php` holds the products, categories, attributes, reviews and the coupon, and the folders the longer texts |
 | `gaffr/` | Only in `home`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
@@ -205,20 +205,26 @@ A folder with a `data.php` is a magazine: to add a fourth, copy one and change w
 
 ## Pictures
 
-The pictures are drawn in SVG by a few lines of script and rendered as WebP at 1800 x 1200, the portraits at 1024 x 1024. `drawing/parts.js` holds what they share: people in a few poses, the writers' faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors, and to people, places and things that belong to nobody real. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
+### Stories
+
+The pictures of stories are drawn in SVG by a few lines of script and rendered as WebP at 1800 x 1200. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors, and to people, places and things that belong to nobody real. Apart from two painted numbers the pictures hold no lettering, so they do not depend on the theme's fonts.
 
 Lists crop the pictures from 21:9 to 4:5, and the headline of the lead story covers the lower left. Keep the subject in the middle: in a drawing of 900 by 600, between 210 and 690 across and 75 and 525 down.
 
 ```sh
 demo/render-media.sh away
-demo/render-media.sh home champions fog avatars/theo-varley
+demo/render-media.sh home champions fog
 ```
 
 The first line renders every picture of a magazine, the second only the ones named. Rendering needs Google Chrome or Chromium; set `CHROME` if the script does not find it. Then run the seed, which replaces a picture in the media library when its file has changed. The alternative texts are in `data.php`.
 
 Three pictures are also in the theme, smaller and in the palette of the soccer magazine, as `assets/images/harbor.jpg` (from `night-ferry`), `market.jpg` (from `market-roof`) and `street.jpg` (from `bus-stop`). The Photo Essay pattern uses them. The sources of the first two are in `away`.
 
-The pictures of the shop are in `media-src/shop/` and `media/shop/`, at 1500 x 2000 for covers and 1600 x 1600 for the rest. `drawing/things.js` draws the shirts, mugs and scarves, and the covers of issues use the pictures of their stories. Products show them in full color in every style. `demo/render-media.sh home shop/mug` renders one.
+### Portraits and the shop
+
+The portraits of the writers and the pictures of the shop are line drawings with thick ink, flat color and printed dots. They are finished files, without a source in this repository: in `media/avatars/` at 1024 x 1024, and in `home/media/shop/` at 1500 x 2000 for covers and 1600 x 1600 for the rest. To change one, put a file with the same name and size in its place and run the seed.
+
+Products show their pictures in full color in every style. The alternative text of a portrait is the name of the writer, and those of the products are in `home/shop/data.php`.
 
 ## Look at a style without saving it
 

@@ -158,7 +158,7 @@ const cup = ( x, y, s, c = 'gold', shade = 'clay' ) => at( x, y, s, 0, path( 'M-
 /* Paper scraps in the air above y. */
 const confetti = ( n, low, colors ) => Array.from( { length: n }, () => at( ( random() * W ).toFixed( 0 ), ( random() * low ).toFixed( 0 ), 1, ( random() * 180 ).toFixed( 0 ), rect( -7, -4, 14, 8, colors[ Math.floor( random() * colors.length ) ] ) ) ).join( '' );
 
-/* A writer from the chest up, in the middle 600 of the box. Hair has a part behind the head and one in front. */
+/* Somebody from the chest up, in the middle 600 of the box. Hair has a part behind the head and one in front. */
 /* Round shapes that touch, as one path: [ x, y, radius ]. */
 const puffs = ( list ) => list.map( ( [ x, y, r ] ) => 'M' + ( x - r ) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0' ).join( '' );
 const strands = ( list ) => list.map( ( [ x, top, low ] ) => 'M' + ( x - 15 ) + ' ' + top + 'a15 15 0 0 1 30 0V' + low + 'a15 15 0 0 1 -30 0Z' ).join( '' );
