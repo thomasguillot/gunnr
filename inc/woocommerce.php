@@ -505,7 +505,10 @@ if ( ! function_exists( 'gunnr_longest_word' ) ) :
 	 * @return int
 	 */
 	function gunnr_longest_word( $name ) {
-		$words = array_map( 'gunnr_text_width', preg_split( '/[\s\p{Pd}]+/u', html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+		$name = html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		// In capitals, where ß is SS, as most styles write names.
+		$name  = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $name, 'UTF-8' ) : $name;
+		$words = array_map( 'gunnr_text_width', preg_split( '/[\s\p{Pd}]+/u', $name ) );
 
 		return max( 1, ...array_filter( $words, static fn( $letters ) => $letters <= 16 ) );
 	}

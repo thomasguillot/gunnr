@@ -243,6 +243,15 @@ class Gunnr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The stylesheet fits the longest word as it is written in capitals.
+	 *
+	 * @group shop
+	 */
+	public function test_the_longest_word_is_counted_in_capitals() {
+		$this->assertSame( 7, gunnr_longest_word( 'Straße 5' ) );
+	}
+
+	/**
 	 * The link of a missing picture keeps a text, and a cover is told from a wide photo.
 	 *
 	 * @group shop
