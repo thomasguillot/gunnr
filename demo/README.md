@@ -181,8 +181,8 @@ Soccer and field, with match, club and league where the game uses them. Only the
 | `seed-gaffr.php` | Adds the live match and Gaffr's blocks to the soccer magazine. Runs after `seed.php` |
 | `helpers.php` | What the seeds share |
 | `blueprint-local.json`, `blueprint-shop-local.json` | Open Home from your checkout, without and with the shop |
-| `drawing/` | The drawing helpers and the stylesheet that the drawn stories and the prints share |
-| `render-media.sh` | Renders the drawn stories of a magazine, and the prints of the shop |
+| `drawing/` | The drawing helpers and the stylesheet that the drawn stories share |
+| `render-media.sh` | Renders the drawn stories of a magazine |
 | `static-export-switch.php` | A must-use plugin that shows the site in another style on request |
 | `export-static.py` | Saves the site as plain files |
 
@@ -194,7 +194,7 @@ And in the folder of each magazine:
 | `data.php` | Name, style, titles, authors, dates, sections, tags, excerpts, comments and menus |
 | `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
 | `media/` | The pictures, and the writers' portraits in `avatars/` |
-| `media-src/` | One HTML source per drawn picture, and the magazine's palette. In `home` these are the live match and, in `shop/`, the prints |
+| `media-src/` | One HTML source per drawn picture, and the magazine's palette. In `home` that is the one of the live match |
 | `blueprint-shop.json` | Only in `home`: opens the magazine with its shop |
 | `shop/` | Only in `home`: the shop. `data.php` holds the products, categories, attributes, reviews and the coupon, and the folders the longer texts |
 | `gaffr/` | Only in `home`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
@@ -211,26 +211,29 @@ The pictures of stories are WebP at 1800 x 1200. Lists crop them from 21:9 to 4:
 
 The 32 stories of the soccer magazine have photo-style pictures, each with one object from its story. They are finished files, without a source in this repository. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
 
-The pictures of the two other magazines, the one of the live match and the six prints that the shop sells are drawn in SVG by a few lines of script. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors. Apart from two painted numbers the drawings hold no lettering, so they do not depend on the theme's fonts.
+The pictures of the two other magazines, and the one of the live match, are drawn in SVG by a few lines of script. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors. The drawings hold no lettering, so they do not depend on the theme's fonts.
 
 Keep the subject in the middle: in a drawing of 900 by 600, between 210 and 690 across and 75 and 525 down.
 
 ```sh
 demo/render-media.sh away
-demo/render-media.sh home radio shop/print-fog
+demo/render-media.sh third cassette deluxe
 ```
 
 The first line renders every drawing of a magazine, the second only the ones named. Rendering needs Google Chrome or Chromium; set `CHROME` if the script does not find it. Then run the seed.
 
-Three pictures are also in the theme, smaller and in the palette of the soccer magazine, as `assets/images/harbor.jpg` (from `night-ferry`), `market.jpg` (from `market-roof`) and `street.jpg` (from `shop/print-bus`). The Photo Essay pattern uses them. The sources of the first two are in `away`.
+Three pictures are also in the theme, smaller and in the palette of the soccer magazine, as `assets/images/harbor.jpg` (from `night-ferry`), `market.jpg` (from `market-roof`) and `street.jpg`. The Photo Essay pattern uses them. The sources of the first two are in `away`, and the third is a finished file.
 
 ### Portraits and the shop
 
-The shop sells six prints of drawings from the magazine. They are in `home/media/shop/print-*.webp` at 1800 x 1200, and `render-media.sh` renders them, see [Stories](#stories).
+These are finished files too, without a source in this repository. To change one, put a file with the same name and size in its place and run the seed.
 
-The portraits of the writers and the other pictures of the shop are line drawings with thick ink, flat color and printed dots. They are finished files, without a source in this repository: in `media/avatars/` at 1024 x 1024, and in `home/media/shop/` at 1500 x 2000 for covers and 1600 x 1600 for the rest. To change one, put a file with the same name and size in its place and run the seed.
+- **The soccer writers**, in `home/media/avatars/` at 1024 x 1024, are small painted figures. The writers of the two other magazines have line drawings with thick ink, flat color and printed dots, in the same size.
+- **The shop**, in `home/media/shop/`, has photo-style pictures of its products, each alone on plain yellow, blue or light blue paper. They are 1600 x 1600, with the whole product in the middle 80 percent of the width, because lists crop them to 4:5.
+- **The covers**, `issue-42` to `issue-48`, are 1500 x 2000. Each has the picture of its story, and its season and number. Why Subscribe shows the last three, also without the shop.
+- **The prints**, `print-*`, are photo-style pictures of drawings on paper.
 
-Products show their pictures in full color in every style. The alternative text of a portrait is the name of the writer, and those of the products are in `home/shop/data.php`.
+Products show their pictures in full color in every style. The alternative text of a portrait is the name of the writer, and those of the products are in `home/shop/data.php`. What a text says about a color or a material has to fit the picture.
 
 ## Look at a style without saving it
 
