@@ -88,6 +88,10 @@
 	justify-content: space-between;
 }
 
+.gunnr-checkout-header .gunnr-bar-row .wp-block-site-title {
+	--gunnr-room: min(var(--gunnr-widest, 17rem), 100vw - var(--gunnr-edge) * 2 - 13.5rem);
+}
+
 :root .wc-block-cart-link {
 	color: var(--wp--preset--color--link);
 	font-family: var(--wp--preset--font-family--display);
