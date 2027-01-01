@@ -50,7 +50,7 @@ Keep the checkout in a folder called `gunnr`. WordPress and the PHP tests use th
 npm ci && composer install
 python3 -m venv .venv && . .venv/bin/activate   # a place for Ruff, which Git ignores
 pip install -r requirements-dev.txt
-npx playwright install chromium
+npx playwright install chromium webkit
 ```
 
 In a new shell, run `. .venv/bin/activate` again before `npm run lint`. Without it, the linter does not find Ruff.

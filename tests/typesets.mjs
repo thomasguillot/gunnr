@@ -1,7 +1,8 @@
 /**
  * Looks at the site in each typeset: its font files and no others, the preload, the
  * numerals of the ranks, the header, and words that stay whole. Every typeset in
- * Home, and one more in each other style.
+ * Home, and one more in each other style. And in WebKit from right to left, where
+ * padding goes missing, the color behind the lines of a headline.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -11,7 +12,7 @@
 /* eslint-disable no-console -- command-line script. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import { makePages } from './patterns.mjs';
 import { brokenWords, serve, SITE, wp } from './site.mjs';
 
@@ -136,6 +137,62 @@ function iconGap() {
 	);
 }
 
+// Runs in the browser. Turns the page around and hides the letters of its headline. Gives the lines, and the padding.
+function turnHeadline() {
+	document.documentElement.dir = 'rtl';
+	const headline = document.querySelector(
+		'.gunnr-lead .is-style-highlight'
+	);
+	const link = headline.querySelector( 'a' );
+	link.textContent = 'Port Ellery win again at the harbor in the rain';
+	link.style.setProperty( 'color', 'transparent', 'important' );
+	headline.scrollIntoView( { block: 'center', behavior: 'instant' } );
+	const range = document.createRange();
+	range.selectNodeContents( link );
+	return {
+		padding:
+			0.16 * parseFloat( window.getComputedStyle( headline ).fontSize ),
+		lines: [ ...range.getClientRects() ].map(
+			( { left, right, top, bottom } ) => [
+				left,
+				right,
+				( top + bottom ) / 2,
+			]
+		),
+	};
+}
+
+// Runs in the browser. How far the color in a picture of the page reaches past both ends of each line.
+async function colorPast( [ picture, lines ] ) {
+	const image = new window.Image();
+	image.src = `data:image/png;base64,${ picture }`;
+	await image.decode();
+	const canvas = document.createElement( 'canvas' );
+	canvas.width = image.width;
+	canvas.height = image.height;
+	const context = canvas.getContext( '2d' );
+	context.drawImage( image, 0, 0 );
+	return lines.flatMap( ( [ left, right, middle ] ) => {
+		const row = context.getImageData(
+			0,
+			Math.round( middle ),
+			image.width,
+			1
+		).data;
+		const color = ( x ) => row.slice( x * 4, x * 4 + 3 ).join();
+		const inside = Math.round( ( left + right ) / 2 );
+		let start = inside;
+		let end = inside;
+		while ( start > 0 && color( start - 1 ) === color( inside ) ) {
+			start--;
+		}
+		while ( end < image.width && color( end ) === color( inside ) ) {
+			end++;
+		}
+		return [ left - start, end - right ];
+	} );
+}
+
 const problems = [];
 let checked = 0;
 const check = ( name, passed, found ) => {
@@ -252,6 +309,35 @@ try {
 			`Only the font files of the typeset load, ${ where }`,
 			loaded.size > 0 && ! wrong.length,
 			wrong
+		);
+		await page.close();
+	}
+
+	await browser.close();
+	browser = await webkit.launch();
+	for ( const set of [ 'default', 'stadium' ] ) {
+		wp(
+			'eval-file',
+			styles,
+			'style',
+			'home',
+			...( set === 'default' ? [] : [ set ] )
+		);
+		const page = await browser.newPage( {
+			viewport: { width: 390, height: 900 },
+		} );
+		await page.goto( SITE, { waitUntil: 'networkidle' } );
+		const { padding, lines } = await page.evaluate( turnHeadline );
+		const picture = await page.screenshot();
+		const past = await page.evaluate( colorPast, [
+			picture.toString( 'base64' ),
+			lines,
+		] );
+		check(
+			`The color behind a headline reaches past both ends of its lines in WebKit, from right to left, ${ set }`,
+			lines.length > 1 &&
+				past.every( ( room ) => Math.abs( room - padding ) < 1.5 ),
+			{ padding, past }
 		);
 		await page.close();
 	}

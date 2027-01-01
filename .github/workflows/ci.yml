@@ -111,7 +111,7 @@ jobs:
 
       - run: npm run test:theme-check
 
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --with-deps --only-shell chromium webkit
 
       - run: npm run test:contrast
 

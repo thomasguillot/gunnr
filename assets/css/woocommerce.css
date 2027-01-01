@@ -1298,11 +1298,13 @@
 
 .gunnr-product-story:not(:has(.wc-block-product-gallery)) .is-style-highlight {
 	background: none;
+	border-image: none;
 	color: inherit;
 	display: block;
 	font-size: calc(clamp(2.75rem, 1.2rem + 5vw, 5.5rem) * var(--wp--custom--typography--display-scale));
 	line-height: var(--wp--custom--typography--display-leading);
 	padding: 0;
+	position: static;
 }
 
 .gunnr-product-story:not(:has(.wc-block-product-gallery)) .gunnr-long-name {
