@@ -159,8 +159,9 @@ update_option( 'permalink_structure', '/%postname%/' );
 delete_option( 'rewrite_rules' );
 update_option( 'woocommerce_coming_soon', 'no' );
 
+// As long as the menu of the demo, so that the header is as full as on a real site.
 $links = '';
-foreach ( array( 'News', 'Contact' ) as $name ) {
+foreach ( array( 'Match Reports', 'News', 'Analysis', 'Long Reads', 'Opinion', 'Women’s Team', 'Academy', 'Off the Field' ) as $name ) {
 	$links .= '<!-- wp:navigation-link {"label":"' . $name . '","url":"#","kind":"custom"} /-->';
 }
 wp_insert_post(
