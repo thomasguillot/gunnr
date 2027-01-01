@@ -184,6 +184,10 @@ if ( $catalog && 'Shop' === $catalog->post_title && 'shop' === $catalog->post_na
 		)
 	);
 }
+if ( $catalog ) {
+	// WooCommerce has read the address before the page got its new name, and the links to all products come from here.
+	get_post_type_object( 'product' )->has_archive = urldecode( get_page_uri( $catalog->ID ) );
+}
 
 $shop_pages = array();
 foreach ( $data['pages'] as $slug => $name ) {
