@@ -143,7 +143,7 @@ function gunnr_demo_clean( $data, $keep, $authors ) {
 		'fields'      => 'ids',
 		'numberposts' => -1,
 	);
-	$types = array_values( array_filter( array( 'post', 'page', 'product', 'shop_coupon' ), 'post_type_exists' ) );
+	$types = array_values( array_filter( array( 'post', 'page', 'product', 'shop_coupon', 'gaffr_competition' ), 'post_type_exists' ) );
 	foreach ( get_posts( array( 'post_type' => $types ) + $old ) as $id ) {
 		wp_trash_post( $id );
 	}
@@ -207,17 +207,22 @@ function gunnr_demo_has_gaffr() {
 }
 
 /**
- * Finds the live match.
+ * Finds the matches that seed-gaffr.php has added.
  *
- * @return WP_Post[] The match, or an empty list before seed-gaffr.php has run.
+ * @return WP_Post[] The matches, or an empty list before it has run.
  */
-function gunnr_demo_live_match() {
+function gunnr_demo_matches() {
 	return get_posts(
 		array(
 			'post_status' => 'any',
-			'meta_key'    => GUNNR_DEMO_META,
-			'meta_value'  => 'post-live-match',
-			'numberposts' => 1,
+			'numberposts' => -1,
+			'meta_query'  => array(
+				array(
+					'key'     => GUNNR_DEMO_META,
+					'value'   => '^post-live-',
+					'compare' => 'REGEXP',
+				),
+			),
 		)
 	);
 }
@@ -892,25 +897,24 @@ function gunnr_demo_avatar( $plugin, $user_id, $file ) {
 }
 
 /**
- * Reads a content file, in its Gaffr version once seed-gaffr.php has run, and fills in its {{url:}}, {{image_url:}}, {{image_id:}}, {{image_alt:}}, {{author_id:}} and {{author_url:}} placeholders.
- *
- * Pages that list the live match say that it is on, instead of when it starts.
+ * Reads a content file, in its Gaffr version once seed-gaffr.php has run, and fills in its {{url:}}, {{image_url:}}, {{image_id:}}, {{image_alt:}}, {{author_id:}}, {{author_url:}}, {{crest:}} and {{league}} placeholders.
  *
  * @param string $path   Path in the folder of the magazine.
  * @param array  $urls   Page URLs by slug.
  * @param array  $images Attachment IDs by image name.
+ * @param bool   $plain  Whether to leave the Gaffr version aside.
  * @return string Block markup.
  */
-function gunnr_demo_content( $path, $urls = array(), $images = array() ) {
+function gunnr_demo_content( $path, $urls = array(), $images = array(), $plain = false ) {
 	$file = gunnr_demo_folder() . '/' . $path;
-	if ( gunnr_demo_has_gaffr() && is_readable( gunnr_demo_folder() . '/gaffr/' . $path ) ) {
+	if ( ! $plain && gunnr_demo_has_gaffr() && is_readable( gunnr_demo_folder() . '/gaffr/' . $path ) ) {
 		$file = gunnr_demo_folder() . '/gaffr/' . $path;
 	}
 	if ( ! is_readable( $file ) ) {
 		return '';
 	}
 
-	$replace = array();
+	$replace = array( '{{league}}' => gunnr_demo_has_gaffr() ? gunnr_demo_find( 'gaffr-league', 'gaffr_competition' ) : 0 );
 	foreach ( $urls as $slug => $url ) {
 		$replace[ '{{url:' . $slug . '}}' ] = $url;
 	}
@@ -932,9 +936,57 @@ function gunnr_demo_content( $path, $urls = array(), $images = array() ) {
 		},
 		$content
 	);
-	if ( str_starts_with( $path, 'pages/' ) && gunnr_demo_has_gaffr() && gunnr_demo_live_match() ) {
-		$content = preg_replace( '#(<td>Lakemont Athletic(?: v Port Ellery|, away)</td><td>)3:00[^<]*#', '$1Live now', $content );
-	}
+	return preg_replace_callback(
+		'#{{crest:([a-z-]+)}}#',
+		static function ( $found ) {
+			return gunnr_demo_crest( $found[1] );
+		},
+		$content
+	);
+}
 
-	return $content;
+/**
+ * Gets the address of the crest of a club. It stays in the theme, because WordPress takes no SVG files.
+ *
+ * @param string $club Slug of the club.
+ * @return string
+ */
+function gunnr_demo_crest( $club ) {
+	$file = '/home/gaffr/crests/' . $club . '.svg';
+	if ( ! is_readable( __DIR__ . $file ) ) {
+		WP_CLI::error( 'Missing crest: ' . $file );
+	}
+	return get_theme_root_uri( 'gunnr' ) . '/gunnr/demo' . $file;
+}
+
+/**
+ * Writes the text of pages or stories of the magazine.
+ *
+ * Pages in their Gaffr version keep the other one too, for static-export-switch.php.
+ *
+ * @param string $folder Folder of the texts, pages or posts.
+ * @param int[]  $ids    Post IDs by slug.
+ * @param array  $urls   Page URLs by slug.
+ * @param array  $images Attachment IDs by image name.
+ */
+function gunnr_demo_write( $folder, $ids, $urls, $images ) {
+	foreach ( $ids as $slug => $id ) {
+		$path    = $folder . '/' . $slug . '.html';
+		$content = gunnr_demo_content( $path, $urls, $images );
+		$plain   = gunnr_demo_content( $path, $urls, $images, true );
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $id,
+					'post_content' => $content,
+				)
+			)
+		);
+		if ( 'pages' === $folder && $plain !== $content ) {
+			update_post_meta( $id, '_gunnr_demo_plain', wp_slash( $plain ) );
+		} else {
+			delete_post_meta( $id, '_gunnr_demo_plain' );
+		}
+	}
+	gunnr_demo_forget_revisions( $ids );
 }

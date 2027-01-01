@@ -138,22 +138,8 @@ update_option( 'sticky_posts', $sticky );
 
 // They link to each other, so their text comes once all of them have an address.
 $urls = gunnr_demo_urls( $pages + $posts );
-foreach ( array(
-	'pages/' => $pages,
-	'posts/' => $posts,
-) as $folder => $ids ) {
-	foreach ( $ids as $slug => $id ) {
-		wp_update_post(
-			wp_slash(
-				array(
-					'ID'           => $id,
-					'post_content' => gunnr_demo_content( $folder . $slug . '.html', $urls, $images ),
-				)
-			)
-		);
-	}
-}
-gunnr_demo_forget_revisions( array_merge( array_values( $pages ), array_values( $posts ) ) );
+gunnr_demo_write( 'pages', $pages, $urls, $images );
+gunnr_demo_write( 'posts', $posts, $urls, $images );
 
 $comments = array();
 foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text ) ) {
@@ -211,9 +197,9 @@ if ( $newest->ID !== $menu ) {
 
 gunnr_demo_footer( $data, $pages );
 
-// The live match is all Gaffr blocks, so without the plugin there is nothing to show.
-$live = gunnr_demo_live_match();
-foreach ( $live as $item ) {
+// The matches are all Gaffr blocks, so without the plugin there is nothing to show.
+$matches = gunnr_demo_matches();
+foreach ( $matches as $item ) {
 	wp_update_post(
 		array(
 			'ID'          => $item->ID,
@@ -223,8 +209,11 @@ foreach ( $live as $item ) {
 }
 
 $keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), $portraits );
-if ( $live && file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
-	array_push( $keep, $live[0]->ID, get_post_thumbnail_id( $live[0] ) );
+if ( file_exists( gunnr_demo_folder() . '/gaffr/data.php' ) ) {
+	foreach ( $matches as $item ) {
+		array_push( $keep, $item->ID, get_post_thumbnail_id( $item ) );
+	}
+	$keep[] = gunnr_demo_find( 'gaffr-league', 'gaffr_competition' );
 }
 if ( file_exists( gunnr_demo_folder() . '/shop/data.php' ) ) {
 	$keep = array_merge( $keep, gunnr_demo_shop_items() );

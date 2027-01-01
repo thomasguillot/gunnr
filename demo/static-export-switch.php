@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Gunnr Static Export Switch
- * Description: Demo only. Lets demo/export-static.py, or a browser, ask for the site in another style or without its live match.
+ * Description: Demo only. Lets demo/export-static.py, or a browser, ask for the site in another style or without its live matches.
  *
  * It does nothing unless the request has the cookie wp_static_export. That holds
  * the name of a file in the theme's styles folder without its number, "nolive",
@@ -60,12 +60,14 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 		return;
 	}
 
-	// The pages of the demo say that the match is on, and it is left out here.
+	// Live scores and the table ask the server for news, so the pages with them go back to typed ones.
 	add_filter(
 		'the_content',
 		static function ( $content ) {
-			return str_replace( '<td>Live now</td>', "<td>3:00\u{A0}PM</td>", $content );
-		}
+			$plain = is_page() ? get_post_meta( get_the_ID(), '_gunnr_demo_plain', true ) : '';
+			return $plain ? $plain : $content;
+		},
+		1
 	);
 
 	// Entries keep arriving from the server, which a static copy does not have.
@@ -75,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 			global $wpdb;
 			static $live = null;
 			if ( null === $live ) {
-				$live = array_map( 'intval', $wpdb->get_col( "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_gunnr_demo_key' AND meta_value = 'post-live-match'" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$live = array_map( 'intval', $wpdb->get_col( "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_gunnr_demo_key' AND meta_value LIKE 'post-live-%'" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			}
 			if ( ! $live ) {
 				return;

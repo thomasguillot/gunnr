@@ -18,6 +18,16 @@ Each magazine has a blueprint for [WordPress Playground](https://playground.word
 - [Away](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/away/blueprint.json)
 - [Third](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/third/blueprint.json)
 
+[Home with its shop and live matches](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) is the whole soccer magazine, with WooCommerce and the Gaffr plugin. The demo of Gaffr opens the same site on its live match.
+
+| Blueprint | Opens | Theme | Shop | Gaffr |
+| --- | --- | --- | --- | --- |
+| `../blueprint.json`, `home/blueprint.json` | Home | `main` on GitHub | No | No |
+| `home/blueprint-shop.json` | Home | `main` on GitHub | Yes | Its latest release |
+| `away/blueprint.json`, `third/blueprint.json` | Away, Third | `main` on GitHub | No | No |
+| `blueprint-local.json` | Home | Your checkout | No | No |
+| `blueprint-shop-local.json` | Home | Your checkout | Yes | Its latest release |
+
 ## Seed a site
 
 Use a WordPress site with no content of its own, with this theme available as `wp-content/themes/gunnr`. The commands are for WordPress in a container: replace `<container>` with its name. Without a container, run what is between the quotes in the folder of the site.
@@ -69,7 +79,7 @@ The last five, and its About, Contact and Newsletter, are made from the full pag
 
 The writers' portraits need [Simple Local Avatars](https://wordpress.org/plugins/simple-local-avatars/). Without it, the seed warns and carries on without portraits.
 
-## Add a live match
+## Add the league and its live matches
 
 This is for the soccer magazine only, which is complete without it.
 
@@ -80,9 +90,30 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin activate gaffr --al
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/gunnr/demo/seed-gaffr.php --allow-root"
 ```
 
-It adds *Live: Lakemont Athletic v Port Ellery*, with a live blog of 21 entries. Its goals, cards and substitutions have a team and players, and the scoreboard, the timeline and the lineups follow them, so no score is stored anywhere. The stats are typed. The report on the Fort Adeline match and the League Table page change to Gaffr's blocks, with typed values. Running it again starts the live match over, as if it had kicked off 82 minutes ago, and creates no duplicates. Without the plugin it does nothing.
+It adds a competition, the Seaboard League, with its eight teams, their crests and the table before matchday 18. The four matches of that round make the table and the live scores, so neither is typed:
 
-Once it has run, `seed.php` keeps Gaffr's versions, so the two can be run again in either order. Seeding another magazine takes the live match away. To go back to the soccer magazine without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets the live match to draft.
+| Match | Shows |
+| --- | --- |
+| *Live: Lakemont Athletic v Port Ellery* | A live blog of 21 entries that is on, with the scoreboard, timeline, lineups, table and live scores that follow it |
+| *Saltmarsh 1–1 Quarry Town, as it happened* | A live blog of 13 entries that has ended, in a page with tabs |
+| Fort Adeline v Bell River | A match that is on, with a typed score and no live blog |
+| Three Pines v Ashgrove | A postponed match, with a note |
+
+These pages and stories change to Gaffr's blocks, and have a text of their own in `home/gaffr/`:
+
+| Page or story | Shows |
+| --- | --- |
+| Home | A short table and the live scores, in place of the typed table and fixtures |
+| League Table | The table as it stands, and three form guides |
+| Fixtures | The live scores, the results of matchday 17 and the next four matches of the champions |
+| The report on the Fort Adeline match | A scoreboard, a timeline and stats that are typed, as in any report |
+| The interview with Cal Osterman | A player card |
+
+The two live blogs make Match Reports the largest section, so the live match leads the first row of the front page.
+
+Every time counts back from the moment of the seed: Lakemont Athletic v Port Ellery kicked off 82 minutes ago. So a demo that somebody opens in Playground is always in the 67th minute, whatever the day. Pages with Gaffr's blocks name matchdays instead of dates for the same reason. On a site that stays, the live matches say Latest after three hours, and Gaffr leaves the round after two days. Running the seed again starts the matches over and creates no duplicates. Without the plugin it does nothing.
+
+Once it has run, `seed.php` keeps Gaffr's versions, and the shop keeps its products, so the three seeds can be run again in any order after the first one. Seeding another magazine takes the league and its matches away. To go back to the soccer magazine without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets both matches to draft.
 
 ## Add the shop
 
@@ -137,7 +168,7 @@ The front page fills itself from what is there. To keep all of its rows full, a 
 
 ## Facts to keep straight
 
-All three are in US English, calm and a little dry. The stories are dated from November 6 to December 23, 2026.
+All three are in US English, calm and a little dry. The stories are dated from November 6 to December 23, 2026, and the two live blogs of Gaffr on the day of the seed.
 
 ### Home: soccer
 
@@ -148,6 +179,10 @@ Soccer and field, with match, club and league where the game uses them. Only the
 - The two defeats: 1–0 at Lakemont in September and at Fort Adeline in early November.
 - The last five: 1–1 at Three Pines, 4–0 against Ashgrove, 0–0 at Saltmarsh, 1–0 at Bell River, 3–2 against Fort Adeline.
 - Next: Lakemont Athletic away on December 27, matchday 18. The live match is that one.
+- Matchday 18 is all on Sunday, December 27: Saltmarsh v Quarry Town at 12:30 PM, and at 3:00 PM Lakemont Athletic v Port Ellery, Fort Adeline v Bell River and Three Pines v Ashgrove.
+- The other matches of the round, as Gaffr shows them: Saltmarsh 1–1 Quarry Town (Fennarrow 24', Sorvick 51'), Fort Adeline 1–0 Bell River and still on, Three Pines v Ashgrove postponed for a flooded field. The table as it stands is then Port Ellery 40, Fort Adeline 35, Lakemont Athletic 34, Bell River 26, Quarry Town 24, Three Pines 18, Saltmarsh 14 and Ashgrove 5.
+- The zones of the table: first are the champions, second and third play in the Coast Cup, seventh and eighth go down.
+- Cal Osterman wears number 2. He is a right back, has played 212 league matches since 2016 and has won one title.
 - The live match, at 67': Lakemont Athletic 1–2 Port Ellery. Molina-Tate 23' (own goal), Kerrowby 41', Brandvold 58'. Yellow cards for Osei-Hart 19' and Ahldane 62', a red one for Kerrowby 66', after a review on the screen at 65'. Solbrisk for Fenwold 60', Hartmoss for Morvy 64'. The captains are Kerrowby and Osterman.
 - The writers came in 2014 (Marisol Quint), 2016 (Elliott Moriya), 2017 (Theo Varley), 2019 (Wes Calloway) and 2021 (Nadir Sabet). The first printed issue is from 2015, and there are 48. The Annual comes out in July.
 - A subscription costs $5 a month, $60 a year with the printed magazine, and $90 with the Annual.
@@ -178,9 +213,9 @@ Soccer and field, with match, club and league where the game uses them. Only the
 | --- | --- |
 | `seed.php` | Creates and updates the site for one magazine |
 | `seed-shop.php` | Adds the shop to the soccer magazine. Runs after `seed.php` |
-| `seed-gaffr.php` | Adds the live match and Gaffr's blocks to the soccer magazine. Runs after `seed.php` |
+| `seed-gaffr.php` | Adds the league, its matches and Gaffr's blocks to the soccer magazine. Runs after `seed.php` |
 | `helpers.php` | What the seeds share |
-| `blueprint-local.json`, `blueprint-shop-local.json` | Open Home from your checkout, without and with the shop |
+| `blueprint-local.json`, `blueprint-shop-local.json` | Open Home from your checkout, alone, and with the shop and the live matches |
 | `drawing/` | The drawing helpers and the stylesheet that the drawn stories share |
 | `render-media.sh` | Renders the drawn stories of a magazine |
 | `static-export-switch.php` | A must-use plugin that shows the site in another style on request |
@@ -195,11 +230,11 @@ And in the folder of each magazine:
 | `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
 | `media/` | The pictures, and the writers' portraits in `avatars/` |
 | `media-src/` | Only in `away` and `third`: one HTML source per picture, and the magazine's palette |
-| `blueprint-shop.json` | Only in `home`: opens the magazine with its shop |
+| `blueprint-shop.json` | Only in `home`: opens the magazine with its shop and live matches |
 | `shop/` | Only in `home`: the shop. `data.php` holds the products, categories, attributes, reviews and the coupon, and the folders the longer texts |
-| `gaffr/` | Only in `home`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
+| `gaffr/` | Only in `home`: the league, its matches and their entries, in `data.php`, the crests, and the markup that replaces a story or page when Gaffr is in use |
 
-In the block markup, `{{url:slug}}` is replaced by the address of a page or story, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. `{{author_id:name}}` and `{{author_url:name}}` are the account of a writer and the address of their stories, with the name that `data.php` uses. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
+In the block markup, `{{url:slug}}` is replaced by the address of a page or story, and `{{image_url:name}}`, `{{image_id:name}}` and `{{image_alt:name}}` by the matching picture from `media/`. `{{author_id:name}}` and `{{author_url:name}}` are the account of a writer and the address of their stories, with the name that `data.php` uses. In `gaffr/`, `{{league}}` is the competition, `{{crest:slug}}` the address of a crest and `{{kickoff}}` the kickoff of the match. Stories and pages hold copies of the theme's pattern markup; a change to a pattern does not reach them.
 
 A folder with a `data.php` is a magazine: to add a fourth, copy one and change what is in it.
 
@@ -209,7 +244,7 @@ A folder with a `data.php` is a magazine: to add a fourth, copy one and change w
 
 The pictures of stories are WebP at 1800 x 1200. Lists crop them from 21:9 to 4:5, a phone shows those of long reads upright, and the headline of the lead story covers the lower left. Keep the subject in the middle. They show people, places and things that belong to nobody real. The alternative texts are in `data.php`.
 
-The 32 stories and the live match of the soccer magazine have photo-style pictures, each with one object from its story. They are finished files, without a source in this repository. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
+The 32 stories and the live match of the soccer magazine have photo-style pictures, each with one object from its story. The match at Saltmarsh shares the muddy flag of an older report. They are finished files, without a source in this repository. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
 
 The pictures of the two other magazines are drawn in SVG by a few lines of script. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors. The drawings hold no lettering, so they do not depend on the theme's fonts.
 
@@ -237,7 +272,7 @@ Products show their pictures in full color in every style. The alternative text 
 
 ## Look at a style without saving it
 
-The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third` and `goalkeeper` work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
+The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third` and `goalkeeper` work the same. Add `.nolive`, or send it alone, to leave out the live matches. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
 
 ## Static copy
 
@@ -247,7 +282,7 @@ The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request 
 demo/export-static.py https://example.test https://gunnr.example.com --style goalkeeper --search goal
 ```
 
-The search word fits the soccer magazine: choose one that is in the magazine you export. The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a style; without it the copy shows the one the site has saved. The live match is left out, because its page asks the server for news; the report and the league table keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
+The search word fits the soccer magazine: choose one that is in the magazine you export. The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. `--style` picks a style; without it the copy shows the one the site has saved. The live matches are left out, because their pages ask the server for news. The front page, League Table and Fixtures go back to their typed versions for the same reason, and the report and the interview keep Gaffr's blocks, which need no server. The script stops with an error if a live blog is still in the copy. Every search opens one sample results page. The comment form is shown with its button disabled, and every page asks search engines not to index it. The script only writes files; publishing them is a separate step.
 
 ## Try it locally in Playground
 
@@ -255,4 +290,4 @@ The search word fits the soccer magazine: choose one that is in the magazine you
 npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. [`blueprint-shop-local.json`](blueprint-shop-local.json) adds the shop, like `home/blueprint-shop.json`. For another magazine, change the last word of its `wp-cli` step. A change to the steps in one blueprint needs the same change in the others.
+[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does with your checkout in place of GitHub. [`blueprint-shop-local.json`](blueprint-shop-local.json) adds the shop and the live matches, like `home/blueprint-shop.json`. It takes Gaffr from its latest release. To try your own checkout of Gaffr, build it, add `--mount=<folder>:/wordpress/wp-content/plugins/gaffr` and replace the step that installs Gaffr with `{ "step": "activatePlugin", "pluginPath": "gaffr/gaffr.php" }` in a copy of the blueprint. For another magazine, change the last word of its `wp-cli` step. A change to the steps in one blueprint needs the same change in the others.

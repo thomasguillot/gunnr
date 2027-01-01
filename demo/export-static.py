@@ -14,8 +14,9 @@ Usage:
     --search    Query for the one sample search results page, posts only.
                 Defaults to "goal". Only the first page of results is kept.
 
-Needs Python 3 only. Nothing is published. The live match that seed-gaffr.php adds
-is left out: it asks the server for news, and a static copy has none. That, and
+Needs Python 3 only. Nothing is published. The matches that seed-gaffr.php adds
+are left out, and the pages with live scores go back to typed ones: they ask the
+server for news, and a static copy has none. That, and
 choosing a style, need static-export-switch.php in the site's mu-plugins folder;
 seed.php puts it there.
 """
@@ -323,7 +324,7 @@ class Export:
             'Live blog left in the copy': r'class=["\'][^"\']*\bwp-block-gaffr-liveblog\b|gaffr/(?:build/)?liveblog/view|gaffr/v1',
             'Source host': re.escape(self.host),
             'REST, XML-RPC, login or admin': r'wp-json|xmlrpc\.php|wp-login\.php|wp-admin/',
-            'Local paths': r'/Users/|/home/\w+/|/var/www',
+            'Local paths': r'/Users/|(?<!/demo)/home/\w+/|/var/www',
             'Email addresses': r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b',
             'PHP debug output': r'(?:Warning|Notice|Deprecated|Fatal error)(?:</b>)?:.{0,300}? on line ',
         }
