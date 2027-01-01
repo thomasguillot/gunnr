@@ -56,7 +56,7 @@ From right to left, the color behind a headline is a border image and not a back
 
 On wide screens the gaps of the header close up before the menu takes a second line, more so for a long site title. Search, account and cart keep their distance. A part of the header whose **Block Spacing** somebody changed keeps that: `gunnr_keep_header_spacing()` gives it the class `gunnr-own-gap`.
 
-The outline of what has the focus has the color of its text. Filled buttons, fields, boxes to tick, social links, the links of the account and some pictures are exceptions, because they have no text, or text in the color of the page around them: their outline is Ink, the color of text on the page or in the section. Inside the outline of buttons, boxes to tick and social links is a line of Base, which shows on a background of Ink. On a picture, or beside another color, there is a second line around the first or inside it.
+The outline of what has the focus has the color of its text. Filled buttons, fields, boxes to tick, social links, the links of the account and some pictures are exceptions. Most of them have no text, or text in the color of the page around them. Their outline is Ink, the color of text on the page or in the section. Inside the outline of buttons, boxes to tick and social links is a line of Base, which shows on a background of Ink. The buttons of the cart, the checkout and the mini cart are always on Base and have no such line. On a picture, or beside another color, there is a second line around the first or inside it.
 
 ## How the layout follows the text
 
