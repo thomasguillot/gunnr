@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The mark on every post, page, picture, menu, comment, writer, section and tag
- * that the seed creates. It changes and deletes nothing without one.
+ * The mark on every post, page, picture, menu, match, live blog entry, comment,
+ * writer, section and tag that the seed creates. It changes and deletes nothing without one.
  */
 const GUNNR_DEMO_META = '_gunnr_demo_key';
 

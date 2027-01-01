@@ -65,13 +65,26 @@ $league = gunnr_demo_post(
 	)
 );
 
-// Matches and entries start over, because their times count back from now.
+// Gaffr creates the matches and entries, so the mark comes from here.
+add_action(
+	'wp_insert_post',
+	static function ( $id, $post, $update ) {
+		if ( ! $update && in_array( $post->post_type, array( 'gaffr_match', 'gaffr_entry' ), true ) ) {
+			add_post_meta( $id, GUNNR_DEMO_META, str_replace( '_', '-', $post->post_type ), true );
+		}
+	},
+	0,
+	3
+);
+
+// Matches and entries start over, because their times count back from now. Those without the mark stay.
 $clear = static function ( $type, $parent_id ) {
 	foreach ( get_posts(
 		array(
 			'post_type'   => $type,
 			'post_parent' => $parent_id,
 			'post_status' => array( 'publish', 'trash' ),
+			'meta_key'    => GUNNR_DEMO_META,
 			'fields'      => 'ids',
 			'numberposts' => -1,
 		)
@@ -80,10 +93,18 @@ $clear = static function ( $type, $parent_id ) {
 	}
 };
 $clear( 'gaffr_match', $league );
+$skip = static function ( $error ) {
+	if ( 'gaffr_team_busy' !== $error->get_error_code() ) {
+		WP_CLI::error( $error );
+	}
+	WP_CLI::warning( $error->get_error_message() . ' It stays, and the demo goes without its own.' );
+};
 
 // One count at the end of each live blog is enough, and much faster in Playground.
 remove_action( 'gaffr_entry_saved', 'gaffr_sync_match_of_entry', 20 );
 remove_action( 'gaffr_entry_deleted', 'gaffr_sync_match_of_entry', 20 );
+// A story that looks for its match would take one of somebody else with the same teams.
+remove_action( 'wp_after_insert_post', 'gaffr_sync_matches_of_post', 10 );
 
 $entries = 0;
 foreach ( $gaffr['matches'] as $key => $game ) {
@@ -108,6 +129,27 @@ foreach ( $gaffr['matches'] as $key => $game ) {
 	gunnr_demo_tags( $post_id, $game['tags'] );
 	set_post_thumbnail( $post_id, $images[ $game['image'] ] );
 	gunnr_demo_forget_revisions( array( $post_id ) );
+
+	// An earlier version of the demo put no mark on its entries. Their text says which they are.
+	$texts = array_map( 'gaffr_kses_entry', array_column( $game['entries'], 2 ) );
+	foreach ( get_posts(
+		array(
+			'post_type'   => 'gaffr_entry',
+			'post_parent' => $post_id,
+			'post_status' => array( 'publish', 'trash' ),
+			'numberposts' => -1,
+			'meta_query'  => array(
+				array(
+					'key'     => GUNNR_DEMO_META,
+					'compare' => 'NOT EXISTS',
+				),
+			),
+		)
+	) as $unmarked ) {
+		if ( in_array( $unmarked->post_content, $texts, true ) ) {
+			add_post_meta( $unmarked->ID, GUNNR_DEMO_META, 'gaffr-entry', true );
+		}
+	}
 	$clear( 'gaffr_entry', $post_id );
 
 	foreach ( $game['entries'] as $row ) {
@@ -145,6 +187,20 @@ foreach ( $gaffr['matches'] as $key => $game ) {
 		)
 	);
 	delete_post_meta( $post_id, '_gaffr_liveblog_score_' . $game['liveblog'] );
+
+	$link  = gaffr_get_liveblog_link( get_post_field( 'post_content', $post_id, 'raw' ), $game['liveblog'] );
+	$added = gaffr_create_match( $league, array( 'round' => $gaffr['league']['round'] ) + $link, 'liveblog' );
+	if ( is_wp_error( $added ) ) {
+		$skip( $added );
+		continue;
+	}
+	gaffr_write_match(
+		$added['id'],
+		array(
+			'liveblog' => $post_id . '/' . $game['liveblog'],
+			'asked'    => $kickoff,
+		)
+	);
 	gaffr_sync_match( $post_id, $game['liveblog'] );
 }
 
@@ -158,9 +214,13 @@ foreach ( $gaffr['typed'] as list( $home, $away, $ago, $changes ) ) {
 			'round'   => $gaffr['league']['round'],
 		)
 	);
-	$added = is_wp_error( $added ) ? $added : gaffr_update_match( $league, $added['id'], $changes );
 	if ( is_wp_error( $added ) ) {
-		WP_CLI::error( $added );
+		$skip( $added );
+		continue;
+	}
+	$changed = gaffr_update_match( $league, $added['id'], $changes );
+	if ( is_wp_error( $changed ) ) {
+		WP_CLI::error( $changed );
 	}
 }
 

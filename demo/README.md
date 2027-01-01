@@ -45,7 +45,7 @@ To change to another magazine, seed that one. It replaces the one that is there:
 
 ### What it changes, and what it leaves alone
 
-The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, picture, menu, comment, writer, section and tag that it creates. It overwrites, moves to the trash and deletes only what carries the mark, so make lasting changes in the files here. The footer is an exception, see below. It removes the revisions of its own pages and stories. What you made stays as it is, with these names too:
+The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, picture, menu, match, live blog entry, comment, writer, section and tag that it creates. It overwrites, moves to the trash and deletes only what carries the mark, so make lasting changes in the files here. The footer is an exception, see below. It removes the revisions of its own pages and stories. What you made stays as it is, with these names too:
 
 - **Accounts.** The writers get logins such as `gunnr-demo-walt`, with a number after it when that login or its address is taken. An administrator is never deleted, not even a writer whom you made one. A story of yours that belongs to a deleted writer goes to the first writer of the new magazine.
 - **Sections.** When you already have a category with the slug, the stories go in yours, with your name and description. It stays when the magazine goes.
@@ -54,6 +54,7 @@ The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, pictu
 - **Menus.** Yours stay published. The header shows the one of the demo, because it is the newest.
 - **The footer.** Once you have edited the footer or its menu in the Site Editor, both stay as they are, also when you seed another magazine, and the seed says so. For the one of the demo, delete the menu called Footer, choose **Reset** for the footer, and seed again.
 - **Sticky stories.** Yours stay sticky, so one of them can lead the front page.
+- **Matches and live blog entries.** Yours stay in the league and in the live blogs of the demo, and count in the table and the score. When one of your matches leaves no room for one of the demo, the seed says so and goes without its own. When you seed another magazine, they are out of sight with the league and its stories, and come back with them. WordPress empties its trash after 30 days, and then they are gone too.
 - **The coupon.** When you already have a `TALLOW10`, it stays as it is and the demo has none. The seed says so.
 - **Products.** When one of yours has the SKU of a product of the demo, that one goes without a SKU. The seed says so.
 
@@ -113,7 +114,7 @@ These pages and stories change to Gaffr's blocks, and have a text of their own i
 
 The two live blogs make Match Reports the largest section, so the live match leads the first row of the front page.
 
-Every time counts back from the moment of the seed: Lakemont Athletic v Port Ellery kicked off 82 minutes ago. So a demo that somebody opens in Playground is always in the 67th minute, whatever the day. Pages with Gaffr's blocks name matchdays instead of dates for the same reason. On a site that stays, the live matches say Latest after three hours, and Gaffr leaves the round after two days. Running the seed again starts the matches over and creates no duplicates. Without the plugin it does nothing.
+Every time counts back from the moment of the seed: Lakemont Athletic v Port Ellery kicked off 82 minutes ago. So a demo that somebody opens in Playground is always in the 67th minute, whatever the day. Pages with Gaffr's blocks name matchdays instead of dates for the same reason. On a site that stays, the live matches say Latest after three hours, and Gaffr leaves the round after two days. Running the seed again starts the matches of the demo over and creates no duplicates. Without the plugin it does nothing.
 
 Once it has run, `seed.php` keeps Gaffr's versions, and the shop keeps its products, so the three seeds can be run again in any order after the first one. Seeding another magazine takes the league and its matches away. To go back to the soccer magazine without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets both matches to draft.
 

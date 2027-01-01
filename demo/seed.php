@@ -199,13 +199,16 @@ gunnr_demo_footer( $data, $pages );
 
 // The matches are all Gaffr blocks, so without the plugin there is nothing to show.
 $matches = gunnr_demo_matches();
+$status  = gunnr_demo_has_gaffr() ? 'publish' : 'draft';
 foreach ( $matches as $item ) {
-	wp_update_post(
-		array(
-			'ID'          => $item->ID,
-			'post_status' => gunnr_demo_has_gaffr() ? 'publish' : 'draft',
-		)
-	);
+	if ( $status !== $item->post_status ) {
+		wp_update_post(
+			array(
+				'ID'          => $item->ID,
+				'post_status' => $status,
+			)
+		);
+	}
 }
 
 $keep = array_merge( array_values( $posts ), array_values( $pages ), array_values( $images ), $portraits );
