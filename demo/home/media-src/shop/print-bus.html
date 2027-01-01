@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>print-bus</title>
+<link rel="stylesheet" href="../palette.css">
+<link rel="stylesheet" href="../../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../../drawing/parts.js"></script>
+<script>
+ground( 'paper' );
+const road = 'M-20 236C130 236 110 440 280 440H560C740 440 690 170 920 170';
+add( dots( 'sky', ( x, y ) => 0.95 - Math.hypot( x - 780, y - 560 ) / 260, 12 ) + dots( 'gold', ( x, y ) => 0.9 - Math.hypot( x - 230, y - 60 ) / 240, 12 ) );
+add( path( road, 'line', 'style="stroke:var(--ink);stroke-width:64"' ) + path( road, 'line dash', 'style="stroke-width:6"' ) );
+[ [ 62, 208, 'sea' ], [ 210, 378, 'leaf' ], [ 566, 594, 'gold' ], [ 660, 318, 'clay' ], [ 810, 146, 'red' ] ].forEach( ( [ x, y, c ] ) => add( path( 'M' + x + ' ' + y + 'C' + ( x - 58 ) + ' ' + ( y - 62 ) + ' ' + ( x - 44 ) + ' ' + ( y - 116 ) + ' ' + x + ' ' + ( y - 116 ) + 'S' + ( x + 58 ) + ' ' + ( y - 62 ) + ' ' + x + ' ' + y + 'Z', c ) + circle( x, y - 70, 16, 'chalk' ) ) );
+add( at( 432, 336, 1.35, 0, path( 'M-124 -56a14 14 0 0 1 14 -14H100q20 0 24 20L130 24V54a8 8 0 0 1 -8 8H-124Z', 'red' ) + [ -108, -62, -16, 30 ].map( ( x ) => rect( x, -50, 38, 44, 'sky', 'rx="4"' ) ).join( '' ) + path( 'M78 -50H102q8 0 10 8L117 -6H78Z', 'sky' ) + path( 'M-124 14H129L130 26H-124Z', 'chalk' ) + rect( 118, 36, 12, 12, 'gold', 'rx="3"' ) + [ -72, 74 ].map( ( x ) => circle( x, 60, 24, 'ink' ) + circle( x, 60, 10, 'chalk' ) ).join( '' ) ) );
+</script>
+</body>
+</html>

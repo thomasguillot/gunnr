@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>print-scoreboard</title>
+<link rel="stylesheet" href="../palette.css">
+<link rel="stylesheet" href="../../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.7 - y / 700, 12 ) );
+add( '<g transform="translate(41 41) scale(0.9)">' + rect( 150, 40, 26, 570, 'ink' ) + rect( 640, 40, 26, 570, 'ink' ) + rect( 90, 26, 640, 340, 'ink' ) + rect( 108, 44, 604, 304, 'leaf' ) + '</g>' );
+const plate = ( x, inner ) => circle( x + 85, 76, 9, 'gold' ) + rect( x, 86, 170, 200, 'paper' ) + inner;
+add( '<g transform="translate(41 41) scale(0.9)">' + plate( 150, path( 'M192 142Q200 110 236 112T270 156Q264 188 196 250H278', 'line hot', 'style="stroke-width:24;stroke-linecap:butt;stroke-linejoin:miter"' ) ) + rect( 376, 176, 68, 22, 'chalk' ) + plate( 500, path( 'M560 142L592 118V254M556 252H628', 'line', 'style="stroke:var(--ink);stroke-width:24;stroke-linecap:butt"' ) ) + '</g>' );
+add( '<g transform="translate(41 41) scale(0.9)">' + path( 'M178 640L212 330M292 640L258 330M208 372H262M203 420H267M198 468H272M192 516H278M187 564H283', 'line', 'style="stroke:var(--gold);stroke-width:12"' ) + '</g>' );
+add( '<g transform="translate(41 41) scale(0.9)">' + player( 235, 420, 0.92, [ 0, -124, 0, -90, -46, -116, -56, -158, 46, -116, 56, -158, -12, 48, -14, 93, 12, 48, 14, 93 ], { shirt: 'red', shorts: 'sea', socks: 'sea', hair: 'chalk' } ) + circle( 214, 292, 12, 'chalk' ) + '</g>' );
+add( crowd( 552, 1, 84, [ 'sea', 'red', 'deep', 'tide' ], 0.2 ) );
+</script>
+</body>
+</html>

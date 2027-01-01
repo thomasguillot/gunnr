@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900, height=600">
+<title>print-fog</title>
+<link rel="stylesheet" href="../palette.css">
+<link rel="stylesheet" href="../../../drawing/parts.css">
+</head>
+<body>
+<svg></svg>
+<script src="../../../drawing/parts.js"></script>
+<script>
+ground( 'sky' );
+add( dots( 'chalk', ( x, y ) => 0.95 - Math.abs( y - 300 ) / 520, 13 ) + rect( 0, 430, W, 170, 'chalk', 'opacity=".75"' ) );
+let net = '';
+for ( let i = 0; i < 24; i++ ) {
+	net += 'M' + ( 250 + i * 20 ) + ' 170V430';
+}
+for ( let i = 0; i < 13; i++ ) {
+	net += 'M250 ' + ( 170 + i * 21 ) + 'H710';
+}
+add( path( net, 'line', 'style="stroke:var(--tide);stroke-width:2;opacity:.25"' ) + path( 'M240 440V160H720V440', 'line', 'style="stroke:var(--tide);stroke-width:18;opacity:.4"' ) );
+add( '<g opacity=".28">' + player( 160, 380, 1.1, 'stand', { shirt: 'sea', skin: 'sea', shorts: 'sea', hair: 'sea' } ) + player( 800, 370, 1, 'run', { shirt: 'sea', skin: 'sea', shorts: 'sea', hair: 'sea', flip: true } ) + '</g>' );
+add( '<ellipse cx="446" cy="530" rx="62" ry="9" class="sea" opacity=".3"/>' + at( 446, 512, 1, 74, rect( -14, -42, 28, 84, 'ink', 'rx="6"' ) + rect( -14, -42, 28, 20, 'gold', 'rx="6"' ) ) + path( 'M484 500C470 430 500 380 476 320C436 220 470 90 590 -20H790C690 60 540 190 540 290C540 370 520 440 494 502Z', 'red', 'opacity=".88"' ) + dots( 'red', ( x, y ) => 0.95 - Math.hypot( x - 590, ( y - 70 ) * 1.4 ) / 260, 13 ) );
+</script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# Renders the drawings of a magazine, media-src/*.html, to its media/ folder with
-# headless Chrome, at twice the size.
+# Renders the drawings of a magazine, media-src/*.html and media-src/shop/*.html,
+# to its media/ folder with headless Chrome, at twice the size.
 # An image is 900 by 600 unless its viewport tag gives another width and height.
 #
 # Usage: demo/render-media.sh magazine [name ...]
 #
-# The magazine is a folder next to this script, such as away. Without a
-# name, renders every image. Set CHROME to the browser binary when it
+# The magazine is a folder next to this script, such as away. A name can be
+# shop/print-fog. Without one, renders every image. Set CHROME to the browser binary when it
 # is not found, and QUALITY to change the WebP quality (0 to 1).
 
 set -euo pipefail
@@ -46,7 +46,7 @@ run_chrome() {
 }
 
 if [ "$#" -eq 0 ]; then
-	for source in "$magazine"/media-src/*.html; do
+	for source in "$magazine"/media-src/*.html "$magazine"/media-src/shop/*.html; do
 		[ -f "$source" ] || continue
 		name="${source#"$magazine"/media-src/}"
 		set -- "$@" "${name%.html}"

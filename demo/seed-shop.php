@@ -310,9 +310,6 @@ foreach ( $data['products'] as $slug => $item ) {
 	foreach ( $item['images'] as $name ) {
 		$pictures[] = $images[ $name ];
 	}
-	foreach ( isset( $item['media'] ) ? $item['media'] : array() as $name ) {
-		$pictures[] = gunnr_demo_find( 'image-' . $name, 'attachment' );
-	}
 
 	$product->set_name( $item['name'] );
 	$product->set_slug( $slug );
