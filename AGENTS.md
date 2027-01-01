@@ -79,7 +79,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:pages` | Pages with a long name, no picture, joined letters or a checkout, the full pages in every style, all of the magazine with larger text in the browser and a scrollbar that takes room, as on Windows, and every typeset |
-| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, every filter in both designs, also by keyboard, a purchase, the shop patterns with 0 to 240 products, and larger text in the browser. The scrollbar takes room, as on Windows |
+| `npm run test:shop` | The shop: long names and prices from 320 to 1440 pixels, every filter in both designs, also by keyboard, a purchase, the shop patterns with 0 to 240 products, larger text in the browser, and the outline of everything that takes the focus, in all four styles and sections. The scrollbar takes room, as on Windows |
 | `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, and on the menu, the search, the filters and the cart when they are open, in all four styles, at 1280, 390 and 320 pixels. Takes four to five minutes. `npm run test:axe -- section-row /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 

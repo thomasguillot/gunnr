@@ -54,7 +54,9 @@ A list with ten entries or more gets a wider column for its ranks, `rankColumn`,
 
 From right to left, the color behind a headline is a border image and not a background with padding, because Safari leaves out the padding of some lines there.
 
-On wide screens the gaps of the header close up before the menu takes a second line, more so for a long site title. Search, account and cart keep their distance.
+On wide screens the gaps of the header close up before the menu takes a second line, more so for a long site title. Search, account and cart keep their distance. A part of the header whose **Block Spacing** somebody changed keeps that: `gunnr_keep_header_spacing()` gives it the class `gunnr-own-gap`.
+
+The outline of what has the focus has the color of its text. A filled button is an exception, because its text often has the color of the page around it: its outline is Ink, the color of text on the page or in the section. On a picture, or beside another color, there is a second line around the first or inside it.
 
 ## How the layout follows the text
 

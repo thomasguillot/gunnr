@@ -30,7 +30,7 @@
 		"test:theme-check": "wp --path=\"${GUNNR_TESTS_DIR:-/tmp/gunnr-tests}/wordpress\" theme-check run gunnr",
 		"test:blocks": "node tests/blocks.mjs",
 		"test:pages": "node tests/pages.mjs && node tests/page-patterns.mjs && node tests/large-text.mjs && node tests/typesets.mjs",
-		"test:shop": "node tests/shop.mjs && node tests/shop-patterns.mjs",
+		"test:shop": "node tests/shop.mjs && node tests/shop-patterns.mjs && node tests/focus.mjs",
 		"test:axe": "node tests/axe.mjs",
 		"release:archive": "node bin/build-archive.js",
 		"semantic-release": "semantic-release"
