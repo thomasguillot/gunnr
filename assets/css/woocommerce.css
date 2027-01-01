@@ -1679,6 +1679,11 @@
 	width: 100%;
 }
 
+:root .wp-block-woocommerce-product-specifications {
+	margin-inline: -0.375rem;
+	padding: 0 0.375rem 0.375rem;
+}
+
 :root .wp-block-woocommerce-product-specifications table {
 	border-block-start: var(--gunnr-rule) solid var(--wp--preset--color--ink);
 }
