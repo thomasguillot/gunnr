@@ -2274,7 +2274,13 @@ main:has(> .gunnr-to-read) {
 	z-index: 3;
 }
 
-:root .wc-block-components-button.wc-block-components-drawer__close:focus-visible {
+:root .wc-block-mini-cart__drawer .wc-block-components-button.wp-element-button:focus-visible {
+	box-shadow: none;
+	outline: 3px solid var(--wp--preset--color--ink);
+	outline-offset: 3px;
+}
+
+:root .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close.wc-block-components-drawer__close:focus-visible {
 	outline: 3px solid currentcolor;
 	outline-offset: -3px;
 }
@@ -2491,6 +2497,11 @@ main:has(> .gunnr-to-read) {
 :root .wc-block-mini-cart__footer-actions .wc-block-mini-cart__footer-cart {
 	background: none;
 	border: 2px solid currentcolor;
+	color: var(--wp--preset--color--ink);
+}
+
+:root .wc-block-mini-cart__footer-actions .wc-block-mini-cart__footer-cart.wc-block-mini-cart__footer-cart.wc-block-mini-cart__footer-cart.is-style-outline:is(:hover, :focus) {
+	background: none;
 	color: var(--wp--preset--color--ink);
 }
 
