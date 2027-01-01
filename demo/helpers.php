@@ -822,6 +822,9 @@ function gunnr_demo_image( $name, $title ) {
 		if ( get_post_meta( $id, '_gunnr_demo_hash', true ) === $hash && file_exists( $file ) ) {
 			return $id;
 		}
+		// The new picture may come in fewer sizes than the old one.
+		wp_delete_attachment_files( $id, wp_get_attachment_metadata( $id, true ), get_post_meta( $id, '_wp_attachment_backup_sizes', true ), $file );
+		delete_post_meta( $id, '_wp_attachment_backup_sizes' );
 		wp_mkdir_p( dirname( $file ) );
 		copy( $source, $file );
 	} else {
