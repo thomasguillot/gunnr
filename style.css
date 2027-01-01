@@ -1832,6 +1832,10 @@ textarea {
 		padding-inline: 0.125rem;
 	}
 
+	.gunnr-panel {
+		padding-inline: 0.75rem;
+	}
+
 	.gunnr-numbered:has(> :nth-child(10)) > .wp-block-post {
 		grid-template-columns: minmax(0, 1fr);
 	}
