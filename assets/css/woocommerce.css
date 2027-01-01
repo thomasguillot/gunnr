@@ -418,7 +418,7 @@
 }
 
 .gunnr-product-card .wp-block-post-title {
-	--gunnr-fit: max(0.75rem, 100cqi / (var(--gunnr-longest, 1) * 0.47));
+	--gunnr-fit: max(0.75rem, 100cqi / (var(--gunnr-longest, 1) * var(--wp--custom--typography--head-advance)));
 
 	font-size: calc(min(var(--gunnr-size, var(--wp--preset--font-size--lg)), var(--gunnr-fit)) * var(--wp--custom--typography--head-scale)) !important;
 }

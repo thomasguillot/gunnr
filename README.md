@@ -65,7 +65,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. No other 
 
 1. Put the files in `assets/fonts/` and change the entry in `FACES`, or in `SETS` for a typeset. Keep its slug: `display`, `sans`, `text` or `headline`.
 2. Set the weight, case, spacing and line height of headlines in `TYPE`. `displayScale` sizes every large headline at once: a wide face needs less than 1. `highlightLeading` is the height of a line in the block of color behind a headline. `headRise` is how far capitals reach above the middle of their line, as a share of their size: it puts a headline at the height of the numeral beside it.
-3. Set labels, numerals, the menu, the article headline, the drop cap and the site title in `FACE_SETTINGS`, or in the typeset's entry in `TYPE`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size. `numeralRise` is `headRise` for the figures.
+3. Set labels, numerals, the menu, the article headline, the drop cap and the site title in `FACE_SETTINGS`, or in the typeset's entry in `TYPE`. `wordmarkAdvance` is the width of an average letter of the site title, as a share of its size. `headAdvance` is the same for the name of a product, at the size that `headScale` gives. `numeralRise` is `headRise` for the figures.
 4. Run the script, and update the credits here and in `readme.txt`.
 
 ## Structure

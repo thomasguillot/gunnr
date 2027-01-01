@@ -40,6 +40,7 @@ Fonts differ in width and height, so look at the site before you call it done. A
 | What looks wrong | What to change |
 | --- | --- |
 | Headlines are too wide or too small | `displayScale` in `TYPE`. A wide font needs less than 1 |
+| A word in the name of a product breaks | `headAdvance` in `TYPE`: the width of an average letter at the size that `headScale` gives, as a share of the size without it |
 | Lines of a headline touch, or stand too far apart | `displayLeading` and `headLeading` in `TYPE` |
 | The blocks of color behind the lead headline overlap or leave a gap | `highlightLeading` in `TYPE` |
 | The site title takes too many lines, or does not fill its place | `wordmarkAdvance` in `FACE_SETTINGS`: the width of an average letter, as a share of its size |

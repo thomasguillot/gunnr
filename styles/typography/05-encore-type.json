@@ -19,6 +19,7 @@
 				"headTracking": "-0.005em",
 				"headLeading": "1.02",
 				"headScale": "1.14",
+				"headAdvance": "0.53",
 				"text": "var(--wp--preset--font-family--text)",
 				"textSize": "1.25rem",
 				"textLeading": "1.58",
