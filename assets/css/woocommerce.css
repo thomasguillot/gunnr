@@ -1685,6 +1685,8 @@
 }
 
 :root .wp-block-woocommerce-product-specifications table {
+	border-collapse: separate;
+	border-spacing: 0;
 	border-block-start: var(--gunnr-rule) solid var(--wp--preset--color--ink);
 }
 
