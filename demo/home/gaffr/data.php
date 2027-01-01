@@ -60,7 +60,7 @@ return array(
 			'author'   => 'wes',
 			'category' => 'match-reports',
 			'tags'     => array( 'saltmarsh', 'seaboard league' ),
-			'image'    => 'penalty-save',
+			'image'    => 'bus-stop',
 			'excerpt'  => 'A point each, a goal off the wind, and a field that the river wanted back.',
 			'liveblog' => 'gunnr-demo-tabs-match',
 			'status'   => 'ended',
