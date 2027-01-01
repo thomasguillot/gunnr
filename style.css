@@ -64,7 +64,8 @@ a {
 	outline-offset: 3px;
 }
 
-:is(input[type="checkbox"], input[type="radio"], .wp-block-social-link-anchor):focus-visible {
+:is(input[type="checkbox"], input[type="radio"], .wp-block-social-links .wp-block-social-link-anchor):focus-visible {
+	box-shadow: 0 0 0 3px var(--wp--preset--color--base);
 	outline: 3px solid var(--wp--preset--color--ink);
 	outline-offset: 3px;
 }

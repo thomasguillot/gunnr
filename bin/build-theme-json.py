@@ -442,7 +442,7 @@ theme = {
                 "typography": {"fontFamily": ff("display"), "fontSize": fs("md"), "fontWeight": T("label-weight"), "letterSpacing": "0.02em", "lineHeight": "1.1", "textDecoration": "none"},
                 ":hover": BUTTON_OVER,
                 ":active": BUTTON_OVER,
-                ":focus-visible": {"outline": {"color": c("ink"), "style": "solid", "width": "3px", "offset": "3px"}},
+                ":focus-visible": {"outline": {"color": c("ink"), "style": "solid", "width": "3px", "offset": "3px"}, "shadow": f"0 0 0 3px {c('base')}"},
             },
             "caption": {"color": {"text": c("muted")}, "typography": SMALL},
             "cite": {"color": {"text": c("muted")}, "typography": {**SMALL, "fontStyle": "normal"}},

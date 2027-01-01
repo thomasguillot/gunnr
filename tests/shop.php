@@ -232,7 +232,7 @@ foreach ( array(
 	$gunnr_urls[ $gunnr_key ] = get_permalink( end( $gunnr_ids ) );
 }
 
-// What takes the focus, on the page itself and in each section style.
+// What takes the focus, on the page itself, in each section style and on a background from the palette.
 $gunnr_controls = '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"tagName":"button"} --><div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button">Button</button></div><!-- /wp:button --><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#link">Link</a></div><!-- /wp:button --><!-- wp:button {"tagName":"button","className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><button type="button" class="wp-block-button__link wp-element-button">Outline</button></div><!-- /wp:button --></div><!-- /wp:buttons -->'
 	. '<!-- wp:search {"label":"Search","buttonText":"Search"} /--><!-- wp:search {"label":"Search inside","buttonText":"Search","buttonPosition":"button-inside"} /--><!-- wp:search {"label":"Search icon","buttonText":"Search","buttonUseIcon":true} /-->'
 	. '<!-- wp:loginout {"displayLoginAsForm":true} /-->'
@@ -242,6 +242,14 @@ $gunnr_controls = '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:butt
 $gunnr_sections = '';
 foreach ( array( '', 'is-style-section-color', 'is-style-section-deep', 'is-style-section-ink', 'is-style-section-paper' ) as $gunnr_style ) {
 	$gunnr_sections .= '<!-- wp:group {"align":"full","className":"' . $gunnr_style . '","layout":{"type":"constrained"}} --><div class="wp-block-group alignfull ' . $gunnr_style . '">' . $gunnr_controls . '</div><!-- /wp:group -->';
+}
+foreach ( array(
+	'ink'    => 'base',
+	'accent' => 'accent-ink',
+	'deep'   => 'deep-ink',
+	'spot'   => 'spot-ink',
+) as $gunnr_color => $gunnr_text ) {
+	$gunnr_sections .= '<!-- wp:group {"align":"full","backgroundColor":"' . $gunnr_color . '","textColor":"' . $gunnr_text . '","layout":{"type":"constrained"}} --><div class="wp-block-group alignfull has-' . $gunnr_text . '-color has-' . $gunnr_color . '-background-color has-text-color has-background">' . $gunnr_controls . '</div><!-- /wp:group -->';
 }
 $gunnr_ids[]            = wp_insert_post(
 	array(

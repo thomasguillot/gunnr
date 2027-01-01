@@ -1,8 +1,9 @@
 /**
- * Goes through what takes the focus, in all four styles: on the page itself and in each
- * section style, in the shop, in the account and in the cart. Compares a picture of each
- * control with and without the focus. On all four sides, a line of 2 pixels or more has to
- * appear with a contrast of 3:1 or more with what was in its place.
+ * Goes through what takes the focus, in all four styles: on the page itself, in each
+ * section style and on colors of the palette, in the shop, in the account and in the cart.
+ * Compares a picture of each control with and without the focus. On all four sides, a line
+ * of 2 pixels or more has to appear with a contrast of 3:1 or more with what was in its
+ * place.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -40,8 +41,9 @@ function collect( [ root, controls ] ) {
 		] )
 		.filter( ( element ) => {
 			const section =
-				element.closest( '[class*="is-style-section-"]' )?.className ??
-				'';
+				element.closest(
+					'[class*="is-style-section-"], .alignfull.has-background'
+				)?.className ?? '';
 			const kind = [
 				element.tagName,
 				element.type,
@@ -73,8 +75,10 @@ function show( index ) {
 	element.scrollIntoView( { block: 'center', behavior: 'instant' } );
 	const { left, top, right, bottom } = element.getBoundingClientRect();
 	const section =
-		/section-\w+/.exec(
-			element.closest( '[class*="is-style-section-"]' )?.className
+		/section-\w+|has-[\w-]+(?=-background-color)/.exec(
+			element.closest(
+				'[class*="is-style-section-"], .alignfull.has-background'
+			)?.className
 		)?.[ 0 ] ?? 'the page';
 	return {
 		name: `${ element.tagName.toLowerCase() }.${ [
@@ -241,7 +245,19 @@ try {
 				skip[ 1 ] >= 2 && skip[ 0 ] + skip[ 1 ] <= 0,
 				skip
 			);
-			await look( page, where, 'main .alignfull', 60 );
+			await look(
+				page,
+				where,
+				'main .wp-block-group.alignfull:not(.has-background)',
+				60
+			);
+			// Safari draws its own boxes to tick, without a line around them.
+			await look(
+				page,
+				`colors of the palette, ${ where }`,
+				`.alignfull.has-background :is(.wp-element-button, .wp-block-social-link-anchor${ engine === chromium ? ', [type="checkbox"]' : '' })`,
+				30
+			);
 			await open( urls.things );
 			await look(
 				page,
