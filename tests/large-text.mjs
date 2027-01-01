@@ -3,7 +3,9 @@
  * page, a story, a long read, a section, the search and a page made from each
  * pattern, with text of 100, 150 and 200 percent. Nothing scrolls sideways, no button breaks
  * inside a word, with text of 100 percent no other word of up to 14 letters does, and no text
- * is left with room for a letter or two. The scrollbar takes room, as on Windows.
+ * is left with room for a letter or two. At 320 pixels the names in the table of products
+ * and in a row of covers stay large enough to read. The scrollbar takes room, as on Windows.
+ * The other typesets are checked in small windows, where their wider letters matter.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -11,6 +13,8 @@
  */
 
 /* eslint-disable no-console -- command-line script. */
+import fs from 'node:fs';
+import path from 'node:path';
 import { chromium } from 'playwright';
 import { makePages } from './patterns.mjs';
 import {
@@ -23,8 +27,39 @@ import {
 	wp,
 } from './site.mjs';
 
-const SIZES = [ 16, 24, 32 ];
-const WIDTHS = [ 1280, 1024, 390, 360, 320 ];
+const styles = path.join( import.meta.dirname, 'page-patterns.php' );
+const SMALL = [ 390, 360, 320 ];
+const WIDTHS = [ 1280, 1024, ...SMALL ];
+const OTHERS = fs
+	.readdirSync( path.join( import.meta.dirname, '../styles/typography' ) )
+	.map( ( file ) => file.split( '-' )[ 1 ] );
+// A typeset, the size of text in the browser, and the widths of the window.
+const ROUNDS = [
+	...[ 16, 24, 32 ].map( ( size ) => [ 'default', size, WIDTHS ] ),
+	...OTHERS.flatMap( ( set ) =>
+		[ 16, 32 ].map( ( size ) => [ set, size, SMALL ] )
+	),
+];
+
+// Runs in the browser. Names in the table and in a row of covers that had to get very small to stay in one piece.
+function smallNames() {
+	const least =
+		0.65 *
+		parseFloat(
+			window.getComputedStyle( document.documentElement ).fontSize
+		);
+	return [
+		...document.querySelectorAll(
+			':is(.gunnr-table, .gunnr-rack) .wp-block-post-title'
+		),
+	]
+		.map( ( name ) => [
+			parseFloat( window.getComputedStyle( name ).fontSize ),
+			name.textContent.trim(),
+		] )
+		.filter( ( [ size ] ) => size < least )
+		.map( ( [ size, name ] ) => `${ name } (${ size.toFixed( 1 ) })` );
+}
 
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
@@ -33,7 +68,9 @@ let looked = 0;
 let browser;
 let remove;
 try {
-	const made = await makePages();
+	const made = await makePages( [], () =>
+		wp( 'eval-file', styles, 'style', 'home' )
+	);
 	remove = made.remove;
 	const patterns = made.patterns.filter( ( { area } ) => ! area );
 	const pages = {
@@ -46,7 +83,14 @@ try {
 			patterns.map( ( { name, url } ) => [ name, url ] )
 		),
 	};
-	for ( const size of SIZES ) {
+	for ( const [ set, size, widths ] of ROUNDS ) {
+		wp(
+			'eval-file',
+			styles,
+			'style',
+			'home',
+			...( set === 'default' ? [] : [ set ] )
+		);
 		// Playwright would end the script itself, before the pages are removed.
 		browser = withScrollbar(
 			await chromium.launch( {
@@ -62,15 +106,22 @@ try {
 			if ( response.status() !== 200 ) {
 				problems.push( `${ name } answered ${ response.status() }` );
 			}
-			// The sample has one digit, and 30 is the widest date.
+			// The sample has one digit, and 30 is the widest date. From ten entries on, the ranks take more room.
 			await page.evaluate( () => {
 				for ( const day of window.document.querySelectorAll(
 					'.gunnr-day'
 				) ) {
 					day.textContent = '30';
 				}
+				for ( const list of window.document.querySelectorAll(
+					'.gunnr-numbered'
+				) ) {
+					while ( list.children.length < 10 ) {
+						list.append( list.lastElementChild.cloneNode( true ) );
+					}
+				}
 			} );
-			for ( const width of WIDTHS ) {
+			for ( const width of widths ) {
 				await page.setViewportSize( { width, height: 900 } );
 				const reaches = await page.evaluate(
 					() =>
@@ -80,9 +131,18 @@ try {
 				const texts = await page.evaluate( squeezed );
 				const broken = await page.evaluate(
 					brokenWords,
-					size === 16 ? 'main' : undefined
+					size === 16
+						? 'main'
+						: 'button, .button, .wp-element-button, .gunnr-numbered, .gunnr-table'
 				);
 				looked++;
+				const small =
+					width === 320 ? await page.evaluate( smallNames ) : [];
+				if ( small.length ) {
+					problems.push(
+						`${ name }, ${ set }, text of ${ size } pixels, ${ width } wide has very small names: ${ small.join( ', ' ) }`
+					);
+				}
 				const { innerWidth, clientWidth } = await page.evaluate(
 					() => ( {
 						innerWidth: window.innerWidth,
@@ -94,12 +154,12 @@ try {
 				}
 				if ( broken.length ) {
 					problems.push(
-						`${ name }, text of ${ size } pixels, ${ width } wide breaks words: ${ broken.join( ', ' ) }`
+						`${ name }, ${ set }, text of ${ size } pixels, ${ width } wide breaks words: ${ broken.join( ', ' ) }`
 					);
 				}
 				if ( reaches > 0 || texts.length ) {
 					problems.push(
-						`${ name }, text of ${ size } pixels, ${ width } wide: ${ [ reaches, ...texts ].join( ', ' ) }`
+						`${ name }, ${ set }, text of ${ size } pixels, ${ width } wide: ${ [ reaches, ...texts ].join( ', ' ) }`
 					);
 				}
 			}

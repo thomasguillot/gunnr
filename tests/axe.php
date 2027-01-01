@@ -201,7 +201,8 @@ if ( class_exists( 'WooCommerce' ) ) {
 		$product = new WC_Product_Simple();
 		$product->set_props(
 			array(
-				'name'              => "Thing $index",
+				// Without a picture, a small drawing has the name, and no room for a long word.
+				'name'              => 0 === $index % 3 ? "Thing $index" : "Gloves for Goalkeepers $index",
 				'slug'              => "axe-test-thing-$index",
 				'regular_price'     => 32,
 				'sale_price'        => 0 === $index % 4 ? 24 : '',
