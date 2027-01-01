@@ -54,6 +54,8 @@ A typeset works with every style and palette. Reading text is in Faustina in all
 | **Tabloid** | Roboto Serif, narrow | Figtree | A newspaper with a serif |
 | **Encore** | Instrument Serif | Figtree | Arts, food and long reads |
 
+<!-- site: TypesetShots -->
+
 To go back to Matchday, click **Default** in the list of typesets.
 
 For the colors of Home, pick the **Home** palette. **Default** is something else: on Away and Goalkeeper it shows Home’s colors turned around. The small pictures in the list of palettes can show a dark palette in its light colors. On your site it is dark.
