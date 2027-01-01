@@ -52,7 +52,7 @@ A typeset is a file in `styles/typography/`. It lists its own families and the c
 
 A list with ten entries or more gets a wider column for its ranks, `rankColumn`, so that all titles in it still line up.
 
-On wide screens the gaps of the header close up before the menu takes a second line, more so for a long site title.
+On wide screens the gaps of the header close up before the menu takes a second line, more so for a long site title. Search, account and cart keep their distance.
 
 ## How the layout follows the text
 

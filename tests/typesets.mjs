@@ -122,6 +122,20 @@ function menuLines() {
 	).size;
 }
 
+// Runs in the browser. The widest gap between the icons in the header, in pixels.
+function iconGap() {
+	const places = [
+		...document.querySelectorAll(
+			'.gunnr-tools > :not(.wp-block-navigation)'
+		),
+	].map( ( icon ) => icon.getBoundingClientRect() );
+	return Math.max(
+		...places
+			.slice( 1 )
+			.map( ( { left }, index ) => left - places[ index ].right )
+	);
+}
+
 const problems = [];
 let checked = 0;
 const check = ( name, passed, found ) => {
@@ -188,6 +202,12 @@ try {
 				`The menu takes one line, ${ width } wide, ${ where }`,
 				lines === 1,
 				lines
+			);
+			const gap = await page.evaluate( iconGap );
+			check(
+				`The icons of the header stay together, ${ width } wide, ${ where }`,
+				gap <= 4.5,
+				gap
 			);
 		}
 
