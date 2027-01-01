@@ -208,7 +208,8 @@ def ui(name, folder, axis, weight):
 
 FAUSTINA = FACES[2]
 
-# "display" sets labels and buttons, "headline" headlines, numerals and the site title.
+# "display" sets labels and buttons, and in Stadium the numerals. "headline" sets headlines, the
+# site title and the other numerals.
 SETS = {
     "stadium": [cut("Archivo Expanded", "headline", "Archivo Expanded", '"Arial Black", Arial, sans-serif', "archivo", "wide-wght", "700 900"),
         *ui("Archivo", "archivo", "text-wght", "400 800"), FAUSTINA],

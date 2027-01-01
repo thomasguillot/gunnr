@@ -4,7 +4,7 @@ Swap the fonts of the theme without losing the fit of the headlines.
 
 This page is for developers who work on the theme itself, or on a copy of it. The example puts Archivo Condensed in the place of Mona Sans Condensed.
 
-The theme has three families of its own. `display` is for headlines, labels and numerals, `sans` for the interface, and `text` for reading. The first two are one pair of files at two widths. The other typesets are in `SETS`: each adds a fourth family, `headline`, for headlines, numerals and the site title, and keeps `display` for labels and buttons.
+The theme has three families of its own. `display` is for headlines, labels and numerals, `sans` for the interface, and `text` for reading. The first two are one pair of files at two widths. The other typesets are in `SETS`: each adds a fourth family, `headline`, for headlines, numerals and the site title, and keeps `display` for labels and buttons. Stadium sets its numerals in `display` too, because those of `headline` are very wide.
 
 ## 1. Add the files
 
