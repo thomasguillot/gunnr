@@ -71,7 +71,7 @@ Pictures are in full color in every style. Each style also has a duotone filter 
 
 The setting covers every story in that list. One story cannot be left out.
 
-Did you pick a style before January 2027? Then your site keeps the whole look that it had: the colors, the lettering and the tones of the pictures. Pick a style again to get the new one, with pictures in full color. The style Fourth is not in the list anymore, so you cannot pick it again.
+Did you pick a style before January 2027? Then your site keeps its colors, its lettering and the tones of its pictures, but the textures are gone. Pick a style again to get the new look, with pictures in full color. A site on **Default** has the new look at once. The style Fourth is not in the list anymore, so you cannot pick it again.
 
 ## Color one section
 
