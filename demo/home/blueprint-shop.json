@@ -1,8 +1,8 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Gunnr demo with its shop",
-		"description": "The Gunnr magazine theme with its soccer demo and a WooCommerce shop of 50 products.",
+		"title": "Gunnr demo with a shop and a live match",
+		"description": "The Gunnr magazine theme with its soccer demo, a WooCommerce shop of 50 products, and the live matches and league table of the Gaffr plugin.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
@@ -51,6 +51,21 @@
 		{
 			"step": "wp-cli",
 			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed-shop.php"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/thomasguillot/gaffr/releases/latest/download/gaffr.zip"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "gaffr"
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/gunnr/demo/seed-gaffr.php"
 		},
 		{
 			"step": "login",

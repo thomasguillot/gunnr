@@ -14,6 +14,8 @@ Gunnr comes with three made-up magazines. You can open each one in your browser 
 
 Each uses another style. Nothing you do there is kept.
 
+[Home with its shop and live matches](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) also shows the soccer magazine with WooCommerce and with Gaffr, a plugin for live and match coverage. Gunnr works without both.
+
 ## What you need
 
 - WordPress 7.2 or later.

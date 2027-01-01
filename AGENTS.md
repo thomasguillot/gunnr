@@ -30,7 +30,7 @@ Gunnr is a WordPress block theme for magazines and blogs, with an optional shop.
 | `functions.php` | Loads files, and picks the stories of each list. By hand |
 | `inc/` | What the full pages and the shop need, and what hides the shop without WooCommerce. By hand |
 | `docs/` | The documentation, which the website shows |
-| `demo/` | Three demo sites, each with a style, and a shop for one of them. [Its README](demo/README.md) has the facts of their stories |
+| `demo/` | Three demo sites, each with a style, and a shop and live matches for one of them. [Its README](demo/README.md) has the facts of their stories |
 | `tests/` | The tests |
 | `readme.txt`, `accessibility.txt` | For WordPress.org. They ship with the theme |
 
@@ -99,7 +99,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9481 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/gunnr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. It signs you in. After you sign out, the way back is `/wp-login.php`, as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Away, which is dark.
+The start says "WordPress latest", but the blueprint picks 7.2. It takes about three minutes. For the shop and the live matches, use `--blueprint=demo/blueprint-shop-local.json`. It signs you in. After you sign out, the way back is `/wp-login.php`, as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in Home and in Away, which is dark.
 
 To look at it from right to left, open the console of the browser on the page and run `document.documentElement.dir = "rtl"`. The text stays in English, and the layout turns around: nothing may stay on the wrong side or leave the window. The stylesheets of WordPress and WooCommerce for right to left load only with such a language, so choose one under **Settings**, **General**, **Site Language** to check a block of theirs.
 
