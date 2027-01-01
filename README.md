@@ -99,6 +99,7 @@ Everything that depends on a typeface is in `bin/build-theme-json.py`. No other 
 - Notes the stories that a list has shown, and drops rows without stories.
 - Asks for a larger file when a picture is cropped taller than wide, the opening of a long read on a phone included. Its height is in `style.css` too: change both.
 - Names search landmarks, and keeps the header's search field open in Safari.
+- Keeps the Block Spacing that somebody set in the header.
 - Lets the keyboard reach tables that scroll sideways.
 - Marks no page as the current one in menus while something else is shown.
 - Loads the shop, or hides it.
@@ -126,6 +127,7 @@ Most classes that start with `gunnr-` are for the stylesheet. These are read by 
 | `gunnr-sections` | A Term Template block | Leaves out a default category that nobody has renamed |
 | `gunnr-page-part` | A Group block | Loads the stylesheet of the full pages. Read by `inc/pages.php` |
 | `gunnr-opening` | The first block of a page, a Group block | Gives the page the template Page, No Title while the group holds a level 1 heading. Read by `inc/pages.php` |
+| `gunnr-bar-row`, `gunnr-tools` | A Group block in the header | Keeps its Block Spacing on wide screens when somebody changed it |
 | `gunnr-opener-picture` | A Featured Image block | Asks for a file that fits the height of the opening picture of a long read |
 | `gunnr-stocked` | A Group block with a list of products | Leaves the group out, heading included, when there is no product |
 | `gunnr-related` | A Group block | Leaves the group out when the product has upsells and the template has a row for them |
