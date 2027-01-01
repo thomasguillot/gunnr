@@ -2,8 +2,9 @@
  * Looks at the site in each typeset: its font files and no others, the preload, the
  * numerals of the ranks, the header, the edge of the picture below the lead headline, a
  * scoreboard of Gaffr with larger text, and words that stay whole. Every typeset in
- * Home, and one more in each other style. And in WebKit from right to left, where
- * padding goes missing, the color behind the lines of a headline.
+ * Home, and one more in each other style. On phones, whether the header takes one row,
+ * with the shop and without it. And in WebKit from right to left, where padding goes
+ * missing, the color behind the lines of a headline.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -14,8 +15,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, webkit } from 'playwright';
-import { makePages } from './patterns.mjs';
-import { brokenWords, serve, SITE, wp } from './site.mjs';
+import { makePages, putPart, removePart } from './patterns.mjs';
+import { brokenWords, serve, signIn, SITE, wp } from './site.mjs';
 
 const root = path.join( import.meta.dirname, '..' );
 const styles = path.join( import.meta.dirname, 'page-patterns.php' );
@@ -136,6 +137,35 @@ function iconGap() {
 			.slice( 1 )
 			.map( ( { left }, index ) => left - places[ index ].right )
 	);
+}
+
+// Runs in the browser. Whether the tools of the header are beside the title, and the space between them.
+function phoneHeader() {
+	const title = document.querySelector( '.gunnr-bar-row > .gunnr-wordmark' );
+	const tools = document.querySelector( '.gunnr-bar-row > .gunnr-tools' );
+	return {
+		oneRow:
+			tools.getBoundingClientRect().top <
+			title.getBoundingClientRect().bottom - 2,
+		gap: window.getComputedStyle( tools ).columnGap,
+		icons: tools.querySelectorAll(
+			'.wc-block-mini-cart, .wp-block-woocommerce-customer-account'
+		).length,
+	};
+}
+
+// Runs in the browser. Gives the search of the masthead a field that always shows, and says how far apart its rows are.
+function mastheadRows() {
+	const top = document.querySelector( '.gunnr-masthead-top' );
+	top.querySelector( '.gunnr-header-search' ).classList.remove(
+		'wp-block-search__button-only'
+	);
+	return {
+		gap: window.getComputedStyle( top ).rowGap,
+		icons: top.querySelectorAll(
+			':scope > :is(.wc-block-mini-cart, .wp-block-woocommerce-customer-account)'
+		).length,
+	};
 }
 
 // Runs in the browser. Gives the lead a headline of two lines, and says how much of the picture shows below its color.
@@ -408,6 +438,59 @@ try {
 		await page.close();
 	}
 
+	// On a new site, WooCommerce adds its icons to the header after a first visit to the dashboard.
+	await ( await signIn( browser ) ).close();
+	await browser.close();
+	for ( const [ shop, title, size, widths ] of [
+		[ true, 'Gunnr', 16, [ 320, 344, 360, 390 ] ],
+		[ true, 'Gunnr', 20, [ 360, 390 ] ],
+	] ) {
+		wp( 'option', 'update', 'blogname', title );
+		wp( 'plugin', shop ? 'activate' : 'deactivate', 'woocommerce' );
+		browser = await chromium.launch( {
+			args: [ `--blink-settings=defaultFontSize=${ size }` ],
+		} );
+		for ( const set of Object.keys( SETS ) ) {
+			wp(
+				'eval-file',
+				styles,
+				'style',
+				'home',
+				...( set === 'default' ? [] : [ set ] )
+			);
+			const page = await browser.newPage();
+			await page.goto( SITE, { waitUntil: 'networkidle' } );
+			for ( const width of widths ) {
+				await page.setViewportSize( { width, height: 900 } );
+				const header = await page.evaluate( phoneHeader );
+				check(
+					`The header takes one row ${ shop ? 'with' : 'without' } the shop, text of ${ size } pixels, ${ width } wide, ${ set }`,
+					header.oneRow &&
+						header.icons === ( shop ? 2 : 0 ) &&
+						( ! shop || header.gap === '0px' ),
+					header
+				);
+			}
+			await page.close();
+		}
+		await browser.close();
+	}
+	wp( 'plugin', 'activate', 'woocommerce' );
+	wp( 'option', 'update', 'blogname', 'Gunnr' );
+	putPart( { name: 'header-masthead', area: 'header' } );
+	browser = await chromium.launch();
+	const phone = await browser.newPage( {
+		viewport: { width: 390, height: 900 },
+	} );
+	await phone.goto( SITE );
+	const rows = await phone.evaluate( mastheadRows );
+	check(
+		'The search below the masthead on phones keeps its distance with the shop',
+		rows.icons > 0 && rows.gap === '12px',
+		rows
+	);
+	removePart();
+
 	await browser.close();
 	browser = await webkit.launch();
 	for ( const set of [ 'default', 'stadium' ] ) {
@@ -438,6 +521,8 @@ try {
 	}
 } finally {
 	await browser?.close();
+	wp( 'plugin', 'activate', 'woocommerce' );
+	wp( 'option', 'update', 'blogname', 'Gunnr' );
 	remove?.();
 	stop();
 }
