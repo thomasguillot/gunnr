@@ -1854,7 +1854,7 @@ textarea {
 
 @media (max-width: 18em) {
 
-	:root :is(.gunnr-table-row, .gunnr-filter-keys) .wp-element-button {
+	:root :is(.gunnr-table-row, .gunnr-filter-keys, .gunnr-header-search) .wp-element-button {
 		letter-spacing: 0;
 		padding-inline: 0.125rem;
 	}

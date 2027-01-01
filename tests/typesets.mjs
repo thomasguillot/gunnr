@@ -444,6 +444,7 @@ try {
 	for ( const [ shop, title, size, widths ] of [
 		[ true, 'Gunnr', 16, [ 320, 344, 360, 390 ] ],
 		[ true, 'Gunnr', 20, [ 360, 390 ] ],
+		[ false, 'The Harbor Post', 24, [ 360, 390 ] ],
 	] ) {
 		wp( 'option', 'update', 'blogname', title );
 		wp( 'plugin', shop ? 'activate' : 'deactivate', 'woocommerce' );
