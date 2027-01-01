@@ -1,7 +1,7 @@
 /**
  * Looks at the site in each typeset: its font files and no others, the preload, the
- * numerals of the ranks, the header, the edge of the picture below the lead headline, a
- * scoreboard of Gaffr with larger text, and words that stay whole. Every typeset in
+ * numerals of the ranks, the header, the edge of the picture below the lead headline,
+ * scoreboards of Gaffr in a narrow column and with larger text, and words that stay whole. Every typeset in
  * Home, and one more in each other style. On phones, whether the header takes one row,
  * with the shop and without it. And in WebKit from right to left, where padding goes
  * missing, the color behind the lines of a headline.
@@ -224,8 +224,8 @@ async function scoreboardExcess( width ) {
 }
 
 // Runs in the browser. Builds the row of a team as Gaffr does in a small window, where the
-// crest and a word take their room before the score. Gives the size of the name, and the
-// room that is left.
+// crest and a word take their room before the score. Gives the sizes of the name and the
+// score, and the room that is left.
 async function scoreboardRoom( width ) {
 	const box = document.createElement( 'div' );
 	box.style.cssText = `container-type: inline-size; width: ${ width }px`;
@@ -239,6 +239,7 @@ async function scoreboardRoom( width ) {
 	);
 	const room = {
 		size: parseFloat( window.getComputedStyle( name ).fontSize ),
+		scoreSize: parseFloat( window.getComputedStyle( score ).fontSize ),
 		left:
 			width -
 			2.9 * em -
@@ -430,6 +431,15 @@ try {
 			`Only the font files of the typeset load, ${ where }`,
 			loaded.size > 0 && ! wrong.length,
 			wrong
+		);
+
+		await page.evaluate( loadGaffrStyles );
+		// A column of 25 percent beside a story.
+		const { size, scoreSize } = await page.evaluate( scoreboardRoom, 160 );
+		check(
+			`A scoreboard in a narrow column can be read, ${ where }`,
+			size >= 12 && scoreSize >= 36,
+			{ size, scoreSize }
 		);
 		await page.close();
 	}

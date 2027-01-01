@@ -73,8 +73,8 @@
 }
 
 .wp-block-gaffr-scoreboard {
-	--gaffr-font-size-score: min(18cqi, 8rem);
-	--gaffr-font-size-team: calc(clamp(min(1.25rem, 8.5cqi), 5cqi, 2.25rem) * min(1, var(--wp--custom--typography--head-scale)));
+	--gaffr-font-size-score: clamp(min(40px, 26cqi), 18cqi, 8rem);
+	--gaffr-font-size-team: calc(clamp(min(1.25rem, max(16px, 8.5cqi)), 5cqi, 2.25rem) * min(1, var(--wp--custom--typography--head-scale)));
 }
 
 :is(.gaffr-chip--yellow-card, .gaffr-chip--second-yellow-card, .gaffr-chip--red-card) {
