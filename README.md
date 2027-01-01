@@ -271,7 +271,7 @@ They run in your browser, and nothing is saved to a server. `blueprint.json` at 
 
 ## Credits
 
-Mona Sans, Faustina, Archivo, Bricolage Grotesque, Saira, Roboto Serif, Instrument Serif and Figtree are bundled under the SIL Open Font License. See `readme.txt`. The drawings were made for this theme.
+Mona Sans, Faustina, Archivo, Bricolage Grotesque, Saira, Roboto Serif, Instrument Serif and Figtree are bundled under the SIL Open Font License. See `readme.txt`. The pictures were made for this theme.
 
 ## License
 

@@ -154,4 +154,4 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The pictures in assets/images/ and in screenshot.png, and the check mark and the box in assets/css/woocommerce.css, were drawn for this theme and are distributed under the same license. The screenshot shows the Home style, with Gunnr as the site title and the stories of the soccer demo. That magazine, and the people and places named in it and in the patterns, are made up.
+The pictures in assets/images/ and in screenshot.png, and the check mark and the box in assets/css/woocommerce.css, were made for this theme and are distributed under the same license. The screenshot shows the Home style, with Gunnr as the site title and the stories of the soccer demo. That magazine, and the people and places named in it and in the patterns, are made up.
