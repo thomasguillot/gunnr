@@ -69,6 +69,8 @@ Pictures are in full color in every style. Each style also has a duotone filter 
 
 The setting covers every story in that list. One story cannot be left out.
 
+When you picked your style in version 1.0.0, the pictures in lists may still have its tones. Pick a style again, and they are in full color.
+
 ## Color one section
 
 The Group block has four section styles, under **Styles** in the sidebar. Everything inside follows.

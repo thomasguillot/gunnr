@@ -15,7 +15,7 @@
 <!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
 <main class="wp-block-group" style="margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"full","className":"gunnr-opener","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull gunnr-opener"><!-- wp:post-featured-image {"align":"full","className":"gunnr-opener-picture"} /-->
+<div class="wp-block-group alignfull gunnr-opener"><!-- wp:post-featured-image {"align":"full","style":{"color":{"duotone":"unset"}},"className":"gunnr-opener-picture"} /-->
 
 <!-- wp:group {"align":"wide","className":"gunnr-opener-title","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide gunnr-opener-title"><!-- wp:post-terms {"term":"category","className":"is-style-label"} /-->

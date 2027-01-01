@@ -19,7 +19,7 @@
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60)"><!-- wp:post-title {"level":1,"align":"wide","className":"is-style-poster"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:post-featured-image {"align":"wide"} /-->
+<!-- wp:post-featured-image {"align":"wide","style":{"color":{"duotone":"unset"}}} /-->
 
 <!-- wp:post-content {"align":"full","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"bottom":"var:preset|spacing|80"}}},"className":"gunnr-story"} /-->
 </main>

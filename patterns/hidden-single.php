@@ -43,7 +43,7 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:post-featured-image {"align":"wide","className":"gunnr-article-picture"} /-->
+<!-- wp:post-featured-image {"align":"wide","style":{"color":{"duotone":"unset"}},"className":"gunnr-article-picture"} /-->
 
 <!-- wp:post-content {"align":"full","layout":{"type":"constrained"},"className":"gunnr-story"} /-->
 

@@ -184,10 +184,60 @@ class Gunnr_Templates_Test extends WP_UnitTestCase {
 		foreach ( $files as $file ) {
 			$this->assertStringNotContainsString( '"filter"', implode( '', file( $file ) ), basename( $file ) );
 		}
+		$unset = array();
 		foreach ( array( 'patterns/*.php', 'templates/*.html', 'parts/*.html' ) as $folder ) {
 			foreach ( glob( get_theme_file_path( $folder ) ) as $file ) {
-				$this->assertStringNotContainsString( '"duotone"', implode( '', file( $file ) ), basename( $file ) );
+				$found = preg_match_all( '/"duotone":("[^"]*"|.)/', implode( '', file( $file ) ), $values );
+				if ( $found ) {
+					$unset[ basename( $file ) ] = $values[1];
+				}
 			}
+		}
+		$this->assertSame( array_fill_keys( array( 'hidden-page.php', 'hidden-single-long-read.php', 'hidden-single.php' ), array( '"unset"' ) ), $unset );
+	}
+
+	/**
+	 * Away, Third, Fourth and Goalkeeper of version 1.0.0 saved a filter for the pictures of lists. Articles and pages had none.
+	 */
+	public function test_an_article_keeps_its_colors_with_a_saved_style_of_1_0_0() {
+		$saved = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $saved['ID'],
+					'post_content' => wp_json_encode(
+						array(
+							'version'                     => 3,
+							'isGlobalStylesUserThemeJSON' => true,
+							'styles'                      => array( 'blocks' => array( 'core/post-featured-image' => array( 'filter' => array( 'duotone' => 'var(--wp--preset--duotone--print)' ) ) ) ),
+						)
+					),
+				)
+			)
+		);
+		wp_clean_theme_json_cache();
+		// WordPress looks these up once per request.
+		$filtered = new ReflectionProperty( WP_Duotone::class, 'global_styles_block_names' );
+		$before   = $filtered->getValue();
+		$filtered->setValue( null, null );
+
+		$post = self::factory()->post->create();
+		set_post_thumbnail( $post, self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' ) );
+		$this->go_to( get_permalink( $post ) );
+		the_post();
+		$plain = do_blocks( '<!-- wp:post-featured-image /-->' );
+		$shown = array();
+		foreach ( array( 'single', 'single-long-read', 'page' ) as $template ) {
+			$content = WP_Block_Patterns_Registry::get_instance()->get_registered( "gunnr/hidden-$template" )['content'];
+			$this->assertSame( 1, preg_match_all( '#<!-- wp:post-featured-image .*?/-->#', $content, $blocks ), $template );
+			$shown[ $template ] = do_blocks( $blocks[0][0] );
+		}
+		$filtered->setValue( null, $before );
+
+		$this->assertStringContainsString( 'wp-duotone-print', $plain );
+		foreach ( $shown as $template => $picture ) {
+			$this->assertStringContainsString( '<img', $picture, $template );
+			$this->assertMatchesRegularExpression( '/ wp-duotone-unset-\d+/', $picture, $template );
 		}
 	}
 
