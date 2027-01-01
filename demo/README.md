@@ -194,7 +194,7 @@ And in the folder of each magazine:
 | `data.php` | Name, style, titles, authors, dates, sections, tags, excerpts, comments and menus |
 | `pages/`, `posts/` | Block markup, one file per page or story, named by slug |
 | `media/` | The pictures, and the writers' portraits in `avatars/` |
-| `media-src/` | One HTML source per drawn picture, and the magazine's palette. In `home` that is the one of the live match |
+| `media-src/` | Only in `away` and `third`: one HTML source per picture, and the magazine's palette |
 | `blueprint-shop.json` | Only in `home`: opens the magazine with its shop |
 | `shop/` | Only in `home`: the shop. `data.php` holds the products, categories, attributes, reviews and the coupon, and the folders the longer texts |
 | `gaffr/` | Only in `home`: the live match, in `data.php`, and the markup that replaces a story or page when Gaffr is in use |
@@ -209,9 +209,9 @@ A folder with a `data.php` is a magazine: to add a fourth, copy one and change w
 
 The pictures of stories are WebP at 1800 x 1200. Lists crop them from 21:9 to 4:5, a phone shows those of long reads upright, and the headline of the lead story covers the lower left. Keep the subject in the middle. They show people, places and things that belong to nobody real. The alternative texts are in `data.php`.
 
-The 32 stories of the soccer magazine have photo-style pictures, each with one object from its story. They are finished files, without a source in this repository. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
+The 32 stories and the live match of the soccer magazine have photo-style pictures, each with one object from its story. They are finished files, without a source in this repository. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
 
-The pictures of the two other magazines, and the one of the live match, are drawn in SVG by a few lines of script. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors. The drawings hold no lettering, so they do not depend on the theme's fonts.
+The pictures of the two other magazines are drawn in SVG by a few lines of script. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors. The drawings hold no lettering, so they do not depend on the theme's fonts.
 
 Keep the subject in the middle: in a drawing of 900 by 600, between 210 and 690 across and 75 and 525 down.
 
@@ -229,7 +229,7 @@ Three pictures are also in the theme, smaller and in the palette of the soccer m
 These are finished files too, without a source in this repository. To change one, put a file with the same name and size in its place and run the seed.
 
 - **The soccer writers**, in `home/media/avatars/` at 1024 x 1024, are small painted figures. The writers of the two other magazines have line drawings with thick ink, flat color and printed dots, in the same size.
-- **The shop**, in `home/media/shop/`, has photo-style pictures of its products, each alone on plain yellow, blue or light blue paper. They are 1600 x 1600, with the whole product in the middle 80 percent of the width, because lists crop them to 4:5.
+- **The shop**, in `home/media/shop/`, has photo-style pictures of its products, each alone on plain yellow, blue or light blue paper. They are 1600 x 1600, with the whole product in the middle 80 percent of the width, because lists crop them to 4:5, and in the middle 64 percent of the height, because product pages crop them to 3:2.
 - **The covers**, `issue-42` to `issue-48`, are 1500 x 2000. Each has the picture of its story, and its season and number. Why Subscribe shows the last three, also without the shop.
 - **The prints**, `print-*`, are photo-style pictures of drawings on paper.
 

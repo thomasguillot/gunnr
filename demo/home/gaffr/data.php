@@ -16,7 +16,7 @@ return array(
 		'category' => 'match-reports',
 		'tags'     => array( 'port ellery', 'lakemont athletic', 'live' ),
 		'image'    => 'radio',
-		'alt'      => 'Drawing of a red radio, with sound waves drawn as white and gold circles',
+		'alt'      => 'Photo-style picture of a microphone with a red foam windshield on a frosty press desk, with a soccer field and floodlights blurred behind it',
 		'excerpt'  => 'First against second at Mill Reach. The champions can go six points clear. Follow it as it happens.',
 	),
 	// Minute, kind, text, whether it is pinned, how many minutes ago it was written, team, player and the player who goes off.
