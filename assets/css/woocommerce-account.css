@@ -75,6 +75,13 @@
 	padding-inline: 0.75rem;
 }
 
+:root .woocommerce-MyAccount-navigation li a:focus-visible {
+	box-shadow: 0 0 0 9px var(--wp--preset--color--base);
+	outline-color: var(--wp--preset--color--ink);
+	position: relative;
+	z-index: 1;
+}
+
 :root .woocommerce-MyAccount-content > * {
 	margin-block: 0 1.5rem;
 }
