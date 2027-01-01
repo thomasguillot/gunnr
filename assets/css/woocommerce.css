@@ -1911,7 +1911,7 @@
 }
 
 :root .gunnr-cover-band .gunnr-issue-number {
-	font-size: clamp(9rem, 31vw, 25rem);
+	font-size: clamp(min(9rem, 40vw), 31vw, 25rem);
 	line-height: 0.76;
 	margin-inline-start: -0.04em;
 	overflow-wrap: normal;

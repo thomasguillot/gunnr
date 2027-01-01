@@ -1,6 +1,6 @@
 <?php
 /**
- * Creates the products that shop.mjs looks at, or removes them.
+ * Creates the products that shop.mjs and focus.mjs look at, or removes them.
  *
  * Usage: wp eval-file tests/shop.php [remove]
  *
@@ -22,6 +22,10 @@ $gunnr_category = term_exists( 'Neighborhood encyclopedias', 'product_cat' );
 $gunnr_category = $gunnr_category ? $gunnr_category : wp_insert_term( 'Neighborhood encyclopedias', 'product_cat', array( 'description' => 'Everything about one street.' ) );
 $gunnr_long     = 'Donaudampfschifffahrtsgesellschaftskapitän and the neighborhood encyclopedia of everything between the harbor, the hill and the last bus home';
 
+$gunnr_facts = new WC_Product_Attribute();
+$gunnr_facts->set_name( 'Material' );
+$gunnr_facts->set_options( array( 'Brass' ) );
+$gunnr_facts->set_visible( true );
 foreach ( array(
 	'plain'  => array( 'Brass whistle', 12, '', 'instock' ),
 	'long'   => array( $gunnr_long, 1234567.89, 1034567.89, 'instock' ),
@@ -40,6 +44,7 @@ foreach ( array(
 			'short_description' => 'One line about it.',
 			'description'       => 'More about it.',
 			'virtual'           => true,
+			'attributes'        => 'plain' === $gunnr_key ? array( $gunnr_facts ) : array(),
 		)
 	);
 	$gunnr_urls[ $gunnr_key ] = get_permalink( $gunnr_product->save() );
@@ -166,6 +171,25 @@ update_option(
 	)
 );
 
+// An issue, with its number across the top.
+$gunnr_issue = new WC_Product_Attribute();
+$gunnr_issue->set_name( 'Issue' );
+$gunnr_issue->set_options( array( '148' ) );
+$gunnr_issue->set_visible( true );
+$gunnr_product = new WC_Product_Simple();
+$gunnr_product->set_props(
+	array(
+		'name'          => 'Issue 148',
+		'slug'          => 'gunnr-test-issue',
+		'regular_price' => 12,
+		'attributes'    => array( $gunnr_issue ),
+		'image_id'      => gunnr_test_picture( 'issue', 900, 1200 ),
+	)
+);
+$gunnr_urls['issue'] = get_permalink( $gunnr_product->save() );
+array_push( $gunnr_ids, $gunnr_product->get_id(), $gunnr_product->get_image_id() );
+update_post_meta( $gunnr_product->get_id(), '_wp_page_template', 'single-product-to-read' );
+
 // The design with the filter rail, for one of the pages that can have it.
 $gunnr_rail = wp_insert_post(
 	array(
@@ -194,6 +218,7 @@ $gunnr_ids[] = $gunnr_product->save();
 foreach ( array(
 	'table'  => 'shop-table',
 	'things' => 'shop-five-things',
+	'sale'   => 'shop-sale',
 ) as $gunnr_key => $gunnr_pattern ) {
 	$gunnr_ids[]              = wp_insert_post(
 		array(
@@ -206,6 +231,28 @@ foreach ( array(
 	);
 	$gunnr_urls[ $gunnr_key ] = get_permalink( end( $gunnr_ids ) );
 }
+
+// What takes the focus, on the page itself and in each section style.
+$gunnr_controls = '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"tagName":"button"} --><div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button">Button</button></div><!-- /wp:button --><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#link">Link</a></div><!-- /wp:button --><!-- wp:button {"tagName":"button","className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><button type="button" class="wp-block-button__link wp-element-button">Outline</button></div><!-- /wp:button --></div><!-- /wp:buttons -->'
+	. '<!-- wp:search {"label":"Search","buttonText":"Search"} /--><!-- wp:search {"label":"Search inside","buttonText":"Search","buttonPosition":"button-inside"} /--><!-- wp:search {"label":"Search icon","buttonText":"Search","buttonUseIcon":true} /-->'
+	. '<!-- wp:loginout {"displayLoginAsForm":true} /-->'
+	. '<!-- wp:file {"href":"#file"} --><div class="wp-block-file"><a href="#file">File</a><a href="#file" class="wp-block-file__button wp-element-button" download>Download</a></div><!-- /wp:file -->'
+	. '<!-- wp:details --><details class="wp-block-details"><summary>Details</summary></details><!-- /wp:details -->'
+	. '<!-- wp:social-links --><ul class="wp-block-social-links"><!-- wp:social-link {"url":"https://example.com","service":"chain"} /--></ul><!-- /wp:social-links -->';
+$gunnr_sections = '';
+foreach ( array( '', 'is-style-section-color', 'is-style-section-deep', 'is-style-section-ink', 'is-style-section-paper' ) as $gunnr_style ) {
+	$gunnr_sections .= '<!-- wp:group {"align":"full","className":"' . $gunnr_style . '","layout":{"type":"constrained"}} --><div class="wp-block-group alignfull ' . $gunnr_style . '">' . $gunnr_controls . '</div><!-- /wp:group -->';
+}
+$gunnr_ids[]            = wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => 'controls',
+		'post_name'    => 'gunnr-test-controls',
+		'post_content' => wp_slash( $gunnr_sections ),
+	)
+);
+$gunnr_urls['controls'] = get_permalink( end( $gunnr_ids ) );
 
 // Product in a Story, with each label of its button, alone and in a narrow column.
 $gunnr_panels = '';

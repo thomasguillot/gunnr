@@ -488,6 +488,62 @@ try {
 	await pictures( 'The checkout' );
 
 	const session = await page.context().storageState();
+	const phone = withScrollbar(
+		await chromium.launch( {
+			...SCROLLBAR,
+			args: [ '--blink-settings=defaultFontSize=32' ],
+		} )
+	);
+	for ( const set of [
+		'default',
+		'stadium',
+		'fanzine',
+		'numbers',
+		'tabloid',
+		'encore',
+	] ) {
+		wp(
+			'eval-file',
+			styles,
+			'style',
+			'home',
+			...( set === 'default' ? [] : [ set ] )
+		);
+		const visit = await browser.newPage( { storageState: session } );
+		await visit.goto( urls.checkout, { waitUntil: 'networkidle' } );
+		for ( const width of [ 337, 390 ] ) {
+			await visit.setViewportSize( { width, height: 900 } );
+			const rows = await visit.evaluate( () => {
+				const [ name, link ] = [
+					'.gunnr-checkout-header .gunnr-wordmark',
+					'.gunnr-checkout-header .wc-block-cart-link',
+				].map( ( part ) =>
+					document.querySelector( part ).getBoundingClientRect()
+				);
+				return [ name.bottom, link.top ];
+			} );
+			check(
+				`The header of the checkout takes one row, ${ width } wide, ${ set }`,
+				rows[ 1 ] < rows[ 0 ] - 10,
+				rows
+			);
+		}
+		await visit.close();
+		const issue = await phone.newPage();
+		await issue.goto( urls.issue, { waitUntil: 'networkidle' } );
+		for ( const width of [ 320, 360, 390 ] ) {
+			await issue.setViewportSize( { width, height: 900 } );
+			const found = await issue.evaluate( tooWide );
+			check(
+				`An issue fits with text of 32 pixels, ${ width } wide, ${ set }`,
+				! found.length,
+				found
+			);
+		}
+		await issue.close();
+	}
+	await phone.close();
+	wp( 'eval-file', styles, 'style', 'home' );
 	for ( const [ text, width ] of [
 		[ 32, 1280 ],
 		[ 32, 1024 ],

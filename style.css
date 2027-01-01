@@ -242,10 +242,13 @@ textarea {
 	font-size: var(--wp--preset--font-size--md);
 	font-weight: var(--wp--custom--typography--label-weight);
 	line-height: 1;
+	max-width: 100%;
+	overflow-wrap: break-word;
 }
 
 .gunnr-more a {
 	display: inline-block;
+	max-width: 100%;
 	padding-block: 0.25rem;
 }
 
