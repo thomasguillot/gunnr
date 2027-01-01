@@ -495,13 +495,22 @@ foreach ( $products as $id ) {
 }
 
 list( $code, $amount, $note ) = $data['coupon'];
-$coupon                       = new WC_Coupon( $code );
-$coupon->set_code( $code );
-$coupon->set_description( $note );
-$coupon->set_discount_type( 'percent' );
-$coupon->set_amount( $amount );
-$coupon->update_meta_data( GUNNR_DEMO_META, 'shop-coupon' );
-$coupon->save();
+$found                        = gunnr_demo_find( 'shop-coupon', 'shop_coupon' );
+if ( wc_get_coupon_id_by_code( $code, $found ) ) {
+	WP_CLI::warning( sprintf( 'This site has a coupon %s of its own, which stays as it is.', strtoupper( $code ) ) );
+} else {
+	if ( $found && 'trash' === get_post_status( $found ) ) {
+		wp_untrash_post( $found );
+	}
+	$coupon = new WC_Coupon( $found );
+	$coupon->set_code( $code );
+	$coupon->set_status( 'publish' );
+	$coupon->set_description( $note );
+	$coupon->set_discount_type( 'percent' );
+	$coupon->set_amount( $amount );
+	$coupon->update_meta_data( GUNNR_DEMO_META, 'shop-coupon' );
+	$coupon->save();
+}
 
 wc_transaction_query( 'commit' );
 wp_defer_term_counting( false );
@@ -553,4 +562,4 @@ gunnr_demo_shop_parts();
 flush_rewrite_rules();
 wp_cache_flush();
 
-WP_CLI::success( sprintf( 'Seeded %d products, %d categories, %d reviews and the coupon %s.', count( $products ), count( $categories ), count( $data['reviews'] ), strtoupper( $code ) ) );
+WP_CLI::success( sprintf( 'Seeded %d products, %d categories, %d reviews. The coupon is %s.', count( $products ), count( $categories ), count( $data['reviews'] ), strtoupper( $code ) ) );

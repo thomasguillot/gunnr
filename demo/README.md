@@ -54,6 +54,7 @@ The seed puts a mark, the meta key `_gunnr_demo_key`, on every post, page, pictu
 - **Menus.** Yours stay published. The header shows the one of the demo, because it is the newest.
 - **The footer.** Once you have edited the footer or its menu in the Site Editor, both stay as they are, also when you seed another magazine, and the seed says so. For the one of the demo, delete the menu called Footer, choose **Reset** for the footer, and seed again.
 - **Sticky stories.** Yours stay sticky, so one of them can lead the front page.
+- **The coupon.** When you already have a `TALLOW10`, it stays as it is and the demo has none. The seed says so.
 - **Products.** When one of yours has the SKU of a product of the demo, that one goes without a SKU. The seed says so.
 
 A section or tag of the demo stays as long as a story or draft of yours uses it.
