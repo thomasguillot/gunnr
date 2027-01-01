@@ -318,6 +318,11 @@ foreach ( $data['products'] as $slug => $item ) {
 			$text .= "<!-- wp:paragraph -->\n<p>$paragraph</p>\n<!-- /wp:paragraph -->\n\n";
 		}
 	}
+	$sku = $item['sku'];
+	if ( ! wc_product_has_unique_sku( $found, $sku ) ) {
+		WP_CLI::warning( sprintf( 'Another product of this site has the SKU %1$s, so “%2$s” goes without one.', $sku, $item['name'] ) );
+		$sku = '';
+	}
 	$pictures = array();
 	foreach ( $item['images'] as $name ) {
 		$pictures[] = $images[ $name ];
@@ -326,7 +331,7 @@ foreach ( $data['products'] as $slug => $item ) {
 	$product->set_name( $item['name'] );
 	$product->set_slug( $slug );
 	$product->set_status( 'publish' );
-	$product->set_sku( $item['sku'] );
+	$product->set_sku( $sku );
 	$product->set_short_description( $item['summary'] );
 	$product->set_description( trim( $text ) );
 	$product->set_category_ids(
