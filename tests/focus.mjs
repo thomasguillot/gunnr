@@ -3,7 +3,7 @@
  * section style and on colors of the palette, in the shop, in the account and in the cart.
  * Compares a picture of each control with and without the focus. On all four sides, a line
  * of 2 pixels or more has to appear with a contrast of 3:1 or more with what was in its
- * place.
+ * place. Social links also with the pointer over them.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -163,7 +163,7 @@ async function sides( [ before, after, box ] ) {
 	};
 }
 
-async function look( page, where, root, fewest ) {
+async function look( page, where, root, fewest, pointer = false ) {
 	await page.addStyleTag( {
 		content:
 			'*, ::before, ::after { caret-color: transparent !important; transition: none !important; animation: none !important }',
@@ -177,7 +177,14 @@ async function look( page, where, root, fewest ) {
 		count
 	);
 	for ( let index = 0; index < count; index++ ) {
-		const { name, box, least } = await page.evaluate( show, index );
+		let control = await page.evaluate( show, index );
+		if ( pointer ) {
+			const { left, top, right, bottom } = control.box;
+			await page.mouse.move( ( left + right ) / 2, ( top + bottom ) / 2 );
+			// Some controls grow below the pointer.
+			control = await page.evaluate( show, index );
+		}
+		const { name, box, least } = control;
 		const x = Math.max( 0, Math.floor( box.left ) - ROOM );
 		const y = Math.max( 0, Math.floor( box.top ) - ROOM );
 		const { width, height } = page.viewportSize();
@@ -188,8 +195,8 @@ async function look( page, where, root, fewest ) {
 			height: Math.min( height, Math.ceil( box.bottom ) + ROOM ) - y,
 		};
 		const before = await page.screenshot( { clip } );
-		await page.evaluate( ( control ) => {
-			window.gunnrControls[ control ].focus( {
+		await page.evaluate( ( focused ) => {
+			window.gunnrControls[ focused ].focus( {
 				focusVisible: true,
 				preventScroll: true,
 			} );
@@ -210,6 +217,9 @@ async function look( page, where, root, fewest ) {
 			Object.values( found ).every( ( share ) => share >= least ),
 			found
 		);
+	}
+	if ( pointer ) {
+		await page.mouse.move( 0, 0 );
 	}
 }
 
@@ -257,6 +267,13 @@ try {
 				`colors of the palette, ${ where }`,
 				`.alignfull.has-background :is(.wp-element-button, .wp-block-social-link-anchor${ engine === chromium ? ', [type="checkbox"]' : '' })`,
 				30
+			);
+			await look(
+				page,
+				`social links below the pointer, ${ where }`,
+				'.alignfull.has-background .wp-block-social-link-anchor',
+				4,
+				true
 			);
 			await open( urls.things );
 			await look(
