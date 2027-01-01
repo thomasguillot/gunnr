@@ -202,7 +202,7 @@ Alternative text:
 ### Pictures of Gunnr
 
 - **Site:** the demo `home`, soccer in Port Ellery, with the title Gunnr. `demo/seed.php home` makes it, and the blueprint above runs it.
-- **Style:** Home. Another one shows only where the page is about it: `shot-<style>`, and the two demos `away` and `third`.
+- **Style:** Home. Another one shows only where the page is about it: `shot-<style>`, `type-<typeset>`, and the two demos `away` and `third`.
 - **Facts:** scores, names and dates come from [the demo](demo/README.md#home-soccer). The live match of Gaffr is not in the pictures.
 - **Format:** all public pages are JPEG, because they hold large pictures.
 - **File names:** a letter for the kind, then the slug.
@@ -214,6 +214,7 @@ Alternative text:
 | `h-<part>.jpg` | A header or a footer | 1280 x 900 | The part |
 | `h-menu.jpg` | The menu on a phone | 390 x 844 | The window |
 | `shot-<style>.jpg` | The front page in a style | 1280 x 900 | The window |
+| `type-<typeset>.jpg` | The front page in a typeset | 1280 x 900 | The window |
 | `demo-<demo>.jpg` | The top of a demo | 1280 x 900 | The window |
 | `e-<subject>.png` | The editor | 1280 x 900 | The window, or its right half |
 
