@@ -44,6 +44,10 @@ return array(
 		'one-each'          => 'Photo-style picture of a worn brass coin with a wreath and the number 1, standing on its edge on a polished bar top, with its reflection below and blurred lights behind',
 		'bus-stop'          => 'Photo-style picture of a yellow flask on a wet bench at dusk, with three bus tickets held on by a rubber band and street lights blurred behind it',
 		'first-start'       => 'Photo-style picture of a worn blue locker with a brass plate numbered 17 and a folded note tucked into the vent above it',
+		// The page Why Subscribe shows three covers, also without the shop.
+		'shop/issue-46'     => 'Cover of issue 46 of Gunnr, The day the title came home, with a silver cup',
+		'shop/issue-47'     => 'Cover of issue 47 of Gunnr, The drummers of Section 14, with a bass drum',
+		'shop/issue-48'     => 'Cover of issue 48 of Gunnr, First against second, with a wall clock at three o’clock',
 	),
 	'authors'    => array(
 		'marisol' => array( 'Marisol', 'Quint', 'Chief reporter. Has covered every Port Ellery home match since 2014, the good one included, and files from the same seat because the socket works.' ),
