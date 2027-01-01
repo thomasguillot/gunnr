@@ -331,6 +331,26 @@ try {
 					),
 				blue
 			);
+			const cart = page.locator( '.wc-block-mini-cart__footer-cart' );
+			const colors = () =>
+				cart.evaluate( ( button ) => {
+					const { backgroundColor, color } =
+						window.getComputedStyle( button );
+					return `${ color } on ${ backgroundColor }`;
+				} );
+			await cart.evaluate( ( button ) => button.blur() );
+			const resting = await colors();
+			await cart.focus();
+			const focused = await colors();
+			await cart.evaluate( ( button ) => button.blur() );
+			await cart.hover();
+			const hovered = await colors();
+			await page.mouse.move( 0, 0 );
+			check(
+				`View cart keeps its colors with the focus and below the cursor, ${ where }`,
+				focused === resting && hovered === resting,
+				{ resting, focused, hovered }
+			);
 			await look(
 				page,
 				`the mini cart, ${ where }`,
