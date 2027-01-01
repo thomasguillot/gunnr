@@ -154,7 +154,7 @@ In one pull request:
 | A pattern | [Patterns](docs/patterns.md), [Full pages](docs/full-pages.md) or the pages in `docs/shop/`, and the lists in `README.md` and `readme.txt`. For a new one, follow [Add a pattern](docs/develop/add-a-pattern.md) |
 | A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. A template needs the address of a page that uses it, such as `npm run test:axe -- /sample-page/`. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request. [Add a pattern](docs/develop/add-a-pattern.md#6-document-it) says where a new entry goes |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
-| The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |
+| The steps in a blueprint, the seeds, or the address of the live match | The same steps in the others: `blueprint*.json` and `demo/`, and `blueprint.json` of [Gaffr](https://github.com/thomasguillot/gaffr), which runs the seeds of `demo/` and opens the live match by its address |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
 | A typeface, picture or library | Its credit and license in `readme.txt` |
 | The look of the front page | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |
