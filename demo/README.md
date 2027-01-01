@@ -228,7 +228,7 @@ Products show their pictures in full color in every style. The alternative text 
 
 ## Look at a style without saving it
 
-The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third`, `pitch` and the other file names in `styles/` work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
+The seed puts `static-export-switch.php` in `wp-content/mu-plugins/`. A request with the cookie `wp_static_export=away` gets the site in that style; `home`, `third` and `goalkeeper` work the same. Add `.nolive`, or send it alone, to leave out the live match. It saves nothing, and visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites.
 
 ## Static copy
 
