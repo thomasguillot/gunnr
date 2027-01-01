@@ -541,6 +541,26 @@ try {
 			);
 		}
 		await issue.close();
+		const cart = await phone.newPage( { storageState: session } );
+		await cart.setViewportSize( { width: 560, height: 900 } );
+		await cart.goto( urls.cart, { waitUntil: 'networkidle' } );
+		const submit = cart.locator( '.wc-block-cart__submit-button' ).first();
+		await submit.waitFor();
+		const lines = await submit.evaluate( ( { firstElementChild } ) => {
+			const text = document.createRange();
+			text.selectNodeContents( firstElementChild );
+			return new Set(
+				[ ...text.getClientRects() ].map( ( { top } ) =>
+					Math.round( top )
+				)
+			).size;
+		} );
+		check(
+			`The button below the cart takes one line with text of 32 pixels, ${ set }`,
+			lines === 1,
+			lines
+		);
+		await cart.close();
 	}
 	await phone.close();
 	wp( 'eval-file', styles, 'style', 'home' );

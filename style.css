@@ -1855,7 +1855,8 @@ textarea {
 
 @media (max-width: 18em) {
 
-	:root :is(.gunnr-table-row, .gunnr-filter-keys, .gunnr-header-search) .wp-element-button {
+	:root :is(.gunnr-table-row, .gunnr-filter-keys, .gunnr-header-search, .wc-block-cart__submit) .wp-element-button,
+	:root .wc-block-mini-cart__shopping-button.wc-block-mini-cart__shopping-button {
 		letter-spacing: 0;
 		padding-inline: 0.125rem;
 	}
@@ -1917,7 +1918,7 @@ textarea {
 
 @media (max-width: 12em) {
 
-	:root :is(.wp-element-button, .wc-block-mini-cart__shopping-button.wc-block-mini-cart__shopping-button) {
+	:root .wp-element-button {
 		letter-spacing: 0;
 		padding-inline: 0.125rem;
 	}
