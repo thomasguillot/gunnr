@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 #
 # Renders the drawings of a magazine, media-src/*.html and media-src/shop/*.html,
-# to its media/ folder with headless Chrome, at twice the size.
+# to its media/ folder with headless Chrome, at twice the size. The pictures of the
+# soccer stories are finished files and have no source.
 # An image is 900 by 600 unless its viewport tag gives another width and height.
 #
 # Usage: demo/render-media.sh magazine [name ...]
 #
 # The magazine is a folder next to this script, such as away. A name can be
-# shop/print-fog. Without one, renders every image. Set CHROME to the browser binary when it
-# is not found, and QUALITY to change the WebP quality (0 to 1).
+# shop/print-fog. Without one, renders every image. Set CHROME to the browser
+# binary when it is not found, and QUALITY to change the WebP quality (0 to 1).
 
 set -euo pipefail
 
