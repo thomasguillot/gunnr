@@ -36,11 +36,16 @@ Add them to `TONES`, shadows first. Two are enough when they blend cleanly. Add 
 
 ## 4. Labels and the list beside the top story
 
-Most styles leave these alone. Labels and the short bars above section headings take the accent. To give them another color, add it and the color of its text to `LABELS`. The list beside the top story stands on the color of the page. To put it on another color of the palette, name it in `RAILS`.
+Most styles leave these alone. Labels and the short bars above section headings take the accent. To give them another color, add it and the color of its text to `LABELS`, beside what is there:
 
 ```python
-LABELS = {"harbor": ("#8a2b16", "#ffffff")}
-RAILS = {"harbor": "surface"}
+"harbor": ("#8a2b16", "#ffffff"),
+```
+
+The list beside the top story stands on the color of the page. To put it on another color of the palette, name it in `RAILS`, beside what is there:
+
+```python
+"harbor": "surface",
 ```
 
 The lettering, the corners and the rules are the same in every style. Other lettering is a typeset, in `SETS` and `TYPE`: see [Change a typeface](change-a-typeface.md).
