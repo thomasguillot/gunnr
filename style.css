@@ -59,9 +59,18 @@ a {
 	text-underline-offset: 0.16em;
 }
 
-:where(button, summary, [tabindex], input[type="checkbox"], input[type="radio"]):focus-visible {
+:where(button:not(.wp-element-button), summary, [tabindex]):focus-visible {
 	outline: 3px solid currentcolor;
 	outline-offset: 3px;
+}
+
+:is(input[type="checkbox"], input[type="radio"], .wp-block-social-link-anchor):focus-visible {
+	outline: 3px solid var(--wp--preset--color--ink);
+	outline-offset: 3px;
+}
+
+.skip-link:focus-visible {
+	outline-offset: -6px;
 }
 
 :where(.wp-block-group, .wp-block-column, .wp-block-post-title, .wp-block-post-terms) {
