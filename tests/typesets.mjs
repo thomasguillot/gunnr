@@ -1,6 +1,7 @@
 /**
  * Looks at the site in each typeset: its font files and no others, the preload, the
- * numerals of the ranks, the header, and words that stay whole. Every typeset in
+ * numerals of the ranks, the header, the edge of the picture below the lead headline, a
+ * scoreboard of Gaffr with larger text, and words that stay whole. Every typeset in
  * Home, and one more in each other style. And in WebKit from right to left, where
  * padding goes missing, the color behind the lines of a headline.
  *
@@ -137,6 +138,65 @@ function iconGap() {
 	);
 }
 
+// Runs in the browser. Gives the lead a headline of two lines, and says how much of the picture shows below its color.
+function pictureBelow() {
+	const headline = document.querySelector(
+		'.gunnr-lead .is-style-highlight'
+	);
+	headline.querySelector( 'a' ).innerHTML = 'Port Ellery are<br>clear again';
+	const { top, bottom } = [ ...headline.getClientRects() ].pop();
+	const height =
+		parseFloat(
+			window
+				.getComputedStyle( headline )
+				.getPropertyValue(
+					'--wp--custom--typography--highlight-leading'
+				)
+		) *
+			parseFloat( window.getComputedStyle( headline ).fontSize ) +
+		1;
+	return (
+		document.querySelector( '.gunnr-lead-picture' ).getBoundingClientRect()
+			.bottom -
+		( top + bottom ) / 2 -
+		height / 2
+	);
+}
+
+// Runs in the browser. Builds the row of a team as Gaffr does in a small window, where the
+// crest and a word take their room before the score. Gives the size of the name, and the
+// room that is left.
+async function scoreboardRoom( width ) {
+	const sheet = document.createElement( 'link' );
+	sheet.rel = 'stylesheet';
+	sheet.href = '/wp-content/themes/gunnr/assets/css/gaffr.css';
+	const loaded = new Promise( ( resolve ) => {
+		sheet.onload = resolve;
+	} );
+	document.head.append( sheet );
+	await loaded;
+	const box = document.createElement( 'div' );
+	box.style.cssText = `container-type: inline-size; width: ${ width }px`;
+	box.innerHTML =
+		'<div class="wp-block-gaffr-scoreboard"><span style="font: 800 var(--gaffr-font-size-team)/1 var(--wp--custom--typography--head)">Saltmarsh</span><span style="font: var(--gaffr-font-weight-numeric) var(--gaffr-font-size-score)/1 var(--gaffr-font-numeric)">1</span></div>';
+	document.querySelector( 'main' ).append( box );
+	await document.fonts.ready;
+	const [ name, score ] = box.querySelectorAll( 'span' );
+	const em = parseFloat(
+		window.getComputedStyle( document.documentElement ).fontSize
+	);
+	const room = {
+		size: parseFloat( window.getComputedStyle( name ).fontSize ),
+		left:
+			width -
+			2.9 * em -
+			name.getBoundingClientRect().width -
+			score.getBoundingClientRect().width,
+	};
+	box.remove();
+	return room;
+}
+
 // Runs in the browser. Turns the page around and hides the letters of its headline. Gives the lines, and the padding.
 function turnHeadline() {
 	document.documentElement.dir = 'rtl';
@@ -252,6 +312,15 @@ try {
 			Math.abs( offset ) < 1,
 			offset
 		);
+		for ( const width of [ 1024, 1280, 1600 ] ) {
+			await page.setViewportSize( { width, height: 900 } );
+			const strip = await page.evaluate( pictureBelow );
+			check(
+				`No thin strip of the picture shows below the lead headline, ${ width } wide, ${ where }`,
+				strip < -4 || strip > 8,
+				strip
+			);
+		}
 		for ( const width of [ 1100, 1280 ] ) {
 			await page.setViewportSize( { width, height: 900 } );
 			const lines = await page.evaluate( menuLines );
@@ -310,6 +379,32 @@ try {
 			loaded.size > 0 && ! wrong.length,
 			wrong
 		);
+		await page.close();
+	}
+
+	// With text of twice the size, in windows of 320 and 390 pixels.
+	await browser.close();
+	browser = await chromium.launch( {
+		args: [ '--blink-settings=defaultFontSize=32' ],
+	} );
+	for ( const set of Object.keys( SETS ) ) {
+		wp(
+			'eval-file',
+			styles,
+			'style',
+			'home',
+			...( set === 'default' ? [] : [ set ] )
+		);
+		const page = await browser.newPage();
+		await page.goto( SITE, { waitUntil: 'networkidle' } );
+		for ( const width of [ 256, 326 ] ) {
+			const { size, left } = await page.evaluate( scoreboardRoom, width );
+			check(
+				`The name of a team ends before its score with larger text, ${ width } pixels of room, ${ set }`,
+				left > 0 && size >= 15,
+				{ size, left }
+			);
+		}
 		await page.close();
 	}
 
