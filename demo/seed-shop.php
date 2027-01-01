@@ -290,6 +290,14 @@ foreach ( $data['attributes'] as $slug => list( $name, $values ) ) {
 // The shop shows them in this order, with the shirt on sale first.
 $place = array_flip( array_merge( array( 'the-1987-shirt' ), array_diff( array_keys( $data['products'] ), array( 'the-1987-shirt' ) ) ) );
 
+// Counting and writing once for all products is much faster than after each of them.
+wp_defer_term_counting( true );
+wc_transaction_query( 'start' );
+$by_nadir = static function ( $post ) use ( $author ) {
+	return array( 'post_author' => $author ) + $post;
+};
+add_filter( 'woocommerce_new_product_data', $by_nadir );
+
 $products = array();
 foreach ( $data['products'] as $slug => $item ) {
 	$key     = 'shop-product-' . $slug;
@@ -393,12 +401,14 @@ foreach ( $data['products'] as $slug => $item ) {
 	$product->set_default_attributes( $defaults );
 
 	$products[ $slug ] = $product->save();
-	wp_update_post(
-		array(
-			'ID'          => $products[ $slug ],
-			'post_author' => $author,
-		)
-	);
+	if ( (int) get_post_field( 'post_author', $products[ $slug ] ) !== $author ) {
+		wp_update_post(
+			array(
+				'ID'          => $products[ $slug ],
+				'post_author' => $author,
+			)
+		);
+	}
 	update_post_meta( $products[ $slug ], '_wp_page_template', empty( $item['read'] ) ? 'default' : 'single-product-to-read' );
 
 	$kept = array();
@@ -432,6 +442,8 @@ foreach ( $data['products'] as $slug => $item ) {
 		WC_Product_Variable::sync( $products[ $slug ] );
 	}
 }
+
+remove_filter( 'woocommerce_new_product_data', $by_nadir );
 
 foreach ( $data['products'] as $slug => $item ) {
 	$product = wc_get_product( $products[ $slug ] );
@@ -482,6 +494,8 @@ $coupon->set_amount( $amount );
 $coupon->update_meta_data( GUNNR_DEMO_META, 'shop-coupon' );
 $coupon->save();
 
+wc_transaction_query( 'commit' );
+wp_defer_term_counting( false );
 wc_update_product_lookup_tables();
 wc_delete_product_transients();
 WC_Cache_Helper::get_transient_version( 'product', true );

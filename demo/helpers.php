@@ -848,10 +848,40 @@ function gunnr_demo_image( $name, $title ) {
 		}
 	}
 
-	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+	wp_update_attachment_metadata( $id, gunnr_demo_image_sizes( $id, $file ) );
 	update_post_meta( $id, '_gunnr_demo_hash', $hash );
 
 	return $id;
+}
+
+/**
+ * Makes the smaller files of a picture, which takes most of the time of a seed in Playground.
+ *
+ * GD is faster than Imagick there. The sizes that are left out are almost as large as the picture
+ * itself or as another size, and WooCommerce makes the one of its product pages when a page asks for it.
+ *
+ * @param int    $id   Attachment ID.
+ * @param string $file Path of the picture.
+ * @return array Metadata for wp_update_attachment_metadata().
+ */
+function gunnr_demo_image_sizes( $id, $file ) {
+	$editors = static function () {
+		return array( 'WP_Image_Editor_GD', 'WP_Image_Editor_Imagick' );
+	};
+	$sizes   = static function ( $all ) {
+		unset( $all['1536x1536'], $all['woocommerce_single'] );
+		if ( isset( $all['woocommerce_thumbnail'] ) ) {
+			unset( $all['medium_large'] );
+		}
+		return $all;
+	};
+	add_filter( 'wp_image_editors', $editors );
+	add_filter( 'intermediate_image_sizes_advanced', $sizes );
+	$metadata = wp_generate_attachment_metadata( $id, $file );
+	remove_filter( 'wp_image_editors', $editors );
+	remove_filter( 'intermediate_image_sizes_advanced', $sizes );
+
+	return $metadata;
 }
 
 /**

@@ -18,7 +18,7 @@ Each magazine has a blueprint for [WordPress Playground](https://playground.word
 - [Away](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/away/blueprint.json)
 - [Third](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/third/blueprint.json)
 
-[Home with its shop and live matches](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) is the whole soccer magazine, with WooCommerce and the Gaffr plugin. The demo of Gaffr opens the same site on its live match.
+[Home with its shop and live matches](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/gunnr/main/demo/home/blueprint-shop.json) is the whole soccer magazine, with WooCommerce and the Gaffr plugin. The demo of Gaffr opens the same magazine on its live match, without the shop, so that it starts sooner.
 
 | Blueprint | Opens | Theme | Shop | Gaffr |
 | --- | --- | --- | --- | --- |
@@ -244,7 +244,7 @@ A folder with a `data.php` is a magazine: to add a fourth, copy one and change w
 
 The pictures of stories are WebP at 1800 x 1200. Lists crop them from 21:9 to 4:5, a phone shows those of long reads upright, and the headline of the lead story covers the lower left. Keep the subject in the middle. They show people, places and things that belong to nobody real. The alternative texts are in `data.php`.
 
-The 32 stories and the live match of the soccer magazine have photo-style pictures, each with one object from its story. The match at Saltmarsh shares the muddy flag of an older report. They are finished files, without a source in this repository. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
+The 32 stories and the live match of the soccer magazine have photo-style pictures, each with one object from its story. The match at Saltmarsh has no picture of its own. It rains there, and the writer came by bus, so it shares the wet bench of “Every ground in the league, by bus”, which is in another section and not on the first page of Latest. They are finished files, without a source in this repository. The seed makes their smaller files itself, and leaves out the sizes that are almost as large as the picture, because that is most of the wait in Playground. To change one, put a file with the same name and size in `home/media/`, change its alternative text, and run the seed, which replaces a picture in the media library when its file has changed. What a picture shows has to fit the facts of its story: the tickets say $18, the clock three o'clock.
 
 The pictures of the two other magazines are drawn in SVG by a few lines of script. `drawing/parts.js` holds what they share: people in a few poses, faces, hair and clothes, a ball, crowds, a cup, lamp towers, water and dot screens. The names of the colors are the same everywhere, and `media-src/palette.css` says what they are in each magazine. Keep to those colors. The drawings hold no lettering, so they do not depend on the theme's fonts.
 
