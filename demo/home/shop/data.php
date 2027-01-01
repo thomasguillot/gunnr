@@ -588,7 +588,7 @@ return array(
 			'sales'      => 86,
 			'days'       => 36,
 			'summary'    => 'Theo Varley explains twelve ways to win a match, with what was on the table.',
-			'text'       => array( 'Mustard is the striker. It is always the striker.' ),
+			'text'       => array( 'Mustard is the left wingback. It is always the left wingback.' ),
 		),
 		'print-title-parade'      => array(
 			'name'       => 'Print: The day the title came home',
