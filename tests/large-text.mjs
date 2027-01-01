@@ -4,7 +4,7 @@
  * pattern, with text of 100, 150 and 200 percent. Nothing scrolls sideways, no button breaks
  * inside a word, with text of 100 percent no other word of up to 14 letters does, and no text
  * is left with room for a letter or two. At 320 pixels the names in the table of products
- * and in a row of covers stay large enough to read. The scrollbar takes room, as on Windows.
+ * and in a row of covers stay large enough to read. Buttons keep their padding where there is room. The scrollbar takes room, as on Windows.
  * The other typesets are checked in small windows, where their wider letters matter.
  *
  * Run bin/install-wordpress.sh first.
@@ -59,6 +59,21 @@ function smallNames() {
 		] )
 		.filter( ( [ size ] ) => size < least )
 		.map( ( [ size, name ] ) => `${ name } (${ size.toFixed( 1 ) })` );
+}
+
+// Runs in the browser. Buttons without room beside their text. Those of a table and of the filters are in narrow places, and wide ones have it anyway.
+function bareButtons() {
+	return [ ...document.querySelectorAll( 'main .wp-element-button' ) ]
+		.filter(
+			( button ) =>
+				button.checkVisibility() &&
+				button.textContent.trim() &&
+				! button.closest(
+					'.gunnr-table-row, .gunnr-filter-keys, .gunnr-wide-button'
+				) &&
+				parseFloat( window.getComputedStyle( button ).paddingLeft ) < 12
+		)
+		.map( ( button ) => button.textContent.trim().slice( 0, 30 ) );
 }
 
 const stop = await serve();
@@ -136,6 +151,15 @@ try {
 						: 'button, .button, .wp-element-button, .gunnr-numbered, .gunnr-table'
 				);
 				looked++;
+				const bare =
+					width > 360 || size < 32
+						? await page.evaluate( bareButtons )
+						: [];
+				if ( bare.length ) {
+					problems.push(
+						`${ name }, ${ set }, text of ${ size } pixels, ${ width } wide has buttons without padding: ${ bare.join( ', ' ) }`
+					);
+				}
 				const small =
 					width === 320 ? await page.evaluate( smallNames ) : [];
 				if ( small.length ) {
