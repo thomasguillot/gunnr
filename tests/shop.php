@@ -111,15 +111,16 @@ function gunnr_test_picture( $name, $width, $height ) {
 $gunnr_product = new WC_Product_Simple();
 $gunnr_product->set_props(
 	array(
-		'name'          => 'Issue with a cover',
-		'slug'          => 'gunnr-test-cover',
-		'regular_price' => 12,
-		'image_id'      => gunnr_test_picture( 'cover', 900, 1200 ),
-		'virtual'       => true,
+		'name'              => 'Issue with a cover',
+		'slug'              => 'gunnr-test-cover',
+		'regular_price'     => 12,
+		'image_id'          => gunnr_test_picture( 'cover', 900, 1200 ),
+		'gallery_image_ids' => array( gunnr_test_picture( 'back', 900, 1200 ) ),
+		'virtual'           => true,
 	)
 );
 $gunnr_urls['cover'] = get_permalink( $gunnr_product->save() );
-array_push( $gunnr_ids, $gunnr_product->get_id(), $gunnr_product->get_image_id() );
+array_push( $gunnr_ids, $gunnr_product->get_id(), $gunnr_product->get_image_id(), ...$gunnr_product->get_gallery_image_ids() );
 
 // Its pictures are on the variations only, and Green has none.
 $gunnr_colors = new WC_Product_Attribute();

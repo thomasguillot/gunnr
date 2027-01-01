@@ -80,6 +80,32 @@ function showsFocus() {
 	return false;
 }
 
+// Runs in the page. Focuses an element, and gives the outline of its frame before and after.
+function focusOutline( [ selector, frame ] ) {
+	const element = [ ...document.querySelectorAll( selector ) ].find(
+		( candidate ) => candidate.checkVisibility()
+	);
+	const box = element.closest( frame );
+	const outline = () => {
+		const { outlineStyle, outlineWidth, outlineColor } =
+			window.getComputedStyle( box );
+		return {
+			line: outlineStyle,
+			width: outlineStyle === 'none' ? 0 : parseFloat( outlineWidth ),
+			color: outlineColor,
+		};
+	};
+	const before = outline();
+	element.focus( { focusVisible: true } );
+	const probe = box.parentElement.appendChild(
+		document.createElement( 'i' )
+	);
+	probe.style.color = 'var(--wp--preset--color--ink)';
+	const ink = window.getComputedStyle( probe ).color;
+	probe.remove();
+	return { before, after: outline(), ink };
+}
+
 // Runs in the page. The pictures of the cart: whether tall ones are whole, and whether
 // products without one have the drawing in its place.
 function cartPictures() {
@@ -245,6 +271,33 @@ try {
 		seen.join() === 'Red,Blue,drawing,Red,drawing',
 		seen
 	);
+
+	const BUTTON = '.wc-block-components-product-button__button';
+	const THUMBNAIL = '.wc-block-product-gallery-thumbnails__thumbnail__image';
+	const LARGE = '.wc-block-product-gallery-large-image';
+	for ( const [ name, url, selector, frame ] of [
+		[ 'add to cart in a list', urls.table, BUTTON, BUTTON ],
+		[ 'add to cart of a product', urls.colors, BUTTON, BUTTON ],
+		[ 'the large picture', urls.cover, `${ LARGE }__container`, LARGE ],
+		[
+			'the chosen small picture',
+			urls.cover,
+			`${ THUMBNAIL }--is-active`,
+			THUMBNAIL,
+		],
+	] ) {
+		await open( url );
+		const found = await page.evaluate( focusOutline, [ selector, frame ] );
+		const { before, after, ink } = found;
+		check(
+			`The focus of ${ name } has a line of its own`,
+			after.line === 'solid' &&
+				after.width >= 3 &&
+				after.width > before.width &&
+				after.color === ink,
+			found
+		);
+	}
 
 	// The filters, with the keyboard alone.
 	await open( urls.shop );
