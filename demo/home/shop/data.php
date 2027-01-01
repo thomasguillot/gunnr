@@ -334,7 +334,7 @@ return array(
 			'sales'      => 21,
 			'days'       => 18,
 			'summary'    => 'The number that two good coaches agreed on.',
-			'text'       => array( 'Red, soft, and they do not argue. You will have 38 by spring.' ),
+			'text'       => array( 'Orange, soft, and they do not argue. You will have 38 by spring.' ),
 		),
 		'section-14-scarf'        => array(
 			'name'       => 'Section 14 scarf',
@@ -515,7 +515,7 @@ return array(
 			'stock'      => 2,
 			'sales'      => 158,
 			'days'       => 32,
-			'summary'    => 'Steel, one pint, warm for six hours. Comes without the dent.',
+			'summary'    => 'Steel, one pint, warm for six hours. Comes in red, and without the dent.',
 			'text'       => array( 'Ours has been to all eight grounds and has a dent from Three Pines. It does not leak.' ),
 			'facts'      => array(
 				'Holds'  => 'One pint',
