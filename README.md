@@ -44,7 +44,7 @@ A style sets the colors. To mix, pick the style first, then a palette (a style's
 
 There are six typesets: Matchday, the lettering of the theme, which WordPress lists as Default, then Stadium, Fanzine, Numbers, Tabloid and Encore. [Styles](docs/styles.md#mix-your-own) says what each is good for.
 
-Section styles for the Group block: **Color** (the main color), **Deep** (a second, darker color), **Ink** (the page's colors turned around) and **Paper**. Everything inside follows.
+Section styles for the Group block: **Color** (the main color), **Deep** (a second color), **Ink** (the page's colors turned around) and **Paper**. Everything inside follows.
 
 ### Add a style
 

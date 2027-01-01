@@ -62,7 +62,7 @@ For the colors of Home, pick the **Home** palette. **Default** is something else
 
 ## Pictures
 
-Pictures are in full color in every style. Each style also has a duotone filter called **Print**, in two or three of its tones. To use it on the pictures of a list:
+Pictures are in full color in every style. Each style also has a duotone filter called **Print**, in three of its tones. To use it on the pictures of a list:
 
 1. Go to **Appearance**, **Editor**, **Templates** and open the template with the list.
 2. Click a picture in the list, then choose **Edit pattern** in the sidebar.
@@ -80,9 +80,9 @@ The Group block has four section styles, under **Styles** in the sidebar. Everyt
 | Style | What it does |
 | --- | --- |
 | Color | The main color |
-| Deep | A second, darker color |
+| Deep | A second color |
 | Ink | The page’s colors turned around: dark on a light page, light on a dark one |
-| Paper | The page’s own color |
+| Paper | A quiet color beside that of the page |
 
 ## If a style does not apply
 
