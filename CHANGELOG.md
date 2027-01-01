@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12-30)
+## 1.0.0 (2027-01-01)
 
 * First version.
 * A front page that fills itself: the lead story, the five newest, rows for your sections, a long read, opinion, more stories and editor's picks.
