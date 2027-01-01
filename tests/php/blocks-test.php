@@ -277,4 +277,56 @@ class Gunnr_Blocks_Test extends WP_UnitTestCase {
 			$this->assertStringContainsString( $expected, do_blocks( sprintf( $markup, $value ) ), "With $value" );
 		}
 	}
+
+	/**
+	 * The stylesheet closes up the header only where its Block Spacing is that of the pattern.
+	 *
+	 * @dataProvider header_parts
+	 *
+	 * @param string $name      Block name.
+	 * @param string $class_name Class of the block.
+	 * @param mixed  $gap       Block Spacing.
+	 * @param bool   $is_marked Whether the part is marked.
+	 */
+	public function test_header_part_with_its_own_spacing_is_marked( $name, $class_name, $gap, $is_marked ) {
+		$html = gunnr_keep_header_spacing(
+			'<div class="first"><div class="second"></div></div>',
+			array(
+				'blockName' => $name,
+				'attrs'     => array(
+					'className' => $class_name,
+					'style'     => array( 'spacing' => null === $gap ? array() : array( 'blockGap' => $gap ) ),
+				),
+			)
+		);
+
+		$this->assertSame( $is_marked ? '<div class="first gunnr-own-gap"><div class="second"></div></div>' : '<div class="first"><div class="second"></div></div>', $html );
+	}
+
+	/**
+	 * Parts of the header, and their spacing.
+	 *
+	 * @return array[]
+	 */
+	public function header_parts() {
+		return array(
+			'row of the pattern'     => array( 'core/group', 'gunnr-bar-row', 'var:preset|spacing|40', false ),
+			'row without a spacing'  => array( 'core/group', 'gunnr-bar-row', null, false ),
+			'row'                    => array( 'core/group', 'gunnr-bar-row', '3rem', true ),
+			'row with two values'    => array(
+				'core/group',
+				'gunnr-bar-row',
+				array(
+					'top'  => '0',
+					'left' => '1rem',
+				),
+				true,
+			),
+			'tools, with a class'    => array( 'core/group', 'mine gunnr-tools', '0', true ),
+			'another group'          => array( 'core/group', 'gunnr-card', '3rem', false ),
+			'menu of the pattern'    => array( 'core/navigation', '', '1.5rem', false ),
+			'menu'                   => array( 'core/navigation', '', 'var:preset|spacing|20', true ),
+			'menu without a spacing' => array( 'core/navigation', '', null, false ),
+		);
+	}
 }

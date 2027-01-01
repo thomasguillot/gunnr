@@ -191,6 +191,19 @@ function categoryLinks() {
 		} );
 }
 
+// Runs in the browser. The spacing of the row, of the tools and of the menu in the header.
+function headerSpacing() {
+	return [
+		'.gunnr-bar-row',
+		'.gunnr-tools',
+		'.gunnr-tools .wp-block-navigation__container',
+	].map( ( part ) =>
+		parseFloat(
+			window.getComputedStyle( document.querySelector( part ) ).columnGap
+		)
+	);
+}
+
 const stop = await serve();
 wp( 'plugin', 'activate', 'woocommerce' );
 const browser = await chromium.launch();
@@ -386,6 +399,53 @@ try {
 		JSON.stringify( stretched )
 	);
 	await front.close();
+
+	// What somebody set in the editor counts, also above the spacing that the theme closes up to.
+	for ( const [ values, expected ] of [
+		[
+			[ '3rem', '2rem', '2.25rem' ],
+			[ 48, 32, 36 ],
+		],
+		[
+			[ '4px', '2px', '6px' ],
+			[ 4, 2, 6 ],
+		],
+		[ [ 'var:preset|spacing|40', 'var:preset|spacing|40', '1.5rem' ] ],
+	] ) {
+		wp( 'eval-file', fixtures, 'header', ...values );
+		for ( const width of [ 1100, 1280, 1600 ] ) {
+			const wide = await browser.newPage( {
+				viewport: { width, height: 900 },
+			} );
+			await wide.goto( SITE );
+			const spacing = await wide.evaluate( headerSpacing );
+			check(
+				expected
+					? `The header keeps a spacing of ${ values }, ${ width } wide`
+					: `The header closes up the spacing of its pattern, ${ width } wide`,
+				expected
+					? spacing.join() === expected.join()
+					: spacing[ 1 ] === 4 &&
+							( width > 1100
+								? spacing[ 2 ] <= 24
+								: spacing[ 2 ] < 12 ),
+				spacing
+			);
+			await wide.close();
+		}
+	}
+	wp( 'eval-file', fixtures, 'header', '24px', '4px', '8px' );
+	const narrow = await browser.newPage( {
+		viewport: { width: 320, height: 900 },
+	} );
+	await narrow.goto( SITE );
+	const small = await narrow.evaluate( crampedHeader );
+	check(
+		'On a phone the header fits with a spacing of its own',
+		small.icons === 2 && small.overflow <= 0,
+		JSON.stringify( small )
+	);
+	await narrow.close();
 
 	// Readers set a larger text in the browser, and breakpoints in em follow it.
 	const largeText = await chromium.launch( {

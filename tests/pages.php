@@ -3,8 +3,9 @@
  * Creates what tests/pages.mjs looks at, or with "remove" deletes it again. Prints the addresses as JSON.
  * With "sections", puts the stories in sections, which the first checks have to do without.
  * With "menu" and a name, adds that pattern to the menu that opens on a small screen.
+ * With "header" and three values, changes the Block Spacing of the header: of its row, of the tools and of the menu.
  *
- * Usage: wp eval-file tests/pages.php [remove|sections|menu <name>]
+ * Usage: wp eval-file tests/pages.php [remove|sections|menu <name>|header <row> <tools> <menu>]
  *
  * @package Gunnr
  */
@@ -30,6 +31,26 @@ if ( isset( $args[1] ) && 'menu' === $args[0] ) {
 	);
 	wp_set_object_terms( $gunnr_menu, get_stylesheet(), 'wp_theme' );
 	wp_set_object_terms( $gunnr_menu, 'navigation-overlay', 'wp_template_part_area' );
+	update_option( 'gunnr_test_menu', $gunnr_menu );
+	return;
+}
+
+if ( isset( $args[3] ) && 'header' === $args[0] ) {
+	$content = WP_Block_Patterns_Registry::get_instance()->get_registered( 'gunnr/header' )['content'];
+	foreach ( array( '"gunnr-bar-row"', '"gunnr-tools"', '"ariaLabel":"Menu"' ) as $index => $part ) {
+		$content = preg_replace( '/(' . preg_quote( $part, '/' ) . '[^\n]*?"blockGap":")[^"]*/', '${1}' . $args[ $index + 1 ], $content, 1 );
+	}
+	$gunnr_menu = wp_insert_post(
+		array(
+			'post_type'    => 'wp_template_part',
+			'post_status'  => 'publish',
+			'post_name'    => 'header',
+			'post_title'   => 'Header',
+			'post_content' => wp_slash( $content ),
+		)
+	);
+	wp_set_object_terms( $gunnr_menu, get_stylesheet(), 'wp_theme' );
+	wp_set_object_terms( $gunnr_menu, 'header', 'wp_template_part_area' );
 	update_option( 'gunnr_test_menu', $gunnr_menu );
 	return;
 }

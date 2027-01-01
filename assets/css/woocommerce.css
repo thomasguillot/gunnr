@@ -4,8 +4,15 @@
 	--wc-separator-color: var(--wp--preset--color--line);
 }
 
-:is(.gunnr-tools, .gunnr-masthead-top):has(> :is(.wc-block-mini-cart, .wp-block-woocommerce-customer-account)) {
+:is(.gunnr-tools:not(.gunnr-own-gap), .gunnr-masthead-top):has(> :is(.wc-block-mini-cart, .wp-block-woocommerce-customer-account)) {
 	gap: 0.25rem;
+}
+
+@media (width < 1100px), (width < 68.75em) {
+
+	.gunnr-bar-row > .gunnr-tools:has(> :is(.wc-block-mini-cart, .wp-block-woocommerce-customer-account)) {
+		gap: 0.25rem;
+	}
 }
 
 .gunnr-tools:has(> :is(.wc-block-mini-cart, .wp-block-woocommerce-customer-account)) > .wp-block-navigation {

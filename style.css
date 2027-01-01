@@ -685,11 +685,6 @@ textarea {
 	min-height: 4.5rem;
 }
 
-.gunnr-bar-row,
-.gunnr-bar-row > .gunnr-tools {
-	gap: min(var(--wp--preset--spacing--40), 2.2vw);
-}
-
 .gunnr-tools {
 	flex: 1 1 auto;
 	min-width: 0;
@@ -736,8 +731,12 @@ textarea {
 		--gunnr-widest: min(17rem, 25vw);
 	}
 
-	:root .gunnr-bar-row,
-	:root .gunnr-tools > .wp-block-navigation .wp-block-navigation__container {
+	:where(body:not(.block-editor-iframe__body)) :is(.gunnr-bar-row, .gunnr-bar-row > .gunnr-tools):not(.gunnr-own-gap) {
+		gap: min(var(--wp--preset--spacing--40), 2.2vw);
+	}
+
+	:where(body:not(.block-editor-iframe__body)) .gunnr-bar-row.gunnr-bar-row:not(.gunnr-own-gap),
+	:where(body:not(.block-editor-iframe__body)) .gunnr-tools > .wp-block-navigation:not(.gunnr-own-gap) .wp-block-navigation__container {
 		column-gap: clamp(0.5rem, calc(min(8vw, 6.5rem) - 5rem - max(0, var(--gunnr-letters, 6) - 8) * 1px), calc(1.5rem * min(1, var(--wp--custom--typography--head-scale))));
 	}
 }

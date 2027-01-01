@@ -859,6 +859,38 @@ if ( ! function_exists( 'gunnr_keep_search_open' ) ) :
 endif;
 add_filter( 'render_block_core/search', 'gunnr_keep_search_open', 10, 2 );
 
+if ( ! function_exists( 'gunnr_keep_header_spacing' ) ) :
+	/**
+	 * Marks the parts of the header whose Block Spacing somebody changed.
+	 *
+	 * The stylesheet closes up the spacing of the pattern before the menu takes a
+	 * second line. It leaves a marked part alone.
+	 *
+	 * @since Gunnr 1.0.0
+	 *
+	 * @param string $block_content Block markup.
+	 * @param array  $block         Block name and attributes.
+	 * @return string
+	 */
+	function gunnr_keep_header_spacing( $block_content, $block ) {
+		$gap    = $block['attrs']['style']['spacing']['blockGap'] ?? null;
+		$parts  = array_intersect( array( 'gunnr-bar-row', 'gunnr-tools' ), gunnr_block_classes( $block ) );
+		$in_row = 'core/group' === $block['blockName'];
+		if ( null === $gap || ( $in_row && ! $parts ) || ( $in_row ? 'var:preset|spacing|40' : '1.5rem' ) === $gap ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag() ) {
+			$tags->add_class( 'gunnr-own-gap' );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_core/group', 'gunnr_keep_header_spacing', 10, 2 );
+add_filter( 'render_block_core/navigation', 'gunnr_keep_header_spacing', 10, 2 );
+
 if ( ! function_exists( 'gunnr_make_table_scrollable_by_keyboard' ) ) :
 	/**
 	 * Lets the keyboard reach a table that scrolls sideways.
