@@ -55,6 +55,7 @@ Larger text in the settings of the browser, in Home, with text of 150 and 200 pe
 * Buying needs JavaScript, because the cart and the checkout of WooCommerce do. The lists and the pages of products show without it.
 * The strip of small pictures on the page of a product scrolls smoothly when somebody picks one, also for people who ask for less motion. A script of WooCommerce does that, and a stylesheet cannot stop it.
 * In the shop, some markup is WooCommerce's. The stars in the filter for ratings have a name on an element that does not take one; the checkbox beside them has the same name. Fields with an error in the checkout point to their message in a way that axe-core does not accept; the message is below the field.
+* In Stadium and Tabloid, a scoreboard of the Gaffr plugin can be wider than the page, which then scrolls sideways, when the names of both teams have a long word, such as Lakemont Athletic and Saltmarsh. That is the case on phones with text of 125 or 150 percent in the settings of the browser, in Stadium at 320 pixels also with text of 100 percent, and with scores of two digits on wide screens.
 * Content written in the editor can break any of this: heading levels, link text, alternative text and colors chosen per block are the author's.
 
 == Features ==

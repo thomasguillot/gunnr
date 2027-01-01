@@ -193,10 +193,8 @@ function pictureBelow() {
 	);
 }
 
-// Runs in the browser. Builds the row of a team as Gaffr does in a small window, where the
-// crest and a word take their room before the score. Gives the size of the name, and the
-// room that is left.
-async function scoreboardRoom( width ) {
+// Runs in the browser. Loads what the theme has for Gaffr, which the tests do not install.
+async function loadGaffrStyles() {
 	const sheet = document.createElement( 'link' );
 	sheet.rel = 'stylesheet';
 	sheet.href = '/wp-content/themes/gunnr/assets/css/gaffr.css';
@@ -205,6 +203,30 @@ async function scoreboardRoom( width ) {
 	} );
 	document.head.append( sheet );
 	await loaded;
+}
+
+// Runs in the browser. Builds a scoreboard with the score between the names, as Gaffr does
+// where there is room, and says how far it is too wide.
+async function scoreboardExcess( width ) {
+	const box = document.createElement( 'div' );
+	box.style.cssText = `container-type: inline-size; width: ${ width }px`;
+	const name =
+		'font: 700 var(--gaffr-font-size-team)/1 var(--wp--custom--typography--head)';
+	const score =
+		'display: flex; gap: 0.15em; font: var(--gaffr-font-weight-numeric) var(--gaffr-font-size-score)/1 var(--gaffr-font-numeric)';
+	box.innerHTML = `<div class="wp-block-gaffr-scoreboard" style="display: grid; font-size: 1rem; gap: clamp(0.5rem, 3cqi, 1rem); grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr)"><span style="${ name }">Saltmarsh</span><span style="${ score }"><span>0</span><span>–</span><span>0</span></span><span style="${ name }">Ellery</span></div>`;
+	document.querySelector( 'main' ).append( box );
+	await document.fonts.ready;
+	const excess =
+		box.firstElementChild.scrollWidth - box.firstElementChild.clientWidth;
+	box.remove();
+	return excess;
+}
+
+// Runs in the browser. Builds the row of a team as Gaffr does in a small window, where the
+// crest and a word take their room before the score. Gives the size of the name, and the
+// room that is left.
+async function scoreboardRoom( width ) {
 	const box = document.createElement( 'div' );
 	box.style.cssText = `container-type: inline-size; width: ${ width }px`;
 	box.innerHTML =
@@ -427,6 +449,7 @@ try {
 		);
 		const page = await browser.newPage();
 		await page.goto( SITE, { waitUntil: 'networkidle' } );
+		await page.evaluate( loadGaffrStyles );
 		for ( const width of [ 256, 326 ] ) {
 			const { size, left } = await page.evaluate( scoreboardRoom, width );
 			check(
@@ -470,6 +493,16 @@ try {
 						header.icons === ( shop ? 2 : 0 ) &&
 						( ! shop || header.gap === '0px' ),
 					header
+				);
+			}
+			if ( size === 20 ) {
+				await page.evaluate( loadGaffrStyles );
+				// A window of 350 pixels, without the space at its sides.
+				const excess = await page.evaluate( scoreboardExcess, 310 );
+				check(
+					`A scoreboard fits a phone with text of 20 pixels, ${ set }`,
+					excess <= 0,
+					excess
 				);
 			}
 			await page.close();
