@@ -136,14 +136,15 @@ function gunnr_demo_clean( $data, $keep, $authors ) {
 		}
 	}
 
-	$old   = array(
+	$old = array(
 		'post_status' => 'any',
 		'meta_key'    => GUNNR_DEMO_META,
 		'exclude'     => $keep,
 		'fields'      => 'ids',
 		'numberposts' => -1,
 	);
-	$types = array_values( array_filter( array( 'post', 'page', 'product', 'shop_coupon', 'gaffr_competition' ), 'post_type_exists' ) );
+	// The last three also when their plugin is off, or they would be back with it.
+	$types = array( 'post', 'page', 'product', 'shop_coupon', 'gaffr_competition' );
 	foreach ( get_posts( array( 'post_type' => $types ) + $old ) as $id ) {
 		wp_trash_post( $id );
 	}

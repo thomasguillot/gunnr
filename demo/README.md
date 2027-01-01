@@ -116,7 +116,7 @@ The two live blogs make Match Reports the largest section, so the live match lea
 
 Every time counts back from the moment of the seed: Lakemont Athletic v Port Ellery kicked off 82 minutes ago. So a demo that somebody opens in Playground is always in the 67th minute, whatever the day. Pages with Gaffr's blocks name matchdays instead of dates for the same reason. On a site that stays, the live matches say Latest after three hours, and Gaffr leaves the round after two days. Running the seed again starts the matches of the demo over and creates no duplicates. Without the plugin it does nothing.
 
-Once it has run, `seed.php` keeps Gaffr's versions, and the shop keeps its products, so the three seeds can be run again in any order after the first one. Seeding another magazine takes the league and its matches away. To go back to the soccer magazine without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets both matches to draft.
+Once it has run, `seed.php` keeps Gaffr's versions, and the shop keeps its products, so the three seeds can be run again in any order after the first one. Seeding another magazine takes the league and its matches away, also while the plugin is not active. To go back to the soccer magazine without Gaffr, deactivate the plugin and run `seed.php`: it restores the core blocks and sets both matches to draft.
 
 ## Add the shop
 
@@ -147,7 +147,7 @@ Free shipping from $80 hides the other ways to ship, a setting of WooCommerce. A
 
 It changes settings of WooCommerce: the address and currency of the shop, shipping, taxes, reviews, accounts and the payment methods.
 
-Once it has run, `seed.php` keeps the shop, so the two can be run again in either order. Seeding another magazine moves the products to the trash. Of the two commands under [Seed a site](#seed-a-site), the first one deactivates WooCommerce: run only the second to seed again.
+Once it has run, `seed.php` keeps the shop, so the two can be run again in either order. Seeding another magazine moves the products to the trash, also while WooCommerce is not active. Of the two commands under [Seed a site](#seed-a-site), the first one deactivates WooCommerce: run only the second to seed again.
 
 These products show what a template does with:
 
